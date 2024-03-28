@@ -1,0 +1,12 @@
+<apex:page controller="CampaignMemberController" action="{!changeStatus}">
+
+	<apex:form id="theForm" rendered="{!error}">
+		<apex:pageBlock id="theBlock">
+			<apex:pageMessages id="theMessage"/>
+			<apex:pageBlockButtons >
+				<apex:commandButton action="{!cancel}" value="Indietro"/>
+		    </apex:pageBlockButtons>
+		</apex:pageBlock>
+	</apex:form>	
+	
+</apex:page>

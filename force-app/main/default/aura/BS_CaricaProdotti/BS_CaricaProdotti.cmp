@@ -1,0 +1,32 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="recordId" type="String"   description="Id Preventivo"/>
+    <aura:attribute name="message"  type="String"   description="Message to show to the User"/>
+    <aura:attribute name="type"     type="String"   description="Type of message (success, warning, error)"/>
+    <aura:attribute name="title"    type="String"   description="Title for the message"/>
+    <aura:attribute name="preventivoFields" type="Object"/>
+    <aura:attribute name="recordLoadError"  type="String"/>
+    <force:recordData layoutType="FULL" aura:id="recordLoader" recordId="{!v.recordId}" 
+                      fields="Name" recordUpdated="{!c.recordUpdate}" 
+                      targetFields="{!v.preventivoFields}" targetError="{!v.recordLoadError}"/>
+    <!-- SHOW MESSAGE -->
+    <div aura:id="messageDiv" class="slds-hide">
+        <div class="{!'slds-theme_'+v.type+' slds-notify_toast slds-notify slds-notify_toast forceToastMessage'}" 
+             data-key="{!v.type}" role="alert" data-aura-class="forceToastMessage" style="width: 100%;margin: .5rem 0;">
+            <lightning:icon iconName="{!'utility:'+v.type}" alternativeText="{!v.type}" class="toastIcon slds-m-right_small slds-no-flex slds-align-top" variant="inverse" />
+            <div class="toastContent slds-notify__content" data-aura-rendered-by="1408:0">
+                <div class="slds-align-middle slds-hyphenate" data-aura-rendered-by="1409:0">
+                    <div class="toastTitle slds-text-heading_small" data-aura-rendered-by="1411:0">{!v.title}</div>
+                    <span class="toastMessage forceActionsText" data-aura-rendered-by="1417:0" data-aura-class="forceActionsText">{!v.message}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SPINNER -->
+    <div aura:id="spinnerDiv" class="slds-spinner_container" style="position: relative; height: 75px">
+        <div class="slds-spinner slds-spinner_large" aria-hidden="false" role="alert">
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+</aura:component>

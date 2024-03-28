@@ -1,0 +1,135 @@
+<apex:page standardController="Z_Offerta__c" lightningStylesheets="true" extensions="Offerta_CaricaProdotti" id="thePage">
+
+
+    <script language="Javascript">
+function SubmitOnClick (objSubmitBtn) {
+objSubmitBtn.disabled = true;
+objSubmitBtn.value = 'Importazione in corso...';
+doSubmit();
+}
+</script>
+    <apex:sectionheader title="Import Prodotti"
+                        subtitle="Caricamento prodotti da Software Tecnico {!$ObjectType.Z_Offerta__c.Label & ' '
+                                                                & Z_Offerta__c.Name}"/>
+    <apex:slds />
+    <apex:actionStatus id="statusSalvataggio" >
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+                                    Message="Importazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+
+    <apex:actionStatus id="statusGrouping" >
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+                                    messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+
+    <apex:form id="theForm">
+        <apex:actionFunction name="selectSoftware" action="{!selectSoftware}" status="statusGrouping" rerender="theBlockSetting,theFormCaricamento,theMessage,theForm "/>
+
+        <apex:pageMessages rendered="true" id="theMessage"/>
+        <!-- <apex:commandbutton action="{!esci}" value="Torna a offerta" /> -->
+        <center>
+            <!--<apex:commandbutton action="{!chiudiPreventivoSis}" value="Chiudi Preventivo di Sist."
+                                rendered="{!(!ISBLANK(offertaCtrl.Z_Richiesta_Preventivo__c) && offertaCtrl.Z_Richiesta_Preventivo__r.Z_MonoSistema__c)}" />--><!--rendered="{!RichPrev.Z_MonoSistema__c}" -->
+            <apex:commandbutton action="{!cancel}" value="Torna a Preventivo" />
+        </center>
+        <br/>
+
+        <apex:pageBlock title="Impostazioni per il caricamento" mode="edit" id="theBlockSetting" rendered="{!!ISBLANK(offertaCtrl.Z_Listino__c)}">
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:pageBlockSectionItem >
+                     <apex:outputLabel value="Listino di riferimento" />
+                     <apex:outputLink value="{!URLFOR($Action.Z_Listino__c.View,offertaCtrl.Z_Listino__c)}" target="_blank">
+                         {!offertaCtrl.Z_Listino__r.Name}
+                     </apex:outputLink>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                     <apex:outputLabel value="Listino GG" rendered="{!!ISBLANK(offertaCtrl.Z_ListinoGG__c)}" />
+                     <apex:outputLink value="{!URLFOR($Action.Z_Listino__c.View,offertaCtrl.Z_ListinoGG__c)}" target="_blank" rendered="{!!ISBLANK(offertaCtrl.Z_ListinoGG__c)}">
+                         {!offertaCtrl.Z_ListinoGG__r.Name}
+                     </apex:outputLink>
+                </apex:pageBlockSectionItem>
+
+                <apex:pageBlockSectionItem />
+
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Sistema di provenienza" for="idListSistemi" />
+                    <apex:selectList onChange="selectSoftware()" id="idListSistemi" disabled="{!sistemiSelectables.size<3}" value="{!sistemaSelected}" size="1" multiselect="false" >
+                        <apex:selectOptions value="{!sistemiSelectables}" />
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>
+
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Modalità raggruppamento prodotti" />
+                    <apex:selectRadio value="{!groupBySelected}">
+                        <apex:selectOptions value="{!groupByListSelOpt}" />
+                        <apex:actionSupport event="onchange" action="{!EnableGrouping}" reRender="thePage:theForm,theFormCaricamento,theMessage" status="statusGrouping" />
+                    </apex:selectRadio>
+                </apex:pageBlockSectionItem>
+
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+    <apex:form id="theFormCaricamento"  rendered="{!!ISBLANK(offertaCtrl.Z_Listino__c)}">
+        <apex:pageblock title="File da caricare" id="idCaricamentoFile" rendered="{!NOT(ISNULL(config))}">
+
+            <apex:pageBlockButtons location="both" id="block_buttons">
+                <apex:actionFunction name="doSubmit" action="{!importFile}" />
+                <apex:commandButton value="Carica prodotti" rendered="{!isSelected}" status="statusSalvataggio" onClick="SubmitOnClick(this);"/>
+            </apex:pageBlockButtons>
+
+            <!-- Appare quando nella configurazione NON è specificata la linea -->
+            <apex:actionRegion >
+                <apex:pageBlockSection id="IdSezioneGruppo" columns="1" >
+
+                    <apex:pageBlockSectionItem rendered="{!AND(!ISNULL(config),!config.Z_Linea_inclusa_nel_file__c, isGroupByGruppo,currentGroupList.size>0)}">
+
+                        <apex:outputLabel for="idListaGruppi" value="Raggruppamenti presenti" />
+                        <apex:selectList id="idListaGruppi" value="{!currentGroupSelected}"
+                                        multiselect="false" size="1" >
+                            <apex:selectOptions value="{!currentGroupList}" />
+                            <apex:actionSupport event="onchange" action="{!selectGroup}"
+                                                reRender="IdSezioneGruppo" status="statusGrouping" />
+                        </apex:selectList>
+                    </apex:pageBlockSectionItem>
+
+                    <apex:pageBlockSectionItem rendered="{!AND(!ISNULL(config), isGroupByGruppo, isNewgroup, Z_Offerta__c.Z_Tipo__c=OffertaTipoQuadri)}"><!-- config.Z_SW_Tecnico__c=sistemaTiquadri -->
+                        <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_QuadroMontatoCablato__c.Label}" />
+                        <apex:inputCheckbox value="{!isQMC}" />
+                    </apex:pageBlockSectionItem>
+
+                    <apex:pageBlockSectionItem rendered="{!AND(!ISNULL(config), !config.Z_Linea_inclusa_nel_file__c, isGroupByGruppo, isNewgroup)}">
+                        <apex:outputLabel for="idGruppoText" value="Nome raggruppamento" />
+                        <apex:outputPanel >
+                            <div class="requiredInput">
+                                <div class="requiredBlock"></div>
+                                <!-- <apex:inputText value="{!gruppoText}" id="idGruppoText" /> -->
+                                <apex:inputField value="{!newGrpOff.Name}" id="idGruppoText" />
+                            </div>
+                        </apex:outputPanel>
+
+                    </apex:pageBlockSectionItem>
+
+                    <apex:pageBlockSectionItem rendered="{!AND(!ISNULL(config), !config.Z_Linea_inclusa_nel_file__c, isGroupByGruppo, isNewgroup)}">
+                        <apex:outputLabel for="idGrpDesc" value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Descrizione__c.Label}" />
+                        <apex:inputTextArea value="{!gruppoDescr}" id="idGrpDesc" style="width:100%" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+           </apex:actionRegion>
+
+            <apex:pageBlockSection >
+                <apex:inputFile value="{!document.body}" filename="{!document.name}" id="document"/>
+            </apex:pageBlockSection>
+
+        </apex:pageblock>
+    </apex:form>
+
+</apex:page>

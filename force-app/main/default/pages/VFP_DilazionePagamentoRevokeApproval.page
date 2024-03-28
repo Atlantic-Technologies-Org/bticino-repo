@@ -1,0 +1,11 @@
+<!--
+ *  @created 10/10/2017 vromanov@atlantic-technologies.com
+ *  @description 
+ -->
+
+<apex:page id="VFP_DilazionePagamentoRevokeApproval"
+           standardController="Z_RichiestaDilazione__c"
+           extensions="VFC_DilazionePagamentoRevokeApproval"
+           action="{!onOpenActionHandler}">
+    <apex:pageMessages />
+</apex:page>

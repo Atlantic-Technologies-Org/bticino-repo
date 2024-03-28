@@ -1,0 +1,10 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	
+    <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+  <span class="slds-assistive-text">warning</span>
+
+  <h2>Siamo spiacenti, non sarà possibile effettuare negoziazioni fino al 16 Gennaio</h2>
+ 
+</div>
+    
+</aura:component>

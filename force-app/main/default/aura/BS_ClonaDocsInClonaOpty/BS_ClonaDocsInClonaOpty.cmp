@@ -1,0 +1,36 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+	<aura:attribute name="docList" type="ContentDocumentLink[]" />
+	<aura:attribute name="selectedDocList" type="ContentDocumentLink[]" />
+	<lightning:card>
+		<aura:set attribute="title">
+			<div style="font-weight: bold">
+				<img src="/resource/1549899775000/File_da_Preventivi?"/>
+			   Clona Documenti
+			</div>
+		</aura:set>
+		<table class="slds-table slds-table_bordered slds-table_fixed-layout slds-max-medium-table_stacked-horizontal slds-m-vertical_small slds-wrap">
+			<thead>
+				<tr class="slds-p-vertical_small">
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Seleziona">Seleziona</div>
+					</th>
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Nome File">Nome File</div>
+					</th>
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Data Caricamento">Data Caricamento</div>
+					</th>
+
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Autore">Autore</div>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<aura:iteration items="{!v.docList}" var="objectItem">
+					<c:BS_RowDocsInClonaOpty objectItem="{!objectItem}" selectedDocList="{!v.selectedDocList}" />
+			</aura:iteration>
+			</tbody>
+		</table>
+	</lightning:card>
+</aura:component>

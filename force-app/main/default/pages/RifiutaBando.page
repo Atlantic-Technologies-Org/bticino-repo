@@ -1,0 +1,33 @@
+<apex:page controller="RifiutaBando" tabStyle="Z_Progetto__c" id="thePage">
+    <apex:sectionHeader title="Inserire il motivo del rifiuto e confermare" subtitle="Rifiuto Bando"/>
+    <apex:actionStatus id="statusWait">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Caricamento..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    
+    <apex:form id="searchForm">
+        
+        <apex:pageBlock title="" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Conferma Rifiuto" rendered="{!check}"/>
+                <apex:commandButton action="{!cancel}" value="Annulla"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Descrizione" columns="1" showHeader="true" >
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Motivazione"/>
+                    <apex:inputField value="{!progetto.Z_Motivazione_Breve_Rifiuto_Bando__c}"  required="false"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Dettagli Motivazione"/>
+                    <apex:inputField value="{!progetto.Z_Motivazione_Rifiuto_Bando__c}"  required="false" style="width:400px;height:200px"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+    </apex:form>
+
+</apex:page>

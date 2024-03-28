@@ -1,0 +1,19 @@
+.THIS .slds-modal__container .no_margin{
+    padding: 0rem !important;
+    margin: 0rem !important;
+}
+.THIS .slds-modal__content .no_margin2 {
+    height: 100%;
+    margin: 0rem !important;
+}
+
+.THIS .marginBottom {
+    margin-bottom: 3.7rem;
+}
+
+.THIS .slds-modal__container .shadowModal{
+    background-color: #000000;
+    opacity: 0.4;
+    margin: 0rem !important;
+    padding: 1rem !important;
+}

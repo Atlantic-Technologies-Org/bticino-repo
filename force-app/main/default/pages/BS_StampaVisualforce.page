@@ -1,0 +1,494 @@
+<apex:page standardController="Opportunity" extensions="BS_StampaVisualforce" lightningStylesheets="true" id="page">
+    <style>
+        .lookupIcon {
+            background-image: url(/img/func_icons/util/lookup20.gif);
+            background-position: 0 0;
+            width: 20px;
+            height: 20px;
+            background-position: top left;
+        }
+        .lookupIconOn {
+            background-image: url(/img/func_icons/util/lookup20.gif);
+            background-position: 0 0;
+            width: 20px;
+            height: 20px;
+            background-position: top right;
+        }
+
+        body .bPageBlock .detailList .labelCol, .slds-vf-scope .bPageBlock .detailList .labelCol {
+            text-align:left;
+            width: auto;
+        }
+
+
+        body .bPageBlock .detailList .dataCol, body .bPageBlock .detailList .data2Col, .slds-vf-scope .bPageBlock .detailList .dataCol, .slds-vf-scope .bPageBlock .detailList .data2Col {
+            white-space: normal;
+            width: 25%;
+        }
+
+        body .bPageBlock .detailList .labelCol, .slds-vf-scope .bPageBlock .detailList .labelCol {
+            text-align: left;
+            width: 4%;
+        }
+
+        table.detailList{
+            width:100%
+        }
+
+        .boxPrev{
+            border:1px solid rgb(243, 242, 242);
+            border-radius: 5px;
+        }
+
+        .myClassCheckbox{
+            width:16% !important
+        }
+
+        .myClassCheckboxNeg{
+            width: 68% !important;
+            padding-top: 0 !important;
+            padding-left: 10px !important;
+        }
+
+        .myClassCheckbox label {
+            margin-top: 0 !important;
+        }
+
+        body label, .slds-vf-scope label {
+
+            margin-top: 0.4rem;
+        }
+        .DettaglioQuadri{
+            margin-left:65px
+        }
+
+        .checkDettaglioQuadri{
+            margin-top:0 !important;
+        }
+
+
+
+    </style>
+    <apex:form id="theForm">
+        <script type="text/javascript">
+        var newWin=null;
+        function openLookupPopup(targetId){
+            var url="/apex/LookupContactEmail?targetFieldId="+targetId+"&accountId={!accountId}";
+            openPopup(url, "lookup", 350, 480, "width=600,height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=no,scrollable=yes", true);
+            return false;
+        }
+
+        function closeLookupPopup() {
+           if (null!=newWin) {
+              newWin.close();
+           }
+        }
+        //# /Lookup window methods
+        </script>
+        <apex:actionFunction name="valorizzaAccount" action="{!valorizzaAccount}" rerender="IGsection"/>
+        <apex:actionFunction name="valorizzaAccountId" action="{!valorizzaAccountId}" />
+        <apex:actionFunction name="checkPrevs" action="{!checkPrevs}" rerender="fieldR"/>
+        <apex:actionFunction name="setPrezzoElenco" action="{!setPrezzoElenco}" rerender="dettaglioPreventivo"/>
+        <apex:actionFunction name="setPrezzoElencoCeb" action="{!setPrezzoElencoCeb}" rerender="dettaglioPreventivo"/>
+        <apex:actionFunction name="verifyStampa" action="{!verifyStampa}" rerender="blockButtonSection"/>
+
+
+
+
+        <!--apex:actionFunction name="preventivi4negoziazione" action="{!preventivi4negoziazione}"/>
+        <apex:actionFunction name="preventivi4riepilogo" action="{!preventivi4riepilogo}"/-->
+        <apex:pageMessages />
+
+        <!--apex:pageBlock rendered="{!pageNumber=-1}">
+
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton action="{!printDef}" value="{!$Label.BS_btnStampaDefault}"/>
+                <apex:commandButton action="{!viewDetail}" value="{!$Label.BS_btnViewDettagliStampa}" disabled="{!bDisableDettagliStampa}"/>
+                <apex:commandButton action="{!annulla}" value="{!$Label.BS_btnAnnulla}"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection title="Opzioni generali" columns="2" collapsible="false">
+                <apex:inputCheckbox value="{!bNegoziazione}" onChange="preventivi4negoziazione()" >Negoziazione&nbsp;</apex:inputCheckbox>
+                <apex:inputCheckbox value="{!bRiepilogo}" onchange="preventivi4riepilogo()" disabled="{!bDisableRiep}">Riepilogo&nbsp;</apex:inputCheckbox>
+            </apex:pageBlockSection>
+            <apex:pageBlockSection title="{!$Label.BS_Preventivi}" columns="2" rendered="{!listPrevWrNeg.size>0}" collapsible="false"/>
+            <apex:pageBlockTable value="{!listPrevWrNeg}" var="prev" rendered="{!listPrevWrNeg.size>0}" id="theTable">
+
+                <apex:column headervalue="Seleziona">
+                    <apex:inputCheckbox value="{!prev.bPreventivoIncluso}" disabled="true"/>
+                </apex:column>
+                <apex:column headervalue="Codice Preventivo">
+                    <apex:outputText value="{!prev.codicePreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Nome Preventivo">
+                    <apex:outputText value="{!prev.nomePreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Tipo Preventivo">
+                    <apex:outputText value="{!prev.tipoPreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Stato Preventivo">
+                    <apex:outputText value="{!prev.statoPreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Totale Prezzo">
+                    <apex:outputText value="{!prev.totalePrezzo}"/>
+                </apex:column>
+            </apex:pageBlockTable>
+
+            <apex:pageBlockSection >
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$Label.BS_IstallGross}"/>
+                    <apex:selectList value="{!sWho}" size="1" multiselect="false" onChange="valorizzaAccount()">
+                        <apex:selectOptions value="{!whoList}"/>
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem rendered="{!IF(sWho='Cliente di riferimento', true, false)}">
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem rendered="{!IF(sWho='Grossista', true, false)}">
+                    <apex:inputField value="{!opp.Z_GGRiferimento__c}" onChange="valorizzaAccountId()"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection columns="1">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$Label.BS_OggettoOffertaLabel}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:inputtextarea label="RichText"  richtext="true" value="{!opp.OggettoOfferta__c}" id="Body" cols="100" rows="15"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+        </apex:pageBlock-->
+
+
+        <apex:pageBlock rendered="{!pageNumber=0}">
+
+            <apex:pageBlockButtons location="top" >
+                <apex:commandButton value="Guida" onClick="window.open('{!guidaLink}');" />
+                <apex:commandButton action="{!printDef}" value="{!$Label.BS_btnStampaDefault}" disabled="{!bDisableAll || notActiveProducts}"/>
+                <apex:commandButton action="{!viewDetail}" value="{!$Label.BS_btnViewDettagliStampa}" disabled="{!bDisableAll || bDisableDettagliStampa || notActiveProducts}" />
+                <apex:commandButton action="{!annulla}" value="{!$Label.BS_btnAnnulla}" />
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection title="Opzioni generali" columns="12" collapsible="false">
+                <apex:pageBlockSectionItem dataStyleClass="myClassCheckboxNeg">
+                    <apex:inputCheckbox value="{!bNegoziazione}" id="fieldN" disabled="{!bDisableNegoz}" />
+                    <apex:outputLabel value="Stampa pagina negoziazione dell'opportunità" for="fieldN"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem dataStyleClass="myClassCheckbox">
+                    <apex:inputCheckbox value="{!bRiepilogo}" id="fieldR" />
+                    <apex:outputLabel value="Riepilogo" for="fieldR"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >&nbsp;</apex:pageBlockSectionItem>
+
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="{!$Label.BS_Preventivi}" columns="2" rendered="{!listPrevWr.size>0}" collapsible="false"/>
+            <apex:pageBlockTable value="{!listPrevWr}" var="prev" rendered="{!listPrevWr.size>0}" id="theTable">
+
+                <apex:column headervalue="Seleziona">
+                    <apex:inputCheckbox value="{!prev.bPreventivoIncluso}" onchange="checkPrevs()" />
+                </apex:column>
+                <apex:column headervalue="Codice Preventivo">
+                    <apex:outputText value="{!prev.codicePreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Nome Preventivo">
+                    <apex:outputText value="{!prev.nomePreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Tipo Preventivo">
+                    <apex:outputText value="{!prev.tipoPreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Stato Preventivo">
+                    <apex:outputText value="{!prev.statoPreventivo}"/>
+                </apex:column>
+                <apex:column headervalue="Totale Prezzo">
+                    <apex:outputText value="{!prev.totalePrezzo}"/>
+                </apex:column>
+            </apex:pageBlockTable>
+            <div style="height:20px"></div>
+            <apex:pageBlockSection columns="2" id="IGsection">
+                <apex:pageBlockSectionItem dataStyle="text-align:left;width:9%">
+                    <apex:outputLabel value="{!$Label.BS_IstallGross}"/><!--Instal/Gross</apex:outputLabel>-->
+                    <apex:selectList value="{!sWho}" size="1" multiselect="false" onChange="valorizzaAccount()">
+                        <apex:selectOptions value="{!whoList}"/>
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem rendered="{!IF(sWho='Grossista', true, false)}" dataStyle="text-align:left">
+                    <apex:inputField value="{!opp.Z_GGRiferimento__c}" onChange="valorizzaAccountId()"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem rendered="{!IF(sWho='Grossista', false, true)}">&nbsp;</apex:pageBlockSectionItem>
+
+
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection columns="1">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$Label.BS_OggettoOffertaLabel}"/><!--Inserire una presentazione dell'offerta</apex:outputLabel>-->
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:inputtextarea label="RichText"  richtext="true" value="{!opp.OggettoOfferta__c}" id="Body" cols="100" rows="15"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+
+        <apex:pageBlock rendered="{!pageNumber=2}"  id="blockButtonSection"> <!-- Visualizza dettagli -->
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton action="{!indietro}" value="{!$Label.BS_btnIndietro}" disabled="{!bDisableAll || notActiveProducts}"/>
+                <!-- MIRKO Controlli BICSWT-1535 --><apex:commandButton action="{!printDetail}" value="{!$Label.BS_btnStampa}" disabled="{!bDisableAll || disabledDettSTampa ||notActiveProducts}"/>
+                <apex:commandButton action="{!annulla}" value="{!$Label.BS_btnAnnulla}" disabled="{!bDisableAll || notActiveProducts}"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection columns="4" >
+
+
+            <apex:repeat value="{!listPrevWrSelected}" var="selPrev">
+            <apex:pageBlockSectionItem >
+            <apex:outputPanel styleClass="boxPrev" layout="block">
+
+                <apex:pageBlockSection title="{!selPrev.nomePreventivoStato}" columns="1" collapsible="false" id="dettaglioPreventivo">
+                    <div style="text-align:right;padding:5px" >Righe presenti: <span style="{!IF(selPrev.countRighe>1830,'color:red',IF(selPrev.countRighe>1000,'color:orange','color:green'))}">{!selPrev.countRighe} </span></div>
+
+
+
+
+                    <!--apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo!='Ceb quadri speciali',true,false)}">
+                        <apex:outputLabel >Aggregazione</apex:outputLabel>
+                        <apex:selectList value="{!selPrev.tipoAggregazione}" size="1" multiselect="false" >
+                            <apex:selectOptions value="{!tipoAggregazioneList}"/>
+                        </apex:selectList>
+                    </apex:pageBlockSectionItem-->
+                    <apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo!='Ceb quadri speciali',true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bSommarioQuadri}" onchange="verifyStampa()"/>
+                        <apex:outputLabel >Sommario Sezione / Quadri</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+
+
+                    <!--start dettaglio articoli LITE-->
+
+                    <apex:pageBlockSectionItem rendered="{!IF(and(selPrev.countRighe>1000,selPrev.tipoPreventivo!='Ceb quadri speciali'),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bDettaglioArticoliLite}" onchange="verifyStampa()" disabled="{!1830<selPrev.countRighe}"/>
+                        <apex:outputLabel >Dettaglio Sezione / Quadri (LITE)</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(and(selPrev.countRighe>1000,selPrev.tipoPreventivo!='Ceb quadri speciali'),true,false)}">
+                        <apex:outputPanel layout="block" styleClass="DettaglioQuadri">
+                            <apex:inputCheckbox value="{!selPrev.bVisualizzaArticoliLite}" styleClass="checkDettaglioQuadri" disabled="true"  onchange="setPrezzoElenco()"  />
+                            <apex:outputLabel >Visualizza Articoli </apex:outputLabel>
+                        </apex:outputPanel>
+                    </apex:pageBlockSectionItem>
+
+
+                    <!--end dettaglio articoli LITE-->
+
+                    <!--start dettaglio articoli-->
+                    <apex:pageBlockSectionItem rendered="{!IF(and(selPrev.countRighe>1000,selPrev.tipoPreventivo!='Ceb quadri speciali'),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bDettaglioArticoli}" onchange="disableStampaLite(this)"/>
+                        <apex:outputLabel >Dettaglio Sezione / Quadri</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(and(selPrev.countRighe<1000,selPrev.tipoPreventivo!='Ceb quadri speciali'),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bDettaglioArticoli}">
+                            <apex:actionsupport event="onchange" rerender="dettaglioPreventivo" />
+                        </apex:inputCheckbox>
+                        <apex:outputLabel >Dettaglio Sezione / Quadri</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+
+                  
+
+                    <!--apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo!='Ceb quadri speciali',true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bDettaglioArticoli}" onchange="disableStampaLite(this)">
+                         <apex:actionsupport event="onchange" rerender="dettaglioPreventivo" />
+                        </apex:inputCheckbox>
+                        <apex:outputLabel >Dettaglio Sezione / Quadri</apex:outputLabel>
+                    </apex:pageBlockSectionItem-->
+                    <apex:pageBlockSectionItem >
+                        <apex:outputPanel layout="block" styleClass="DettaglioQuadri">
+                            <apex:inputCheckbox value="{!selPrev.bNote}" styleClass="checkDettaglioQuadri" disabled="{!!selPrev.bDettaglioArticoli}"/>
+                            <apex:outputLabel >Note</apex:outputLabel>
+                        </apex:outputPanel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputPanel layout="block" styleClass="DettaglioQuadri">
+
+                            <apex:inputCheckbox styleClass="checkDettaglioQuadri" disabled="true" rendered="{!selPrev.countRighe>1000}"/>
+
+                            <apex:inputCheckbox value="{!selPrev.bVisualizzaArticoli}" styleClass="checkDettaglioQuadri" disabled="{!OR(!selPrev.bDettaglioArticoli,selPrev.countRighe>1000)}"  onchange="setPrezzoElenco()"   rendered="{!1000>selPrev.countRighe}"/>
+                            <apex:outputLabel >Visualizza Articoli </apex:outputLabel>
+                        </apex:outputPanel>
+                    </apex:pageBlockSectionItem>
+                     <apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo!='Ceb quadri speciali',true,false)}">
+                        <apex:outputPanel layout="block" styleClass="DettaglioQuadri" >
+                           <apex:inputCheckbox value="{!selPrev.bVisualizzaPrezzoElenco}" disabled="{!or(CONTAINS(selPrev.tipoPreventivo,'Quadri'),IF((selPrev.bVisualizzaArticoli && selPrev.bDettaglioArticoli),false,true))}" styleClass="checkDettaglioQuadri"/><!--BICSWT-865 controllo Quadri-->
+                            <apex:outputLabel >Visualizza Importi</apex:outputLabel>
+                        </apex:outputPanel>
+                    </apex:pageBlockSectionItem>
+                    <!--end dettaglio articoli-->
+
+                    <apex:pageBlockSectionItem dataStyle="{!IF(AND(selPrev.tipoPreventivo!='Ceb quadri speciali',!and(selPrev.tipoPreventivo ='Catalogo Estero', isFTC)),'','display:none') }" rendered="{!IF(AND(selPrev.tipoPreventivo!='Ceb quadri speciali',!and(selPrev.tipoPreventivo ='Catalogo Estero', isFTC)),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bListino}" disabled="{!CONTAINS(selPrev.tipoPreventivo,'Quadri')}"/><!--BICSWT-865 controllo Quadri-->
+                        <apex:outputLabel >Listino</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(AND(selPrev.tipoPreventivo!='Ceb quadri speciali',!and(selPrev.tipoPreventivo ='Catalogo Estero', isFTC)),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bScontoFinale}" disabled="{!CONTAINS(selPrev.tipoPreventivo,'Quadri')}"/><!--BICSWT-865 controllo Quadri-->
+                        <apex:outputLabel >Sconto Finale</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo!='Ceb quadri speciali',true,false)}">
+                        <!--apex:inputCheckbox value="{!selPrev.bPrezzoFinale}" onchange="setPrezzoElenco()"/-->
+                        <apex:inputCheckbox value="{!selPrev.bPrezzoFinale}"/>
+                        <apex:outputLabel >Prezzo Scontato</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:inputCheckbox value="{!selPrev.bPrezzoNetto}" disabled="{!!selPrev.atLeast1PN}"/>
+                        <apex:outputLabel >Visualizza righe a prezzo netto (no QMC)</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo='Catalogo Estero',true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bQuantitaMinima}"/>
+                        <apex:outputLabel >Quantità Minima</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo='Catalogo Estero',true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bNonFruibile}"/>
+                        <apex:outputLabel >Non Fruibile</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(selPrev.tipoPreventivo='Zucchini Italia',true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bPosizione}"/>
+                        <apex:outputLabel >Posizione</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(AND(selPrev.tipoPreventivo='Ceb quadri speciali',selPrev.bWantGestioneLotti),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bWantGestioneLotti}" disabled="{!selPrev.bWantGestioneLotti}"/>
+                        <apex:outputLabel >Visualizza Lotti</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <!--apex:pageBlockSectionItem rendered="{!IF(AND(selPrev.tipoPreventivo='Ceb quadri speciali',!selPrev.bWantGestioneLotti),true,false)}">
+                        <apex:outputLabel >Aggregazione</apex:outputLabel>
+                        <apex:selectList value="{!selPrev.tipoAggregazione}" size="1" multiselect="false" >
+                            <apex:selectOptions value="{!tipoAggregazioneList}"/>
+                        </apex:selectList>
+                    </apex:pageBlockSectionItem-->
+                    <apex:pageBlockSectionItem rendered="{!IF(AND(selPrev.tipoPreventivo='Ceb quadri speciali',!selPrev.bWantGestioneLotti),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bDettaglioArticoli}" onchange="setPrezzoElencoCeb();verifyStampa()"/>
+                        <apex:outputLabel >Dettaglio Articoli</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(AND(selPrev.tipoPreventivo='Ceb quadri speciali',!selPrev.bWantGestioneLotti),true,false)}">
+                    <apex:inputCheckbox value="{!selPrev.bVisualizzaPrezzoElenco}" disabled="{!IF(selPrev.bDettaglioArticoli,false,true)}"/>
+                        <apex:outputLabel >Prezzi</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!IF(AND(selPrev.tipoPreventivo='Ceb quadri speciali',!selPrev.bWantGestioneLotti),true,false)}">
+                        <apex:inputCheckbox value="{!selPrev.bSommarioQuadri}"/>
+                        <apex:outputLabel >Sommario Sezione Quadri</apex:outputLabel>
+                    </apex:pageBlockSectionItem>
+
+                </apex:pageBlockSection>
+            </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:repeat>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        <apex:pageBlock rendered="{!OR(pageNumber=1,pageNumber=3)}"> <!-- Stampa dopo i dettagli -->
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton action="{!indietro}" value="{!$Label.BS_btnIndietro}" rendered="{!!bFileSaved}" disabled="{!notActiveProducts}"/>
+                <apex:commandButton action="{!save}" value="{!$Label.BS_btnSalva}" disabled="{!or(bFileSaved,notActiveProducts)}"/>
+                <apex:commandButton action="{!saveAndSend}" value="{!$Label.BS_btnInvia}" rendered="{!bFileSaved}" disabled="{!notActiveProducts}"/> <!--{!$Label.BS_btnInvia} -->
+                <apex:commandButton action="{!annulla}" value="{!$Label.BS_btnAnnulla}" rendered="{!!bFileSaved}" disabled="{!notActiveProducts}"/>
+                <apex:commandButton action="{!annulla}" value="{!$Label.BS_btnNonInviare}" rendered="{!bFileSaved}" disabled="{!notActiveProducts}"/>
+            </apex:pageBlockButtons>
+            <script>
+            console.log({!numberOfRows});
+
+            var balto = '{!stampaArticoliSeparatiList}';
+            if(balto!='balto'){
+                for(var ind in {!stampaArticoliSeparatiList}){
+                    window.open({!stampaArticoliSeparatiList}[ind]);
+                }
+            }
+
+            </script>
+            <apex:iframe src="{!pageName}" />
+        </apex:pageBlock>
+        <apex:pageBlock rendered="{!pageNumber=4}" id="pageBlock4"> <!-- Salva e invia -->
+            <apex:pageBlockButtons location="top">
+                <!--<apex:commandButton action="{!indietro}" value="Indietro"/>-->
+                <apex:commandButton action="{!send}" value="{!$Label.BS_btnInvia}" disabled="{!notActiveProducts}"/> <!-- {!$Label.BS_btnInvia} -->
+                <apex:commandButton action="{!annulla}" value="{!$Label.BS_btnAnnulla}" disabled="{!notActiveProducts}"/>
+            </apex:pageBlockButtons>
+
+
+            <apex:pageBlockSection title="Email" columns="2" collapsible="false" id="blockSectionEmail">
+                <apex:pageBlockSectionItem id="blockSectionItemEmailDa">
+                    <apex:outputLabel >DA:</apex:outputLabel>
+                    <apex:selectList value="{!daFirstOption}" multiselect="false" size="1">
+                        <apex:selectOptions value="{!listDa}"/>
+                    </apex:selectList>
+                    <!--<apex:inputTextarea label="RichText" richtext="false" value="{!listDa}" id="aList" cols="100" rows="1" />-->
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem ></apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="blockSectionItemEmailA">
+                    <apex:outputLabel >A:</apex:outputLabel>
+                    <apex:outputPanel layout="block">
+                        <apex:inputTextarea style="width: 90%;display: inline-block;" label="RichText" richtext="false" value="{!listA}" id="aList" cols="100" rows="1" />
+                        <a href="#" onclick="openLookupPopup('{!$Component.aList}'); return false" style="position: absolute;margin-left: .2rem;margin-top: .5rem;">
+                            <img src="/img/s.gif" class="lookupIcon" alt="Lookup Address" title="Lookup Address" onblur="this.className = 'lookupIcon';" onfocus="this.className = 'lookupIconOn';" onmouseout="this.className = 'lookupIcon';this.className = 'lookupIcon';" onmouseover="this.className = 'lookupIconOn';this.className = 'lookupIconOn';"/>
+                        </a>
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem ></apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel >CC:</apex:outputLabel>
+                    <apex:outputPanel layout="block">
+                        <apex:inputtextarea style="width: 90%;display: inline-block;" label="RichText" richtext="false" value="{!listCC}" id="ccList" cols="100" rows="1" />
+                        <a href="#" onclick="openLookupPopup('{!$Component.ccList}'); return false" style="position: absolute;margin-left: .2rem;margin-top: .5rem;">
+                            <img src="/img/s.gif" class="lookupIcon" alt="Lookup Address" title="Lookup Address" onblur="this.className = 'lookupIcon';" onfocus="this.className = 'lookupIconOn';" onmouseout="this.className = 'lookupIcon';this.className = 'lookupIcon';" onmouseover="this.className = 'lookupIconOn';this.className = 'lookupIconOn';"/>
+                        </a>
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem ></apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel >CCN:</apex:outputLabel>
+                    <apex:inputtextarea label="RichText" richtext="false" value="{!listCCN}" id="ccnList" cols="100" rows="1" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem ></apex:pageBlockSectionItem>
+                <!--<apex:pageBlockSectionItem >
+                    <apex:inputtextarea label="RichText" richtext="false" value="{!listCC}" id="Body" cols="100" rows="1" />
+                </apex:pageBlockSectionItem>-->
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel >Oggetto:</apex:outputLabel>
+                    <apex:inputtextarea label="RichText" richtext="false" value="{!myEmailObj}" id="theObject" cols="100" rows="1" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem ></apex:pageBlockSectionItem>
+                <!--<apex:pageBlockSectionItem >
+                    <apex:inputtextarea label="RichText" richtext="false" value="{!myEmailObj}" id="Body" cols="100" rows="1" />
+                </apex:pageBlockSectionItem>-->
+            </apex:pageBlockSection>
+            <apex:pageBlockSection columns="1" collapsible="false">
+            <apex:pageBlockSectionItem >
+                <apex:inputtextarea label="RichText" richtext="true" value="{!myEmailText}" id="Body" cols="100" rows="15" />
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <apex:pageBlockSection title="File" columns="2" rendered="{!listFileWr.size>0}" collapsible="false"/>
+            <apex:pageBlockTable value="{!listFileWr}" var="file" rendered="{!listFileWr.size>0}">
+                <apex:column headervalue="Seleziona">
+                    <apex:inputCheckbox value="{!file.bSelected}"/>
+                </apex:column>
+                <apex:column headervalue="Nome File">
+                    <apex:outputText value="{!file.nomeFile}"/>
+                </apex:column>
+                <apex:column headervalue="Estensione">
+                    <apex:outputText value="{!file.estensione}"/>
+                </apex:column>
+                <apex:column headervalue="Dimensione (KB)">
+                    <apex:outputText value="{!file.dimensione}"/>
+                </apex:column>
+                <apex:column headervalue="Fonte">
+                    <apex:outputText value="{!file.nomeParent}"/>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

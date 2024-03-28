@@ -1,0 +1,97 @@
+<aura:component controller="PicklistValuesController" implements="lightning:availableForFlowScreens" access="global" >
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="fieldName" type="String" />
+    <aura:attribute name="ParentAPIName" type="String" description="da usare per dependent picklist. apiName dal campo padre"/>
+    <aura:attribute name="picklistValues" type="List"/>
+    <aura:attribute name="excludedValues" type="List" default="['']"/>
+    <aura:attribute name="controlMap" type="Map" description="mappa con le dipendenze dei valori padre/figlio" access="private"/>
+    <aura:attribute name="label" type="String" />
+    <aura:attribute name="value" type="String" />
+    <aura:attribute name="multiPicklistValues" type="List" access="private"/>
+    <aura:attribute name="parentValue" type="String" description="da usare per dependent picklist. valore dal campo padre"/>
+    <aura:attribute name="disabled" type="Boolean" default="false"/>
+    <aura:attribute name="disab" type="Boolean" default="false" access="private" description="da usare per dependent picklist. valore dal campo padre"/>
+    <aura:attribute name="required" type="Boolean" default="false"/>
+    <aura:attribute name="multiPicklist" type="Boolean" default="false"/>
+    <aura:attribute name="isMobile" type="Boolean" default="false"/>
+    <aura:attribute name="size" type="Integer" default="5"/>
+
+    <aura:attribute name="excludedValuesStr" type="String" default=""/>
+
+    <aura:attribute name="selectedItems" type="String[]" access="private"/>
+    <aura:attribute name="variant" type="String" default="" description="to hide label, add 'label-hidden' as a variant" />
+    <aura:attribute name="dropdownOver" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="infoText" type="String" default="{!$Label.c.SelectValue}" access="private"/>
+    <aura:attribute name="hasError" type="Boolean" default="false" access="private"/>
+
+    <aura:handler name="change" value="{!v.parentValue}" action="{!c.onChangeParentValue}"/>
+    <aura:handler name="change" value="{!v.multiPicklistValues}" action="{!c.onChangeMultiPicklistValues}"/>
+    <!--<aura:handler name="init" value="{!v.excludedValuesStr}" action="{!c.provaMirko}"/>-->
+    <!-- <aura:handler name="change" value="{!v.value}" action="{!c.onChangeValues}"/> -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:method name="reInit" action="{!c.doInit}" description="Runs the init method again ">
+    </aura:method>
+    <aura:method name="validateFields" description="validate fields" access="global">
+        <aura:attribute name="validationResult" type="Boolean" default="false"/>
+    </aura:method>
+
+
+
+    <aura:if isTrue="{!and(!v.multiPicklist,v.isMobile)}">
+        <lightning:select aura:id="picklist" name="select2" label="{!v.label}" value="{!v.value}" disabled="{!or(v.disab,v.disabled)}" required="{!and(v.required, and(!v.disab,!v.disabled))}" variant="{!v.variant}">
+            <option value="">{!$Label.c.None}</option>
+            <aura:iteration items="{!v.picklistValues}" var="p">
+                <option value="{!p.value}" selected="{!p.value == v.value}">{!p.label}</option>
+            </aura:iteration>
+        </lightning:select>
+    </aura:if>
+    <aura:if isTrue="{!and(!v.multiPicklist,!v.isMobile)}">
+        <lightning:combobox aura:id="picklist" name="select2" label="{!v.label}" value="{!v.value}" disabled="{!or(v.disab,v.disabled)}" variant="{!v.variant}" required="{!and(v.required, and(!v.disab,!v.disabled))}" options="{! v.picklistValues }" />
+    </aura:if>
+
+
+    <aura:if isTrue="{!and(v.multiPicklist, !v.isMobile)}">
+        <lightning:dualListbox aura:id="picklist" name="select3" label="{!v.label}" value="{!v.multiPicklistValues}" disabled="{!or(v.disab,v.disabled)}" variant="{!v.variant}" required="{!and(v.required, and(!v.disab,!v.disabled))}" options="{! v.picklistValues }" sourceLabel="Available" size="{!v.size}" selectedLabel="Selected"/>
+    </aura:if>
+
+
+    <aura:if isTrue="{!and(v.multiPicklist, v.isMobile)}">
+        <div class="slds-form-element">
+            <label class="{!if (v.variant == 'label-hidden' , 'slds-hide' , 'slds-form-element__label')}" for="combobox-id-1">
+                <aura:if isTrue="{!and(v.required, and(!v.disab,!v.disabled))}"> <abbr class="slds-required" title="required">* </abbr></aura:if>{!v.label}
+            </label>
+            <div class="slds-form-element__control slds-grow">
+                <div class="slds-combobox_container">
+                    <div aura:id="main-div" class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aria-expanded="false" aria-haspopup="listbox" role="combobox">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                            <input type="text" class="slds-input slds-combobox__input" id="combobox-id-1" aria-controls="listbox-id-1" autoComplete="off" role="textbox" disabled="{!or(v.disab,v.disabled)}" placeholder="{!v.infoText}" readonly="true" onclick="{!c.handleClick}" onmouseleave="{!c.handleMouseOutButton}" />
+                            <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                                    <lightning:icon iconName="utility:down" size="xx-small" class="slds-icon slds-icon slds-icon_x-small slds-icon-text-default" />
+                                </span>
+                        </div>
+                        <div aura:id="dropdown" class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" onmouseenter="{!c.handleMouseEnter}" onmouseleave="{!c.handleMouseLeave}" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <aura:iteration items="{!v.picklistValues}" var="option">
+                                    <li class="slds-listbox__item" role="presentation" onclick="{!c.handleSelection}" data-value="{!option.value}" data-selected="{!option.selected}">
+                                        <div class="{!' slds-media  slds-listbox__option_plain slds-media_small slds-listbox__option ' + (option.selected == true ? ' slds-is-selected' : '')}" role="option">
+                                        <span class="slds-media__figure">
+                                            <lightning:icon iconName="utility:check" size="x-small" class="slds-icon-utility-check slds-current-color slds-listbox__icon-selected slds-icon_container" />
+                                        </span>
+
+                                            <span class="slds-media__body">
+                                            <span class="slds-truncate" title="{!option.label}">&nbsp;{!option.label}</span>
+                                        </span>
+                                        </div>
+                                    </li>
+                                </aura:iteration>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aura:if isTrue="{!v.hasError}">
+                <div class="slds-form-element__help slds-required" id="error-message-unique-id">Complete this field.</div>
+            </aura:if>
+        </div>
+    </aura:if>
+</aura:component>

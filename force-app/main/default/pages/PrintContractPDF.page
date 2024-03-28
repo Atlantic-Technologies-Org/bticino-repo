@@ -1,0 +1,490 @@
+<apex:page controller="PrintContractPDF" applyBodyTag="false" renderAs="PDF" applyHtmlTag="false" showHeader="false" sidebar="false"
+    standardStylesheets="false">
+    <!-- renderAs="PDF" -->
+    <html>
+
+    <head>
+        <apex:stylesheet value="{!URLFOR($Resource.StyleCondizioniContratto, 'Css/CssPrintContractPDF.css')}" />
+
+        <style type="text/css">
+            .tg {
+                border-collapse: collapse;
+                border-spacing: 0;
+                margin: 0px auto;
+            }
+
+            .tg td {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                padding: 5px 5px;
+                border-style: solid;
+                border-width: 0px;
+                overflow: hidden;
+                word-break: normal;
+                border-color: black;
+            }
+
+            .tg th {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                font-weight: normal;
+                padding: 5px 5px;
+                border-style: solid;
+                border-width: 1px;
+                overflow: hidden;
+                word-break: normal;
+                border-color: black;
+            }
+
+            .tg .tg-yw4l {
+                vertical-align: top;
+                border: none;
+            }
+
+            .tg-wrap {
+              /*  margin-left: 15px;*/
+            }
+
+            .tg-yw40 {
+                width: 8% !important;
+                vertical-align: top;
+                font-weight: bold
+            }
+
+            .autoWidth {
+              width: auto !important;
+              text-align: left !important;
+            }
+
+            @media screen and (max-width: 767px) {
+                .tg {
+                    width: auto !important;
+                }
+                .tg col {
+                    width: auto !important;
+                }
+                .tg-wrap {
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                    margin: auto 0px;
+                }
+            }
+
+
+            /**/
+            @page {
+              padding-top: 60px;
+              @top-center {
+                content: element(header);
+              }
+              @bottom-center {
+                content: element(footer);
+              }
+            }
+
+            .header {
+            margin-bottom: auto !important;
+            }
+            div.header {
+              padding: 10px;
+              position: running(header);
+            }
+            div.footer {
+              display: block;
+              padding: 5px;
+              position: running(footer);
+            }
+            .pagenumber:before {
+              content: counter(page);
+            }
+            .pagecount:before {
+              content: counter(pages);
+            }
+
+            .barra, .barra p, .contenuto, .contenuto p {
+              font-family: Arial, sans-serif;
+              font-size: 14px;
+              font-weight: normal;
+            }
+            .contenuto, .contenuto p {
+              font-size: 14px;
+              font-weight: normal;
+            }
+            .container {
+              font-family: Arial, sans-serif;
+              font-size: 14px;
+              font-weight: normal;
+            }
+
+            .barra{
+              padding:4px;
+              text-decoration: underline;
+              background-color: #fff !important;
+              text-align: left !important;
+            }
+
+            .header, .footer, .container  {
+              padding-left:15px !important
+            }
+
+            .containerTable{
+              padding:5px !important;
+            }
+
+            .interspace5{
+              height:5px
+            }
+            .interspace20{
+              height:20px
+            }
+
+            .tableFooter{
+              border-top:1px solid black;
+              width:640px;
+              font-family: Arial, sans-serif;
+              font-size: 10px;
+              margin-left:13px
+            }
+
+            .tableFooterTd1{
+              padding-top:10px;
+              width:170px !important;
+            }
+
+            .tableFooterTd2{
+              width:470px !important;
+              padding-top:10px;
+            }
+
+            .tg3 {
+              width: 640px;
+            }
+            .tg3 th.tg3Intestazione{
+              min-width:156px !important;
+
+            }
+            .tg3 td{
+              width:76px !important;
+            }
+
+            .tg3 td, .tg3 th {
+              /*font-size: 9px !important;*/
+              padding: 5px 2px !important;
+            }
+
+
+            .strongStyle{
+              font-weight: bold !important;
+            }
+
+            .font9, .font9 td, .font9 th{
+                font-size: 9px !important;
+            }
+
+            .font9{
+              font-size: 9px !important;
+            }
+
+            .sectionTitle{
+              text-decoration: underline;
+            }
+
+            .padding10{
+              padding:10px !important;
+            }
+
+            .paddingLR22{
+              padding-left:22px !important;
+              padding-right:22px !important;
+            }
+
+            .alignCenter {
+              text-align: center;
+            }
+
+            .font12, .font12 td, .font12 th{
+              font-size: 12px !important;
+            }
+
+            .pageBreakAfter{
+                page-break-after: always;
+            }
+            
+            .pageBreak{
+                page-break-after: always;
+            }
+
+            .paddingLi {
+              padding-top:3px;
+              padding-bottom:2px
+            }
+            
+            .paddingLi2 {
+              padding-top:3px;
+              padding-bottom:2px;
+              padding-left:25px
+            }
+
+            /**/
+            .testoFinale {
+              position:absolute;
+              left:0.5cm;
+              top:20cm;
+              width:16.8cm;
+
+              }
+            }
+        </style>
+    </head>
+
+    <body>
+    
+        <div class="header">
+			<apex:variable var="HeaderImage" value="{!Header}" rendered="{! showHeader}" />
+			<apex:image url="{!URLFOR($Resource.ImagesPdfContratti, HeaderImage)}" rendered="{! showHeader}" />
+        </div>
+
+        <div class="footer">
+          <apex:outputPanel rendered="{!showFooter}">
+            <table class="tableFooter">
+              <tr>
+                <td class="tableFooterTd1">
+                <p><span class="strongStyle">BTicino</span> SpA</p>
+                <p>Viale Borri, 231</p>
+                <p>21100 Varese – Italia</p>
+                <p>Tel. +39 0332 272111</p>
+                <p>Fax +39 0332 423675</p>
+                <p>www.bticino.it</p></td>
+                <td class="tableFooterTd2">
+                <p>Capitale Sociale euro 98.800.000 i.v.</p>
+                <p>R.I. Varese e C.F. 10991860155</p>
+                <p>R.E.A. Varese 237038</p>
+                <p>P.IVA IT10991860155</p>
+                <p>S.p.A. a socio unico</p>
+                <p>Gruppo Legrand</p></td>
+              </tr>
+            </table>
+          </apex:outputPanel>
+            <!--apex:variable var="FooterImage" value="{!Footer}" rendered="{! showFooter}" />
+            <apex:image url="{!URLFOR($Resource.ImagesPdfContratti, FooterImage)}" width="650" rendered="{! showFooter}" /-->
+        </div>
+
+        <div class="container">
+      <!--  ***  tipo contratto {!tipoContratto} tipo servizio {!tipoServizio} ***<br/>-->
+            <div class="interspace20"></div>
+            <div class="datiContratto">
+                <div class="barra" id="titoloContratto">
+                    <apex:outputText >{!infoContratto.Z_Titolo__c}</apex:outputText>
+                </div>
+                <apex:outputPanel rendered="{!!messaInServizio}" layout="none">
+
+                    <div class="tg-wrap">
+                        <table class="tg" style="border: none;">
+                            <tr>
+                                <td class="tg-yw40">N° CONTRATTO</td>
+                                <td class="tg-yw4l">{! Contratto.Name }</td>
+                            </tr>
+                            <tr>
+                                <td class="tg-yw40">ARTICOLO</td>
+                                <td class="tg-yw4l">{! Contratto.Z_Codice_Prodotto__r.ProductCode }</td>
+                            </tr>
+                            <tr>
+                                <td class="tg-yw40">DESCRIZIONE</td>
+                                <td class="tg-yw4l">{! Contratto.Z_Codice_Prodotto__r.Name }</td>
+                            </tr>
+
+                            <tr>
+                              <td class="tg-yw40">VALIDITA' GARANZIA</td>
+                              <td class="tg-yw4l">
+                                  <apex:outputField value="{! Contratto.startDate }" />
+                                  <apex:outputText >&nbsp; - &nbsp;</apex:outputText>
+                                  <apex:outputField value="{! Contratto.Z_data_Scadenza__c }" />
+                              </td>
+                            </tr>
+
+                        </table>
+                        <div class="interspace5"></div>
+                        <div class="barra sectionTitle strongStyle">
+                          DATI CLIENTE
+                        </div>
+                        <div class="padding10">
+                          <p>{! Contratto.Z_Ragione_Sociale_Proprietario__c }</p>
+                          <p>{! Contratto.Z_Indirizzo_Proprietario__c }</p>
+                          <apex:outputText >{! Contratto.Z_CAP_Proprietario__c }</apex:outputText>
+                          <apex:outputText >&nbsp; - &nbsp;</apex:outputText>
+                          <apex:outputText >{! Contratto.Z_Localita_Proprietario__c }</apex:outputText>
+                          <apex:outputText >&nbsp;</apex:outputText>
+                          <apex:outputText >({! Contratto.Z_Provincia_Proprietario__c })</apex:outputText>
+                        </div>
+                        
+                        <!-- 16/09/2019:ABorsani: aggiunto per 25510 - aggiornamento contratti da sito attivazione -->
+                        <apex:variable var="isRefSpecified" value="{!!ISBLANK(contratto.Z_Referente_Contratto__c)}" />
+                        
+                        <div class="barra sectionTitle strongStyle" style="{!IF(!isRefSpecified,'display:none','')}">
+                          <apex:outputText value="REFERENTE CONTRATTO" />
+                        </div>
+                        <div class="padding10" style="{!IF(!isRefSpecified,'display:none','')}">
+                          <p>{!refContratto}</p>
+                          <p>{!refEmail}</p>
+                          <p>{!refTel}</p>
+                        </div>
+                        <!--  -->
+                        
+                        <apex:outputPanel rendered="{!!gridView}">
+                           <apex:outputPanel rendered="{! IF( !messaInServizio && Contratto.Z_Codice_Articolo_BT__c != null, true, false ) }" layout="none">
+                          <div class="interspace5"></div>
+                          <div class="barra sectionTitle strongStyle">
+                            DATI PRODOTTO
+                          </div>
+                          <div class="padding10">
+                          <table class="tg" style="border: none;">
+                            <apex:outputPanel rendered="{! IF( Contratto.Z_Codice_Articolo_BT__c != '', true, false ) }" layout="none">
+                              <tr>
+                                  <td class="tg-yw40">ARTICOLO</td>
+                                  <td class="tg-yw4l">{!Contratto.Z_Codice_Articolo_BT__c }</td>
+                              </tr>
+                            </apex:outputPanel>
+                            <apex:outputPanel rendered="{! IF( Contratto.Z_Prodotto__r.name != '', true, false ) }" layout="none">
+                               <tr>
+                                 <td class="tg-yw40">DESCRIZIONE</td>
+                                 <td class="tg-yw4l">{!Contratto.Z_Prodotto__r.name}</td>
+                               </tr>
+                             </apex:outputPanel>
+                             <apex:outputPanel rendered="{! IF( Contratto.Z_Serial_Number_UM__c != '', true, false ) }" layout="none">
+                               <tr>
+                                 <td class="tg-yw40">SERIAL NUMBER</td>
+                                 <td class="tg-yw4l">{!Contratto.Z_Serial_Number_UM__c}</td>
+                               </tr>
+                             </apex:outputPanel>
+                             <apex:outputPanel rendered="{! IF( Contratto.Z_Data_Acquisto__c != null, true, false ) }" layout="none">
+                                 <tr>
+                                   <td class="tg-yw40">DATA ACQUISTO</td>
+                                   <td class="tg-yw4l">{!dataAcquisto}</td>
+                                 </tr>
+                               </apex:outputPanel>
+                            </table>
+
+                          </div>
+                        </apex:outputPanel>
+                            </apex:outputPanel>
+                              <div class="interspace5"></div>
+                              <div class="barra sectionTitle strongStyle">
+                                UBICAZIONE IMPIANTO
+                              </div>
+                              <div class="padding10">
+                                <p>{! Contratto.Z_Indirizzo_Impianto__c }</p>
+                                <apex:outputText >{! Contratto.Z_CAP_Impianto__c }</apex:outputText>
+                                <apex:outputText >&nbsp; - &nbsp;</apex:outputText>
+                                <apex:outputText >{! Contratto.Z_Localita_Impianto__c}</apex:outputText>
+                                <apex:outputText >&nbsp;</apex:outputText>
+                                <apex:outputText >({! Contratto.Z_Provincia_Impianto__c})</apex:outputText>
+                                <p></p>
+                                <apex:outputText >{! Contratto.Z_Nazione_Impianto__c}</apex:outputText>
+                              </div>
+                              <div class="interspace20"></div>
+
+
+                              <apex:outputPanel rendered="{! !messaInServizio }"  layout="none">
+                                <table class="tg" style="border: none;">
+                              <tr>
+                                <td class="tg-yw40">CODICE IMPIANTO</td>
+                                <td class="tg-yw4l">{! Contratto.Z_Impianto__r.Name }</td>
+                              </tr>
+                            <tr>
+                                <td></td>
+                                <td class="tg-yw4l"></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="tg-yw4l"></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="tg-yw4l"></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="tg-yw4l"></td>
+                            </tr>
+                            <tr>
+                                <td>Numero verde dedicato <b>800 219 999</b></td>
+
+                            </tr>
+                            </table>
+                          </apex:outputPanel>
+                          <!--apex:outputPanel rendered="{! AND(!messaInServizio,AND((Contratto.Z_Impianto__r.installDate != null),gridView)) }" layout="none">
+                          <div style="padding-left:5px"><span class="strongStyle">DATA INSTALLAZIONE</span>
+                            <apex:outputText value="{0,date, dd/MM/yyyy}">
+                              <apex:param value="{!Contratto.Z_Impianto__r.installDate}" />
+                            </apex:outputText></div>
+
+                          </apex:outputPanel-->
+
+
+
+                        </div>
+                </apex:outputPanel>
+                <apex:outputPanel rendered="{!messaInServizio }">
+                    <div class="tg-wrap">
+                        <div class="col1">
+                            <p>CODICE IMPIANTO</p>
+                            <!--p>DATA INSTALLAZIONE</p-->
+                        </div>
+                        <div class="col2">
+                            <p>{! Contratto.Z_Impianto__r.Name }</p>
+                            <!--apex:outputField value="{! Contratto.startDate }" /-->
+                        </div>
+                    </div>
+                    <div class="interspace5"></div>
+                    <div class="barra sectionTitle strongStyle">
+                      DATI CLIENTE
+                    </div>
+                    <div class="padding10">
+                      <p>{! Contratto.Z_Ragione_Sociale_Proprietario__c }</p>
+                      <p>{! Contratto.Z_Indirizzo_Proprietario__c }</p>
+                      <apex:outputText >{! Contratto.Z_CAP_Proprietario__c }</apex:outputText>
+                      <apex:outputText >&nbsp; - &nbsp;</apex:outputText>
+                      <apex:outputText >{! Contratto.Z_Localita_Proprietario__c }</apex:outputText>
+                      <apex:outputText >&nbsp;</apex:outputText>
+                      <apex:outputText >({! Contratto.Z_Provincia_Proprietario__c })</apex:outputText>
+                    </div>
+                    <div class="interspace5"></div>
+                    <div class="barra sectionTitle strongStyle">
+                      UBICAZIONE IMPIANTO
+                    </div>
+                    <div class="padding10">
+                      <p>{! Contratto.Z_Indirizzo_Impianto__c }</p>
+                      <apex:outputText >{! Contratto.Z_CAP_Impianto__c }</apex:outputText>
+                      <apex:outputText >&nbsp; - &nbsp;</apex:outputText>
+                      <apex:outputText >{! Contratto.Z_Localita_Impianto__c}</apex:outputText>
+                      <apex:outputText >&nbsp;</apex:outputText>
+                      <apex:outputText >({! Contratto.Z_Provincia_Impianto__c})</apex:outputText>
+                      <p></p>
+                      <apex:outputText >{! Contratto.Z_Nazione_Impianto__c}</apex:outputText>
+                    </div>
+                    <div class="interspace20"></div>
+                    <div >
+                        <apex:outputText value="{! $Label.PrintContractPDF_ConfermaInst }">
+                            <apex:param value="{! Contratto.Z_Ragione_Sociale_Proprietario__c }" />
+                            <apex:param value="{! Contratto.Z_Impianto__r.Name }" />
+                        </apex:outputText>
+
+
+                    </div>
+                </apex:outputPanel>
+            </div>
+        </div>
+        <apex:outputPanel rendered="{!infoCOntratto.Z_TestoFInale__c!='' }" layout="none">
+            <div class="container testoFinale">
+              <div><apex:outputText style="display: block;" value="{! infoCOntratto.Z_TestoFInale__c }" escape="false" /></div>
+            </div>
+        </apex:outputPanel>
+        <div style="page-break-after:always;"/>
+
+
+        <apex:outputText style="display: block; margin-top: 20px;" escape="false" value="{!CondizContr}" rendered="{! infoContratto != null}"/>
+
+    </body>
+
+    </html>
+</apex:page>

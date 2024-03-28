@@ -1,0 +1,44 @@
+<aura:component controller="SF1_PeopleController"
+	implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+	access="global">
+
+	<aura:attribute name="recordId" type="Id" />
+
+	<aura:attribute name="isAndroid"
+		default="{! ($Browser.isPhone)?$Browser.isAndroid:false }"
+		type="Boolean" />
+	<aura:attribute name="isIPhone"
+		default="{! ($Browser.isPhone)?$Browser.isIPhone:false }"
+		type="Boolean" />
+	<aura:attribute name="person" type="Object"
+		default="{sObjectName:'Contact','name':'pippo','MobilePhone':'3232333'}"
+		access="global" />
+
+	<aura:attribute name="errorMessage" type="String" default="" />
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+	<!--   {!$Label.c.SF1_SMS_MESSAGE}-->
+
+	<aura:if isTrue="{!v.errorMessage!=''}">
+		<ui:message title="Error" severity="error" closable="true" class="">
+              {!v.errorMessage}
+         </ui:message>
+	</aura:if>
+
+	<lightning:card footer="Controllare la correttezza del numero prima di inviare">
+		<aura:set attribute="title">
+			<lightning:badge label="Invia messaggio:" />
+		</aura:set>
+		<aura:set attribute="actions">
+			<lightning:button iconName="utility:sms" label="Send"
+				onclick="{!c.sendSMS}" />
+		</aura:set>
+
+		<lightning:input aura:id="mobilephone" name="mobilePhone"
+			label="Mobile Phone" class="slds-m-around--x-small"
+			value="{!v.person.MobilePhone}" required="true"
+			pattern="^(\+[0-9]*|[0-9]*)" />
+		<!--{!$Browser.isIOS} oppure{!$Browser.isAndroid}-->
+	</lightning:card>
+
+</aura:component>

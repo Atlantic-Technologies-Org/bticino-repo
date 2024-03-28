@@ -1,0 +1,35 @@
+<apex:page ><!-- standardController="Z_Offerta__c" extensions="Offerta_RichiestaQuadri">
+
+	<apex:sectionheader title="Riepilogo Tecnico" 
+                        subtitle="Riepilogo Tecnico Quadri {!$ObjectType.Z_Offerta__c.Label & ' '
+                                                                & Z_Offerta__c.Name}"/>
+	
+	<apex:variable var="NameGrpOffField" value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Name}" />
+	
+	<apex:pageMessages />
+	<apex:form >
+		<apex:pageBlock >
+		
+			<apex:pageBlockButtons >
+			
+				<apex:commandButton value="Indietro" action="{!back}" rendered="{!!error}" />
+				<apex:commandButton value="Salva" action="{!quickSave}" rendered="{!!error}" />
+				<apex:commandButton value="Salva ed esci" action="{!save}" rendered="{!!error}" />
+				<apex:commandButton value="Esci" action="{!cancel}" />
+			</apex:pageBlockButtons>
+		
+			<apex:pageBlockTable value="{!listGrpOff}" var="grp">
+				<apex:repeat value="{!$ObjectType.Z_Gruppo_offerta__c.FieldSets.Modulo_Quadri}" var="field">
+				
+					<apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.Fields[field.fieldPath].Label}">
+						<apex:inputField value="{!grp[field.fieldPath]}" required="{!field.Required}" rendered="{!NameGrpOffField != $ObjectType.Z_Gruppo_offerta__c.Fields[field]}" />
+						<apex:outputField value="{!grp[field.fieldPath]}" rendered="{!NameGrpOffField == $ObjectType.Z_Gruppo_offerta__c.Fields[field]}" />
+					</apex:column>
+				</apex:repeat>			
+			</apex:pageBlockTable>
+		
+		</apex:pageBlock>
+	
+	</apex:form>
+-->	
+</apex:page>

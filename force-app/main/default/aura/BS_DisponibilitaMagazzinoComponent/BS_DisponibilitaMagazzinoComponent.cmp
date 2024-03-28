@@ -1,0 +1,87 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<!-- attributi -->
+	<aura:attribute name="viewComponent" type="Integer" default="3"/>
+	<aura:attribute name="columns" type="List"/>
+	<aura:attribute name="oProductList" type="Product2[]"/>  <!--lista dei prodotti selezionati -->
+	<aura:attribute name="resultFromWsList" type="Object[]"/>  <!--lista dei prodotti selezionati -->
+	<aura:attribute name="from1to2" type="Boolean" default="false"/>
+
+	<!-- handlers-->
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+    
+	<lightning:card title="Disponibilità Magazzino" class="slds-m-bottom_small slds-p-around_x-small">
+        
+        <table aria-label="responsiveTableBS">
+			<thead>
+				<tr class="slds-p-vertical_small">
+					
+					
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Nome">Nome</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Codice Prodotto">Codice Prodotto</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Quantità">Quantità</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Stato">Stato</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Disponibile dal">Disponibile dal</div>
+                    </th>
+					
+				</tr>
+			</thead>
+			<tbody>
+				<aura:iteration items="{!v.resultFromWsList}" var="objectItem">
+					<tr class="slds-p-vertical_large">
+						<th data-label="Nome" scope="row" >
+							<div aria-label="dynamicTruncate" title="{!objectItem.wrNomeProdotto}">{!objectItem.wrNomeProdotto}</div>
+						</th>
+						<th data-label="Codice Prodotto" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.wrCodiceProdotto}">{!objectItem.wrCodiceProdotto}</div>
+						</th>
+						<th data-label="Quantità" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.wrQuantitaProdotto}">{!objectItem.wrQuantitaProdotto}</div>
+						</th>
+						<th data-label="Stato" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.wrDescrizioneResponse}">{!objectItem.wrDescrizioneResponse}</div>
+						</th>
+						<th data-label="Disponibile dal" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.wrDescrizioneData}">{!objectItem.wrDescrizioneData}</div>
+						</th>
+					
+					</tr>
+			</aura:iteration>
+			</tbody>
+		</table>
+		<!--lightning:datatable
+							 aura:id="arrayDataTable"
+							 columns="{! v.columns }"
+							 data="{! v.resultFromWsList }"
+							 keyField="Id"
+							 hideCheckboxColumn="true"
+							 class="slds-max-medium-table_stacked-horizontal" /-->
+
+		 <div class="slds-clearfix slds-m-top_x-small">
+			 <!--div class="slds-float_left slds-m-right_x-small">
+				 <lightning:button label="Indietro"
+								 onclick="{!c.goToConfiguraRichiestaProdotti}"
+								 variant="brand"
+								 disabled="{!v.oProductList.length==0}"
+								 />
+			 </div-->
+			 <div class="slds-float_left">
+				 <lightning:button label="Cerca altri prodotti"
+								 onclick="{!c.goToRicercaProdotti}"
+								 variant="brand"
+								 />
+			 </div>
+		</div>
+
+
+	</lightning:card>
+</aura:component>

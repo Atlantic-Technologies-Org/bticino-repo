@@ -1,0 +1,26 @@
+.THIS .divCurrency .slds-form-element__icon {
+    padding-top: 0 !important;
+}
+
+.THIS .customHT {
+    float:left
+}
+
+.THIS .paddingLeftNetto {
+    padding-left:12px
+}
+
+.THIS .inputWithHT {
+    width: 79%;
+    float: left;
+}
+
+.THIS input[type='number'] {
+   -moz-appearance:textfield;
+}
+/* For webkit browsers like Chrome and Safari */
+.THIS input[type=number]::-webkit-inner-spin-button,
+.THIS input[type=number]::-webkit-outer-spin-button {
+   -webkit-appearance: none;
+   margin: 0;
+}

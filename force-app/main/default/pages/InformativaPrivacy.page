@@ -1,0 +1,181 @@
+<apex:page controller="CampaignPrivacyController" sidebar="false" showHeader="false" applyHtmlTag="false" applyBodyTag="false" renderAs="{!renderAs}">
+<HTML>
+<HEAD>
+<TITLE>InformativaPrivacy</TITLE>
+<STYLE TYPE="text/css" media="all">
+        
+        @page{
+                @top-center { 
+                     border: 2px solid pink;                
+                    content: element(header); 
+                }
+                
+                /* border: 2px solid black; */
+                margin-top:40px;
+                margin-bottom:40px;
+                padding-top:0px;
+            }
+            
+        table.myTable {-fs-table-paginate: paginate;}
+        
+            div.header{
+                /* border: 2px solid yellow; */
+                margin-top:100px;
+                margin-left:380px;
+                margin-right:5px;
+                font-size:12px;
+                display: block;
+            } 
+            
+            div.content {
+                /* border: 2px solid red; */
+                /* top:260px; */
+                margin-top: 150px;
+                font-family:arial,sans-serif;
+                font-size:10px;
+                display: block;
+            }
+            
+            div.footer{
+                /* border: 2px solid blue; */
+                height:130px;
+                font-family:arial,sans-serif;
+                font-size:11px;
+                display: block;                
+                /*23/10/2017:ABorsani:aggiunto padding-top:10px;*/
+                padding-top:10px;
+            }
+            
+            .noPageBreak{
+                page-break-inside:avoid;
+            }
+                 
+</STYLE>
+</HEAD>
+<!-- 23/10/2017:ABorsani:added margin and padding to 0 -->
+<body style="margin-top:0px; padding-top:0px;">
+
+    <apex:repeat value="{!listMemberStampa}" var="m">
+    
+    <div style="{!IF(!m.isLast,'page-break-after: always;','')}">
+    
+        <!-- sezione header con nome e indirizzo -->
+        <div class="header">
+            <table cellpadding="5" cellspacing="0" width="100%">
+                <tr >
+                    <td><!-- {!IF(m.sameName,'', m.cm.Contact.Account.Name)} -->
+                        {!m.AccountName}
+                    </td>
+                </tr>
+                <tr >
+                    <td><!-- {!m.cm.Contact.Name} -->
+                        {!m.FullName}
+                    </td>
+                </tr>
+                <tr >
+                    <td><!-- {!IF(ISBLANK(m.cm.Contact.MailingStreet),m.cm.Contact.Account.BillingStreet, m.cm.Contact.MailingStreet)} -->
+                        {!m.street}
+                    </td>
+                </tr>
+                <tr > 
+                    <td><!-- {!IF(ISBLANK(m.cm.Contact.MailingPostalCode),
+                                    IF(ISBLANK(m.cm.Contact.Account.BillingPostalCode),'',m.cm.Contact.Account.BillingPostalCode), 
+                                    m.cm.Contact.MailingPostalCode)} 
+                        {!IF(ISBLANK(m.cm.Contact.MailingCity),
+                            IF(ISBLANK(m.cm.Contact.Account.BillingCity),'',m.cm.Contact.Account.BillingCity), 
+                            m.cm.Contact.MailingCity)} 
+                        {!IF(ISBLANK(m.cm.Contact.MailingState),
+                            IF(ISBLANK(m.cm.Contact.Account.BillingState),'','('& m.cm.Contact.Account.BillingState &')'), 
+                            '('& m.cm.Contact.MailingState &')')} -->
+                        {!m.postalCode}
+                        {!m.city}
+                        {!m.state}
+                    </td>
+                </tr>
+            </table> 
+        </div>
+        
+        <!-- sezione centrale -->
+        <div class="content" width="100%">
+            <table cellpadding="3" cellspacing="0" width="100%">
+                <tr>
+                    <td>
+                         <p style="text-align: justify;font-weight:bold">Oggetto: Privacy - Informativa sul trattamento dati</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify">
+                        Informativa sulla Privacy
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify">
+                       Ai sensi del Regolamento Europeo per la protezione dei dati personali n. 679/2016 (GDPR), La informiamo che i Suoi dati personali verranno utilizzati da BTICINO S.p.A., con sede legale in Viale Borri 231 Varese, quale Titolare del trattamento. 
+                    </td>
+                </tr> 
+                <!-- elenco numerato numero 1 -->               
+                <tr class="noPageBreak">
+                    <td class="noPageBreak">
+                        <apex:outputtext value="" style="font-weight:bold;margin-left:35px;"/> 
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify">
+                        La finalità del trattamento dei dati è di fornire un servizio di consulenza tecnico/commerciale, proposizione e vendita di prodotti e sistemi BTicino e delle altre società del gruppo Legrand tramite rapporto commerciale diretto con i Funzionari Tecnico/Commerciali di BTicino S.p.A.
+                    </td>
+                </tr>
+                <tr class="noPageBreak">
+                    <td class="noPageBreak"/>
+                </tr>
+                <!-- elenco numerato numero 2 -->               
+                <tr class="noPageBreak">
+                    <td class="noPageBreak">
+                        <apex:outputtext value="" style="font-weight:bold;margin-left:35px;"/> 
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify">
+                       La base giuridica di questo trattamento è il legittimo interesse di dare seguito ad attività di consulenza, proposizione e vendita di prodotti e sistemi tramite rapporto diretto con i funzionari tecnico commerciali di BTicino. I dati vengono raccolti dal funzionario in ambito di normali attività di contatto con i clienti e saranno conservati per tutto il tempo del rapporto commerciale tra il cliente e i funzionari con un limite di due anni di mancato rapporto.
+                    </td>
+                </tr>
+                <tr class="noPageBreak">
+                    <td class="noPageBreak"/>
+                </tr>
+                 <!-- elenco numerato numero 3 -->               
+                <tr class="noPageBreak">
+                    <td class="noPageBreak">
+                        <apex:outputtext value="" style="font-weight:bold;margin-left:35px;"/> 
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify">
+                      In ogni momento potrà avere accesso ai suoi dati personali, modificarli o chiederne la cancellazione, rivolgendosi a: BTicino S.p.A. o tramite e-mail all’indirizzo privacy@pec.bticino.it,. Potrà trovare l’informativa completa al seguente link: https://professionisti.bticino.it/privacy-e-utilizzo-cookie/
+                    </td>
+                </tr>
+                <tr class="noPageBreak">
+                    <td class="noPageBreak"/>
+                </tr>
+                
+                <!-- elenco numerato numero 4 -->               
+                <tr class="noPageBreak">
+                    <td class="noPageBreak">
+                        <apex:outputtext value="" style="font-weight:bold;margin-left:35px;"/> 
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: justify">
+                        Attenzione! non rispondete a questa mail perchè il messaggio non verrebbe ricevuto.
+                    </td>
+                </tr>
+                <tr class="noPageBreak">
+                    <td class="noPageBreak"/>
+                </tr>
+                        
+            </table>
+        </div>
+  
+    </div>
+</apex:repeat>
+</body> 
+</HTML>
+</apex:page>

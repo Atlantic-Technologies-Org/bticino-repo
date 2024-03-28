@@ -1,0 +1,18 @@
+<aura:component controller="ModificaPercentualeScostamento" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable" access="global" >
+    <aura:attribute name="trattativaName" type="String" />
+    <aura:attribute name="trattativa" type="Trattativa__c" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="renderizeCard" type="Boolean" default="false"/>
+    <aura:attribute name="titleCard" type="String" default="Modifica scostamento"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/> 
+
+    <aura:if isTrue="{!v.renderizeCard}">
+        <lightning:card title="{!v.titleCard}" class="slds-m-bottom_small slds-p-around_x-small" iconName="standard:price_books" >
+            <lightning:formattedText value="{!v.pageReference.state.c__trattativaName}" class="slds-m-around_small slds-p-around_x-small"></lightning:formattedText>
+            <ui:inputNumber label="Scostamento" value="{!v.trattativa.Percentuale_Scostamento__c}"></ui:inputNumber>
+            <br/>
+            <lightning:button label="Salva" variant="brand" onclick="{!c.goToSaveScostamento}"/>
+        </lightning:card>
+    </aura:if>
+
+</aura:component>

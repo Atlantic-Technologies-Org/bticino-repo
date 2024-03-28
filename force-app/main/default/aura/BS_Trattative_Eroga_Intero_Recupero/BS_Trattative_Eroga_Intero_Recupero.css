@@ -1,0 +1,31 @@
+.THIS.slds-modal__container{
+    max-width: 40rem !important;
+    width:65% !important;
+}
+.THIS.slds-table slds-table_bordered slds-table_cell-buffer slds-table_col-bordered{
+    max-width: 80rem !important;
+    width:100% !important;    
+}
+.THIS .toggle {
+    display: none;
+}
+
+.THIS .inverseToggle {
+    display: none;
+}
+
+.THIS .largeIcon {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+.THIS .ql-align-right {
+	text-align: right;
+}
+
+.THIS .ql-align-center {
+	text-align: center;
+}
+
+.THIS .ql-font-serif {
+	font-family: serif;
+}

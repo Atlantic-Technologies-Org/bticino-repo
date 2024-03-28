@@ -1,0 +1,29 @@
+<apex:page standardController="Contract" extensions="selMailSegnalazContratto" sidebar="true" id="page">
+
+    <style type="text/css">
+    .buttons { width: 250px;  } 
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+    </style>
+    
+    <apex:sectionHeader title="Tipo Segnalazione" id="section_header" subtitle="Selezionare la Tipologia della Mail" />
+    
+    <apex:form id="form">    
+        <apex:pageblock id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Torna al Contratto" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+            <apex:pageMessage title="{!infoMSG}" severity="info" strength="2" rendered="{!errSelect}"/>                       
+            <apex:panelGrid columns="3" id="secondGrid" cellpadding="10" cellspacing="10">          
+       
+                <apex:commandButton styleClass="buttons" value="Mail GENERICA" action="{!inviaMailGenerica}"/> 
+                <apex:commandButton styleClass="buttons" value="Avviso Contratto in SCADENZA" action="{!inviaMailScadenza}" style="color:#E42217"/>              
+                <apex:commandButton styleClass="buttons" value="Avviso Contratto SCADUTO" action="{!inviaMailScaduto}" style="color:#0000FF"/>              
+                <apex:outputLabel value=""></apex:outputlabel>
+                <apex:commandButton styleClass="buttons" value="Richiesta di RINNOVO" action="{!inviaMailRinnovo}" style="color:#00B100"/>
+                <apex:commandButton styleClass="buttons" value="Avviso RINNOVO eseguito" action="{!inviaMailRinnovato}" style="color:#FF00FF"/>
+                
+            </apex:panelGrid>
+        </apex:pageblock>
+    </apex:form>
+</apex:page>

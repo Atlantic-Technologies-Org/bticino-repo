@@ -1,0 +1,85 @@
+<apex:page standardController="Z_Intervento__c" extensions="SelezionaBuoni">
+
+	<apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:form id="theForm">
+		<apex:pageMessages />
+		<apex:panelGrid cellpadding="2" cellspacing="2" columns="3" width="100%" bgcolor="#e3e3d7">
+		    <apex:outputPanel >
+		    	<apex:outputText value="ASSOCIAZIONE BUONI PREPAGATI" style="position:absolute;margin-top:11px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+		    	<center>
+		    		<apex:outputLabel value="{! 'Stato Modulo Intervento: '& modulo.Z_Stato__c}" 
+		    					  	style="font-size:14px;font-weight:bold;text-align:center;{!IF(isBlocked,'color:red;','color:green;')}" />
+		    					  	<br/>
+		    		<apex:outputLabel value="{! 'Origine Servizio: ' & IF(ISBLANK(modulo.Z_OrigineServizio__c),'Non specificato',modulo.Z_OrigineServizio__c)}"
+		    						style="font-size:14px;font-weight:bold;text-align:center;{!IF(isBlocked,'color:red;','color:green;')}" />
+		    	</center>
+		    </apex:outputPanel>
+		   
+		    <apex:commandLink action="{!closePage}" title="CHIUDI" immediate="true">
+		    	<apex:image value="{!$Resource.icon_close}" width="30" style="float:right;"/>
+		    </apex:commandLink>
+		</apex:panelGrid>
+		
+		<apex:pageBlock title="Elenco Buoni Associati">
+			<apex:pageBlockTable value="{!linkedBuoni}" var="b">
+				<apex:column width="40">
+					<apex:image value="{!$Resource.icon_ticket}" width="35"/>
+				</apex:column>
+				<apex:column value="{!b.Name}"/>
+				<apex:column width="30">
+					<apex:commandLink action="{!unlinkBuono}" rendered="{!!isBlocked}" reRender="theForm" status="status">
+					<apex:image value="{!$Resource.icon_invalid}" height="30" title="SCOLLEGA"/>
+					<apex:param value="{!b.Id}" assignTo="{!toUnlink}" name="unlinkB"/>
+					</apex:commandLink>	
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+		
+		<apex:pageBlock title="Ricerca Buoni Disponibili">
+			<center>
+				<apex:panelGrid columns="2" >
+					<apex:panelGroup >
+						<apex:outputLabel value="Codice blocchetto"/>
+						<apex:inputText value="{!searchNome}"/>
+					</apex:panelGroup>
+					<apex:commandLink action="{!search}" status="status" reRender="theForm">
+			           	<apex:image value="{!$Resource.Search}" height="30" title="CERCA"/>
+			       	</apex:commandLink>
+				
+				</apex:panelGrid>
+			</center>
+			<!-- 
+			<apex:pageBlockSection >
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Codice blocchetto"/>
+					<apex:inputText value="{!searchNome}"/>
+				</apex:pageBlockSectionItem>
+				<apex:commandLink action="{!search}" status="status" reRender="theForm">
+		           	<apex:image value="{!$Resource.Search}" height="30" title="CERCA"/>
+		       	</apex:commandLink>
+		        
+			</apex:pageBlockSection>
+			 -->
+			<br/>
+			<apex:pageBlockTable value="{!unlinkedBuoni}" var="b" rendered="{!toRender}">
+				<apex:column width="40">
+					<apex:image value="{!$Resource.icon_ticket}" width="35"/>
+				</apex:column>
+				<apex:column value="{!b.Name}"/>
+				<apex:column width="30">
+					<apex:commandLink action="{!linkBuono}" rendered="{!!isBlocked}" reRender="theForm" status="status">
+					<apex:image value="{!$Resource.icon_valid}" height="30" title="COLLEGA"/>
+					<apex:param value="{!b.Id}" assignTo="{!toLink}" name="linkB"/>
+					</apex:commandLink>	
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+		
+	</apex:form>
+	
+</apex:page>

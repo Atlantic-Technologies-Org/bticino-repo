@@ -1,0 +1,980 @@
+<apex:page id="thePage" applyHtmlTag="false" applyBodyTag="false" renderAs="pdf" standardController="Contract" extensions="ContrattoUPSController" showHeader="false" standardStylesheets="false">
+    <html>
+        <head>
+            <style type="text/css">
+            /*  04/09/2023:CENIMAX:implementazioni Ver. 2.3 
+            Vedere task JIRA https://bticino.atlassian.net/browse/BICSWT-1570
+            - modifiche e nuove implementazioni dei testi
+            - applicata formattazione e impaginazione A4
+            - aggiunta intestazione fissa
+            - aggiunto piè di pagina fisso
+            - aggiunta numerazione pagine
+            */
+            body {font-family:Arial,sans-serif;font-size:1em; }
+                .headerSection {
+                    background-color:#D9D9D9;
+                    font-family: Arial;
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+                
+                .outputLabel {
+                    font-family: Arial;
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+                
+                .paddingLeft {
+                    padding-left:20px
+                }
+                
+                .title {
+                    font-family: Arial;
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+                
+                .text {
+                    font-family: Arial;
+                    font-size: 16px;
+                }
+                
+                tr.spaceAfter5 td, td.spaceAfter5     { padding-bottom: 5px; }
+                tr.spaceAfter10 td, td.spaceAfter10   { padding-bottom: 10px; }  
+                tr.spaceAfter20 td, td.spaceAfter20   { padding-bottom: 20px; }  
+                tr.spaceAfter30 td, td.spaceAfter30   { padding-bottom: 30px; } 
+                /* tr.spaceAfter40 td, td.spaceAfter40   { padding-bottom: 40px; }  */
+                /* tr.spaceAfter50 td, td.spaceAfter50   { padding-bottom: 50px; }  */
+                tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; } 
+                
+                @page { size: a4;
+                    margin: 5mm;
+
+                    @top-center {
+                        content: element(header);
+                        margin-top:20px;
+                    }
+
+                    @bottom-right {
+                        content: element(footer_pagenumber);
+                    }
+
+                    @bottom-center {
+                        content: element(footer);
+                    }
+
+                    margin-top: 100px;
+                    margin-bottom:150px;
+                }
+
+                @page: first { counter-reset: page 1;}
+                @page  { counter-increment: page;}
+                #pagine:after  {content: "Pag. " counter(page) " di " counter(pages);}
+                
+                div.header{
+                    font-size:14px;
+                    display: block;
+                    position: running(header);
+                }
+                
+                div.content {
+                    height:800px;
+                    font-family:arial,sans-serif;
+                    font-size:13px;
+                    display: block;
+                    position:relative;
+                }
+                    
+                div.pagenum{
+                    content: element(footer_pagenumber);
+                }
+
+                div.footer{
+                    font-family:arial,sans-serif;
+                    font-size:13px;
+                    display: block;
+                    position: running(footer);
+                }
+                
+                hr.half-width{
+                    width:100%;
+                    height: 0px;
+                    border: none;
+                    border-top: 1px solid #a9a9a9;
+                }
+
+            </style>
+        </head>
+        
+        <body>
+    
+    <apex:variable var="blankImpAddr" value="{!ISBLANK(contract.Z_Indirizzo_Impianto__c)}" />
+    <apex:variable var="blankImpPostalCode" value="{!ISBLANK(contract.Z_CAP_Impianto__c)}" />
+    <apex:variable var="blankImpCity" value="{!ISBLANK(contract.Z_Localita_Impianto__c)}" />
+    <apex:variable var="blankImpState" value="{!ISBLANK(contract.Z_Provincia_Impianto__c)}" />
+    <apex:variable var="blankImpCountry" value="{!ISBLANK(contract.Z_Nazione_Impianto__c)}" />
+    
+    <apex:form id="theForm">
+    <apex:pageBlock id="theBlock">
+            
+            <!-- PAGE 1 -->
+            
+            <!-- sezione header con logo Bticino -->
+            <div class="header" width="100%">
+                <table cellpadding="5" cellspacing="5" width="100%">
+                    <tr class="spaceAfter0">
+                        <td valign="baseline" align="right" width="100px">
+                            <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+                        </td>
+                        
+                    </tr>
+                </table>
+            </div>
+            
+            
+            <!-- sezione centrale -->
+            <div class="content" width="100%">
+                <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr class="spaceAfter100">
+                        <th class="headerSection" align="center"><apex:outputText value="CONTRATTO DI GARANZIA ESTESA UPS"/></th>
+                    </tr>
+                </table>
+                        
+                <br/><br/><br/>
+                <table cellpadding="0" cellspacing="0" >
+                    <col width="50px" />
+                    <col width="250px" />
+                    <col width="400px" />
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">N. CONTRATTO</td>
+                        <td class="text"><apex:outputText value="{!contract.name}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">ARTICOLO</td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Codice_Prodotto__r.ProductCode}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">DESCRIZIONE</td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Codice_Prodotto__r.Name}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">VALIDIT&Agrave; CONTRATTO</td>
+                        <td class="text"><apex:outputText value="dal {!contract.StartDate} al {!contract.Z_Data_Scadenza__c}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter20">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                </table>
+                
+                <table cellpadding="0" cellspacing="0" >
+                    <col width="50px" />
+                    <col width="250px" />
+                    <col width="400px" />
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel"><apex:outputText value="DATI CLIENTE:"/></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="{!contract.Account.Name}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Indirizzo_Proprietario__c}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="{!contract.Z_CAP_Proprietario__c} - {!contract.Z_Localita_Proprietario__c}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="({!contract.Z_Provincia_Proprietario__c})"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter20">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                </table>
+                
+                <table cellpadding="0" cellspacing="0" >
+                    <col width="50px" />
+                    <col width="250px" />
+                    <col width="400px" />
+                    <tr class="spaceAfter20">
+                        <td></td>
+                        <td class="outputLabel"><apex:outputText value="DATI PRODOTTO:"/></td>
+                        <td></td>
+                    </tr>
+                </table>    
+                <table cellpadding="0" cellspacing="0" >
+                    <col width="100px" />
+                    <col width="200px" />
+                    <col width="400px" />
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">ARTICOLO UPS</td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Prodotto__r.ProductCode}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">DESCRIZIONE</td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Prodotto__r.Name}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel">SERIAL NUMBER</td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Serial_Number_UM__c}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel"> <apex:outputText value="DATA ACQUISTO" /> </td>
+                        <td class="text"><apex:outputField value="{!contract.Z_Data_Acquisto__c}" /></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter20">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                </table>
+                
+                <table cellpadding="0" cellspacing="0" >
+                    <col width="50px" />
+                    <col width="250px" />
+                    <col width="400px" />
+                    <tr>
+                        <td></td>
+                        <td class="outputLabel"><apex:outputText value="DATI IMPIANTO:"/></td>
+                        <td></td>
+                    </tr>
+                    <tr style="{!IF(!blankImpAddr,'','display:none;')}">
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="{!contract.Z_Indirizzo_Impianto__c}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr style="{!IF(!blankImpPostalCode||!blankImpCity,'','display:none;')}">
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="{!IF(!blankImpPostalCode,contract.Z_CAP_Impianto__c,'')}{!IF(!blankImpPostalCode && !blankImpCity,' - ','')}{!IF(!blankImpCity, contract.Z_Localita_Impianto__c,'')}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter5">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                    <tr style="{!IF(!blankImpState||!blankImpCountry,'','display:none;')}">
+                        <td></td>
+                        <td></td>
+                        <td class="text"><apex:outputText value="{!IF(!blankImpState,'(' & contract.Z_Provincia_Impianto__c & ')','')}{!IF(!blankImpState && !blankImpCountry,' - ','')}{!IF(!blankImpCountry,contract.Z_Nazione_Impianto__c,'')}"/></td>
+                    </tr>
+                    <tr height="5" class="spaceAfter20">
+                        <td></td>
+                        <td></td>
+                        <td align="left"><HR align="left" class="half-width"/></td>
+                    </tr>
+                </table>   
+                
+                
+                 <p style="font-size:14px;"><apex:outputText value="Il presente certificato di garanzia estesa non sostituisce la garanzia legale, lasciando impregiudicati tutti i diritti derivati dalla garanzia legale."/>
+                <br/><br/>
+                <apex:outputText value="Grazie per aver scelto i prodotti BTicino/Legrand."/>
+                </p>
+                <div style="page-break-after:always;"/>
+            
+            <!-- PAGE 2 -->
+            <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr class="spaceAfter30">
+                    <th class="headerSection" align="center"><apex:outputText value="CONDIZIONI SPECIFICHE CONTRATTO ASSISTENZA TRIMOD/ARCHIMOD"/></th>
+                </tr>
+            </table>
+            <br/><br/>
+            <apex:outputText value="CANONI" styleClass="title"/>
+            <br/>
+            <apex:outputText value="Il tipo di canone sottoscritto e' riportato sulla prima pagina del presente contratto alla voce 'Descrizione'" styleClass="text"/>
+            <br/><br/>
+            <table border="1" style="font-size:12px;text-align:center">
+                <col width="300px" />
+                <col width="100px" />
+                <col width="100px" />
+                <col width="100px" />
+                <col width="100px" />
+                <tr>
+                    <td></td>
+                    <th>Canone C</th>
+                    <th>Canone D</th>
+                    <th>Canone E</th>
+                    <th>Canone F</th>
+                </tr>
+                <tr>
+                    <td style="text-align:left">TEMPO INTERVENTO (dopo chiamata al CAT)</td>
+                    <td>8 ORE</td>
+                    <td>8 ORE</td>
+                    <td>16 ORE</td>
+                    <td>16 ORE</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">VISITE ANNUALI MANUTENZIONE</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>Nessuna</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">AGGIORNAMENTI TECNICI</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">RICAMBI (escluso batterie)</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                    <td>ESCLUSI</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">TRASFERTA E MANODOPERA</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                </tr>
+            </table>    
+            <br/><br/><br/><br/>
+            <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr class="spaceAfter30">
+                    <th class="headerSection" align="center"><apex:outputText value="CONDIZIONI SPECIFICHE CONTRATTO ASSISTENZA KEOR"/></th>
+                </tr>
+            </table>
+            <br/><br/>
+            <apex:outputText value="CANONI" styleClass="title"/>
+            <br/>
+            <apex:outputText value="Il tipo di canone sottoscritto e' riportato sulla prima pagina del presente contratto alla voce 'Descrizione'" styleClass="text"/>
+            <br/><br/>
+            <table border="1" style="font-size:12px;text-align:center">
+                <col width="300px" />
+                <col width="100px" />
+                <col width="100px" />
+                <tr>
+                    <th></th>
+                    <th>STANDARD  1</th>
+                    <th>STANDARD  2</th>
+                </tr>
+                <tr>
+                    <td style="text-align:left">TEMPO INTERVENTO (dopo chiamata al CAT)</td>
+                    <td>16 ORE</td>
+                    <td>8 ORE</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">VISITE ANNUALI MANUTENZIONE</td>
+                    <td>1</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">AGGIORNAMENTI TECNICI</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">RICAMBI (escluso batterie)</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                </tr>
+                <tr>
+                    <td style="text-align:left">TRASFERTA E MANODOPERA</td>
+                    <td>inclusi</td>
+                    <td>inclusi</td>
+                </tr>
+            </table>    
+            <br/>
+            <apex:outputText value="N.B.: Tempo d’intervento: prevede la messa in sicurezza dell’UPS, ma non si garantisce la riparazione che potra’ avvenire successivamente" styleClass="text"/>
+            <br/><br/><br/><br/>
+            <apex:outputText value="DURATA DEL CONTRATTO ASSISTENZA TRIMOD/ARCHIMOD/KEOR" styleClass="title"/>
+            <br/>
+            <apex:outputText value="12 mesi." styleClass="text"/>
+            <br/><br/><br/><br/>
+            <apex:outputText value="RINNOVO" styleClass="title"/>
+            <br/>
+            <apex:outputText value="Il contratto può essere rinnovato fino ad un massimo di 8 anni dalla data di acquisto del prodotto." styleClass="text"/>
+            
+            <div style="page-break-after:always;"/>
+            
+            
+            <!-- PAGE 3 -->
+            <table cellpadding="0" cellspacing="0" width="100%">
+                <tr class="spaceAfter30">
+                    <th class="headerSection" align="center"><apex:outputText value="CONDIZIONI SPECIFICHE CONTRATTO GARANZIA ESTESA ENERGY PACK"/></th>
+                </tr>
+            </table>
+            <br/><br/><br/>
+            <apex:outputText value="Il tipo di formula sottoscritta e' riportato sulla prima pagina del presente contratto alla voce 'Articolo'" styleClass="text"/>
+            <br/><br/><br/>
+            <apex:outputText value="FORMULE" styleClass="title"/>
+            <br/><br/><br/>
+            <strong class="text">Formula Exchange: </strong><apex:outputText value="sostituzione integrale del prodotto, batterie escluse (UPS monofase non modulari)" styleClass="text"/>
+            <br/><br/>
+            <table border="1" style="font-size:12px;text-align:center">
+                <col width="80px" />
+                <col width="620px" />
+                <tr>
+                    <th align="center">Articolo</th>
+                    <th>Servizio</th>
+                </tr>
+                <tr>
+                    <td align="center">310515</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Exchange 1:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula Exchange per:</td>
+                            </tr>
+                            <tr>
+                                <!-- 17/01/2019:ABorsani:sostituito per task CRM 1223 
+                                <td style="border:none">Daker/Niky 600, 800, 1000, 1100, 1500</td> -->
+                                <td style="border:none">Niky 600, 800, 1000, 1100, 1500 - Keor Multiplug 600, 800 - Keor SP 600, 800, 1000, 1500 – Keor PDU 800</td>
+                                <!--  -->
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310516</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Exchange 2:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula Exchange per:</td>
+                            </tr>
+                            <tr>
+                                <!-- 17/01/2019:ABorsani:sostituito per task CRM 1223 
+                                <td style="border:none">Niky S 1000, 1500, 2000, 3000</td>
+                                -->
+                                <td style="border:none">Niky S 1000, 1500, 2000, 3000 - Keor SP 2000 - Keor SPE 750,1000,1500,2000,3000</td>
+                                <!--  -->
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310517</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Exchange 3:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula Exchange per:</td>
+                            </tr>
+                            <tr>
+                                <!-- 17/01/2019:ABorsani:sostituito per task CRM 1223
+                                <td style="border:none">Whad, 800, 1000, 1500 – Daker DK 1000</td>
+                                -->
+                                <td style="border:none">Whad HE 800, 1000, 1500 -  – Daker DK 1000</td>
+                                <!--  -->
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310518</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Exchange 6:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula Exchange per:</td>
+                            </tr>
+                            <tr>
+                                <!-- 17/01/2019:ABorsani:sostituito per task CRM 1223
+                                <td style="border:none">Whad 2000, 2500 – Daker DK 2000, 3000</td>
+                                -->
+                                <td style="border:none">Whad 2000, 2500 - Whad Cab 1250, 2500 – Daker DK 2000, 3000</td>
+                                <!--  -->
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310519</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Exchange 7:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula Exchange per:</td>
+                            </tr>
+                            <tr>
+                                <!-- 17/01/2019:ABorsani:sostituito per task CRM 1223
+                                <td style="border:none">Whad 3000, 4000, 5000, 6000 – Daker DK 6000, 10000</td>
+                                -->
+                                <td style="border:none">Daker DK 5000, 6000, 10000 – Whad 3000, 4000, 5000, 6000</td>
+                                <!--  -->
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>    
+            <br/><br/><br/><br/>
+            <strong class="text">Formula Next Day: </strong><apex:outputText value="Riduzione dei tempi di intervento durante la garanzia. Intervento in 1 giorno lavorativo (UPS monofase modulari)" styleClass="text"/>
+            <br/><br/>
+            <table border="1" style="font-size:12px;text-align:center">
+                <col width="80px" />
+                <col width="400px" />
+                <tr>
+                    <th align="center">Articolo</th>
+                    <th>Servizio</th>
+                </tr>
+                <tr>
+                    <td align="center">310524</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Next Day 1:</td>
+                            </tr>
+                            <!-- 17/01/2019:ABorsani: aggiunto per task CRM 1223 -->
+                            <tr>
+                                <td style="border:none">
+                                    Whad  3000, 4000, 5000, 6000
+                                </td>
+                            </tr>
+                            <!--  -->
+                            <tr>
+                                <td style="border:none">MegaLine 1250, 2500, 3750, 5000</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Megaline Rack 1250, 2500, 3750, 5000</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310525</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Next Day 2:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">MegaLine 5000/2, 6250/2, 7500/2, 8750/2, 10000/2</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            
+            <div style="page-break-after:always;"/>
+            
+            
+            <!-- PAGE 4 -->
+            
+            <strong class="text">Formula On Site: </strong><apex:outputText value="sostituzione integrale del prodotto, batterie escluse (UPS monofase modulari)" styleClass="text"/>
+            <br/><br/>
+            <table border="1" style="font-size:12px;text-align:center">
+                <col width="80px" />
+                <col width="500px" />
+                <tr>
+                    <th align="center">Articolo</th>
+                    <th>Servizio</th>
+                </tr>
+                <tr>
+                    <td align="center">310520</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack 4:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula On Site con intervento in 3 giorni lavorativi:</td>
+                            </tr>
+                            <!-- 17/01/2019:ABorsani: aggiunto per task CRM 1223 -->
+                            <tr>
+                                <td style="border:none">
+                                    Whad 3000, 4000, 5000, 6000
+                                </td>
+                            </tr>
+                            <!--  -->
+                            <tr>
+                                <td style="border:none">MegaLine 1250, 2500, 3750, 5000</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Megaline Rack 1250, 2500, 3750, 5000</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310521</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Next Day 1:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula On Site con intervento in 1 giorno lavorativo:</td>
+                            </tr>
+                            <!-- 17/01/2019:ABorsani: aggiunto per task CRM 1223 -->
+                            <tr>
+                                <td style="border:none">
+                                    Whad  3000, 4000, 5000, 6000
+                                </td>
+                            </tr>
+                            <!--  -->
+                            <tr>
+                                <td style="border:none">MegaLine 1250, 2500, 3750, 5000</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Megaline Rack 1250, 2500, 3750, 5000</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310522</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack 5:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula On Site con intervento in 3 giorni lavorativi:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">MegaLine 5000/2, 6250/2, 7500/2, 8750/2, 10000/2</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">310523</td>
+                    <td>
+                        <table style="font-size:12px;text-align:left">
+                            <tr>
+                                <td style="border:none">Energy pack Next Day 2:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">Estensione garanzia 12 mesi in formula On Site con intervento in 1 giorno lavorativi:</td>
+                            </tr>
+                            <tr>
+                                <td style="border:none">MegaLine 5000/2, 6250/2, 7500/2, 8750/2, 10000/</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            <br/><br/><br/><br/>
+            <apex:outputText value="DURATA DEL CONTRATTO GARANZIA ESTESA ENERGY PACK" styleClass="title"/>
+            <br/>
+            <apex:outputText value="12 mesi." styleClass="text"/>
+            
+            <div style="page-break-after:always;"/>
+            
+            
+            <!-- PAGE 5 -->
+            <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr class="spaceAfter30">
+                    <th class="headerSection" align="center"><apex:outputText value="CONDIZIONI VALIDE PER TUTTE LE TIPOLOGIE DI CONTRATTO"/></th>
+                </tr>
+            </table>
+            <br/><br/><br/>
+            <strong class="title">VALIDIT&Agrave;</strong>
+            <br/><br/>
+            <apex:outputText value="La garanzia è valida sugli UPS commercializzati da BTicino su tutto il territorio italiano, inclusi Repubblica di San Marino e Città del Vaticano, e non si applica alle apparecchiature vendute o utilizzate in un paese estero." styleClass="text"/>
+            <br/>
+            <apex:outputText value="La garanzia è inoltre valida solo se:" styleClass="text"/>
+            <br/><br/>
+            <table border="0" align="center" style="text/css">
+                <col width="10px" />
+                <col width="500px" />
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="l’impianto è installato in conformità alle prescrizioni normative ed a quelle installative del Produttore" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align:text-top">-</td>
+                    <td><apex:outputText value="l’acquisto dei prodotti può essere comprovato da fattura o dichiarazione conformità dell’impianto in cui i prodotti sono installati." styleClass="text"/></td>
+                </tr>
+            </table>
+            <br/>
+            <apex:outputText value="BTicino si riserva il diritto di risolvere il presente contratto qualora le informazioni rilasciate dal Cliente circa la data di installazione /attivazione dell’impianto non siano veritiere." styleClass="text"/>
+            <br/><br/>
+            <apex:outputText value="Alla scadenza del contratto, BTicino, o altra società del Gruppo a ciò autorizzata, si riserva la facoltà di contattare il Cliente utilizzando i dati comunicati dal Cliente stesso in fase di registrazione al sito " styleClass="text"/><a href="www.attivazioni.bticino.it"><apex:outputText value="www.attivazioni.bticino.it ." styleClass="text"/></a>
+            <br/><br/>
+            <strong><apex:outputText value="Le condizioni di assistenza non comprendono, e pertanto " styleClass="text"/></strong>
+            <apex:outputText value="restano fuori dalla garanzia, e non coperti dal presente contratto tutti gli interventi non dovuti a difettosità del prodotto. A titolo esemplificativi, ma non esaustivo:" styleClass="text"/>
+            <br/>
+            <table border="0" align="center" style="text/css">
+                <col width="10px" />
+                <col width="400px" />
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="Le batterie del gruppo di continuità e la mano d’opera relativa all’intervento di sostituzione;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="manomissione (l’apertura di un prodotto equivale a manomissione);" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align:text-top">-</td>
+                    <td><apex:outputText value="guasti provocati da incuria e/o imperizia di installazione (montaggio/cablaggio/configurazione, errati, parziali o assenti);" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align:text-top">-</td>
+                    <td><apex:outputText value="scariche elettrostatiche, scariche elettriche condotte/indotte provocate da fulmini o altri fenomeni esterni al prodotto, disturbi elettromagnetici irradiati, fornitura di energia intermittente o non continuativa;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="difetti o danni provocati da caduta, rottura, infiltrazioni di liquidi;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="normale deperimento dovuto all’uso del Prodotto;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="riparazioni eseguite da persone non autorizzate;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="materiale mancante;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td><apex:outputText value="impianto non realizzato a Regola d’Arte e seguendo le prescrizioni del costruttore." styleClass="text"/></td>
+                </tr>
+            </table>
+            <br/>
+            <apex:outputText value="I costi di intervento verranno fatturati al Cliente dal Centro Assistenza Tecnica secondo il tariffario al momento della richiesta." styleClass="text"/>
+            <br/><br/>
+            <apex:outputText value="Sono esclusi dalle tariffe i costi per ridurre al minimo i rischi in materia di salute e sicurezza sul lavoro di cui al DLgs 81/2008, che sono comunque da intendersi a carico del Cliente richiedente. Detti costi saranno comunicati al cliente preventivamente l’avvio dell’intervento." styleClass="text"/>
+            <br/><br/>
+            
+
+            <div style="page-break-after:always;"/>
+            
+            <!-- PAGE 6 -->
+            
+            
+            <br/>
+            <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr class="spaceAfter30">
+                    <th class="headerSection" align="center"><apex:outputText value="CONDIZIONI DI INTERVENTO SUL PRODOTTO" styleClass="title"/></th>
+                </tr>
+            </table>
+            
+            <br/><br/><br/>
+                <strong><apex:outputText value="Modalità d’intervento:" styleClass="text"/></strong>
+            <br/>
+            <apex:outputText value="Gli interventi verranno effettuati da personale tecnico dal lunedì al venerdì dalle 8:00 alle 18:00. Tale personale avrà diritto ad accedere liberamente ai locali presso cui sono installati gli UPS affiancato da personale autorizzato; esclusivamente il personale tecnico autorizzato da BTicino potrà effettuare modifiche o riparazioni a dette machine." styleClass="text"/>
+            <br/>
+            <apex:outputText value="Sarà possibile gestire interventi al di fuori degli orari standard facendone richiesta a BTicino, la quale procederà ad inviare offerta dedicata." styleClass="text"/>
+            <br/><br/>
+            <table border="0" style="text/css">
+                <col width="40px" />
+                <col width="620px" />
+                <tr>
+                    <th></th>
+                    <th align="Left">Attenzione:</th>
+                </tr>
+                <tr>
+                    <td ></td>
+                    <td align="justify">
+                       <apex:outputText value="Durante i mesi di agosto e dicembre, non si garantisce la regolarità del servizio e i termini di intervento potrebbero non essere rispettati." styleClass="text"/>
+                    </td>
+                </tr>
+            </table>
+            
+            
+            <br/><br/><br/>
+            <strong><apex:outputText value="Modalità operative:" styleClass="text"/></strong>
+            <br/>
+            <table border="0" align="center" style="text/css">
+                <col width="10px" />
+                <col width="400px" />
+                <tr>
+                    <td>1)</td>
+                    <td><apex:outputText value="Non restituire il gruppo di continuita’ al rivenditore;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align:text-top">2)</td>
+                    <td><apex:outputText value="Prima di contattarci verificare se il problema e’ risolvibile autonomamente consultando la sezione “possibili problemi e loro risoluzione” del manuale d’uso per l’utente;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>3)</td>
+                    <td><apex:outputText value="Verificare che non siano scattati eventuali interruttori di sicurezza dell’impianto elettrico;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td>4)</td>
+                    <td><apex:outputText value="Se il problema persiste prendere nota del modello del UPS, del serial number e della data di acquisto;" styleClass="text"/></td>
+                </tr>
+                <tr>
+                    <td style="vertical-align:text-top">5)</td>
+                    <td><apex:outputText value="Contattare il numero verde " styleClass="text"/><strong>800.219.999</strong><apex:outputText value=" e digitare il codice contratto presente nella prima pagina di questo contratto." styleClass="text"/></td>
+                </tr>
+            </table>
+
+            <apex:outputText value="Il servizio è attivo dal lunedì al venerdì nella fascia oraria 08:30 – 18:30; in caso di telefonate ricevute in prossimità dell'orario di chiusura BTicino si riserva la possibilità di prendere in carico la richiesta il giorno successivo." styleClass="text"/>
+            <br/><br/><br/>
+            <apex:outputText value="CESSIONE CONTRATTO" styleClass="title"/>
+            <br/>
+            <apex:outputText value="Il presente contratto non e’ cedibile salvo diverso accordo con BTicino." styleClass="text"/>
+            <br/><br/><br/>
+            <apex:outputText value="FORO COMPETENTE" styleClass="title"/>
+            <br/>
+            <apex:outputText value="Per qualsiasi contversia relativa o inerente all’intepretazione, all’esistenza, alla validita’, all’efficacia o esecuzione del presente contratto e/o comunque connessa al medesimo sara’ esclusivamente competente il Tribunale di Milano." styleClass="text"/>
+            <br/><br/><br/>
+            <apex:outputText value="NUMERO VERDE BTICINO" styleClass="title"/>
+            <br/>
+            <apex:outputText value="Per qualsiasi problema relativo al contratto, per chiarimenti, informazioni o reclami, " styleClass="text"/>
+            <br/><strong><apex:outputText value="contatta il numero verde 800.837.035" styleClass="text" /></strong>
+            
+            </div>
+        </apex:pageBlock>
+    </apex:form>
+    
+            
+             <!-- sezione finale FOOTER -->
+            <div class="footer" >
+                <hr/>
+                <table>
+                    <tr>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            <strong>BTicino SpA</strong>
+                        </td>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            Capitale Sociale euro 98.800.000 i.v.
+                        </td>
+                        <td width="250px" align="right" style="font-size:0.8em;" >
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            Viale Borri, 231
+                        </td>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            R.I. Varese e C.F. 10991860155
+                        </td>
+                        <td width="250px" align="right" style="font-size:0.8em;" >
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            21100 Varese - Italia
+                        </td>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            R.E.A. Varese 237038
+                        </td>
+                        <td width="250px" align="right" style="font-size:0.8em;" >
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            Tel. +39 0332 272111
+                        </td>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            P.IVA IT10991860155
+                        </td>
+                        <td width="250px" align="right" style="font-size:0.8em;" >
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            Fax +39 0332 423675
+                        </td>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            S.p.A. a socio unico
+                        </td>
+                        <td width="250px" align="right" style="font-size:0.8em;" >
+                        </td>
+                        <td width="40px" align="right" style="font-size:0.8em;" >
+                            Ver. 2.3
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            www.bticino.it
+                        </td>
+                        <td width="250px" align="left" style="font-size:0.8em;" >
+                            Gruppo Legrand
+                        </td>
+                        <td width="250px" align="right" style="font-size:0.8em;" >
+                        </td>
+                        <td width="100px" align="right" style="font-size:0.8em;" >
+                            <span id="pagine"></span>
+                        </td>
+                    </tr>
+                </table>
+                
+            </div>
+    
+    
+        </body>
+    </html>
+</apex:page>

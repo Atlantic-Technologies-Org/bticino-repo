@@ -1,0 +1,20 @@
+<apex:page standardcontroller="Z_Accordo_Studio__c" extensions="AccordiStudio_PreviewSkChiusura" lightningStylesheets="true"   tabStyle="Z_Accordo_Studio__c" id="thePage">
+    <apex:sectionHeader title="Scheda Chiusura Accordo Studio" />
+    <apex:pageMessages rendered="true" id="theMessage" />
+    <apex:form id="theForm">
+    
+        <apex:pageBlock id="theBlock">
+        <apex:pageBlockButtons >
+            <apex:commandButton value="Indietro" action="{!cancel}" />
+            <!-- apex:commandButton value="Stampa" action="{!printDocAs}" disabled="{!error}"/-->
+        </apex:pageBlockButtons>
+        
+        <!--  apex:pageBlockSection id="theSectionDoc12" columns="1" title="Documenti" collapsible="false" rendered="true" -->
+            <center >              
+             <apex:iframe src="{!prewDocAS}" height="700px" frameborder="true" rendered="true" width="515px"/> 
+            </center >
+        <!-- /apex:pageBlockSection -->
+
+        </apex:pageBlock>        
+    </apex:form>
+</apex:page>

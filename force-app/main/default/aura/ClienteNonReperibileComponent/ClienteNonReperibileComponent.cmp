@@ -1,0 +1,58 @@
+<!--
+ - Created by mmarinelli on 13/10/2020.
+ -->
+
+<aura:component description="ClienteNonReperibileComponent"
+                implements="force:lightningQuickAction,force:hasRecordId,flexipage:availableForRecordHome"
+                access="global"
+                controller="ClienteNonReperibileController">
+
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="currentUserId" type="Id"/>
+
+    <aura:attribute name="caso" type="Case"/>
+    <aura:attribute name="custSettCasi" type="Casi__c"/>
+    <aura:attribute name="numResult" type="Integer" default="0"/>
+
+    <aura:attribute name="bUserOwner" type="Boolean" default="false"/>
+    <aura:attribute name="bNumMax" type="Boolean" default="false"/>
+    <aura:attribute name="bConferma" type="Boolean" default="false"/>
+
+
+
+    <aura:handler name="init" value="{! this }" action="{! c.doInit }"/>
+
+    <aura:if isTrue="{!!v.bUserOwner}">
+        <!--<ui:message title="Accettare il ticket prima di procedere con il Cliente non Reperibile" severity="warning" closable="false"></ui:message>-->
+        <ui:message severity="warning" closable="false">
+            Prendere in carico il ticket prima di procedere con l'operazione.
+        </ui:message>
+        <div class="slds-float_right slds-m-top_small">
+            <lightning:button variant="brand" label="Chiudi" title="Chiudi" onclick="{!c.chiudi}"/>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!v.bUserOwner}">
+        <aura:if isTrue="{!v.bNumMax}">
+            <ui:message title="Numero massimo di tentativi raggiunto. Chiudere il ticket." severity="error" closable="false"></ui:message>
+            <div class="slds-float_right slds-m-top_small">
+                <lightning:button variant="brand" label="Chiudi" title="Chiudi" onclick="{!c.chiudi}"/>
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!!v.bNumMax}">
+            <!--<aura:if isTrue="{!!v.bConferma}">
+                <div class="slds-float_right slds-m-top_small">
+                    <lightning:button variant="brand" label="Conferma" title="Conferma" onclick="{!c.conferma}"/>
+                </div>
+            </aura:if>-->
+            <aura:if isTrue="{!v.bConferma}">
+                <ui:message severity="info" closable="false">
+                    Cliente non reperibile per {!v.numResult} volte.
+                </ui:message>
+                <div class="slds-float_right slds-m-top_small">
+                    <lightning:button variant="brand" label="Chiudi" title="Chiudi" onclick="{!c.chiudi}"/>
+                </div>
+            </aura:if>
+        </aura:if>
+    </aura:if>
+
+</aura:component>

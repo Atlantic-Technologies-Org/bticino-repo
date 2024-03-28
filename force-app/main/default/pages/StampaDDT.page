@@ -1,0 +1,287 @@
+<apex:page standardController="Z_DDT__c" extensions="StampaDDT" renderAs="pdf">
+<html>
+    <head>
+        
+        <style type="text/css">
+            @page {
+                /* Put page numbers in the top right corner of each
+                   page in the pdf document. */
+                @bottom-right {
+                 content: "Pagina " counter(page) " di " counter(pages);
+                 font-family:Arial,sans-serif;
+                 font-size:3mm;
+                }
+        
+                /*size: A4 landscape;*/     
+            }
+            
+            /*body {font-family:Arial,sans-serif;font-size:2.8mm;}*/
+            body {font-family:Arial,sans-serif;font-size:4mm;}
+            
+            html,
+            body {
+                margin:0;
+                padding:0;
+                height:100%;
+            }
+    
+    myContainer {
+        /*min-height:100%;
+        position:relative;*/
+    }
+    
+    myHeader {
+        /*background:#ff0;
+        padding:10px;*/
+    }
+    
+    #body {
+        /*padding:10px;
+        padding-bottom:60px;*/  
+    }
+    
+    myFooter {
+        /*position:absolute;
+        bottom:0;
+        width:100%;
+        height:10px;            
+        background:#6cf;*/
+    }
+    
+        </style>
+
+    </head>
+    <body id="body">
+        
+        <apex:messages />
+        
+        <!-- Inizio repeat pagina -->
+        <apex:repeat value="{!listCustPage}" var="myPage" >
+            <div>
+                <div class="myHeader">
+                
+                            <!-- Spazio di 5 cm sulla pagina (il margine di default è circa 2 cm)-->
+                            <div style="padding-top:3.5cm;" />
+                    
+                            <span style="font-weight:bold;text-decoration: underline;">Documento di Trasporto</span>
+                            <br/><br/>
+
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" >
+                                <thead>
+                                    <tr>
+                                         <th width="13%"/>
+                                         <th width="43%"/>
+                                         <th width="2%" />
+                                         <th width="18%"/>
+                                         <th width="24%"/>
+                                    </tr>
+                                </thead>
+                                <tr>
+                                    <td style="text-align:right;padding-right:2px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Cat__c.Label}</td>
+                                    <td style="text-align:left;padding:0px 2px 0px 2px;">{!Z_DDT__c.Z_CAT__r.Name}</td>
+                                    
+                                    <td>&nbsp;</td>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">Titolare</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">{!Z_DDT__c.Owner.Name}</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right;padding-right:2px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_CodiceEsic__c.Label}</td>
+                                    <td style="text-align:left;padding:0px 2px 0px 2px;">{!Z_DDT__c.Z_CodiceEsic__c}</td>
+                                    
+                                    <td colspan="3">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right;padding-right:2px;font-weight:bold;font-size:3.8mm">{!$ObjectType.Z_DDT__c.Fields.Z_Num_DDT__c.Label}</td>
+                                    <td style="text-align:left;padding:0px 2px 0px 2px;font-size:3.8mm">{!Z_DDT__c.Z_Num_DDT__c}</td>
+                                    <td>&nbsp;</td>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;font-size:3.8mm">{!$ObjectType.Z_DDT__c.Fields.Name.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;font-size:3.8mm">{!Z_DDT__c.Name}</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Data__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">{!cDDT.dDate}</td>
+                                    <td>&nbsp;</td>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Stato__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">{!Z_DDT__c.Z_Stato__c}</td>
+                                </tr>
+                                
+                                <!-- 
+                                <tr>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Destinazione__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">{!Z_DDT__c.Z_Destinazione__c}</td>
+                                    <td>&nbsp;</td>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Destinatario__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">{!Z_DDT__c.Z_Destinatario__c}</td>
+                                </tr>
+                                 -->
+                                <!-- Inizio inserimento indirizzi -->
+                                <tr>
+                                    <td colspan="5">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Destinatario__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">
+                                        <textarea rows="4" cols="20">BTICINO SPA<br/>VIALE BORRI 231<br/>21100 VARESE</textarea>
+                                    </td>
+                                    <td>&nbsp;</td>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Destinazione__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;"> 
+                                    <textarea rows="4" cols="20">
+                                        {!Z_DDT__c.Z_IndirizzoDestinazione_1__c}<br/>{!Z_DDT__c.Z_IndirizzoDestinazione_2__c}<br/>{!Z_DDT__c.Z_IndirizzoDestinazione_3__c}<br/>{!Z_DDT__c.Z_IndirizzoDestinazione_4__c}
+                                    </textarea>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Fine inserimento indirizzi -->
+                                <tr>
+                                    <td style="text-align:right;padding:2px 2px 0px 0px;font-weight:bold;">{!$ObjectType.Z_DDT__c.Fields.Z_Causale__c.Label}</td>
+                                    <td style="text-align:left;padding:2px 0px 0px 2px;">{!Z_DDT__c.Z_Causale__c}</td>
+                                    <td>&nbsp;</td>
+                                    <td colspan="2">&nbsp;</td>
+                                </tr>
+                            </table>
+                            <br/><br/>
+                    
+                </div>
+                <div class="myContainer" style="{!IF(!myPage.showTable,'display:none;','')}">
+                
+                		<!-- TABELLA CAT diversi da MIXNET -->
+						<table border="1" cellpadding="0" cellspacing="0" style="{!IF(!isCATMixnet,'','display:none;')}">
+                            <thead>
+                                <tr style="background-color:#606060;height:20px;color:white;font-weight:bolder;width:100%;font-size:3.25mm"><!-- font-size:2.5mm -->
+                                     <th width="17.5%" style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Codice Articolo</th>
+                                     <th width="4%" style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Q.tà</th>
+                                     <th width="47.5%"  style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Descrizione</th>
+                                     <th width="10%"  style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                        {!IF(isSostAnt,'N° Ordine SA','Intervento')}</th>
+                                     <th width="11%"  style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                        {!IF(isSostAnt,'Ticket Blu','Stato difettosità')}</th>
+                                     <th width="10%" style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3mm">Non Reintegrabile</th>
+                                </tr>
+                            </thead>
+                                <!-- Inizio repeat righe DDT -->
+                                <!-- <apex:repeat value="{!myPage.listCustArtSost}" var="as">-->
+                                <apex:repeat value="{!myPage.listCustRigaDDT}" var="as">
+                                    <tr>
+                                        <td style="border:1px solid;padding-left:2px;font-size:3.25mm">{!as.sCodArt}</td>
+                                        <td style="border:1px solid;text-align:center;padding-right:2px;font-size:3.25mm">{!as.sQta}</td><!-- 2.5mm -->
+                                        <td style="border:1px solid;padding-left:2px;font-size:3.25mm">{!as.descriz}</td>
+                                        <td style="border:1px solid;text-align:right;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                                 {!as.sNumInt}</td>
+                                        <td style="border:1px solid;text-align:center;font-size:3.25mm">{!as.Stato}</td>
+                                        <td style="border:1px solid;text-align:center;font-size:3.25mm"> {!as.sNonReint}</td>
+                                    </tr>
+                                </apex:repeat>
+                                <!-- Fine repeat righe DDT -->
+                        </table>
+                        
+                        <!-- TABELLA CAT MIXNET -->
+                        <table border="1" cellpadding="0" cellspacing="0" style="{!IF(isCATMixnet,'','display:none;')}">
+                            <thead>
+                                <tr style="background-color:#606060;height:20px;color:white;font-weight:bolder;width:100%;font-size:3.25mm"><!-- font-size:2.5mm -->
+                                     <th width="17.5%" style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Codice Articolo</th>
+                                     <th width="4%" style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Q.tà</th>
+                                     <th width="47.5%"  style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Descrizione</th>
+                                     <th width="10%" style="{!IF(isSostAnt,'display:none;','')}border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">Numero Intervento</th>
+                                     <!-- 14/12/2016:ABorsani: aggiunto campo -->
+                                     <th style="{!IF(!isSostAnt,'border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm','display:none')}">
+                                     	{!$ObjectType.Z_Intervento__c.Fields.Z_SerialNumber__c.Label}
+                                     </th>
+                                     <th width="10%"  style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                        {!IF(isSostAnt,'N° Ordine SA','Codice Intervento')}</th>
+                                     <th width="11%"  style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                        {!IF(isSostAnt,'Ticket Blu','Garanzia')}</th>
+                                     <th width="10%" style="border:1px solid;text-align:center;padding-left:2px;padding-right:2px;font-size:3mm">Non Reintegrabile</th>
+                                </tr>
+                            </thead>
+                                <!-- Inizio repeat righe DDT -->
+                                <!-- <apex:repeat value="{!myPage.listCustArtSost}" var="as">-->
+                                <apex:repeat value="{!myPage.listCustRigaDDT}" var="as">
+                                    <tr>
+                                        <td style="border:1px solid;padding-left:2px;font-size:3.25mm">{!as.sCodArt}</td>
+                                        <td style="border:1px solid;text-align:center;padding-right:2px;font-size:3.25mm">{!as.sQta}</td><!-- 2.5mm -->
+                                        <td style="border:1px solid;padding-left:2px;font-size:3.25mm">{!as.descriz}</td>
+                                        <td style="border:1px solid;text-align:right;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                                 {!as.sNumInt}</td>
+                                        <!-- 14/12/2016:ABorsani: aggiunto campo -->
+                                        <td style="{!IF(!isSostAnt,'border:1px solid;text-align:right;padding-left:2px;padding-right:2px;font-size:3.25mm','display:none')}">
+                                        		{!as.serNumb}
+                                        </td>
+                                        <!-- 15/04/2015:ABorsani: aggiunto campo -->
+                                        <td style="{!IF(isSostAnt,'display:none;','')}border:1px solid;text-align:right;padding-left:2px;padding-right:2px;font-size:3.25mm">
+                                                 {!as.sNumIntAuto}</td>
+                                        <td style="border:1px solid;text-align:center;font-size:3.25mm">{!as.Stato}</td>
+                                        <td style="border:1px solid;text-align:center;font-size:3.25mm"> {!as.sNonReint}</td>
+                                    </tr>
+                                </apex:repeat>
+                                <!-- Fine repeat righe DDT -->
+                        </table>
+                        
+                        <!-- Salto di pagina -->
+                        <!-- 
+                        <div style="{!IF(!myPage.isLast,'page-break-after:always','')}" />
+                         -->
+                         <!-- !myPage.isLast - {!!myPage.isLast}  -->
+                        <div style="{!IF(!myPage.isLast,'page-break-after:always','')}" />
+                </div>
+
+                <div class="myFooter" style="width:100%;{!IF(!myPage.isLast,'display:none;','')}" >
+                
+                   <table cellpadding="0" cellspacing="0" border="0" width="100%" style="">
+                       <tr>
+                       <td colspan="3">&nbsp;</td>
+                       </tr>
+                       <tr width="100%" style="">
+                            <td style="font-weight:bold;width:48%;text-align:left;">Trasporto Tramite</td>
+                            <td style="width:2%;">&nbsp;</td>
+                            <td style="width:48%;text-align:center;">[ &nbsp;&nbsp; ] Porto Assegnato</td>
+                       </tr>
+                       <tr style="height:25px;">
+                            <td colspan="1" style="border-bottom:1px solid;width:50%;">&nbsp;</td>
+                            <td colspan="2" style="">&nbsp;</td>
+                       </tr>
+                       <tr style="height:25px;">
+                            <td colspan="1" style="border-bottom:1px solid;width:50%;">&nbsp;</td>
+                            <td colspan="2" style="">&nbsp;</td>
+                       </tr>
+                       <tr style="height:25px;">
+                            <td colspan="1" style="border-bottom:1px solid;width:50%;">&nbsp;</td>
+                            <td colspan="2" style="">&nbsp;</td>
+                       </tr>
+                    </table>
+                    
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="">
+                       <tr style="height:1px;">
+                            <td style="height:1px;" colspan="5">&nbsp;</td>
+                       </tr>
+                       <tr style="height:25px;">
+                            <td style="width:5%;">Aspetto:</td>
+                            <td style="border-bottom:1px solid;width:30%;" />
+                            <td style="width:2%;">&nbsp;</td>
+                            <td style="width:8%;">Data Partenza:</td>
+                            <td style="border-bottom:1px solid;width:30%;" />
+                       </tr>
+                        <tr style="height:25px;">
+                            <td style="width:5%;">&nbsp;</td>
+                            <td style="border-bottom:1px solid;width:30%;" />
+                            <td style="width:2%;">&nbsp;</td>
+                            <td style="width:8%;">Ora Partenza:</td>
+                            <td style="border-bottom:1px solid;width:30%;" />
+                       </tr>
+                       <tr style="height:25px;">
+                            <td style="width:5%;">N° Colli:</td>
+                            <td style="border-bottom:1px solid;width:30%;" />
+                            <td colspan="3" style="width:40%;">&nbsp;</td>
+                       </tr>
+                   </table>
+
+                </div>
+                
+            </div>
+                 
+        </apex:repeat>
+        <!-- Fine repeat pagina -->
+        
+    </body>
+</html>
+</apex:page>

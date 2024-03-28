@@ -1,0 +1,12 @@
+<apex:component >
+
+	<apex:attribute name="Message" type="String" required="true" description=""></apex:attribute>
+
+     <div class="waitingSearchDiv" style="background-color: #fbfbfb; height: 100%;opacity:0.65;width:100%;"> 
+        <div class="waitingHolder" style="top: 74.2px; width: 91px;">
+            <img class="waitingImage" src="/img/loading32.gif" title="" />
+            <span class="waitingDescription">{!Message}</span>
+        </div> 
+    </div>
+
+</apex:component>

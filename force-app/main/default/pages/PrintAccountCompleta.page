@@ -1,0 +1,791 @@
+<apex:page renderas="Pdf" standardController="Account" extensions="PrintAccountCompleta">
+<HTML>
+<HEAD>
+<TITLE>Stampa del Cliente {!acc.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:0.6em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }   
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page {size: a4; margin: 10mm;}
+</STYLE>
+<STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+
+
+</HEAD>
+<body>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td valign="baseline" width="100px">
+            <!--apex:image id="theImage" value="{!$Resource.Logo_BT_stampa}" width="100px"/-->
+            <!--img id="myimg" src = "{!logoBTPath}" width="100px" /--> 
+            <img id="myimg" src = "{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>
+        <td align="center" style="text-align: center; font-size:1.2em;" valign="center">
+            <b>Stampa Cliente: {!acc.Name}</b>
+        </td>
+        <td width="100px" align="right">
+            <b>Stato Cliente: {!acc.Z_Stato_Cliente__c}</b>
+        </td>   
+    </tr>
+    <tr class="spaceAfter5">
+        <td width="100px" align="right">
+            <b></b>
+        </td>
+        <td width="100px" align="right">
+            <b></b>
+        </td>
+        <td width="100px" align="right">
+            <b>N. sedi Attive: {!TEXT(acc.Z_Numero_Sedi__c)}</b>
+        </td>   
+    </tr>
+    <tr class="lineDown spaceAfter10">
+        <td width="100px" align="right">
+            <b></b>
+        </td>
+        <td width="100px" align="right">
+            <b></b>
+        </td>
+        <td width="100px" align="right">
+            <b>N. sedi Non Attive: {!TEXT(acc.Z_Numero_sedi_Non_Attive__c)}</b>
+        </td>   
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni Cliente</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Titolare Cliente</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!uOwner.Name}</td>
+        <td class="bold" width="15%" align="right">Riferimento Codifica</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!uRifCod.Name}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Ragione Sociale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Name}</td>
+        <td class="bold" width="15%" align="right">Codice Cliente</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_IDCliente__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Area di competenza</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Canale_Territori__c}</td>
+        <td class="bold" width="15%" align="right">Area</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_MacroArea__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Partita IVA</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Partita_IVA__c}</td>
+        <td class="bold" width="15%" align="right">Codice Fiscale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Codice_Fiscale__c}</td>
+    </tr>   
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Il cliente è un gruppo</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Flag_Gruppo__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Appartiene al Gruppo</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!accAppGruppo.Name}</td>          
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Il cliente è un consorzio</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Flag_Consorzio__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Appartiene al Consorzio</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!accAppCons.Name}</td>            
+    </tr>
+    <tr valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Non fatturabile</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Stato_Fatt__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Sede principale</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Sede_Principale__c}"/>
+        </td>
+    </tr>                               
+    <tr valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Rifiuta dati di Sell Out</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Rifiuta_Dati_Sell_Out__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Cliente Seguito</td>
+        <td width="2%"></td>
+        <!--  Roberto 14/10/2016
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Cliente_Seguito__c}"/>
+        </td>
+        -->
+    </tr>   
+    <tr class="lineDown spaceAfter10" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Pubblica Amministrazione</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_PA__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Data Avvio SFE</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Data_Avvio_SFE__c}"/>
+        </td>
+    </tr>   
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazione Indirizzo</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Indirizzo</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.BillingStreet}</td>
+        <td class="bold" width="15%" align="right">Descrizione Nazione</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!descNaz.Name}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!indLoca}</td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left"></td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.BillingCountry}</td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left"></td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Civico</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.ADSF__HouseNumber__c}</td>
+        <td class="bold" width="15%" align="right">Validazione</td>
+        <td width="2%"></td>        
+        <td valign="baseline" width="20px" align="left">
+            <img id="myimg" src = "{!IF( ADSF_Validated && ADSF_Status=='Validated', $Resource.AD_ValidateAccount,
+                                     IF( NOT ADSF_Validated || ADSF_Status=='Not Validated', $Resource.AD_NotValidateAccount,
+                                     IF( ADSF_Validated && ADSF_Status=='Partially Validated',  $Resource.AD_PartialValidated,
+                                     IF( ADSF_Validated && ADSF_Status=='Manually Validated', $Resource.AD_ManuallyValidated, ' '))))}" 
+                                     width="20px" />                     
+        </td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Telefono</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Phone}</td>
+        <td class="bold" width="15%" align="right">Sito Web</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!IF(acc.Website<>null,'http://'+acc.Website,'')}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Telefono 2</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Telefono_2__c}</td>
+        <td class="bold" width="15%" align="right">Territori</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!accTerritory}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Fax</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Fax}</td>
+        <!-- 
+	        <td class="bold" width="15%" align="right">Coordinate Geografiche X</td>
+	        <td width="2%"></td>
+	        <td width="20%" align="left">{!acc.Z_Coordinate_Geografiche_X__c}</td>
+         -->
+    </tr>
+    <tr class="lineDown spaceAfter10" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Posta elettronica</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Posta_Elettronica__c}</td>
+        <!--  
+	        <td class="bold" width="15%" align="right">Coordinate Geografiche Y</td>
+	        <td width="2%"></td>
+	        <td width="20%" align="left">{!acc.Z_Coordinate_Geografiche_Y__c}</td>
+        -->
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Marchi Cliente</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria BT</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_BT__c}</td>
+        <td class="bold" width="15%" align="right">Categoria BT</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_BT__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria LG</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_LG__c}</td>
+        <td class="bold" width="15%" align="right">Categoria LG</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_LG__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria CM</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_CM__c}</td>
+        <td class="bold" width="15%" align="right">Categoria CM</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_CM__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria ZUC</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_ZUC__c}</td>
+        <td class="bold" width="15%" align="right">Categoria ZUC</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_ZUC__c}</td>
+    </tr>
+    <tr class="lineDown spaceAfter10" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria MSE</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_MSE__c}</td>
+        <td class="bold" width="15%" align="right">Categoria MSE</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_MSE__c}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni aggiuntive</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Codice Servizi</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Codice_Servizi__c}</td>
+        <td class="bold" width="15%" align="right">Classe MyHome</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Classe_MyHome__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria__c}</td>
+        <td class="bold" width="15%" align="right">Numero Dipendenti</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.NumberOfEmployees}</td>
+    </tr>
+    <tr class="lineDown spaceAfter10" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right" valign="top">Note</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Description}</td>
+        <td class="bold" width="15%" align="right" >Frequentazione</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Frequentazione_GG__c}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni sul sistema</td>
+    </tr>
+    <tr class="spaceAfter20">
+        <td colspan="2" class="bold" width="15%" align="right" valign="top">Creato da</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!uCreatedBy.Name}</td>
+        <td class="bold" width="15%" align="right">Autore ultima modifica</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!uLastModify.Name}</td>
+    </tr>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Nominativi</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="20%" align="left" class="bold">Nome nominativo</td>
+        <td width="15%" align="left" class="bold">Mansione</td>
+        <td width="10%" align="left" class="bold">Nom Princ</td>
+        <td width="10%" align="left" class="bold">Telefono</td>
+        <td width="20%" align="left" class="bold">Posta elettronica</td>
+        <td width="10%" align="left" class="bold">GG Metel</td>
+        <td width="15%" align="left" class="bold">Cod Nominativo</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">   
+    <apex:repeat value="{!nom}" var="n">
+        <tr>
+            <td width="20%" class="Left">{!n.nome}</td>
+            <td width="15%" class="Left">{!n.mansione}</td>
+            <td width="10%" class="">{!IF(n.nomPrinc=true,'si','no')}</td> 
+            <td width="10%" class="Left">{!n.telefono}</td>
+            <td width="20%" class="Left">{!n.postaElettr}</td>
+            <td width="10%" class="">{!IF(n.ggMetel=true,'si','no')}</td>
+            <td width="15%" class="Left">{!n.codNom}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Codici Cliente Bic Esic</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="27%" align="left" class="bold">Codice Cliente Bic</td>
+        <td width="27%" align="left" class="bold">Codice Cliente Esic</td>
+        <td width="16%" align="left" class="bold">Flag Obsoleto Esic</td>
+        <td width="15%" align="left" class="bold">Data ultima modifica</td>
+        <td width="15%" align="left" class="bold">Data creazione</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">   
+    <apex:repeat value="{!codSic}" var="c">
+        <tr>
+            <td width="27%" class="Left">{!c.codBic}</td>
+            <td width="27%" class="Left">{!c.codEsic}</td>
+            <td width="16%" class="">{!IF(c.flagObsoleto=true,'si','no')}</td>
+            <td width="15%" class="Left">{!c.dtUltimaMod}</td>
+            <td width="15%" class="Left">{!c.dtCreazione}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+
+<!--table cellspacing="0" cellpadding="0" class="{!if(pMarchi=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pMarchi=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pMarchi=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Marchi" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pMarchi=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pMarchi=true,'lineDown','display:none')}" valign="buttom">
+        <td width="15%" align="left" class="{!if(pMarchi=true,'bold','display:none')}">
+            <apex:outputText value="Marchio" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="35%" align="left" class="{!if(pMarchi=true,'bold','display:none')}">
+            <apex:outputText value="Macrocategoria" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="35%" align="left" class="{!if(pMarchi=true,'bold','display:none')}">
+            <apex:outputText value="Categoria" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="{!if(pMarchi=true,'bold','display:none')}">
+            <apex:outputText value="Codice Importanza" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pMarchi=true,'standard','display:none')}" border="0">   
+    <apex:repeat value="{!mar}" var="m">
+        <tr class="{!if(pMarchi=true,'boxleft','display:none')}">
+            <td width="15%" class="{!if(pMarchi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!m.marchio}" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+            </td>            
+            <td width="35%" class="{!if(pMarchi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!m.macrocategoria}" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="35%" class="{!if(pMarchi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!m.categoria}" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="15%" class="{!if(pMarchi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!m.codImportanza}" style="{!if(pMarchi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pMarchi=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pMarchi=true,'boxleft','display:none')}"></td>
+    </tr>
+</table-->
+
+<table cellspacing="0" cellpadding="0" class="{!if(pTeamCli=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pTeamCli=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pTeamCli=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Team Cliente" style="{!if(pTeamCli=true,'bold','display:none')}"/>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pTeamCli=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pTeamCli=true,'lineDown','display:none')}" valign="buttom">
+        <td width="50%" align="left" class="{!if(pTeamCli=true,'bold','display:none')}">
+            <apex:outputText value="Membro team" style="{!if(pTeamCli=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="50%" align="left" class="{!if(pTeamCli=true,'bold','display:none')}">
+            <apex:outputText value="Ruolo team" style="{!if(pTeamCli=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pTeamCli=true,'standard','display:none')}" border="0"> 
+    <apex:repeat value="{!tMem}" var="tm">
+        <tr class="{!if(pTeamCli=true,'standard','display:none')}">
+            <td width="50%" class="{!if(pTeamCli=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!tm.membro}" style="{!if(pTeamCli=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="50%" class="{!if(pTeamCli=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!tm.ruolo}" style="{!if(pTeamCli=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>  
+    <tr class="{!if(pTeamCli=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pTeamCli=true,'boxleft','display:none')}"></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="{!if(pImpianti=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pImpianti=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pImpianti=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Impianti" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pImpianti=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pImpianti=true,'lineDown','display:none')}" valign="buttom">
+        <td width="20%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="Nome" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="Cod. Impianto" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="Data di installazione" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="Stato" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="Cod. Servizi" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="TeleAssistenza" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="TeleGestione" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pImpianti=true,'bold','display:none')}">
+            <apex:outputText value="Tipologia" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pImpianti=true,'standard','display:none')}" border="0">   
+    <apex:repeat value="{!imp}" var="i">
+        <tr class="{!if(pImpianti=true,'standard','display:none')}">
+            <td width="20%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!i.nome}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!i.codice}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="20%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!i.dtInstallazione}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!i.stato}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!i.codServizi}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!IF(i.teleassistenza=true,'si','no')}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!IF(i.telegestione=true,'si','no')}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pImpianti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!i.tipo}" style="{!if(pImpianti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pImpianti=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pImpianti=true,'boxleft','display:none')}"></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="{!if(pTrattative=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pTrattative=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pTrattative=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Trattative" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pTrattative=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pTrattative=true,'lineDown','display:none')}" valign="buttom">
+        <td width="30%" align="left" class="{!if(pTrattative=true,'bold','display:none')}">
+            <apex:outputText value="Nome Trattativa" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="{!if(pTrattative=true,'bold','display:none')}">
+            <apex:outputText value="Fase" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="{!if(pTrattative=true,'bold','display:none')}">
+            <apex:outputText value="Fatturato Effettivo (€)" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="{!if(pTrattative=true,'bold','display:none')}">
+            <apex:outputText value="Data Chiusura" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pTrattative=true,'standard','display:none')}" border="0">   
+    <apex:repeat value="{!tratt}" var="t">
+        <tr class="{!if(pTrattative=true,'standard','display:none')}">
+            <td width="30%" class="{!if(pTrattative=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!t.nome}" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="25%" class="{!if(pTrattative=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!t.fase}" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="25%" class="{!if(pTrattative=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!t.fattEff}" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="20%" class="{!if(pTrattative=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!t.dtChiusura}" style="{!if(pTrattative=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pTrattative=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pTrattative=true,'boxleft','display:none')}"></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="{!if(pPreventivi=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pPreventivi=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pPreventivi=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Preventivi" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>    
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pPreventivi=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pPreventivi=true,'lineDown','display:none')}" valign="buttom">
+        <td width="10%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Cod Prev" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="13%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Cognome titolare" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="13%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Nome titolare" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="8%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Data Prev" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Descrizione preventivo" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Cod cliente" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Ragione Sociale" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="11%" align="left" class="{!if(pPreventivi=true,'bold','display:none')}">
+            <apex:outputText value="Totale" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pPreventivi=true,'standard','display:none')}" border="0">   
+    <apex:repeat value="{!prev}" var="p">
+        <tr class="{!if(pPreventivi=true,'standard','display:none')}">
+            <td width="10%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.codPrev}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="13%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.cognTit}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="13%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.nomeTit}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="8%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.dtPrev}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="20%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.descr}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.cliCode}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="15%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.ragSoc}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="11%" class="{!if(pPreventivi=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.totPrev}" style="{!if(pPreventivi=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pPreventivi=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pPreventivi=true,'boxleft','display:none')}"></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="{!if(pProgetti=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pProgetti=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pProgetti=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Progetti" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pProgetti=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pProgetti=true,'lineDown','display:none')}" valign="buttom">
+        <td width="15%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Nome Opportunità" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Tipo di Opportunità" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Alias titolare" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Città" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Provincia" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="14%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Tot Pot Gruppo (€)" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="13%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Chiusura Prev" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="8%" align="left" class="{!if(pProgetti=true,'bold','display:none')}">
+            <apex:outputText value="Risultato" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+        </td>        
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pProgetti=true,'standard','display:none')}" border="0">   
+    <apex:repeat value="{!prog}" var="p">
+        <tr class="{!if(pProgetti=true,'standard','display:none')}">
+            <td width="15%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.nome}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="15%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.tipo}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.alias}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="15%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.city}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="10%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.prov}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="14%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.totPot}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="13%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.dtChiusura}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="8%" class="{!if(pProgetti=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!p.risul}" style="{!if(pProgetti=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pProgetti=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pProgetti=true,'boxleft','display:none')}"></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="{!if(pProgCliCoinv=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pProgCliCoinv=true,'lineDown','display:none')}" valign="buttom">
+        <td class="{!if(pProgCliCoinv=true,'bold','display:none')}" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Progetti come cliente coinvolto" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pProgCliCoinv=true,'standard','display:none')}" border="0">
+    <tr class="{!if(pProgCliCoinv=true,'lineDown','display:none')}" valign="buttom">
+        <td width="35%" align="left" class="{!if(pProgCliCoinv=true,'bold','display:none')}">
+            <apex:outputText value="Nome Opportunità" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="{!if(pProgCliCoinv=true,'bold','display:none')}">
+            <apex:outputText value="Ruolo Cliente" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="{!if(pProgCliCoinv=true,'bold','display:none')}">
+            <apex:outputText value="Venditore Associato" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="{!if(pProgCliCoinv=true,'bold','display:none')}">
+            <apex:outputText value="Region" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pProgCliCoinv=true,'standard','display:none')}" border="0">   
+    <apex:repeat value="{!progCoinv}" var="pc">
+        <tr class="{!if(pProgCliCoinv=true,'standard','display:none')}">
+            <td width="35%" class="{!if(pProgCliCoinv=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!pc.nome}" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="25%" class="{!if(pProgCliCoinv=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!pc.ruolo}" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="25%" class="{!if(pProgCliCoinv=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!pc.venditore}" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+            </td>
+            <td width="15%" class="{!if(pProgCliCoinv=true,'boxleft','display:none')}" >
+                <apex:outputText value="{!pc.region}" style="{!if(pProgCliCoinv=true,'bold','display:none')}"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pProgCliCoinv=true,'spaceAfter20','display:none')}" >
+        <td class="{!if(pProgCliCoinv=true,'boxleft','display:none')}"></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineUp lineDown" valign="buttom">
+        <td width="8%" class="bold" align="right">Utente: </td>
+        <td width="2%"></td>
+        <td width="30%" align="left">{!uPrint.Name}</td>
+        <td width="40%"></td>
+        <td width="8%" class="bold" align="right">Data: </td>
+        <td width="2%"></td>
+        <td width="10%" align="left">{!dateNow}</td>
+    </tr>
+</table>
+</body>
+</HTML>
+</apex:page>

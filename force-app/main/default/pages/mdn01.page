@@ -1,0 +1,154 @@
+<!-- BICSWT294 <apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Opportunity" id="thePage"> -->
+<apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Trattativa__c" id="thePage" lightningStylesheets="true">
+    <style>
+		body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+			border-radius: .25rem;
+			background-color: {!coloreiconaTrattativa};
+			background-image: url({!iconaTrattativa});
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 2rem;
+			width: 2rem;
+			height: 2rem;
+			display: inline-block;
+		}
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+		#salesFroceSource_StatusBox {
+			z-index: 991;
+		}
+		#salesforceSource_blurybackground {
+			z-index: 990;
+		}
+        .inputSmall {
+            width: 60px;
+            padding: 0 .5rem;
+        }
+        .inputMedium {
+            width: 70px;
+            padding: 0 .5rem;
+        }
+        .inputLarge {
+            width: 100%;
+            padding: 0 .5rem;
+        }
+    </style>
+    <!-- BICSWT294 <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Z_Tipo_MDN__c}" subtitle="Trattativa: {!trattativa.Name}"/> -->
+    <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Tipo_Trattativa__c}" subtitle="Trattativa: {!trattativa.Name}"/>
+    <apex:form id="theForm">
+        <apex:pageBlock title="Righe MDN" mode="edit" id="theBlock">
+            <!-- BICSWITCHON: 01 saranno sempre one shot-->
+            <!--apex:actionFunction name="ShowOneShotColumns" action="{!ShowOneShotColumns}"
+                             rerender="thePage:theForm:theBlock" status="myStatus" /-->
+
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!saveOther}" value="Calcola" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!save}" value="Salva" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:outputPanel id="panelRisultati">
+            <br/>
+
+            <!-- BICSWT294 <apex:inputCheckBox value="{!trattativa.Z_Flag_OneShot__c}" onclick="ShowOneShotColumns()" id="Flag_OneShot" rendered="{!oneShotRendered}"/> -->
+            <!-- BICSWITCHON: 01 saranno sempre one shot-->
+                <!--apex:outputLabel value="Trattativa One Shot" rendered="{!oneShotRendered}" style="font-weight:bold;" /-->
+            <!--apex:inputCheckBox value="{!trattativa.TrattativaOneShot__c}" onclick="ShowOneShotColumns()" id="Flag_OneShot" rendered="{!oneShotRendered}" disabled="{!trattativa.Tipo_Trattativa__c=='01'}"/-->
+            <!--br/><br/-->
+            <!--valore trattativa.TrattativaOneShot__c {!trattativa.TrattativaOneShot__c} - valore oneShotRendered {!oneShotRendered} - isTrattOneShot {!isTrattOneShot}-->
+            <apex:dataTable value="{!RigheMDN}" var="r" id="tableArticoli" rowClasses="Odd,Even" styleClass="list">
+
+                <apex:column >
+                    <apex:facet name="header">Famiglia/Articolo</apex:facet>
+                    <apex:outputField value="{!r.Z_Prodotto__c}" id="name"/>
+                </apex:column>
+                 <apex:column >
+                    <apex:facet name="header">Cod prodotto</apex:facet>
+                    <apex:outputField value="{!r.Z_Codice_prodotto__c}" id="codice"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!NOT(trattativa.Z_Flag_OneShot__c)}"> -->
+                <!-- BICSWITCHON: 01 saranno sempre one shot -->
+                <!--apex:column rendered="{!NOT(trattativa.TrattativaOneShot__c)}">
+                    <apex:facet name="header">Fatt target</apex:facet>
+                    <apex:inputField value="{!r.Z_Fatt_Target_Famiglia__c}" required="true" id="fattTarget"/>
+
+                    <apex:facet name="footer"><apex:outputField value="{!trattativa.Fatturato_Target__c}"/></apex:facet>
+                </apex:column-->
+                <!-- BICSWT294 <apex:column rendered="{!NOT(trattativa.Z_Flag_OneShot__c)}"> -->
+                <!-- BICSWITCHON: 01 saranno sempre one shot -->
+                <!--apex:column rendered="{!NOT(trattativa.TrattativaOneShot__c)}">
+                    <apex:facet name="header">
+                        <span id="scontobase_help" class="helpButton">
+                            Sc. base
+                            <img class="helpOrb" title="" alt="" src="/s.gif"/>
+                            <script type="text/javascript">
+                                sfdcPage.setHelp('scontobase', 'In trattative di sell-in si riferisce allo sconto extra.');
+                            </script>
+                        </span>
+                    </apex:facet>
+                    <apex:inputField value="{!r.Z_Sconto_Base__c}" id="scontoBase" styleClass="inputSmall"/>
+                </apex:column-->
+                <!-- BICSWT294 <apex:column rendered="{!NOT(trattativa.Z_Flag_OneShot__c)}"> -->
+                <!-- BICSWITCHON: 01 saranno sempre one shot -->
+                <!--apex:column rendered="{!NOT(trattativa.TrattativaOneShot__c)}">
+                    <apex:facet name="header">Rec stimato</apex:facet>
+                    <apex:outputField value="{!r.Z_Rec_Stim_in__c}" id="recStimato"/>
+                    <BICSWT294 <apex:facet name="footer"><apex:outputField value="{!trattativa.Z_Recupero_Stimato__c}"/></apex:facet>>
+                    <apex:facet name="footer"><apex:outputField value="{!trattativa.Recupero_Stimato__c}"/></apex:facet>
+                </apex:column-->
+                <!-- BICSWT294 <apex:column rendered="{!NOT(trattativa.Z_Flag_OneShot__c)}"> -->
+                <!-- BICSWITCHON: 01 saranno sempre one shot -->
+                <!--apex:column rendered="{!NOT(trattativa.TrattativaOneShot__c)}">
+                    <apex:facet name="header">Fatt periodico</apex:facet>
+                    <apex:outputField value="{!r.Z_Fatt_target_periodo__c}" id="fattPeriodico"/>
+                </apex:column-->
+                <!-- BICSWT294 <apex:column rendered="{!NOT(trattativa.Z_Flag_OneShot__c)}"> -->
+                <!-- BICSWITCHON: 01 saranno sempre one shot -->
+                <!--apex:column rendered="{!NOT(trattativa.TrattativaOneShot__c)}">
+                    <apex:facet name="header">Rec periodico</apex:facet>
+                    <apex:outputField value="{!r.Z_Recupero_periodo__c}" id="recPeriodico"/>
+                </apex:column-->
+                <!-- BICSWT294<apex:column rendered="{!trattativa.Z_Flag_OneShot__c}"> -->
+
+                <!-- BICSWITCHON: modificato controllo per le trattative oneshot, adesso si verifica il tipo trattativa, 01, mdn01 è sempre 01-->
+                <!--apex:column rendered="{!trattativa.TrattativaOneShot__c}"-->
+                <apex:column >
+                    <apex:facet name="header">Valore contributo</apex:facet>
+                    <apex:inputField value="{!r.Z_Contributo__c}" id="contributo" styleClass="inputLarge"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!trattativa.Z_Flag_OneShot__c}"> -->
+                <!-- BICSWITCHON: modificato controllo per le trattative oneshot, adesso si verifica il tipo trattativa, 01, mdn01 è sempre 01 -->
+                <!--apex:column rendered="{!trattativa.TrattativaOneShot__c}"-->
+                <apex:column >
+                    <apex:facet name="header">Causale emissione {!modRecOneShot} </apex:facet>
+                    <apex:inputField value="{!r.Z_NC_Oneshot__c}" id="causaleNC" styleClass="inputLarge" />
+                </apex:column>
+                <apex:column ><!--BICSWITCHON POC4 Semaforo-->
+                    <apex:facet name="header">Semaforo</apex:facet>
+                    <apex:outputField value="{!r.Semaforo__c}" id="semaforo"/>
+                </apex:column>
+            </apex:dataTable>
+            </apex:outputPanel>
+            <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:pageBlock>
+    </apex:form>
+
+   <!--  <apex:form >
+        <apex:actionFunction name="ShowOneShotColumns" action="{!ShowOneShotColumns}"
+                             rerender="thePage:theForm:theBlock:tableArticoli" status="myStatus" />
+    </apex:form>
+    -->
+</apex:page>

@@ -1,0 +1,152 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName,flexipage:availableForRecordHome" 
+                controller="BS_ScontiVD" access="global">
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+        .test{
+        height: 80%;
+        }
+    </aura:html>
+    <aura:attribute name="EsicSearchEmpty" type="Integer" default="0" />
+    <aura:attribute name="ragsoc" type="String" />
+    <aura:attribute name="famsTosearch" type="String" />
+    <aura:attribute name="sortedBy" type="String" default="fams"/>
+    <aura:attribute name="sortedDirection" type="String" default="asc"/>
+    <aura:attribute name="pageNumber" type="Integer" default="0" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="currentUser" type="User" />
+    <aura:attribute name="CodBIC" type="String" />
+    <aura:attribute name="CodEsic" type="String" />
+    <aura:attribute name="profiliAbilitati" type="String" /><!--BICSWT-945 conterrà i profili abilitati-->
+    <aura:attribute name="CdP" type="String" />
+    <aura:attribute name="ListEsicCol" type="Object" />
+    <aura:attribute name="ListEsic" type="list" />
+    <aura:attribute name="ListEsicSearch" type="list" />
+    <aura:attribute name="acc" type="Account" default="{'sobjectType': 'Account' }"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+
+    <aura:if isTrue="{!v.pageNumber == -2}">
+        <lightning:card>
+            <ui:message title="{!$Label.c.ScontiVD_NoAccountOwner}" severity="warning" closable="false">
+            </ui:message>
+        </lightning:card>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.pageNumber == -1}">
+        <lightning:card>
+            <ui:message title="{!$Label.c.ScontiVD_ClienteNoVD}" severity="warning" closable="false">
+            </ui:message>
+        </lightning:card>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.pageNumber == 0}">
+        <aura:if isTrue="{!v.EsicSearchEmpty == 1}">
+            <lightning:card>
+                <ui:message title="La ricerca non ha prodotto nessun risultato" severity="warning" closable="false"></ui:message>
+            </lightning:card >
+        </aura:if>
+        
+        <!--START LIGHTNING CARD COMPONENT-->
+        <lightning:card variant="Narrow" title="{!v.acc.Name}" iconName="standard:account" >
+            <!--START LIGHTNING ACTIONS-->
+            <!--START DETTAGLIO RECORD PROVENIENZA-->
+            <aura:set attribute="actions">
+                <lightning:buttonIcon  aura:id="showMoreInfo" iconName="utility:up" variant="border-filled" alternativeText="Show" onclick="{!c.toggleMoreInfo}"/>
+                <lightning:buttonIcon  aura:id="hideMoreInfo" class="inverseToggle" iconName="utility:down" variant="border-filled" alternativeText="Hide" onclick="{!c.toggleMoreInfo}"/>
+            </aura:set>
+            <div aura:id="moreInfo" class="toggle slds-p-horizontal_small slds-m-around_small slds-box slds-theme_shade">
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">{!v.acc.BillingStreet+' '+v.acc.BillingPostalCode+' '+v.acc.BillingCity+' '+v.acc.BillingState+' '+v.acc.BillingCountry}</div>
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2"><a onclick="{!c.goToRecord}">{!v.acc.Owner.Name}</a></div>
+            </div>
+            <!--END DETTAGLIO RECORD PROVENIENZA-->
+            <!--END LIGHTNING ACTIONS-->
+            
+            <div class="slds-p-horizontal_small" >
+                <div class="slds-grid slds-gutters_xxx-small slds-wrap slds-grid_vertical-align-end">
+                    <!-- 11/01/2019 Roberto per posizionamento sulle colonne della tabella
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+              <lightning:input type="text" aura:id="codEsic" value="{! v.ListEsic[0].CodEsic}" label="Codice Esic" disabled="true" />
+
+         </div>
+    -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                        <lightning:input type="text" aura:id="Canale" value="{! v.ListEsic[0].can}" label="Canale" disabled="true" />
+                        
+                    </div>
+                    <div class="slds-col slds-size_10-of-12 slds-medium-size_11-of-12 slds-large-size_5-of-12 slds-m-bottom_small">
+                        <lightning:input type="text" aura:id="famsTosearch" value="{!v.famsTosearch}" label="Famiglia di Sconto" />
+                    </div>
+                    <div class="slds-col slds-size_2-of-12 slds-medium-size_1-of-12 slds-large-size_1-of-12 slds-m-bottom_small" >
+                        <lightning:buttonIcon iconName="utility:search" variant="brand"  title="Search" onclick="{!c.searchFam}" class="largeIcon"/>
+                    </div>
+                </div>
+            </div>
+            
+        </lightning:card>
+        <aura:if isTrue="{!and(v.EsicSearchEmpty == 0,v.pageNumber == 0)}">
+            <lightning:card>
+                <table aria-label="responsiveTableBS">
+                    <thead>
+                        <tr class="slds-p-vertical_small">
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Codice Esic">Codice Esic</div>
+                            </th>
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Famiglia di Sconto">Famiglia di Sconto</div>
+                            </th>
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Condizione Pagamento">Condizione Pagamento</div>
+                            </th>
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Sconto 1">Sconto 1</div>
+                            </th>
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Sconto 2">Sconto 2</div>
+                            </th>
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Sconto 3">Sconto 3</div>
+                            </th>
+                            <th class="slds-text-title_caps" scope="col">
+                                <div aria-label="dynamicTruncate" title="Sconto Totale">Sconto Totale</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <aura:iteration items="{!v.ListEsicSearch }" var="objectItem">
+                            <tr class="slds-p-vertical_large">
+                                <th data-label="Codice Esic" scope="row" >
+                                    <div aria-label="dynamicTruncate" title="{!objectItem.fams}">{!objectItem.CodEsic}</div>
+                                </th>
+                                <th data-label="Famiglia di Sconto" scope="row" >
+                                    <div aria-label="dynamicTruncate" title="{!objectItem.fams}">{!objectItem.fams}</div>
+                                </th>
+                                <th data-label="Condizione Pagamento" scope="row" >
+                                    <div aria-label="dynamicTruncate"  title="{!objectItem.cdpd}">{!objectItem.cdpd}</div>
+                                </th>
+                                <th data-label="Sconto 1" scope="row" >
+                                    <div aria-label="dynamicTruncate"  title="{!objectItem.s1}"><lightning:formattedNumber value="{!objectItem.s1*0.01}" style="percent" maximumFractionDigits="2"/></div>
+                                </th>
+                                <th data-label="Sconto 2" scope="row" >
+                                    <div aria-label="dynamicTruncate"  title="{!objectItem.s2}"><lightning:formattedNumber value="{!objectItem.s2*0.01}" style="percent" maximumFractionDigits="2"/></div>
+                                </th>
+                                <th data-label="Sconto 3" scope="row" >
+                                    <div aria-label="dynamicTruncate"  title="{!objectItem.s3}"><lightning:formattedNumber value="{!objectItem.s3*0.01}" style="percent" maximumFractionDigits="2"/></div>
+                                </th>
+                                <th data-label="Sconto Totale" scope="row" >
+                                    <div aria-label="dynamicTruncate"  title="{!objectItem.scTot}">
+                                        <lightning:formattedNumber value="{!objectItem.scTot*0.01}" style="percent" maximumFractionDigits="2"/>
+                                    </div>
+                                </th>
+                            </tr>
+                        </aura:iteration>
+                    </tbody>
+                </table>
+            </lightning:card>
+        </aura:if>
+    </aura:if>
+    
+</aura:component>

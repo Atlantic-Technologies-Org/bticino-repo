@@ -1,0 +1,42 @@
+<apex:page standardController="Z_FatturaCC__c" extensions="GeneraFattureCC" lightningStylesheets="true">
+
+    <apex:actionStatus id="status">
+        <apex:facet name="start">
+            <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" 
+                            height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+        </apex:facet> 
+    </apex:actionStatus>
+    
+    <apex:form id="theForm">
+        <apex:pageMessages />
+        <apex:pageBlock title="Genera Fatture CC" >
+        
+        <apex:panelGrid cellpadding="2" cellspacing="2" columns="1" width="100%" bgcolor="#e3e3d7">
+        
+            <apex:outputPanel >
+                <apex:image value="{!$Resource.icon_euro}" width="30"/>
+                <apex:outputText value="Premendo su Genera Fatture verrà creata l'intera struttura per il mese specificato" 
+                                style="position:absolute;margin-top:6px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+            </apex:outputPanel>
+            
+            <apex:panelGrid cellpadding="2" cellspacing="2" columns="2">
+                <apex:selectList value="{!selectedYear}"  multiselect="false" size="1">
+                     <apex:selectOptions value="{!listYears}"/>
+                </apex:selectList>
+                <apex:selectList value="{!selectedMonth}"  multiselect="false" size="1">
+                     <apex:selectOptions value="{!listMonths}"/>
+                </apex:selectList>
+            </apex:panelGrid>
+            
+        </apex:panelGrid>
+        
+        <br/>
+        <br/>
+        <center>
+            <apex:commandButton action="{!generaFattureCC}" value="Genera Fatture" reRender="theForm" status="status" />
+        </center>
+    
+    </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

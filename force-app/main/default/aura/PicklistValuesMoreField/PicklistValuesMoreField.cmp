@@ -1,0 +1,62 @@
+<!--
+ - Created by mmarinelli on 11/09/2020.
+ -->
+
+<aura:component description="PicklistValuesMoreField"
+                controller="PicklistValuesController"
+                implements="lightning:availableForFlowScreens"
+                access="global" >
+
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="listFieldString" type="String" />
+    <aura:attribute name="listLabelString" type="String" />
+    <aura:attribute name="listExcludedString" type="String" />
+
+    <aura:attribute name="listField" type="String[]" />
+    <aura:attribute name="listLabel" type="String[]" />
+    <aura:attribute name="listAPIExcluded" type="List" default="['']" />
+
+    <aura:attribute name="bUseSpecificValues" type="boolean" default="false"/>
+
+    <aura:attribute name="fieldNumber" type="Integer" />
+
+    <aura:attribute name="value0" type="String" />
+    <aura:attribute name="value1" type="String" />
+    <aura:attribute name="value2" type="String" />
+    <aura:attribute name="parentValue1" type="String" />
+    <aura:attribute name="parentValue2" type="String" />
+    <aura:attribute name="isMulti" type="Boolean" default="false"/>
+
+    <aura:attribute name="profileName" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+
+    <!-- multiPicklist="true" isMobile="false" -->
+    <aura:if isTrue="{!v.fieldNumber == 3}">
+        <c:PicklistValues sObjectName="{!v.sObjectName}" fieldName="{!v.listField[0]}" label="{!v.listLabel[0]}" value="{!v.value0}" isMobile="true" excludedValuesStr="{!v.listExcludedString}" required="true"/>
+        <c:PicklistValues sObjectName="{!v.sObjectName}" fieldName="{!v.listField[1]}" label="{!v.listLabel[1]}" ParentAPIName="{!v.listField[0]}" value="{!v.value1}" parentValue="{!v.value0}" isMobile="true" required="true"/>
+        <c:PicklistValues sObjectName="{!v.sObjectName}" fieldName="{!v.listField[2]}" label="{!v.listLabel[2]}" ParentAPIName="{!v.listField[1]}" value="{!v.value2}" parentValue="{!v.value1}" multiPicklist="{!v.isMulti}" isMobile="false" required="true"/>
+    </aura:if>
+    <aura:if isTrue="{!v.fieldNumber == 2}">
+        <c:PicklistValues sObjectName="{!v.sObjectName}" fieldName="{!v.listField[0]}" label="{!v.listLabel[0]}" value="{!v.value0}" isMobile="false" excludedValues="{!v.listAPIExcluded}" required="true"/>
+        <c:PicklistValues sObjectName="{!v.sObjectName}" fieldName="{!v.listField[1]}"  label="{!v.listLabel[1]}" ParentAPIName="{!v.listField[0]}" value="{!v.value1}" parentValue="{!v.value0}" multiPicklist="{!v.isMulti}" isMobile="false" required="true"/>
+    </aura:if>
+
+    <!--<c:PicklistValues sObjectName="{!sObjectName}" fieldName="{!listField[0]}"/>
+    <c:PicklistValues sObjectName="{!sObjectName}" fieldName="{!listField[1]}"/>-->
+
+
+    <!--<aura:attribute name="opl" type="OpportunityLineItem[]"/>
+    <aura:attribute name="rowCnt" type="Integer" default="1" />-->
+
+
+
+
+    <!--<aura:iteration items="{!v.listField}" var="item" indexVar="indx">
+        <c:PicklistValues sObjectName="{!v.sObjectName}"
+                          fieldName="{!item}"
+                          label="{!v.listLabelString[!indx]}"/>
+    </aura:iteration>-->
+
+</aura:component>

@@ -1,0 +1,15 @@
+<apex:page standardController="Case" extensions="CtiTicketCreation" id="thePage">
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+        </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:form id="theForm">
+        <apex:pageMessages rendered="true" id="theMessage"/>
+        <apex:actionFunction name="redirect" action="{!redirect}" reRender="thePage:theForm:theMessage" status="myStatus"/>
+    </apex:form>
+    
+    <script>window.setTimeout(redirect,1000)</script>
+
+</apex:page>

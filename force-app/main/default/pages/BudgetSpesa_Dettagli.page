@@ -1,0 +1,126 @@
+<apex:page ></apex:page>
+<!--
+<apex:page name="BudgetSpesa_Dettagli" standardController="01I200000006GQz"
+           extensions="01p200000005HfN" tabStyle="01I200000006GQz"
+           cache="true" label="Budget di Spesa - {!BudgetSpesa_Name} - Dettagli"
+           title="Budget di Spesa - {!BudgetSpesa_Name} - Dettagli" id="page">
+           
+    <apex:stylesheet value="{!$Resource.Page_Style}"/>
+    <apex:stylesheet value="/sCSS/Theme2/en/common.css" />
+    <apex:stylesheet value="/sCSS/10.0/Theme2/allCustom.css" />
+    <style>
+        body { background: transparent; }
+        
+        .label {
+            text-align:right;
+            font-size: 91%;
+            font-weight: bold;
+            color:#333;
+        }
+    </style>
+    
+    <apex:form id="form">       
+        <apex:panelGrid columns="1" id="grid" width="100%" cellspacing="1px">
+        
+            <apex:outputText styleClass="label" value="Modalità di Recupero" />         
+        
+            <apex:selectList value="{!mod_recupero}" multiselect="false" id="list_mod_rec" size="5" style="width: 80%">
+                <apex:selectOptions value="{!ModRecupero}"/>
+            </apex:selectList>
+            
+
+        </apex:panelGrid>       
+        
+        <apex:panelGrid columns="1" id="select_grid" width="100%" cellspacing="5px">
+            <apex:commandbutton value="Seleziona" id="select" />
+        </apex:panelGrid>
+
+        <apex:panelGrid columns="2" id="info_grid" width="200px" cellspacing="5px" rendered="{!NOT( OR(ISNULL(mod_recupero), ISNULL(tip_trattativa) ) )}">
+            <apex:outputText styleClass="label" value="Modalità di Recupero" />
+            <apex:outputText styleClass="label" value="{!mod_recupero}" />
+
+        </apex:panelGrid>
+        
+        <apex:pageMessages id="messages" escape="true" />
+        
+        <apex:dataTable value="{!Records}" var="r" id="table" rendered="{!NOT(ISNULL(Records))}" width="100%"
+                        styleClass="list" rowClasses="dataRow" headerClass="headerRow">
+
+            
+            <apex:column >
+              <apex:facet name="header">Marchio</apex:facet>
+              <apex:outputField value="{!r.Name}" />
+            </apex:column>
+            
+            
+           <apex:column >
+             <apex:facet name="header">Sell In/Out</apex:facet>
+             <apex:outputText value="{!r.Z_Sell_In_Out__c}"/>
+           </apex:column>
+           
+           <apex:column >
+             <apex:facet name="header">Gennaio</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Gennaio__c}" />
+           </apex:column>
+    
+           <apex:column >
+             <apex:facet name="header">Febbraio</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Febbraio__c}" />
+           </apex:column>
+    
+           <apex:column >
+             <apex:facet name="header">Marzo</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Marzo__c}" />
+           </apex:column>
+    
+           <apex:column >        
+           <apex:facet name="header">Aprile</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Aprile__c}" />
+           </apex:column>
+    
+           <apex:column >
+           <apex:facet name="header">Maggio</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Maggio__c}" />
+           </apex:column>
+    
+           <apex:column >
+           <apex:facet name="header">Giugno</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Giugno__c}" />
+           </apex:column>
+    
+           <apex:column >
+           <apex:facet name="header">Luglio</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Luglio__c}" />
+           </apex:column>
+    
+           <apex:column >
+           <apex:facet name="header">Agosto</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Agosto__c}" />
+           </apex:column>
+    
+           <apex:column >
+           <apex:facet name="header">Settembre</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Settembre__c}" />
+           </apex:column>
+    
+           <apex:column >        
+           <apex:facet name="header">Ottobre</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Ottobre__c}" />
+           </apex:column>
+    
+           <apex:column >        
+           <apex:facet name="header">Novembre</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Novembre__c}" />
+           </apex:column>
+    
+           <apex:column >
+           <apex:facet name="header">Dicembre</apex:facet>
+             <apex:outputField value="{!r.Z_Budget_Dicembre__c}" />
+           </apex:column>
+            
+        </apex:dataTable>
+
+    </apex:form>
+
+</apex:page>
+-->

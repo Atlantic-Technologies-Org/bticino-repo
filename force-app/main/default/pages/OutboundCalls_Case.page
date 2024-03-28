@@ -1,0 +1,56 @@
+<apex:page standardController="Case" extensions="OutboundCalls">    
+
+	<script>
+	    
+	    var a = null;
+		function openPopup()
+		{
+			//a = window.open("http://localhost:81/?GalyleoTP="+"{!UPPER('<HTML><CALLDATA>')}"+"</CALLDATA><USERDATA></USERDATA><REQUEST><COMMANDS><COMMAND%20name=\"GyDial\"><PARAMETERLIST>"//);
+			//				+ "<PARAMETER%20name=\"NUMBER\">"+"{!selectedPhoneField}"+
+			//                  "</PARAMETER><PARAMETER%20name=\"PREFIX_CODE\">0</PARAMETER></PARAMETERLIST></COMMAND></COMMANDS></REQUEST></HTML>");
+			
+			a = window.open("http://localhost:81/?GalyleoTP="+
+			                "{!UPPER('<HTML><CALLDATA></CALLDATA><USERDATA></USERDATA><REQUEST><COMMANDS><COMMAND%20')}"
+							  +"name=\"GyDial\">"+"{!UPPER('<PARAMETERLIST><PARAMETER%20')}"
+			                  +"name=\"" + "{!UPPER('NUMBER')}" +"\">" + "{!formatSelectedPhoneField}"
+			                  +"{!UPPER('</PARAMETER><PARAMETER%20')}"+"name=\"" 
+			                  +"{!UPPER('PREFIX_CODE')}"+"\">0"
+			                  +"{!UPPER('</PARAMETER></PARAMETERLIST></COMMAND></COMMANDS></REQUEST></HTML>')}");
+			a.blur();
+			setTimeout("closePopup()",4000);
+		}
+		
+		function closePopup()
+		{
+			if(a!=null)
+				a.close();
+		}
+		
+	</script>
+	<apex:form >
+	 <center>  
+		<apex:panelGrid columns="3" cellpadding="5" cellspacing="5" border="0">
+		
+			<apex:selectList value="{!selectedPhoneField}" size="1" rendered="{!toRender}" style="font: bold 95% 'trebuchet ms',helvetica,sans-serif;">
+				<apex:selectOptions value="{!listPhoneFields}"/>  
+				<apex:actionSupport event="onchange" action="{!DoOutboundCall}" />
+	      	</apex:selectList>
+
+	  		<!-- <apex:outputLink id="myLink" rendered="{!toRender}" value="{!JSENCODE('http://localhost:81/?GalyleoTP=<HTML><CALLDATA></CALLDATA><USERDATA></USERDATA><REQUEST><COMMANDS><COMMAND%20name=\'GyDial\'><PARAMETERLIST><PARAMETER%20name=\'NUMBER\'>'& url& '</PARAMETER><PARAMETER%20name=\'PREFIX_CODE\'>0</PARAMETER></PARAMETERLIST></COMMAND></COMMANDS></REQUEST></HTML>')}" target="_blank"> -->
+	  		<!-- <apex:outputLink id="myLink" rendered="{!toRender}" value="{!HTMLENCODE('http://localhost:81/?GalyleoTP=<HTML><CALLDATA></CALLDATA><USERDATA></USERDATA><REQUEST><COMMANDS><COMMAND%20name=GyDial')&HTMLENCODE('prova')}" target="_blank">  -->
+	  		<!-- <apex:outputLink id="myLink" rendered="{!toRender}" value="{!HTMLENCODE('http://localhost:81/?GalyleoTP=<HTML><CALLDATA></CALLDATA><USERDATA></USERDATA><REQUEST><COMMANDS><COMMAND%20name=GyDial')&HTMLENCODE('prova')&HTMLENCODE(apice)}" target="_blank"> -->
+            <!--  <apex:outputLink id="myLink" onclick="closeTest()"> 
+            	<apex:image value="{!$Resource.Call}" height="35"/>
+            </apex:outputLink>  -->
+            		 	
+	  		<!-- <a id="Link2" onclick="closeTest();" href="{!'http://localhost:81/?GalyleoTP='& UPPER('<HTML><CALLDATA></CALLDATA><USERDATA></USERDATA><REQUEST><COMMANDS><COMMAND%20')&'name=\"GyDial' & UPPER('\"><PARAMETERLIST><PARAMETER%20')&'name=\"'& UPPER('NUMBER') & '\">'& apice & UPPER('</PARAMETER><PARAMETER%20')& 'name=\"' & UPPER('PREFIX_CODE\">0</PARAMETER></PARAMETERLIST></COMMAND></COMMANDS></REQUEST></HTML>')}" target="_blank"> -->
+	  		<a id="Link2" onclick="openPopup()" target="_blank" style="{!IF(toRender,'cursor:pointer;','display:none;')}">
+				<img id="theImage" src="{!$Resource.Call}" height="35"/>
+			</a>
+
+       		<apex:pageMessages rendered="true" id="theMessage"/>
+	    </apex:panelGrid>
+	 </center>
+	</apex:form>
+
+</apex:page>

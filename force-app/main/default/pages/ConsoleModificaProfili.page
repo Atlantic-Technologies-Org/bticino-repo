@@ -1,0 +1,97 @@
+<apex:page controller="ConsoleModificaProfili" sidebar="false" id="ThePage">
+<style>
+ 	a:link{
+	    font-family:Arial, Helvetica, sans-serif;
+	    font-size:11pt;color:#000000;
+	    text-decoration:none;
+	}
+
+	a:visited {
+	
+	    font-family:Arial, Helvetica, sans-serif;
+	    font-size:11pt;color:#000000;
+	    text-decoration:none;
+	}
+
+	a:hover {
+	
+	    font-family:Arial, Helvetica, sans-serif;
+	    font-size:11pt;
+	    color:#000000;
+	    text-decoration:underline;
+	}
+</style>
+
+<apex:form id="TheForm">
+
+	<apex:pagemessages />
+	
+	<apex:actionStatus id="status">
+	    <apex:facet name="start">
+	        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0"
+	        				height="50px" width="200px" ImageUrl="{!$Resource.Loading}" />
+	    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:pageBlock >
+		<apex:pageblockbuttons location="top" >
+			<apex:commandLink value="Esci" action="{!Annulla}" styleClass="btn"/> 
+			<apex:commandLink value="Salva configurazione" action="{!salvaProfili}" styleClass="btn" style="margin-left:10px;"/>
+		</apex:pageblockbuttons>
+	</apex:pageBlock>
+
+	<apex:pageBlock title="Seleziona MDN e Modalità di recupero" Id="theBlock2">
+		<div  width="100%">	
+			<div>
+	 			<apex:panelGroup >
+					<b>
+						<apex:outputLabel value="{!$ObjectType.Z_Abilitazioni_MDN__c.fields.Z_MDN__c.Label}" style="font-size:8pt;font-weight: bold" />
+					</b>  
+					<apex:inputField id="picklist" value="{!abil.Z_MDN__c}" styleClass="boldLabel" >
+						<apex:actionSupport event="onchange"  action="{!filtraMDR}"  rerender="TheForm" status="status" />
+		           </apex:inputField>
+				</apex:panelGroup>
+	     
+	   	 	</div>
+	   	 	
+	   	 	<br/><br/>
+	   	 	
+	   	 	<apex:outputPanel id="MDR" layout="block" rendered="{!viewPanel}">
+	   	 		<center>
+	   	 			<apex:outputText value="Seleziona le Modalità di Recupero"  style="font-size:8pt;font-weight: bold"/>
+	   	 			<br/><br/>
+	   	 		</center>
+	   	 		
+	   	 		<c:MultiselectPicklist leftLabel="MDR disponibili" leftOptions="{!abScelta}" rightLabel="MDR selezionate"
+	   	 								rightOptions="{!lModRecSel}" size="5" width="150px"/>
+	   	 	</apex:outputPanel>
+		</div>
+	</apex:pageBlock>
+	
+	<div>
+		<apex:pageBlock title="Seleziona Profili" >
+					
+			<div style="float:left;margin-right:30px;">
+				<center>
+					<apex:outputText value="Profili creazione MDN"  style="font-size:8pt;font-weight: bold" />
+				</center>
+				
+				<br/><br/>
+				
+				<c:MultiselectPicklist leftLabel="MDR disponibili" leftOptions="{!AllProf}" rightLabel="MDR selezionate"
+										rightOptions="{!listProfSelCrea}" size="5" width="150px"/>
+			</div>
+			<div>
+				<center>
+					<apex:outputText value="Profili erogazione MDN" style="font-size:8pt;font-weight: bold;margin-left:50px;text-align:center"/>
+				</center>
+				
+				<br/><br/>
+				<c:MultiselectPicklist leftLabel="MDR disponibili" leftOptions="{!AllProf}" rightLabel="MDR selezionate"
+										rightOptions="{!listProfSelEroga}" size="5" width="150px"/>
+			</div>
+		</apex:pageBlock>
+	</div>
+	
+</apex:form>
+</apex:page>

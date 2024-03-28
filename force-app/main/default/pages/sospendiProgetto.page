@@ -1,0 +1,29 @@
+<apex:page standardController="Z_Progetto__c" extensions="SospendiProgetto" id="thePage" action="{!sospendi}" >
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:form >
+         <!--  <apex:actionFunction name="sospendi" action="{!sospendi}" rendered="true" rerender="thePage:theMessage" status="myStatus"/> -->
+
+        <apex:pageBlock title="" mode="edit" id="theBlock">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!cancel}" value="Torna a Progetto" rendered="{!noSospension}"/>
+                <apex:commandButton action="{!save}" value="Salva" rendered="{!noSospension}"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Date Da valorizzare per il {!prog_Orig.Z_Tipo_di_Opportunita__c}: {!prog_Orig.Name}">
+            	<apex:inputField value="{!prog_Orig.Z_Sospesa_Fino_a__c}" rendered="{!noSospension}" />
+            	<apex:inputField value="{!prog_Orig.Z_Chiusura_Prevista_Progetto__c}" rendered="{!isLavoro}"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+
+    </apex:form>
+    <apex:outputPanel id="out">
+        <apex:actionStatus id="myStatus">
+            <apex:facet name="start">
+                <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Sospensione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>            
+            </apex:facet>
+        </apex:actionStatus>
+    </apex:outputPanel>
+    <script>
+        <!--   window.setTimeout(sospendi,30);  -->
+    </script>
+</apex:page>

@@ -1,0 +1,188 @@
+<aura:component controller="BS_RicercaProdotti" implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<!-- attributi -->
+	<aura:attribute name="viewComponent" type="Integer" default="1"/>
+	<aura:attribute name="searchFilter" type="String"  />
+  	<aura:attribute name="columns" type="List"/>
+  	<aura:attribute name="selectedRowsCount" type="Integer" default="0"/>
+	<aura:attribute name="oProductList" type="Product2[]"/>  <!--lista dei prodotti selezionati -->
+	<aura:attribute name="productList" type="Product2[]"/> <!--lista dei prodotti elencati nella tabella-->
+	<aura:attribute name="paginationList" type="Product2[]"/>  <!--lista dei prodotti elencati nella tabella-->
+	<aura:attribute name="originComponent" type="String" default="" />
+	<aura:attribute name="verifyProducts" type="Boolean" default="false"/>
+	<aura:attribute name="metelFilter" type="Boolean" default="false"/>
+	<aura:attribute name="isMetel" type="Boolean" default="true"/>
+	<aura:attribute name="startPage" type="Integer" />
+	<aura:attribute name="endPage" type="Integer"/>
+	<aura:attribute name="totalRecords" type="Integer"/>
+ 	<aura:attribute name="pageSize" type="Integer" default="10"/>
+	<aura:attribute name="verifyInsert" type="boolean" default="true"/>
+	<aura:attribute name="from1to2" type="Boolean" default="true"/>
+	<aura:attribute name="searchByLetterVar" type="String" default="A"/>
+	<aura:attribute name="searchByLetterList" type="String[]" default="A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z"/>
+	<aura:attribute name="disableScroll" type="Boolean"/>
+ 	<!--attributi sezione search lookup-->
+ 	<aura:attribute name="selectedRecordList" type="Product2[]" default="[]" description="Use,for store SELECTED sObject Record"/>
+	<aura:attribute name="selectedRecord" type="Product2" default="{}" description="Use,for store SELECTED sObject Record"/>
+	<aura:attribute name="listOfSearchRecords" type="Product2[]" description="Use,for store the list of search records which returns from apex class"/>
+	<aura:attribute name="SearchKeyWord" type="String"/>
+	<aura:attribute name="Message" type="String" default="Search Result.."/>
+
+	<!--events handlers-->
+	<aura:handler name="oSelectedProductEvent" event="c:BS_SelectedProductEvent" action="{!c.handleComponentEvent}"/>
+	<aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+	<aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+	<!-- handlers-->
+  	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="change" value="{!v.paginationList}" action="{!c.paginationListChange}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+    <!--evento per gestire la responsività-->
+
+	<lightning:card variant="Narrow" title="Ricerca Prodotti" class="slds-m-bottom_small slds-p-around_x-small" iconName="standard:product_item">
+		<aura:set attribute="actions">
+
+
+					<lightning:button label="Avanti"
+									onclick="{!c.goToConfiguraRichiestaProdotti}"
+									variant="brand"
+									disabled="{!v.oProductList.length==0}"
+									/>
+
+
+        </aura:set>
+		<lightning:layout class="slds-form" multipleRows="true">
+			<lightning:layoutItem size="12">
+				<aura:if isTrue="true">
+				<div aura:id="searchRes" class="slds-lookup slds-is-close">
+					<div class="slds-form-element__control">
+						<div class="slds-input-has-icon slds-input-has-icon--right">
+						<!-- Sezione di ricerca dei prodotti -->
+						<aura:if isTrue="{!v.metelFilter}">
+							<div>
+								<lightning:input type="checkbox" label="Solo Metel" checked="{!v.isMetel}" name="inputMetel" value="{!v.isMetel}" onchange="{!c.changeMetel}"/>
+							</div>
+						</aura:if>
+							<div aura:id="lookupField" class="slds-show">
+								<lightning:input type="search" onchange="{!c.keyPressController}"  value="{!v.SearchKeyWord}" label="Seleziona Prodotti"/>
+							</div>
+							<!--Sezione della lista dei record restituiti dalla ricerca-->
+							<div class="slds-lookup__menu slds" id="lookup-348">
+								<div class="slds-lookup__item--label slds-text-body--small">{!v.Message}</div>
+								<center> <ui:spinner aura:id="spinner"/> </center>
+								<ul class="slds-lookup__list" role="listbox">
+									<aura:iteration items="{!v.listOfSearchRecords}" var="singleRec">
+										<c:customLookupResult oProduct="{!singleRec}" oProductList='{!v.oProductList}' disableScroll="{!v.disableScroll}"/>
+									</aura:iteration>
+								</ul>
+							</div>
+							<!-- Sezione dei prodotti selezionati -->
+							<div aura:id="lookup-pill">
+								<aura:if isTrue="{!v.oProductList}">
+									<aura:iteration items="{!v.oProductList}" var="selectedRecord" indexVar="i">
+										<span class="slds-pill slds-m-top_small slds-p-around_xx-small">
+											<span class="slds-pill__label">
+												({!selectedRecord.ProductCode}) {!selectedRecord.Name}
+											</span>
+											<!-- pulsante per rimuovere il prodotto da quelli selezionati -->
+											<button class="slds-button slds-button--icon slds-pill__remove" onclick="{!c.clear}" data-index="{!i}">
+												<lightning:icon iconName="utility:close" size="xx-small" alternativeText="close"/>
+												<span class="slds-assistive-text">Remove</span>
+											</button>
+										</span>
+								 	</aura:iteration>
+								</aura:if>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</aura:if>
+			</lightning:layoutItem>
+        	<lightning:layoutItem size="12" class="slds-p-around_xx-small">
+				<div style="overflow-x: hidden;">
+				<aura:if isTrue="true">
+					<div class="slds-align_absolute-center slds-m-top_x-small">
+						<lightning:button label="Ricarica"
+    		                           	onclick="{!c.reDoInit}"
+    		                            variant="brand"
+                                        iconName="action:refresh" iconPosition="left"
+    		                            />
+				    </div>
+					<aura:if isTrue="{!!$Browser.isPhone}">
+                        <div class="slds-clearfix">
+                            <div class="slds-float_right">
+                                <aura:iteration items="{!v.searchByLetterList}" var="letter">
+                                    <button type="button" class="slds-button" onclick="{!c.goToSearchByLetter}" id='{!letter}'>{!letter}</button>
+                                </aura:iteration>
+                            </div>
+                        </div>
+					</aura:if>
+					<aura:if isTrue="{!v.paginationList}">
+						<c:BS_previousNextButtons productList="{!v.productList}" paginationList="{!v.paginationList}" startPage="{!v.startPage}" endPage="{!v.endPage}" totalRecords="{!v.totalRecords}" pageSize="{!v.pageSize}" verifyInsert ="{!v.verifyInsert}" oProductList='{!v.oProductList}'/>
+					</aura:if>
+
+                    <table aria-label="responsiveTableBSRicProdotti">
+                        <thead>
+                            <tr class="slds-p-vertical_small">
+
+                                <th class="slds-text-title_caps" scope="col">
+                                    <!--span class="slds-assistive-text" id="check-group-header">Seleziona una riga</span>
+                                    <div class="slds-checkbox">
+                                        <input type="checkbox" name="options" id="checkbox-all" aria-labelledby="check-button-label-all check-group-header" value="checkbox-all" />
+                                        <label class="slds-checkbox__label" for="checkbox-all" id="check-button-label-all">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-form-element__label slds-assistive-text">Seleziona tutto</span>
+                                        </label>
+                                    </div-->
+                                </th>
+
+
+                                <th class="slds-text-title_caps" scope="col">
+                                    <div aria-label="dynamicTruncate" title="Nome">Nome</div>
+                                </th>
+                                <th class="slds-text-title_caps" scope="col">
+                                    <div aria-label="dynamicTruncate" title="Codice Prodotto">Codice Prodotto</div>
+                                </th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <aura:iteration items="{!v.paginationList}" var="objectItem">
+                                <tr class="slds-p-vertical_large">
+
+                                    <th data-label="Seleziona " >
+										<ui:inputCheckbox aura:id="checkbox"
+												 text=""
+												 name="{!objectItem}"
+												 label=""
+												 change="{!c.updateSelectedProductList}"/>
+									</th>
+
+                                    <th data-label="Nome" scope="row" >
+                                        <div aria-label="dynamicTruncate" title="{!objectItem.Name}">{!objectItem.Name}</div>
+                                    </th>
+                                    <th data-label="Codice Prodotto" scope="row" >
+                                        <div aria-label="dynamicTruncate"  title="{!objectItem.ProductCode}">{!objectItem.ProductCode}</div>
+                                    </th>
+
+                                </tr>
+                        </aura:iteration>
+                        </tbody>
+                    </table>
+
+
+					<!--lightning:datatable data="{!v.paginationList}"
+                    					 columns="{!v.columns}"
+                             			 keyField="Id"
+										 onrowselection="{!c.updateSelectedProductList}"
+										aura:id="paginationList"
+										class="slds-max-medium-table_stacked-horizontal"/-->
+
+
+
+				</aura:if>
+			</div>
+			</lightning:layoutItem>
+		</lightning:layout>
+	</lightning:card>
+</aura:component>

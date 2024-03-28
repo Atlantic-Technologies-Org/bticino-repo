@@ -1,0 +1,29 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+	<aura:attribute name="objectItem" type="ContentDocumentLink" />
+	<aura:attribute name="selectedDocList" type="ContentDocumentLink[]" />
+	<tr class="slds-p-vertical_large">
+	<th data-label="File" scope="row" >
+			<div aria-label="dynamicTruncate" title="Seleziona">
+				<ui:inputCheckbox aura:id="checkbox"
+								 name="{!v.objectItem}"
+								change="{!c.checkBoxEvent}"
+								  />
+								  {!v.selectedDocList}
+			</div>
+		</th>
+		<th data-label="Nome File" scope="row" >
+			<div aria-label="dynamicTruncate" title="Nome File">
+				<a href="{!'/'+v.objectItem.ContentDocumentId}" tabindex="-1" target="_blank">{!v.objectItem.ContentDocument.Title}. {!v.objectItem.ContentDocument.FileExtension}</a>
+			</div>
+
+		</th>
+		<th data-label="Data Caricamento" scope="row" >
+			<div aria-label="dynamicTruncate"  title="Data Caricamento"><lightning:formattedDateTime value="{!v.objectItem.ContentDocument.CreatedDate}"/></div>
+		</th>
+
+		<th data-label="Autore" scope="row" >
+			<div aria-label="dynamicTruncate"  title="Autore">{!v.objectItem.ContentDocument.Owner.Name}</div>
+		</th>
+
+	</tr>
+</aura:component>

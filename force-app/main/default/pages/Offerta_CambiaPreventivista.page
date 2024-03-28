@@ -1,0 +1,42 @@
+<apex:page standardController="Z_Offerta__c" extensions="Offerta_CambiaPreventivista" lightningStylesheets="true">
+
+    <apex:sectionHeader title="Cambia Preventivista" 
+                        subtitle="{!$ObjectType.Z_Offerta__c.Label & ' ' & Z_Offerta__c.Name}" />
+    <apex:form >
+        
+        <apex:pageblock >
+            <apex:pageblockbuttons location="bottom">
+                <apex:commandbutton value="Riassegna" action="{!CambiaPreventivista}" 
+                                    rendered="{!!isError}" />
+                <apex:commandbutton value="Torna a offerta" action="{!cancel}"/>
+            </apex:pageblockbuttons>
+            
+            <apex:pageMessages />
+            
+            <apex:pageblocksection >
+            
+                <apex:outputField value="{!Z_Offerta__c.Z_Preventivista__c}" />
+                <apex:outputField value="{!Z_Offerta__c.Ownerid}" />
+                
+                <apex:outputField value="{!Z_Offerta__c.Z_Tipo__c}" />
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="In carico a" />
+                    <apex:selectList size="1" multiselect="false" value="{!selPrev}">
+                        <apex:selectoptions value="{!listPrev}" />
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Cambia preventivista" />
+                    <apex:inputCheckBox value="{!isRemovePrev}" />
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem />
+                
+            </apex:pageblocksection>
+
+        </apex:pageblock>
+        
+    </apex:form>
+    
+</apex:page>

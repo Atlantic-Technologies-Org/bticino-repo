@@ -1,0 +1,143 @@
+<apex:page standardController="Account" extensions="ClonaCliente" id="thePage" lightningStylesheets="true">
+<apex:slds />
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:sectionHeader title="Anagrafica Base del Clone della Sede selezionata" subtitle="Inserimento Nuova Sede del cliente: {!accOrig.Name}"/>
+
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Clonazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+
+    <apex:form >
+        <!--apex:actionFunction name="clona" action="{!clonazione}" rerender="thePage:theMessage" status="myStatus"/-->
+
+        <apex:pageBlock title="" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Salva" rendered="{!(marchioExist=true)}"/>
+                <apex:commandButton action="{!cancel}" value="Annulla"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection title="Sede" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Ragione Sociale"/>
+                    <apex:outputField value="{!accClone.Name}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Via"/>
+                    <apex:inputField value="{!accClone.BillingStreet}"  required="true" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Area di competenza"/>
+                    <apex:outputField value="{!accClone.Z_Canale_Territori__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Città"/>
+                    <apex:inputField value="{!accClone.BillingCity}"  required="true" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Partita IVA"/>
+                    <apex:outputField value="{!accClone.Z_Partita_IVA__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Sigla Provincia"/>
+                    <apex:inputField value="{!accClone.BillingState}"  required="true" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Telefono"/>
+                    <apex:inputField value="{!accClone.Phone}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="CAP"/>
+                    <apex:inputField value="{!accClone.BillingPostalCode}"  required="true" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Fax"/>
+                    <apex:inputField value="{!accClone.Fax}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Nazione"/>
+                    <apex:outputField value="{!accClone.BillingCountry}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Posta elettronica"/>
+                    <apex:inputField value="{!accClone.Z_Posta_Elettronica__c}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Nazione per Cliente Estero"/>
+                    <apex:inputField value="{!accClone.Z_Descrizione_Nazione__c}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem > <!-- 12/01/2016 ROTATORI - Nuovo campo Macrocategoria 2016 -->
+                    <apex:outputLabel value="{!$ObjectType.Account.fields.Z_MacroCat__c.label}"/>
+                    <apex:OutputField value="{!accClone.Z_MacroCat__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <!--apex:outputLabel value="Riferimento Codifica"/>
+                    <apex:outputField value="{!accOrig.Name}"/-->
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <!--apex:outputLabel value="Sede Principale"/>
+                    <apex:outputField value="{!accClone.Z_Sede_Principale__c}"/-->
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Primo Nominativo" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Nome"/>
+                    <apex:inputField value="{!nom.FirstName}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Mansione"/>
+                    <apex:inputField value="{!nom.Z_Qualifica_Contatto__c}"  required="true" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Cognome"/>
+                    <apex:inputField value="{!nom.LastName}"  required="true" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Cellulare"/>
+                    <apex:inputField value="{!nom.Z_Cellulare__c}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Posta elettronica"/>
+                    <apex:inputField value="{!nom.Email}"  required="false" rendered="{!(marchioExist=true)}"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+           <!-- <apex:pageBlockSection title="Marchio BT" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Macrocategoria BT"/>
+                    <apex:outputField value="{!accClone.Z_Macrocategoria_BT__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Categoria BT"/>
+                    <apex:outputField value="{!accClone.Z_Categoria_BT__c}"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection> -->
+
+            <!--apex:pageBlockSection title="Marchio Cliente" columns="2" showHeader="true">
+                <apex:pageblockTable value="{!marNew}" var="m">
+                    <apex:column >
+                        <apex:facet name="header">Marchio</apex:facet>
+                        <apex:outputField value="{!m.Z_Marchio__c}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Macrocategoria</apex:facet>
+                        <apex:outputField value="{!m.Z_Macrocategoria__c}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Categoria</apex:facet>
+                        <apex:outputField value="{!m.Z_Categoria__c}"/>
+                    </apex:column>
+                </apex:pageblockTable>
+            </apex:pageBlockSection-->
+
+        </apex:pageBlock>
+    </apex:form>
+
+    <!--script>window.setTimeout(clona,10)</script-->
+
+
+</apex:page>

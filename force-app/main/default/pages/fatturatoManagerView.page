@@ -1,0 +1,126 @@
+<apex:page standardController="Opportunity" extensions="FatturatoManagerView" id="thePage" tabStyle="Opportunity">
+    <apex:form id="theForm">
+        <apex:pageBlock mode="maindetail" id="theBlock">
+            
+            <apex:pageBlockTable value="{!rf}" var="r">
+                
+                <apex:column headerValue="Famiglia/Articolo">
+                    <apex:outputField value="{!r.riga.Name}"/>
+                </apex:column>
+                
+                <apex:column headerValue="Cod prodotto">
+                    <apex:outputField value="{!r.riga.Z_Codice_prodotto__c}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo1}" rendered="{!NOT(ISNULL(periodo1))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf1}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt1}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo2}" rendered="{!NOT(ISNULL(periodo2))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf2}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt2}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo3}" rendered="{!NOT(ISNULL(periodo3))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf3}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt3}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo4}" rendered="{!NOT(ISNULL(periodo4))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf4}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt4}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo5}" rendered="{!NOT(ISNULL(periodo5))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf5}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt5}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo6}" rendered="{!NOT(ISNULL(periodo6))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf6}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt6}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo7}" rendered="{!NOT(ISNULL(periodo7))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf7}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt7}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo8}" rendered="{!NOT(ISNULL(periodo8))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf8}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt8}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo9}" rendered="{!NOT(ISNULL(periodo9))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf9}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt9}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo10}" rendered="{!NOT(ISNULL(periodo10))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf10}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt10}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo11}" rendered="{!NOT(ISNULL(periodo11))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf11}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt11}"/>
+                </apex:column>
+                
+                <apex:column headerValue="{!periodo12}" rendered="{!NOT(ISNULL(periodo12))}">
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputLabel value="Confermato"/><apex:inputCheckbox value="{!conf12}" disabled="true"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt12}"/>
+                </apex:column>
+                
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

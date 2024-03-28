@@ -1,0 +1,142 @@
+<apex:page controller="gestioneParcoUtenti" id="page" sidebar="true" lightningStylesheets="true">
+    <style type="text/css">
+    .buttons { width: 250px;  } 
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+     .labelCol2 { min-width : 7rem}
+    </style>
+    
+    <apex:sectionHeader title="Gestione Parco Clienti" id="section_header" subtitle="Cambio Titolarità e Team"/>
+    <apex:form id="theForm">
+
+        <apex:actionStatus id="statusCheckBox">
+            <apex:facet name="start">
+                <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Attendere prego..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+            </apex:facet>
+        </apex:actionStatus>
+
+        <apex:actionFunction action="{!gestioneCheckBox}" name="gestioneCheckBox" status="statusCheckBox" rerender="block, block2, block3">
+            <apex:param name="inputCheckName" assignTo="{!inputCheckName}" value=""/>
+        </apex:actionFunction>        
+
+        <apex:pageblock id="block">
+            <apex:pageBlockButtons > 
+                <!--apex:commandButton action="" value="" id="" status="" disabled="{!IF(aggTeamCli||aggTeamVend,true,false)}" style=""/-->                                                                                           
+                <apex:commandButton action="{!pageTeamClienti}" value="Aggiorna Team Clienti" id="aggTC" status="statusSalvataggio" style="color:#990000" rendered="true"/>
+                <apex:commandButton action="{!pageAggTrattative}" value="Aggiorna Opportunità" id="cercaTratt" status="statusSalvataggio" style="color:#00B100" rendered="true"/>
+                <apex:commandButton action="{!pageTeamVendite}" value="Aggiorna Team Vendite" id="aggTV" status="statusSalvataggio" style="color:#00B100" rendered="true"/>
+                <apex:commandButton action="{!pageAggTrattativeCh}" value="Aggiorna Opportunità Chiuse" id="cercaTrattCh" status="statusSalvataggio" style="color:#E18700" rendered="true"/>
+                <apex:commandButton action="{!pageAggNewTrattative}" value="Aggiorna Trattative" id="cercaNewTratt" status="statusSalvataggio" style="color:#00B100" rendered="true"/>
+                <apex:commandButton action="{!pageAggNewTrattativeCh}" value="Aggiorna Trattative Chiuse" id="cercaNewTrattCh" status="statusSalvataggio" style="color:#00B100" rendered="true"/>
+                <apex:commandButton action="{!pageAggPrg}" value="Aggiorna Lavori" id="cercaPrg" status="statusSalvataggio" style="color:#3232E2" rendered="true"/>
+                <apex:commandButton action="{!pageCliCoinv}" value="Aggiorna Clienti Coinvolti" id="aggCC" status="statusSalvataggio" style="color:#3232E2" rendered="true"/>
+                <apex:commandButton action="{!pageTAz}" value="Aggiorna Team Azione" id="aggTAz" status="statusSalvataggio" style="color:#3232E2" rendered="true"/>
+                <apex:commandButton action="{!pageBackDim}" value="Indietro" id="back" status="statusSalvataggio" rendered="true"/>
+            </apex:pageBlockButtons>
+            <apex:pageBlockSection title="Selezionare l'FTC sorgente e l'FTC destinatario su cui effettuare gli aggiornamenti" collapsible="true">
+            <apex:panelGrid columns="{!IF(isRuoloKap,7,5)}"  id="firstGrid" cellpadding="5" cellspacing="10">            
+                <apex:outputLabel value="{!IF(isRuoloKap,'Area KAP','Area')}" styleClass="labelCol2" for="campoRegion"/>
+                <apex:selectList value="{!selectedRegion}"  multiselect="false" size="1" disabled="true" rendered="{!IF(isRuoloKap,false,true)}">
+                     <apex:selectOptions value="{!lRegion}"/>
+                </apex:selectList>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <apex:outputLabel value="FTC Sorgente" styleClass="labelCol2" for="campoFTCdim"/>
+                <apex:selectList value="{!selectedFTCDim}"  multiselect="false" size="1" disabled="{!IF(aggTeamCli||aggTeamVend,true,false)}">
+                     <apex:selectOptions value="{!selFtcDim}"/>
+                </apex:selectList>
+                <apex:outputLabel value="Regional Manager" styleClass="labelCol2" for="campoRM" rendered="{!IF(isRuoloKap,false,true)}"/>
+                <apex:outputText value="{!userRM.Name}" rendered="{!IF(isRuoloKap,false,true)}"/>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <apex:outputLabel value="FTC Destinatario" styleClass="labelCol2" for="campoFTCdest"/>
+                <apex:selectList value="{!selectedFTC}"  multiselect="false" size="1" disabled="{!IF(aggTeamCli||aggTeamVend,true,false)}">
+                     <apex:selectOptions value="{!selFtc}"/>
+                </apex:selectList>
+            </apex:panelGrid>
+            </apex:pageBlockSection> 
+            <apex:pageMessage title="{!msg}" severity="{!IF(msgType='info','INFO','WARNING')}" strength="2" rendered="{!isNotCliActive}"/>
+        </apex:pageBlock>
+
+        <apex:pageblock title="Intervento in Team Clienti" id="block2" rendered="{!aggTeamCli}"> 
+            
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!aggiornaTeamCliDim}" value="Aggiorna" id="salvaTC" status="statusSalvataggio" disabled="{!IF(existTeamCli,false,true)}"/>
+                <apex:commandButton action="{!pageBackAggTeamCli}" value="Indietro" id="backTC" status="statusSalvataggio" rendered="true"/>
+            </apex:pageBlockButtons>
+            <apex:panelGrid columns="2" id="secondGrid" cellpadding="0" cellspacing="10">                
+                <apex:inputCheckbox value="{!riassegnaTeamCli}" id="checkRiassTeamCli" onclick="gestioneCheckBox('checkRiassTeamCli')" disabled="{!IF(existTeamCli,false,true)}"/>
+                <apex:outputLabel value="Sostituisci l'FTC Sorgente con il Destinatario nel Team di tutti i Clienti in cui è presente" styleClass="labelCol" for="campoSelTutteTratt"/>
+                <apex:inputCheckbox value="{!eliminaTeamCli}" id="checkElimTeamCli" onclick="gestioneCheckBox('checkElimTeamCli')" disabled="{!IF(existTeamCli,false,true)}"/>
+                <apex:outputLabel value="Elimina l'FTC Sorgente dal Team di tutti i clienti in cui è presente" styleClass="labelCol" for="campoSelTrattCliSel"/>
+            </apex:panelGrid>
+        </apex:pageBlock>
+
+        <apex:pageblock title="Intervento in Team Vendite Opportunità" id="block3" rendered="{!aggTeamVend}">
+
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!aggiornaTeamVendTrattDim}" value="Aggiorna" id="salvaTV" status="statusSalvataggio" disabled="{!IF(existTeamVend,false,true)}"/>
+                <apex:commandButton action="{!pageBackAggTeamVen}" value="Indietro" id="backTV" status="statusSalvataggio" rendered="true"/>
+            </apex:pageBlockButtons>      
+            <apex:panelGrid columns="2" id="thirdGrid" cellpadding="0" cellspacing="10">                
+                <apex:inputCheckbox value="{!riassegnaTeamVendite}" id="checkRiassTeamVend" onclick="gestioneCheckBox('checkRiassTeamVend')" disabled="{!IF(existTeamVend,false,true)}"/>
+                <apex:outputLabel value="Sostituisci l'FTC Sorgente con il Destinatario nel Team Vendite di tutte le Opportunità in cui è presente e dove é corretto, altrimenti cancellalo" styleClass="labelCol" for="campoSelTutteTratt"/>
+                <apex:inputCheckbox value="{!eliminaTeamVendite}" id="checkElimTeamVend" onclick="gestioneCheckBox('checkElimTeamVend')" disabled="{!IF(existTeamVend,false,true)}"/>
+                <apex:outputLabel value="Elimina l'FTC Sorgente dal Team Vendite di tutte le Opportunità in cui è presente" styleClass="labelCol" for="campoSelTrattCliSel"/>
+                <apex:inputCheckbox value="{!aggiungiTeamVendite}" id="checkAggTeamVend" onclick="gestioneCheckBox('checkAggTeamVend')" disabled="{!IF(existTeamVend,false,true)}"/>
+                <apex:outputLabel value="Aggiungi l'FTC Destinatario al Team Vendite di tutte le Opportunità CHIUSE di cui è titolare l'FTC Sorgente" styleClass="labelCol" for="campoSelTrattDimSel"/>
+            </apex:panelGrid>
+        </apex:pageBlock>
+
+        <apex:pageblock title="Clienti in cui l'FTC Sorgente fa parte del Team" id="block4" rendered="{!existTeamCli}">
+            <apex:pageblockTable rows="" value="{!lTmemb}" var="tm">
+                <apex:column headerValue="Nome Cliente">
+                    <apex:outputText value="{!tm.Account.Name}" id="accName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Cliente">
+                    <apex:outputText value="{!tm.Account.Z_IDCliente__c}" id="accID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Località">
+                    <apex:outputText value="{!tm.Account.BillingCity}" id="accLoc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Provincia">
+                    <apex:outputText value="{!tm.Account.BillingState}" id="accPrv" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nazione">
+                    <apex:outputText value="{!tm.Account.BillingCountry}" id="accNaz" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Ruolo in Team Cliente">
+                    <apex:outputText value="{!tm.TeamMemberRole}" id="ruoloTM" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>            
+        </apex:pageBlock>
+
+        <apex:pageblock title="Opportunità APERTE in cui l'FTC Sorgente fa parte del Team Vendite" id="block5" rendered="{!existTeamVend}">
+            <apex:pageblockTable rows="" value="{!lOppTmemb}" var="tv">
+                <apex:column headerValue="Nome Opportunità">
+                    <apex:outputText value="{!tv.Opportunity.Name}" id="oppName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Codice Opportunità">
+                    <apex:outputText value="{!tv.Opportunity.Codice_Opportunita__c}" id="oppID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Membro Team">
+                    <apex:outputText value="{!tv.User.Name}" id="uName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Ruolo in Team Vendite">
+                    <apex:outputText value="{!tv.TeamMemberRole}" id="ruoloTV" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>            
+        </apex:pageBlock>
+
+    </apex:form>
+</apex:page>

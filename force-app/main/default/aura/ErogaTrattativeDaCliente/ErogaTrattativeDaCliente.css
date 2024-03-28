@@ -1,0 +1,75 @@
+/*Hide Actions on Table Header*/
+.THIS .slds-th__action-button.slds-dropdown-trigger.slds-dropdown-trigger--click {
+    display: none;
+}
+
+.THIS .slds-th__action-button {
+    display: none;
+}
+
+/*Hide Select All Checkbox*/
+.THIS .slds-th__action.slds-th__action_form.slds-cell-fixed .slds-checkbox {
+    display: none !important;
+}
+
+/*Setting Cell Wrap in the Table Cells*/
+.THIS .slds-table .slds-truncate {
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.THIS .slds-th__action .slds-truncate {
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.THIS .slds-table_header-fixed thead th {
+    padding: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+.THIS .slds-th__action {
+    display: flex;
+    padding: var(--lwc-tableCellSpacing,0.25rem 0.5rem); 
+    height: auto;
+    align-items: center;
+}
+
+.THIS .slds-cell-fixed {
+    background-color: var(--lwc-tableColorBackgroundHeader,rgb(250, 250, 249));
+    position: relative;
+    top: 0;
+    min-height: 2rem;
+}
+
+.THIS .slds-table_header-fixed_container {
+    position: relative;
+    padding-top: 0;
+    background-color: var(--lwc-tableColorBackgroundHeader,rgb(250, 250, 249));
+}
+
+.THIS .slds-scrollable_y {
+    max-height: 100%;
+    overflow: unset;
+    overflow-y: unset;
+}
+
+/*Custom Classes*/
+.THIS.paddingMedium {
+    padding: 1rem;
+}
+
+.THIS .centerAligned {
+    align-self: center;
+}
+
+.THIS .messageIcon {
+    text-align: right;
+}
+
+.THIS .centeredText {
+    text-align: center;
+}

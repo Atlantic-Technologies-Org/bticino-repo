@@ -1,0 +1,41 @@
+.THIS.slds-modal__container{
+	max-width: 80rem !important;
+	width:100% !important;
+}
+
+.THIS.slds-table slds-table_bordered slds-table_cell-buffer slds-table_col-bordered slds-row-select slds-form-element__label slds-assistive-text{
+	max-width: 80rem !important;
+	width:100% !important;    
+}
+.THIS .toggle {
+	display: none;
+}
+
+.THIS .inverseToggle {
+	display: none;
+}
+
+.THIS .largeIcon {
+	width: 2.4rem;
+	height: 2.4rem;
+}
+
+.THIS .alCenter {
+	text-align: center;
+}
+
+.THIS .bckgrndWhite {
+	background-color: white;
+}
+
+.THIS .bckgrndSel {
+	background-color: moccasin;
+}
+
+.THIS .bckgrndRiga {
+	background-color: antiquewhite;
+}
+
+.THIS .fontLarge {
+	font-size: large;
+}

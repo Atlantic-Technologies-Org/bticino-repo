@@ -1,0 +1,58 @@
+<apex:page standardController="Z_RigaOrdineServizio__c" extensions="FatturazioneODS" recordSetVar="rods" lightningStylesheets="true">
+
+	<apex:sectionHeader title="Generazione Fatture ODS" /> 
+	
+	
+	<script>
+	
+		function disableImporto(idImpFatt, idAcconto){
+		
+			var value = document.getElementById(idAcconto).checked;
+			document.getElementById(idImpFatt).disabled = !value;
+		}
+	
+	</script>
+	
+	<apex:form >
+		
+		<apex:pageBlock title="{!Titolo}" >
+            <apex:pageMessages />
+			<apex:pageBlockButtons >
+				<apex:commandButton value="Salva" action="{!salva}" rendered="{!!ErroreNonFatt}"/>
+				<apex:commandButton value="Indietro" action="{!cancel}" />
+			</apex:pageBlockButtons>
+			
+			<!-- 03/11/2015 -RB: aggiunta sezione per visualizzare il codice di fatturazione selezionato -->
+			<apex:outputPanel layout="block" style="padding-top: 16px; padding-bottom: 16px;" rendered="{!!ErroreNonFatt}">
+				<apex:outputPanel >
+					<apex:outputText style="font-weight: bold;" value="{!$ObjectType.Z_OrdineServizio__c.Fields.Z_CodiceFatturazione__c.Label}: "/>
+					<apex:outputText value="{!ods.Z_CodiceFatturazione__c}"/>
+				</apex:outputPanel>
+			</apex:outputPanel>
+			<!-- end -->
+			
+			
+			<apex:pageBlockTable value="{!listFattODS}" var="ros" rendered="{!!ErroreNonFatt}">
+				<apex:column value="{!ros.rigaODS.Name}" />
+				<apex:column value="{!ros.rigaODS.Z_Prodotto__c}" />
+				<apex:column value="{!ros.rigaODS.Z_Prezzo_di_Listino__c}" />
+				<apex:column value="{!ros.rigaODS.Z_Prodotto__c}" />
+				<apex:column headerValue="{!$ObjectType.Z_FatturaODS__c.Fields.Z_Acconto__c.Label}">
+					<apex:inputField value="{!ros.fattOds.Z_Acconto__c}" id="acconto" onclick="disableImporto('{!$Component.importoFatt}', '{!$Component.acconto}')" />
+				</apex:column>
+				<apex:column headerValue="{!$ObjectType.Z_FatturaODS__c.Fields.Z_ImportoFattura__c.Label}">
+					<apex:inputField value="{!ros.fattOds.Z_ImportoFattura__c}" id="importoFatt">
+						<script>
+						/*alert(document.getElementById('{!$Component.acconto}').value);
+						document.getElementById('{!$Component.importoFatt}').disabled = document.getElementById('{!$Component.acconto}').value;*/
+						disableImporto('{!$Component.importoFatt}', '{!$Component.acconto}');
+						</script>
+					</apex:inputField>
+				</apex:column>
+				<apex:column value="{!ros.rigaODS.Z_ImportoFatturabile__c}" />
+			</apex:pageBlockTable> 
+		</apex:pageBlock>
+	</apex:form>
+	
+
+</apex:page>

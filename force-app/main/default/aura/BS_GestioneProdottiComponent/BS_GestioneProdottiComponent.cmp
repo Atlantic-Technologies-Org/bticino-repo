@@ -1,0 +1,39 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="BS_ConfiguraRichiestaProdotti" >
+    <aura:attribute name="oProductList" type="Product2[]"/>  <!--lista dei prodotti selezionati -->
+    <aura:attribute name="viewComponent" type="Integer" default="1"/>
+    <aura:attribute name="from1to2" type="Boolean" default="true"/>
+    <aura:attribute name="resultFromWsList" type="Object[]"/>  <!--lista dei prodotti selezionati -->
+    <aura:attribute name="screenHeight" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="disableScroll" type="Boolean" default="false"/>
+    <!--COMPONENT {!v.viewComponent}-->
+    <div class="{!if(v.disableScroll,'slds-scrollable_none','')}" style="{!if(v.disableScroll,'height:'+v.screenHeight,'')}">
+    <aura:if isTrue="{!v.viewComponent==1}">
+        <c:BS_RicercaProdottiComponent oProductList="{!v.oProductList}" viewComponent="{!v.viewComponent}" from1to2="{!v.from1to2}" disableScroll="{!v.disableScroll}" metelFilter="true"/>
+    </aura:if>
+    <aura:if isTrue="{!v.viewComponent==2}">
+        <lightning:card variant="Narrow" title="Inserisci quantità" class="slds-m-bottom_small slds-p-around_x-small" iconName="standard:product_item">
+            <aura:set attribute="actions">
+                <lightning:button label="Avanti"
+                                onclick="{!c.goToDisponibilitaMagazzino}"
+                                variant="brand"
+                                />
+
+            </aura:set>
+            <c:BS_ConfiguraRichiestaProdottiComponent oProductList="{!v.oProductList}" viewComponent="{!v.viewComponent}" resultFromWsList="{!v.resultFromWsList}" from1to2="{!v.from1to2}"/>
+            <div class="slds-clearfix slds-m-top_x-small">
+                <div class="slds-float_left">
+                    <lightning:button label="Indietro"
+                                    onclick="{!c.goToRicercaProdotti}"
+                                    variant="brand"
+                                    />
+                </div>
+
+            </div>
+        </lightning:card>
+    </aura:if>
+    <aura:if isTrue="{!v.viewComponent==3}">
+        <c:BS_DisponibilitaMagazzinoComponent oProductList="{!v.oProductList}" viewComponent="{!v.viewComponent}" resultFromWsList="{!v.resultFromWsList}" from1to2="{!v.from1to2}"/>
+    </aura:if>
+</div>
+</aura:component>

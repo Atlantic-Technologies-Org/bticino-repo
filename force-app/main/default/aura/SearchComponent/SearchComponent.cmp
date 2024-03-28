@@ -1,0 +1,24 @@
+<!--
+ - Created by mmarinelli on 04/09/2020.
+ -->
+
+<aura:component description="SearchComponent"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global">
+    <lightning:utilityBarAPI aura:id="utilitybar" />
+    <lightning:layout horizontalAlign="center" verticalAlign="center" >
+        <!--<ul style="color:red;font-weight:bold;width: 100%;font-size:20px;font-face:calibri">-->
+        <ul>
+            <lightning:layoutItem flexibility="auto" padding="around-medium" size="12" >
+                <lightning:button variant="destructive" label="Cerca Contatto" onclick="{!c.navigatePage1}" />
+            </lightning:layoutItem>
+
+            <lightning:layoutItem flexibility="auto" padding="around-medium" size="12" >
+                <lightning:button variant="destructive" label="Cerca Clienti e Lead" onclick="{!c.navigatePage2}" />
+            </lightning:layoutItem>
+
+
+
+        </ul>
+    </lightning:layout>
+</aura:component>

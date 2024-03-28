@@ -1,0 +1,35 @@
+<apex:page controller="gestioneParcoClienti" id="page" sidebar="true" id="page"> <!--tabStyle="gestioneParchiClienti__tab"-->
+    <style type="text/css">
+    .buttons { width: 250px;  } 
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+    </style>
+
+  <apex:sectionHeader title="Gestione Parco Clienti" id="section_header" subtitle="Region {!region}" />
+  <apex:form id="form">  
+  <apex:pageblock title="{!info}" id="block">
+      <apex:pageMessage title="Seleziona una delle funzionalità seguenti, cliccando sul pulsante."   severity="info" strength="2" />
+      
+      <apex:panelGrid columns="2" id="grid" cellpadding="10" cellspacing="10">
+         <apex:commandButton styleClass="buttons" value="Trasferisci da Region {!region} a FTC" action="{!pageRegion_FTC}"/>
+         <apex:panelGroup id="group_1">
+                <apex:outputText value="Trasferisci da Region {!region} a FTC" styleClass="header" /><br/>
+                <apex:outputText value="Con questa applicazione potrai assegnare i clienti della Region {!region} al tuo parco clienti"  styleClass="desc" />
+            </apex:panelGroup>
+
+           <apex:commandButton styleClass="buttons" value="Trasferisci da FTC a Region {!region}" action="{!pageFTC_Region}"/>
+             <apex:panelGroup id="group_2">
+                <apex:outputText value="Trasferisci da FTC a Region {!region}" styleClass="header" /><br/>
+               <apex:outputText value="Con questa applicazione potrai riassegnare i clienti del tuo parco al parco della Region {!region}" styleClass="desc" />
+           </apex:panelGroup>
+
+            <apex:commandButton styleClass="buttons" value="Trasferisci da FTC a FTC" action="{!pageFTC_FTC}" rendered="{!isRMoSEG}" />
+            <apex:panelGroup id="group_3"rendered="{!isRMoSEG}">
+                <apex:outputText value="Trasferisci da FTC a FTC" styleClass="header" /><br/>
+                <apex:outputText value="Con questa applicazione potrai trasferire i clienti da un parco di un FTC al parco di un altro FTC" styleClass="desc" />
+            </apex:panelGroup>
+        </apex:panelGrid>
+    
+       </apex:pageBlock>
+    </apex:form>
+</apex:page>

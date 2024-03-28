@@ -1,0 +1,7 @@
+<!--
+ - Created by dgagliardi on 11/09/2020.
+ -->
+
+<design:component>
+    <design:attribute name="url" label="URL" />
+</design:component>

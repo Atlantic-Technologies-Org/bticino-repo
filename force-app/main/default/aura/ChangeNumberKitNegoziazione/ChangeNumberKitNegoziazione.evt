@@ -1,0 +1,7 @@
+<!--
+ - Created by mirmarinel on 17/07/2023.
+ -->
+
+<aura:event type="COMPONENT" description="ChangeNumberKitNegoziazione">
+    <aura:attribute name="disableSave" type="Boolean"/>
+</aura:event>

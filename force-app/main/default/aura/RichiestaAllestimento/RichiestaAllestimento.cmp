@@ -1,0 +1,122 @@
+<aura:component controller="RichiestaAllestimentoController" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride" access="global" >
+    <!-- handlers -->
+	<aura:handler name="init" action="{!c.init}" value="{!this}" />
+    
+    <!-- attributes -->
+    <aura:attribute name="account" type="Account" />
+    <aura:attribute name="isFromRichiesta" type="Boolean" default="false" />
+    <aura:attribute name="puntiVendita" type="Z_PuntoVendita__c[]" />
+    <aura:attribute name="richiestaAllestimento" type="Z_RichiestaAllestimento__c" default="{'sobjectType':'Z_RichiestaAllestimento__c','Z_PuntoVendita__c':null, 'Z_DataRichiesta__c':'', 'Z_Stato__c':'Bozza'}"/>
+    <aura:attribute name="allestimenti" type="Z_AllestimentoPV__c[]" default="[]" />
+    <aura:attribute name="currentAllestimento" type="Z_AllestimentoPV__c" />
+    <aura:attribute name="disabled" type="Boolean" default="false" />
+    <aura:attribute name="saved" type="Boolean" default="false" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false" />
+    <aura:attribute name="modalBody" type="Aura.Component" />
+    <aura:attribute name="disableSave" type="Boolean" default="true" />
+    <aura:attribute name="isRichiestaChanged" type="Boolean" default="false" />
+    <aura:attribute name="showShadow" type="Boolean" default="false" />
+    
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner />
+    </aura:if>
+    
+    <div class="{! (v.isFromRichiesta) ? 'slds-p-around_small' : ''}">
+        <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Account">
+            <div class="slds-has-divider_bottom-space slds-grid slds-gutters">
+          		<div class="slds-col slds-size_2-of-3">
+            		<span><lightning:outputField fieldName="Name" /></span>
+          		</div>
+          		<div class="slds-col slds-size_1-of-3">
+                    <aura:if isTrue="{!  and(v.richiestaAllestimento.Z_Stato__c == 'Bozza', v.richiestaAllestimento.Id != null)}">
+                        <span><lightning:button variant="brand" label="Inoltra" title="Inoltra" onclick="{! c.openConfirmModal }" /></span>
+                    </aura:if>
+          		</div>
+                
+            </div>
+        </lightning:recordViewForm>
+        <!--lightning:select class="slds-m-top_small" disabled="{! v.richiestaAllestimento.Z_Stato__c != 'Bozza'}" name="puntiVendita" label="Punto Vendita" onchange="{! c.setRichiestaChanged}" value="{!v.richiestaAllestimento.Z_PuntoVendita__c}" required="true">
+            <aura:iteration items="{!v.puntiVendita}" var="puntoVendita">
+                <option value="{! puntoVendita.Id}">{! puntoVendita.Name}</option>
+            </aura:iteration>
+        </lightning:select-->
+        <lightning:input aura:id="dataAllestimento" disabled="{! v.richiestaAllestimento.Z_Stato__c != 'Bozza'}" class="slds-m-top_small" type="date" name="dataRichiesta" onchange="{! c.setRichiestaChanged}" label="Data Richiesta" value="{! v.richiestaAllestimento.Z_DataRichiesta__c}"/>
+        
+        <aura:if isTrue="{!  and(v.richiestaAllestimento.Z_Stato__c == 'Bozza', v.richiestaAllestimento.Id != null)}">
+        	<lightning:fileUpload  name="fileUploader"
+                           label= "Allega documenti"
+                           multiple="true"
+                           recordId="{!v.richiestaAllestimento.Id}"
+                           onuploadfinished="{! c.handleUploadFinished }"/>
+        </aura:if>
+        
+        <!-- Lista Allestimenti -->
+        <lightning:card class="slds-m-top_small" title="{! 'Allestimenti (' + v.allestimenti.length + ')'}" iconName="standard:account">
+            <aura:set attribute="actions">
+                <aura:if isTrue="{! v.richiestaAllestimento.Z_Stato__c == 'Bozza'}">
+                	<lightning:button label="Nuovo" onclick="{!c.openNewAllestimento}"/>
+                </aura:if>
+            </aura:set>
+            <div style="overflow-y: scroll; max-height:250px;">
+                <aura:iteration items="{!v.allestimenti}" var="allest">
+                    <lightning:tile class="slds-p-horizontal_small slds-has-dividers--top" label="{!allest.Z_TipologiaAllestimento__c}">
+                        <aura:set attribute="media">
+                            <lightning:icon iconName="standard:account" size="small"/>
+                        </aura:set>
+                        <c:AllestimentoItem allestimento="{! allest}" isDisabled="{! v.richiestaAllestimento.Z_Stato__c != 'Bozza'}" openAllestimento="{! c.openAllestimento}" currentAllestimento="{! v.currentAllestimento}"/>
+                    </lightning:tile>
+                </aura:iteration>
+            </div>
+        </lightning:card>
+    </div>
+    
+    
+    <aura:if isTrue="{!v.showShadow}">
+        <div role="dialog" style="height: 100%; width: 100%; opacity: 0.4; background-color: #000000; margin: 0rem !important;"  class="slds-modal slds-fade-in-open"/>
+    </aura:if>
+    
+    <!-- Finestra modale Conferma Inoltro Richiesta -->
+    <div role="dialog" tabindex="-1" aria-labelledby="header43" aura:id="confirmModal" class="slds-modal">
+        <div class="slds-modal__container shadowModal" style="opacity: 1; margin: 0rem !important; padding: 1rem !important;">
+            <div style="opacity: 1 !important;" class="slds-modal__header slds-grid">
+            	<button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick="{!c.closeConfirmModal}" title="Close">
+                    <lightning:icon iconName="utility:close" size="medium" alternativeText="Utility image" />
+                  	<span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Inoltra Richiesta Allestimento</h2>
+            </div>
+            <div style="opacity: 1 !important;" class="slds-modal__content slds-p-around--medium">
+                <div >
+                    <p>Una volta inoltrata la richiesta di allestimento non potrà essere più modificata. Vuoi continuare?</p>
+                </div>
+            </div>
+            <div style="opacity: 1 !important;" class="slds-modal__footer">
+            	<lightning:button label="Conferma" variant="brand" onclick="{!c.inviaRichiesta}" />
+            	<lightning:button label="Annulla" variant="neutral" onclick="{!c.closeConfirmModal}"/>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Finestra modale Nuovo Allestimento -->
+    <div role="dialog" tabindex="-1" aria-labelledby="header43" aura:id="Modalbox" class="slds-modal">
+        <div class="slds-modal__container no_margin" style="padding: 0rem !important; margin: 0rem !important;">
+            <div class="slds-modal__header slds-grid slds-gutters">
+            	<div class="slds-col slds-size_1-of-3">
+                	<span><lightning:button label="Annulla" variant="brand" onclick="{!c.closeNewAllestimento}"/></span>
+              	</div>
+              	<div class="slds-col slds-size_2-of-3">
+                	<span><h2 id="header43" class="slds-text-heading--medium">Crea Allestimento</h2></span>
+              	</div>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium no_margin2" style="height: 100%;">
+                <div >
+                    {!v.modalBody}
+                </div>
+            </div>
+            <div class="slds-modal__footer">
+            	<lightning:button label="Salva" variant="brand" disabled="{! v.disableSave}" onclick="{!c.saveAllestimento}" />
+            	<lightning:button label="Salva e Nuovo" variant="brand"  disabled="{! v.disableSave}" onclick="{!c.saveAndOpenNewAllestimento}"/>
+            </div>
+        </div>
+    </div>
+</aura:component>

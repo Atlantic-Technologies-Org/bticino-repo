@@ -1,0 +1,88 @@
+<apex:page standardController="Campaign" extensions="selTipoCampagna" id="thisPage">
+
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:sectionHeader title="Inserimento Campagna" subtitle="Nuova Campagna"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <!--apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" /-->
+    </apex:outputPanel>   
+    
+    <apex:form id="theForm">
+
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva"/>
+            <apex:commandButton action="{!saveAndNew}" value="Salva e Nuovo" status="myStatus"/>
+            <apex:commandButton action="{!cancel}" value="Annulla" immediate="true" />
+        </apex:pageBlockButtons>
+    
+        <apex:pageBlockSection title="Informazioni Campagna" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Titolare campagna"/>
+                    <apex:outputField value="{!newCam.OwnerId}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Tipo"/>
+                    <apex:inputField value="{!newCam.Type}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Nome"/>
+                    <apex:inputField value="{!newCam.Name}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Stato"/>
+                    <apex:inputField value="{!newCam.Status}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Campagna controllante"/>
+                    <apex:inputField value="{!newCam.ParentId}" required="false"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Attivo"/>
+                    <apex:inputField value="{!newCam.IsActive}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Descrizione"/>
+                    <apex:inputField value="{!newCam.Description}"/>
+                </apex:pageBlockSectionItem>                
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="Planning" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Data Iniziale"/>
+                <apex:inputField value="{!newCam.StartDate}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Reddito previsto"/>
+                <apex:inputField value="{!newCam.ExpectedRevenue}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Data Finale"/>
+                <apex:inputField value="{!newCam.EndDate}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Costo preventivato"/>
+                <apex:inputField value="{!newCam.BudgetedCost}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="N.Inviato"/>
+                <apex:inputField value="{!newCam.NumberSent}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Costo reale"/>
+                <apex:inputField value="{!newCam.ActualCost}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Risposta prevista (%)"/>
+                <apex:inputField value="{!newCam.ExpectedResponse}"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>      
+    </apex:pageBlock>    
+    </apex:form>
+</apex:page>

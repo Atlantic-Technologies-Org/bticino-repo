@@ -1,0 +1,360 @@
+<apex:page controller="BS_TrattativaStampa"  standardStylesheets="false" renderAs="pdf" applyBodyTag="false" applyHtmlTag="false" showHeader="false" >
+    <html>
+    <head>
+        <style type="text/css" media="print">
+                @page {
+                    @top-center {content: element(header);margin-top:20px;}
+                    @bottom-right {content: element(footer_pagenumber);}
+                    @bottom-center {content: element(footer);}
+                    margin-top: 90px;
+                    margin-bottom:70px;
+                }
+
+                table.myTable {-fs-table-paginate: paginate;}
+                div.header {display: block;position: running(header);}
+                div.footer {display: block;position: running(footer);}
+                div.content {display: block;position: relative;top:1px;}
+                .pagenumber:before {content: counter(page);}
+                .pagecount:before {content: counter(pages);}
+                td.rightColumn{text-align:left; padding:0px 2px 0px 2px;}
+                td.leftColumn{text-align:right; padding-right:2px; font-weight:bold;}
+                tr.RP {background-color:#FF9933;}
+                .word_wrap
+                {
+                    white-space: pre-wrap;
+                    white-space: -moz-pre-wrap;
+                    white-space: -pre-wrap;
+                    white-space: -o-pre-wrap;
+                    word-wrap: break-word;
+                }
+
+                td.dettaglio{
+                    border-bottom-style:solid;
+                    border-color:#000000;
+                    border-bottom-width : 1px;
+                    padding-left:5px;
+                    padding:5px;
+                    word-wrap:break-word;
+                    font-size:8pt;
+                    font-family:verdana;
+                    background-color:#FFFFFF;
+                }
+                td.dettArticolo{
+                    border-bottom-style:solid;
+                    border-bottom-width : 1px;
+                    border-color:#000000;
+                    padding-left:5px;
+                    padding:5px;
+                    word-wrap:break-word;
+                    font-size:8pt;
+                    font-family:verdana;
+                    background-color:#E4E4E4;
+                }
+
+                th.intestazione{
+                    border:0;
+                    padding:4px;
+                    font-family:verdana;
+                    font-size:8pt;
+                    align:left;
+                    background-color:#E4E4E4;
+                }
+                td.intestazione{
+                    border:0;
+                    padding:2px;
+                    font-family:verdana;
+                    font-size:8pt;
+                    align:center;
+                    background-color:#E4E4E4;
+                }
+                td.altriCampi{
+                    border-bottom-style:solid;
+                    border-bottom-width : 1px;
+                    border-color:#000000;
+                    padding:2px;
+                    font-family:verdana;
+                    font-size:8pt;
+                    align:center;
+                }
+                h3.offerta{
+                    border-top-style:solid;
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:12pt;"
+                    font-family:verdana;
+                }
+                h3.gruppo{
+                    border-top-style:solid;
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:11pt;
+                    margin-left:20px;
+                    font-family:verdana;
+                }
+                .gruppo{
+                    text-align:left; padding:0px 2px 0px 2px;
+                    border-top-style:solid;
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:11pt;
+                    font-family:verdana;
+                }
+                h3.riepilogo{
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:12pt;"
+                    font-family:verdana;
+                }
+                html,
+                body {
+                    margin-top:70px;
+                    padding:0;
+                    height:90%;
+                }
+
+                .smallWidth50{
+                    width: 50px;
+                    word-wrap:break-word;
+                    white-space:pre-wrap;
+                }
+            </style>
+    </head>
+    <body>
+    <!-- DIV FOOTER INIZIO -->
+    <div class="footer" width="100%">
+        <hr />
+        <table width="100%" border="0" padding="0" spacing="0" style="margin-top:-5px;">
+            <tr>
+                <td>
+                    <img src="{!$Resource.LogoBtSeal}" style="width:120px;height:49px;" />
+                </td>
+                <td style="width:100%;text-align:right;">Pag. <span class="pagenumber"/> / <span class="pagecount"/>
+                </td>
+            </tr>
+        </table>
+        <br/>
+    </div>
+    <!-- DIV FOOTER FINE -->
+    <!-- DIV HEADER INIZIO -->
+    <div class="header" width="100%" style="margin-bottom:20px;" >
+        <table cellpadding="10" cellspacing="0" width="100%">
+            <tr>
+                <td valign="middle" width="300px">
+                    <img id="image1" src="{!$Resource.Logo_BT_stampa}"/>
+                </td>
+                <td align="right" >
+                    <img src="{!$Resource.Logo_GroupBT}" style="margin-left:300px;"/>
+                </td>
+                <td width="100px">&nbsp;
+                </td>
+            </tr>
+            <tr height="20px;">
+                <td valign="center" width="300px">
+                </td>
+                <td valign="middle" align="right" >
+                    <apex:outputText value="{!$Label.QuoteDate & ' ' & sDtToday}" style="position:absolute;margin-left:535px; margin-top:-30px;font-size:10pt;background-color:#FFFFFF;" />
+                    <!--<apex:outputLabel value="{!tratt.Owner.Name}" style="position:absolute;margin-left:10px; margin-top:-15px;font-size:10pt;background-color:#FFFFFF;" />-->
+                    <!--<apex:outputText value="{!$Label.TrattativaNumber & ' ' & tratt.Name}" style="position:absolute;margin-left:535px; margin-top:-30px;font-size:10pt;background-color:#FFFFFF;"/>
+                    <apex:outputText value="{!$Label.QuoteDate & ' ' & sDtToday}" style="position:absolute;margin-left:535px; margin-top:-15px;font-size:10pt;background-color:#FFFFFF;" />-->
+                </td>
+                <td width="100px">&nbsp;
+
+                </td>
+            </tr>
+            <!--<tr height="20px;">
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+            </tr>-->
+        </table>
+    </div>
+    <!-- DIV HEADER FINE -->
+    <div class="content" >
+        <table  width="100%" cellpadding="0" cellspacing="0" border="0"  >
+            <tr>
+                <td>
+                    <apex:outputText value="{!$Label.TrattativaNumber & ': '}" style="color:#000000;font-size:12pt;font-weight:bold"/>
+                    <apex:outputText value="{!tratt.Name}" style="color:#000000;font-size:12pt"/>
+                </td>
+            </tr>
+            <tr >
+                <td>
+                    <apex:outputText value="{!$ObjectType.Trattativa__c.Fields.Descrizione__c.Label & ': '}" style="color:#000000;font-size:12pt;font-weight:bold"/>
+                    <apex:outputText value="{!tratt.Descrizione__c}" style="color:#000000;font-size:12pt"/>
+                </td>
+            </tr>
+            <tr >
+                <td>
+                    <apex:outputText value="{!$ObjectType.Trattativa__c.Fields.Fase__c.Label & ': '}" style="color:#000000;font-size:12pt;font-weight:bold"/>
+                    <apex:outputText value="{!trattFase}" style="color:#000000;font-size:12pt"/>
+                </td>
+            </tr>
+            <tr >
+                <td>
+                    <apex:outputText value="{!$Label.Funzionario & ': '}" style="color:#000000;font-size:12pt;font-weight:bold"/>
+                    <apex:outputText value="{!tratt.Owner.Name}" style="color:#000000;font-size:12pt"/>
+                </td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+        </table>
+        <table class="myTable" cellpadding="0" cellspacing="0" style="margin-left:20px;border:0px;width:90%;">
+            <tr style="page-break-inside:avoid;">
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Tipo_Trattativa__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!trattTipo}" style="color:#000000;font-size:10pt;" />
+                </td>
+                <td>
+                    <apex:outputLabel value="MDR : " style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!trattModalita}" style="color:#000000;font-size:10pt;" />
+                </td>
+            </tr>
+            <tr style="page-break-inside:avoid" >
+                <!--td style="{!IF(tratt.Canale__c='Sell out', '', 'Display:none')}">
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.GG_Punto_Vendita__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!tratt.GG_Punto_Vendita__r.Name}" style="color:#000000;font-size:10pt;" />
+                </td>
+                <td style="{!IF(tratt.Canale__c='Sell in', '', 'Display:none')}">
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Cliente__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!tratt.Cliente__r.Name}" style="color:#000000;font-size:10pt;" />
+                </td-->
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Cliente__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!tratt.Cliente__r.Name}" style="color:#000000;font-size:10pt;" />
+                </td>
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Sede_Invio_MO_NC__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!tratt.Sede_Invio_MO_NC__r.Name}" style="color:#000000;font-size:10pt;" />
+                </td>
+            </tr>
+            <tr style="{!IF(AND(!tratt.VD__c,tratt.Canale__c=='Sell out'), 'page-break-inside:avoid', 'Display:none')}">
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.GG_Punto_Vendita__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!tratt.GG_Punto_Vendita__r.Name}" style="color:#000000;font-size:10pt;" />
+                </td>
+                <td>
+
+                </td>
+            </tr>
+
+            <tr style="{!IF(AND(!tratt.VD__c,tratt.Canale__c=='Sell out'), 'page-break-inside:avoid', 'Display:none')}">
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Valida_Sedi__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:image value="{!'/img/checkbox_' & IF(tratt.Valida_Sedi__c, '', 'un')& 'checked.gif'}" />
+                </td>
+                <!--<td> BICSWITCHON BICSWT-982
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Sconto_Merce__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:image value="{!'/img/checkbox_' & IF(tratt.Sconto_Merce__c, '', 'un')& 'checked.gif'}" />
+                </td>-->
+                <td style="{!IF(OR(trattTipo=='Promo periodo',trattTipo=='Extra su ordine GG'), 'Display:none','')}"> <!--BICSWITCHON BICSWT-982-->
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Da_cumulare__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:image value="{!'/img/checkbox_' & IF(tratt.Da_cumulare__c, '', 'un')& 'checked.gif'}" />
+                </td>
+            </tr>
+            <tr style="{!IF(OR(tratt.VD__c,tratt.Canale__c=='Sell in'), 'page-break-inside:avoid', 'Display:none')}">
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Valida_Sedi__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:image value="{!'/img/checkbox_' & IF(tratt.Valida_Sedi__c, '', 'un')& 'checked.gif'}" />
+                </td>
+                <!--<td> BICSWITCHON BICSWT-982
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Sconto_Merce__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:image value="{!'/img/checkbox_' & IF(tratt.Sconto_Merce__c, '', 'un')& 'checked.gif'}" />
+                </td>-->
+                <td style="{!IF(OR(trattTipo=='Promo periodo',trattTipo=='Extra su ordine GG'), 'Display:none','')}"> <!--BICSWITCHON BICSWT-982-->
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Da_cumulare__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:image value="{!'/img/checkbox_' & IF(tratt.Da_cumulare__c, '', 'un')& 'checked.gif'}" />
+                </td>
+            </tr>
+            <tr style="page-break-inside:avoid;">
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Periodo_Dal__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!sDtDal}" style="color:#000000;font-size:10pt;" />
+                </td>
+                <td>
+                    <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Periodo_Al__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                    <apex:outputText value="{!sDtAl}" style="color:#000000;font-size:10pt;" />
+                </td>
+            </tr>
+          <!-- Roberto 14/05/2021 per BICSWT-1165-->
+            <tr style="{!IF(tratt.Tipo_Trattativa__c=='01', 'page-break-inside:avoid', 'Display:none')}">
+              <td>
+                  <apex:outputLabel value="{!$ObjectType.Trattativa__c.Fields.Motivo_del_contributo__c.Label & ' : '}" style="color:#000000;font-size:10pt"/>
+                  <apex:outputText value="{!tratt.Motivo_del_contributo__c}" style="color:#000000;font-size:10pt;" />
+              </td>
+              <td>
+              </td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+            </tr>
+        </table>
+        <apex:outputPanel rendered="{!trattTipo != 'Prezzo netto' && trattTipo != 'Prezzo Netto'}">
+            <table class="myTable" style="border:0px;width:90%;table-layout:fixed;margin-left:20px"  cellpadding="0" cellspacing="0"><!-- page-break-after:auto -->
+                <thead>
+                <tr>
+                    <th class="intestazione" width="35%" align="right">Fam/Art</th>
+                    <th style="{!IF(OR(trattModalita != 'Extrasconto su Ordine',tratt.Famiglia_Articolo__c != 'Famiglia'),'display: none;','')}" class="intestazione" width="10%" align="right">Fam. Sconto</th><!--BICSWITCHON BICSWT-983-->
+
+                    <th class="intestazione" width="10%" align="right">Q.tà Target</th>
+                    <th class="intestazione" width="15%" align="right">Fatt. Target</th>
+                    <!--<th class="intestazione" width="10%" align="right">Fatt. Target RR</th>-->
+                    <!--<th class="intestazione" width="10%" align="right">Fatt. Sconto Base</th>-->
+                    <th class="intestazione" width="15%" align="right">Sconto Extra Stimato €</th>
+                    <!--<th class="intestazione" width="10%" align="right">Extra Riordino GG</th>-->
+                    <th class="intestazione" width="10%" align="right">Sconto Base %</th>
+                    <th class="intestazione" width="10%" align="right">Sconto Extra %</th>
+                    <th class="intestazione" width="10%" align="right">Sconto Finale %</th>
+                </tr>
+                </thead>
+                <apex:repeat value="{!listRigheStampa}" var="riga">
+                    <tr>
+                        <td class="dettArticolo" width="35%" align="right">{!riga.productName} ({!riga.codiceProdotto})</td>
+                        <td style="{!IF(OR(trattModalita != 'Extrasconto su Ordine',tratt.Famiglia_Articolo__c != 'Famiglia'),'display: none;','')}" class="dettaglio" width="10%" align="right">{!riga.famSconto}</td><!--BICSWITCHON BICSWT-983-->
+                        <td class="dettaglio" width="10%" align="right">{!riga.quantita}</td>
+                        <td class="dettaglio" width="15%" align="right">{!riga.fatturatoTarget}</td>
+                        <!--<td class="dettaglio" width="10%" align="right">{!riga.fatturatoTargetRR}</td>-->
+                        <!--<td class="dettaglio" width="10%" align="right">{!riga.fatturatoTargetSconto}</td>-->
+                        <td class="dettaglio" width="15%" align="right">{!riga.recuperoStimato}</td>
+                        <!--<td class="dettaglio" width="10%" align="right">{!riga.riordinoGG}</td>-->
+                        <td class="dettaglio" width="10%" align="right">{!riga.scontoBase}</td>
+                        <td class="dettaglio" width="10%" align="right">{!riga.scontoExtra}</td>
+                        <td class="dettaglio" width="10%" align="right">{!riga.scontoFinale}</td>
+                    </tr>
+                </apex:repeat>
+            </table>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!trattTipo == 'Prezzo netto' || trattTipo == 'Prezzo Netto'}">
+            <table class="myTable" style="border:0px;width:90%;table-layout:fixed;margin-left:20px"  cellpadding="0" cellspacing="0"><!-- page-break-after:auto -->
+                <thead>
+                <tr>
+                    <th class="intestazione" width="35%" align="right">Fam/Art</th>
+                    <th class="intestazione" width="10%" align="right">Q.tà Target</th>
+                    <th class="intestazione" width="10%" align="right">Prezzo consigliato di vendita</th>
+                    <th class="intestazione" width="10%" align="right">Prezzo di acquisto GG</th>
+                </tr>
+                </thead>
+                <apex:repeat value="{!listRigheStampa}" var="riga">
+                    <tr>
+                        <td class="dettArticolo" width="35%" align="right">{!riga.productName} ({!riga.codiceProdotto})</td>
+                        <td class="dettaglio" width="10%" align="right">{!riga.quantita}</td>
+                        <td class="dettaglio" width="10%" align="right">{!riga.nettospecCF}</td>
+                        <td class="dettaglio" width="10%" align="right">{!riga.nettospecGG}</td>
+                    </tr>
+                </apex:repeat>
+            </table>
+        </apex:outputPanel>
+
+    </div>
+
+    </body>
+    </html>
+</apex:page>

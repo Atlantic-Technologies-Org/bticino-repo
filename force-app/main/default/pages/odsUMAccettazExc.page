@@ -1,0 +1,53 @@
+<apex:page renderas="Pdf" Controller="StampaDocOds">
+<HTML>
+<HEAD>
+<TITLE>Stampa del Documento per l'Ods {!ods.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:0.6em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }   
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page {size: a4; margin: 10mm;}
+</STYLE>
+<STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+<body>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td valign="baseline" width="100px">
+            <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>  
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="center" style="font-size:0.8em;">
+            <b>Modulo Accettazione offerta - NON UTILIZZATO per Exchange - Serve solo per non mandare in errore la stampa</b>
+        </td>   
+    </tr>
+</table>
+</body>
+</HEAD>
+</HTML>
+</apex:page>

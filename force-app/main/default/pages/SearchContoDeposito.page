@@ -1,0 +1,76 @@
+<!-- <apex:page standardController="Account" extensions="SearchContoDeposito" tabStyle="Account">  -->
+<apex:page controller="SearchContoDeposito" tabStyle="Account">
+	
+	<apex:sectionHeader subtitle="{!'Cliente: ' & cat.Name}" rendered="{!isCAT}"/>
+	
+	<apex:form id="theForm">
+        <apex:pageBlock title="Ricerca prodotti" mode="edit" id="theBlock">
+        	<apex:pageBlockButtons >
+                <apex:commandButton action="{!findContoDeposito}" value="Cerca" reRender="theBlock" status="statusRicerca"/>
+               <!-- 
+               		20/01/2012:ABorsani:rimosso bottone 
+               		<apex:commandButton action="{!cancel}" value="Torna al cliente" rendered="{!isCat}"/>
+                -->
+            </apex:pageBlockButtons>
+            
+			<apex:panelGrid columns="1" id="theGrid">
+			
+				<apex:panelGroup rendered="{!!isCat}">
+					<apex:outputLabel value="CAT:" styleClass="labelCol"/>
+					<apex:selectList value="{!catSelected}" multiselect="false" size="1" rendered="{!!isCat}">
+		          		 <apex:selectOptions value="{!elencoCAT}"/>
+		          	</apex:selectList>
+		        </apex:panelGroup>
+		        <br/><br/>
+				<apex:panelGroup >
+					<apex:outputLabel value="Nome / Codice prodotto" styleClass="labelCol" for="campoRicerca">
+						<img class="helpOrb" title="Lasciare vuoto per ricercare l'intero conto deposito del cat selezionato, altrimenti specificare almeno 3 caratteri" 
+								alt="" src="/s.gif"/>
+					</apex:outputLabel>
+					<apex:inputText value="{!prodInfo}" id="campoRicerca"/>
+        		</apex:panelGroup>
+			</apex:panelGrid>
+
+
+       		<apex:actionStatus id="statusRicerca">
+				<apex:facet name="start">
+					<c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" 
+											ImageUrl="{!$Resource.Loading}" Message="Ricerca in corso..." 
+											messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+				</apex:facet>
+    		</apex:actionStatus>
+         		
+            <apex:pageMessages rendered="true" id="theMessage" />
+		
+            <apex:pageblockTable value="{!listContDep}" var="ris" id="theBlockResult" rendered="{!toRender}">
+            	<apex:column headerValue="CAT" rendered="{!showCatColumn}">
+            		<apex:outputLink rendered="{!showCatColumn}" value="{!URLFOR('/' & IF(!ISBLANK(ris.Z_CAT__c),ris.Z_CAT__c,''))}" target="_blank">
+            			{!ris.Z_Cat__r.Name}
+            		</apex:outputLink>
+            	</apex:column>
+                <apex:column headerValue="Codice">
+                	<apex:outputField value="{!ris.Z_Prodotto__r.ProductCode}" />
+                </apex:column>
+                <!-- <apex:column headerValue="Nome">
+                	<apex:outputField value="{!ris.Z_Prodotto__r.Name}" />
+                </apex:column>
+                 -->
+                <apex:column headerValue="Prodotto">
+                	<apex:outputField value="{!ris.Z_Prodotto__c}" />
+                </apex:column>
+                <apex:column headerValue="Disponibilità">
+                	<apex:outputField value="{!ris.Z_Disponibilita__c }" />
+                </apex:column>
+                <apex:column value="{!ris.Z_Impegnato__c}" />
+                <apex:column value="{!ris.Z_Quantita__c}" />
+                <apex:column >
+                	<apex:commandLink value="Verifica magazzino" action="{!callWS}" target="_blank">
+                		<apex:param name="code" value="{!ris.Z_Prodotto__c}" 
+                					assignTo="{!prodIdSelected}" />
+                		<apex:param name="rowCatId" value="{!IF(!ISBLANK(ris.Z_CAT__c),ris.Z_CAT__c,null)}" assignTo="{!rowCatId}" />
+                	</apex:commandLink>
+                </apex:column>
+            </apex:pageblockTable>
+       	</apex:pageBlock>
+    </apex:form>
+</apex:page>

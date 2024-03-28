@@ -1,0 +1,126 @@
+<apex:page controller="CumulaNotaCredito" tabStyle="Trattativa__c" id="thePage" lightningStylesheets="true">
+
+    <style>
+        body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+            border-radius: .25rem;
+            background-color: {!coloreiconaTrattativa};
+            background-image: url({!iconaTrattativa});
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 2rem;
+            width: 2rem;
+            height: 2rem;
+            display: inline-block;
+        }
+        div[id$='sectionSI'] .pbSubheader {
+            background-color: {!coloreTrattativaScuro};
+            color: white;
+            font-weight: bold;
+        }
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+        #salesFroceSource_StatusBox {
+            z-index: 991;
+        }
+        #salesforceSource_blurybackground {
+            z-index: 990;
+        }
+    </style>
+
+    <script>
+        function DisableButton(){
+            document.getElementById({!$Component.eroga}).disabled=true;
+            document.getElementById({!$Component.calcola}).disabled=true;
+            document.getElementById({!$Component.annulla}).disabled=true;
+        }
+
+        function EnableButton(){
+            document.getElementById({!$Component.eroga}).disable=false;
+            document.getElementById({!$Component.calcola}).disabled=false;
+            document.getElementById({!$Component.annulla}).disabled=false;
+        }
+    </script>
+
+    <apex:sectionHeader title="Selezione trattative" subtitle="Erogazione nota credito: {!currTrat.Sede_Invio_MO_NC__r.Name}"/>
+
+    <apex:form id="theForm">
+        <apex:pageBlock title="Elenco trattative" mode="detail" id="theBlock">
+
+            <apex:actionStatus id="statusElaborazione" onstart="DisableButton()" onstop="EnableButton()">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Elaborazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <!--BICSWITCHON rimosso rendered dal pageblock ed inserito nei button-->
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!calcImpTotNC}" id="calcola" value="Calcola importo" reRender="sectionTot, sectionSI, theMessage" status="statusElaborazione" rendered="{!!blockButton}"/>
+                <apex:commandButton action="{!save}" id="eroga" value="Erogazione NC" reRender="panelRisultati, theMessage" status="statusElaborazione" rendered="{!!blockButton}"/>
+                <apex:commandButton action="{!cancel}" id="annulla" value="Annulla"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:pageBlockSection columns="2" id="sectionTot">
+            <apex:pageBlockSectionItem ><!--BICSWITCHON-->
+                <apex:outputLabel value="Sede erogazione"/>
+                <apex:outputText escape="false" value="{!sedeErogazione}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Importo totale" for="tot"/>
+                <apex:outputText escape="false" value="&euro; {!impTotNC}" id="tot"/>
+            </apex:pageBlockSectionItem> 
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Trattative" columns="1" id="sectionSI">
+
+                <apex:pageblockTable value="{!checkTrat}" var="tsi">
+                    <apex:column ><!--BICSWITCHON-->
+                        <apex:facet name="header">
+                            <apex:inputCheckbox value="{!checkAllValue}" id="theAllCheckbox">
+                                <apex:actionSupport event="onchange" rerender="theCheckbox" action="{!processCheckAllChange}"/>
+                            </apex:inputCheckbox>
+                        </apex:facet>
+                        <apex:inputCheckbox value="{!tsi.check}" id="theCheckbox">
+                            <apex:actionSupport event="onchange" rerender="theAllCheckbox" action="{!processCheckChange}"/>
+                        </apex:inputCheckbox>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Name.Label}">
+                        <!--<apex:inputCheckbox value="{!tsi.check}" id="theCheckbox"/> BICSWITCHON-->
+                        <apex:outputField value="{!tsi.trat.Name}"/>
+                    </apex:column>
+                    <apex:column headerValue="Titolare">
+                        <apex:outputField value="{!tsi.trat.Owner.Name}"/>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Name.Label}">
+                        <apex:outputField value="{!tsi.trat.Name}"/>
+                    </apex:column>
+                    <apex:column headerValue="Date validità">
+                        <apex:outputField value="{!tsi.trat.Periodo_Dal__c}" />&nbsp;-&nbsp;
+                        <apex:outputField value="{!tsi.trat.Periodo_Al__c}" />
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Cliente__c.Label}">
+                        <apex:outputText value="{!tsi.trat.Cliente__r.Name}"/>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.GG_Punto_Vendita__c.Label}">
+                        <apex:outputText value="{!tsi.trat.GG_Punto_Vendita__r.Name}"/>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Account.Fields.Z_MacroArea__c.Label}">
+                        <apex:outputText value="{!tsi.trat.Cliente__r.Z_MacroArea__c}"/>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Tipo_Trattativa__c.Label}">
+                        <apex:outputText value="{!tsi.tipotrattativaName}"/>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Canale__c.Label}"><!--BICSWT-991-->
+                        <apex:outputText value="{!tsi.trat.Canale__c}"/><!--BICSWT-991-->
+                    </apex:column><!--BICSWT-991-->
+                    <apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Recupero_effettivo__c.Label}" footerValue="{!impTotNC}">
+                        <apex:outputText escape="false" value="&euro; {!ROUND(tsi.trat.Recupero_effettivo__c,4)}" />
+                    </apex:column>
+               </apex:pageblockTable>
+           </apex:pageBlockSection>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,54 @@
+<apex:page controller="aperturaIntervCatOdsController" tabStyle="Z_OrdineServizio__c" id="thePage">
+    <apex:sectionHeader title="Scelta CAT per Ordine di Servizio" subtitle="Selezionare il CAT che deve eseguire l'Intervento" />
+    <apex:pageMessages rendered="true" id="theMessage" />
+    <apex:form id="theForm">
+    
+    <apex:pageBlock title="Elenco CAT" mode="edit" id="theBlock">
+        
+        <apex:actionStatus id="statusSalvataggio" onstart="DisableButton()" onstop="EnableButton()">
+            <apex:facet name="start">                   
+                <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+            </apex:facet>
+        </apex:actionStatus>
+
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva" id="salva"  rendered="true" status="statusSalvataggio"/>
+            <apex:commandButton action="{!cancel}" value="Indietro"/>
+        </apex:pageBlockButtons>
+        
+        <!--apex:pageMessages rendered="true" id="theMessage"/-->
+        
+        <apex:pageblockTable value="{!customCat}" var="cc">                   
+            <apex:column headerValue="CAT">            
+                <apex:inputCheckbox value="{!cc.selezionato}" id="theCheckbox"/>
+                {!cc.clienteCat.Name}
+            </apex:column> 
+            <apex:column headerValue="Area">
+                <apex:outputText id="reg" value="{!cc.clienteCat.Z_MacroArea__c}" style="widht:1000px"/>
+            </apex:column>
+            <apex:column headerValue="Via/Piazza">
+                <apex:outputText id="street" value="{!cc.clienteCat.BillingStreet}" style="widht:1000px"/>
+            </apex:column>  
+            <apex:column headerValue="Cap">
+                <apex:outputText id="cap" value="{!cc.clienteCat.BillingPostalCode}" style="widht:1000px"/>
+            </apex:column>
+            <apex:column headerValue="Località">
+                <apex:outputText id="loc" value="{!cc.clienteCat.BillingCity}" style="widht:1000px"/>
+            </apex:column>   
+            <apex:column headerValue="Provincia">
+                <apex:outputText id="prv" value="{!cc.clienteCat.BillingState}" style="widht:1000px"/>
+            </apex:column>   
+            <apex:column headerValue="Referente">
+                <apex:outputText id="ref" value="{!cc.nameReferente}" style="widht:1000px"/>
+            </apex:column>
+            <apex:column headerValue="Email CAT">
+                <apex:outputText id="email" value="{!cc.email}" style="widht:1000px"/>
+            </apex:column> 
+            <apex:column headerValue="Email aggiuntiva">
+                <apex:inputText id="emailAgg" value="{!cc.emailAgg}" style="widht:1000px"/>
+            </apex:column>
+        </apex:pageblockTable>
+
+    </apex:pageBlock>
+    </apex:form>
+</apex:page>

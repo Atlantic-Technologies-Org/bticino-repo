@@ -1,0 +1,57 @@
+<apex:page standardController="Account" extensions="AccountOnCampaignPromozioni">
+    
+    <apex:variable var="mainConParam" value="{!IF(!ISBLANK(mainCont),'&' & paramCont & '=' & mainCont.Id,'')}" />
+    
+    <apex:form > 
+            <apex:pageBlock id="tb">
+                <apex:pageblockTable value="{!listCM}" var="tco" width="100%">   
+                    <!-- Rotatori - 14/06/2016 - Condivisa modifica con Margherita Fiore - Mail del 30/05/2016
+                        <apex:column >
+                        <apex:facet name="header">Tipologia Campagna</apex:facet>
+                        <apex:outputText value="{!tco.typeCamp}" id="typeCampaign"/>                 
+                    </apex:column>-->
+                    
+                    <apex:column headerValue="{!$ObjectType.Campaign.Label}">
+                        <apex:outputLink id="link_to_campaign" value="/{!tco.ident}" target="_blank">{!tco.nCamp}</apex:outputLink>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Membro Campagna">
+                        <apex:outputText value="{!tco.nMember}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Stato Membro">
+                        <apex:outputText value="{!tco.stMembro}" id="membroCampaign"/>                
+                    </apex:column>
+                    
+                    <apex:column headerValue="{!$ObjectType.CampaignMember.Fields.Z_Registra_Transfer_Order__c.Label}">
+                                
+                        <!-- 14/06/2018:ABorsani: link nascosto se già avvenuta registrazione
+                                per CRM-964: Membri campagna promozione - togliere lo stato Acquistato rendered="{!!tco.registeredTO}" -->            
+                        <apex:outputlink target="_blank" value="{!'/apex/CreaOpportuntityNew?save_new=1&sfdc.override=1&skip=3&accountname='& Acc.Name &
+                                                                                                '&idaccount='& Acc.Id & 
+                                                                                                '&idcamp='& tco.ident & 
+                                                                                                '&nomecamp='& tco.nCamp & 
+                                                                                                IF(!ISBLANK(tco.contId),'&idcontact='& tco.contId,'')
+                                                                                                 & mainConParam}"><!-- '&idcontact='&Contatto.Id -->
+                            <apex:actionSupport event="onclick" reRender="tb"/>
+                            <apex:image id="theImage" value="{!$Resource.Registrato}" width="40" height="40"/>
+                        </apex:outputlink>
+                    </apex:column>
+                    
+                    <apex:column style="text-align:center" headerValue="{!$ObjectType.Opportunity.Label}">
+                        <span style="text-align:center">
+                        
+                            <!--    14/06/2018:ABorsani: sostituita per CRM-964: Membri campagna promozione - togliere lo stato Acquistato
+                                    <apex:image id="theImage2" rendered="{!IF(tco.stMembro=='Acquistato', true, false)}"
+                                        value="{!$Resource.Accepted}" width="40" height="40"/> -->
+                                        
+                            <apex:image id="theImage2" rendered="{!tco.registeredTO}" value="{!$Resource.Accepted}" width="30" height="30"/>
+                            <!--  -->
+                            
+                        </span>
+                    </apex:column>
+                    
+                </apex:pageblockTable>
+            </apex:pageBlock>
+    </apex:form>
+</apex:page>

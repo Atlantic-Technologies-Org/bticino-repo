@@ -1,0 +1,703 @@
+<apex:page renderas="Pdf" Controller="AccordiStudio_StampaDocAS" applyHtmlTag="false" showHeader="false">
+    <HTML>
+    <HEAD>
+        <TITLE>Stampa Accordo Studio {!acst.Name}</TITLE>
+        <STYLE TYPE="text/css" media="all">
+        /*  07/04/2023:CENIMAX:implementazioni REV 03 
+            Vedere task JIRA https://bticino.atlassian.net/browse/BICSWT-1451
+            - nuove implementazioni di testo
+            - applicata formattazione Justify in alcuni paragrafi
+            - aggiunta pag. 5
+            - aggiunta indicazione revisione REV03
+            - aggiunta numerazione pagine
+        */
+    
+    /*
+    21/10/2014:ABorsani:commentato
+    html { margin:5mm; }
+    */
+    body {font-family:Arial,sans-serif;font-size:1em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter5     { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter10   { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter20   { padding-bottom: 20px; }
+    tr.spaceAfter30 td, td.spaceAfter30   { padding-bottom: 30px; }
+    tr.spaceAfter40 td, td.spaceAfter40   { padding-bottom: 40px; }
+    tr.spaceAfter50 td, td.spaceAfter50   { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page { size: a4;
+            margin: 5mm;
+
+                @top-center {
+                    content: element(header);
+                    margin-top:20px;
+                }
+
+                @bottom-right {
+                    content: element(footer_pagenumber);
+                }
+
+                @bottom-center {
+                    content: element(footer);
+                }
+
+                /*//21/10/2014:ABorsani scommentato margin-top*/
+                margin-top: 100px;
+                margin-bottom:150px;
+            }
+
+    @page: first { counter-reset: page 1;}
+        @page  { counter-increment: page;}
+          #pagine:after  {content: "Pag. " counter(page) " di " counter(pages);}
+
+    div.header{
+                /* margin-top:100px;
+                margin-left:380px;
+                margin-right:5px; */
+
+                /*21/10/2014:ABorsani rimossa height
+                height:45px;*/
+                font-size:14px;
+                display: block;
+                position: running(header);
+                /* 15/01/2015 Roberto rimosso bordo rosso
+                border:1px solid black;*/
+            }
+
+    div.content {
+                 /*21/10/2014:ABorsani rimossa top
+                 top:10px;*/
+
+                height:800px;
+                font-family:arial,sans-serif;
+                font-size:13px;
+                display: block;
+                position:relative;
+                /* 15/01/2015 Roberto rimosso bordo rosso
+                border:1px solid red; */
+
+                /*21/10/2014:ABorsani rimosso margin
+                margin:100;*/
+                /* padding:0;*/
+            }
+                    
+    div.pagenum{
+                    content: element(footer_pagenumber);
+                }
+
+    div.footer{
+                /*21/10/2014:ABorsani rimossa height
+                height:120px; */
+                font-family:arial,sans-serif;
+                font-size:13px;
+                display: block;
+                position: running(footer);
+                /* 15/01/2015 Roberto rimosso bordo rosso
+                border:1px solid blue;*/
+            }
+
+            .printButton {
+                position: absolute;
+                right: 20px;
+                top: 20px;
+                display: none;
+             }
+            .checkbox {
+                width: 50px;
+                height: 50px;
+                background-image: $Resource.Accepted;
+             }
+
+        .centerImage {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 80%;
+        }
+        .navheader {
+    display:none;
+}
+</STYLE>
+    </HEAD>
+    <body>
+    
+    <!-- sezione header con nome e indirizzo -->
+    <div class="header" width="100%">
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td valign="baseline" width="100px">
+                    <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+                </td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td width="100px" align="right" style="font-size:0.8em;">
+                    Varese, {!dtgg}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- sezione centrale -->
+    <div class="content" width="100%">
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter100">
+                <td width="100px" align="right" style="font-size:18px;">
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td width="100px" align="left" style="font-size:18px;">
+                    <b><u> ACCORDO DI COLLABORAZIONE {!annoAS} </u></b>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td width="100px" align="justify" style="font-size:1.0em;">
+                    In data {!dtAS} fra la società BTicino Spa e lo studio <b>{!acc.Name}</b>, si conviene di attivare, relativamente
+                    al Progetto <b>{!acst.Z_Progetto__r.Name}</b> / relativamente al cliente <b>{!acc.Name}</b>, un accordo di
+                    collaborazione finalizzato alla promozione e diffusione dei marchi e dei prodotti offerti dalla rete di vendita
+                    della Società BTicino Spa.
+                </td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td width="100px" align="justify" style="font-size:1.0em;">
+                    In tal senso lo Studio <b>{!acc.Name}</b> s'impegna a valorizzare, entro la data <b>{!dtsp}</b>, nei contesti professionali
+                    in cui sviluppa la propria attività, la promozione delle soluzioni tecniche/impiantistiche e della complementarità
+                    delle gamme di prodotto offerte dalla rete di vendita BTicino Spa. Le Parti concordano che la suddetta data è
+                    puramente indicativa e può essere soggetta a modifiche in funzione dell'evoluzione del progetto.
+                </td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td width="100px" align="justify" style="font-size:1.0em;">
+                    Quale corrispettivo di tale attività e subordinatamente al riscontro del buon esito dell’attività di promozione,
+                    BTicino Spa corrisponderà allo Studio {!acc.Name} un compenso annuo sin da ora definito nella percentuale del <b>{!percAS}%</b>
+                    calcolata sull''importo netto del materiale BTicino (importo imponibile, escludendo l'IVA) acquistato dall'installatore ed impiegato nella commessa definita di seguito:
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" style="font-size:1.0em;font-weight:bold;">
+                    <strong>Nome Progetto:</strong>
+                </td>
+                <td align="left" style="font-size:1.0em;font-weight:bold;">
+                    &nbsp;&nbsp;&nbsp;<strong>{!acst.Z_Progetto__r.Name}</strong>
+                </td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>ID Progetto:</strong>
+                </td>
+                <td align="left" style="font-size:1.0em;">
+                    &nbsp;&nbsp;&nbsp;<strong>{!acst.Z_Progetto__r.Z_ID_Opportunit__c}</strong>
+                </td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>Indirizzo:</strong>
+                </td>
+                <td align="left" style="font-size:1.0em;">
+                    &nbsp;&nbsp;&nbsp;<strong>{!indLav} {!acst.z_Progetto__r.Z_CAP__c} {!acst.z_Progetto__r.Z_citta__c} ({!acst.z_Progetto__r.Z_Provincia__c})</strong>
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td width="100px" align="justify" style="font-size:1.0em;">
+                    In ogni caso tale importo non potrà superare <b>€ {!CorMaxEr}</b>
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td width="100px" align="justify" style="font-size:1.0em;">
+                    Lo Studio dichiara, e BTicino ne prende atto, che il committente del Progetto, o di parte di esso,
+                    non è un ente appartenente alla Pubblica Amministrazione ovvero a società partecipate pubbliche.
+                    L’eventuale non rispondenza al vero della suddetta dichiarazione costituirà grave inadempimento
+                    contrattuale.
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td width="100px" align="justify" style="font-size:1.0em;">
+                    Lo studio <b>{!acc.Name}</b> prende atto che BTicino, in applicazione di quanto previsto dal Decreto Legislativo 8 Giugno 2001 n.231 contenente la
+                    "Disciplina della responsabilità amministrativa delle persone giuridiche, delle società e delle associazioni anche prive di personalità giuridica,
+                    a norma dell’articolo 11 della Legge 29 settembre 2000, n. 300” (d’ora innanzi, per brevità, il “D. Lgs. n. 231/01”) ha adottato un proprio
+                    Modello Organizzativo.
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td align="justify" style="font-size:1.0em;">
+                    Lo studio <b>{!acc.Name}</b> si impegna a prendere visione, sul sito istituzionale www.bticino.it, dei seguenti documenti:
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td align="left" style="font-size:1.0em;">
+                    - Carta dei Principi Fondamentali di BTicino (d’ora innanzi, per brevità, il “Codice Etico”);<br/>
+                    - Estratto del Modello Organizzativo di BTicino  (d’ora innanzi, l’ “Estratto del Modello Organizzativo”).
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%" style="page-break-after:always;">
+            <tr class="spaceAfter10">
+                <td align="justify" style="font-size:1.0em;">
+                    Conseguentemente lo Studio <b>{!acc.Name}</b> si obbliga sin da ora a non porre in essere
+                    (e a fare in modo che i propri dipendenti o consulenti non pongano in essere) alcuno
+                    dei reati previsti nel D. Lgs. n. 231/01, a rispettare (e a fare in modo che i propri
+                    dipendenti o consulenti rispettino) le previsioni contenute nel Codice Etico e nell’Estratto
+                    del Modello Organizzativo, nonché ad informare prontamente per iscritto BTicino,
+                    all’attenzione dell’Organismo di Vigilanza e Controllo (al seguente indirizzo di posta elettronica:
+                    it-mil-231-odv@bticino.it), di qualsivoglia violazione del D. Lgs. n. 231/01 e/o delle previsioni
+                    contenute nei documenti sopra citati di cui sia venuto a conoscenza (in proprio o tramite i propri
+                    dipendenti o consulenti) nell’ambito dell’esecuzione del rapporto di cui alla presente da cui possa
+                    derivare anche solo in via potenziale un coinvolgimento di BTicino.
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%" >
+            <tr class="spaceAfter10">
+                <td align="justify" style="font-size:1.0em;">
+                    Lo Studio <b>{!acc.Name}</b> prende altresì atto che BTicino è particolarmente attenta al rispetto di tutte le
+                    leggi ed i regolamenti applicabili in materia di embargo, sanzioni di carattere economico, commerciale o
+                    finanziario, ed altre misure restrittive ("embarghi"). Lo studio è pertanto consapevole che BTicino si
+                    aspetta che i propri clienti e/o partner commerciali, che eseguono operazioni di esportazione, di rivendita o
+                    di riesportazione, si assicurino di essere in possesso di tutti i documenti ed autorizzazioni richieste sia per
+                    la rivendita sia per l'esportazione dei prodotti BTicino.
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%" >
+            <tr class="spaceAfter10">
+                <td align="justify" style="font-size:1.0em;">
+                    In particolare BTicino invita lo studio  <b>{!acc.Name}</b>, a verificare, nell'ambito del Progetto, il rispetto
+                    di tutte le normative e le disposizioni in materia di Embarghi.
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    Lo Studio <b>{!acc.Name}</b> riconosce espressamente, sin da ora, che il mancato o inesatto rispetto da parte
+                    sua (e/o dei propri dipendenti o consulenti) anche di uno solo degli obblighi previsti a proprio
+                    carico al precedente paragrafo costituisce grave ed inescusabile inadempimento, con la conseguenza
+                    che, al verificarsi di tale malaugurata ipotesi, il rapporto di collaborazione  dovrà ritenersi
+                    risolto di diritto per fatto e colpa dello Studio <b>{!acc.Name}</b>, ai sensi e per gli effetti
+                    dell’articolo 1456, Codice Civile, fatto in ogni caso salvo il diritto di BTicino di chiedere ed
+                    ottenere il risarcimento da parte dello Studio <b>{!acc.Name}</b> di tutti i danni subiti.
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td class="left" style="font-size:1.0em;">
+                    Impegni Generali dello Studio<br/>
+                    Lo Studio si impegna, durante la vigenza del presente Contratto, a:
+                  <p style="text-align:justify;width:100%;margin-top:0px;">            
+                    - agire nei confronti di BTicino in modo coscienzioso e in buona fede e non permettere che i suoi interessi entrino in conflitto con
+                    i doveri che ha nei confronti di BTicino ai sensi del presente Contratto, degli articoli che seguono, nonché di qualsiasi Legge<br/> 
+                    Applicabile;</p>
+                     <p style="text-align:justify;width:100%;margin-top:-13px;"> 
+                    - salvo se autorizzato da BTicino, non agire in modo tale da incorrere in alcuna responsabilità per conto di BTicino. 
+                    </p>             
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                 <p style="text-align:justify;width:100%;margin-top:-13px;">
+                    Lo Studio si impegna a risarcire BTicino per ogni passività subita conseguente ad una sua non corretta applicazione della normativa in vigore. </p>
+                  <p style="text-align:justify;width:100%;margin-top:-13px;">   
+                    Le disposizioni del presente articolo rimarranno in vigore anche dopo la scadenza, la conclusione e/o la risoluzione – per qualsiasi motivo - del presente Contratto laddove il comportamento illegittimo, illecito e dannoso dello Studio sia avvenuto nel periodo di vigenza e validità del contratto. </p>
+                   <p style="text-align:justify;width:100%;margin-top:-13px;">
+                    Lo Studio dichiara che nessuno dei suoi Responsabili, dipendenti e/o collaboratori, è un pubblico ufficiale, né ha alcun rapporto con pubblici ufficiali o altri pubblici rappresentanti che possano esercitare influenza in relazione al presente Contratto. In caso contrario, lo Studio si impegna ad informare BTicino prima dell’esecuzione delle attività oggetto del presente Contratto o, se la situazione dovesse cambiare durante l'esecuzione del Contratto, non appena si verifica tale cambiamento.
+                 </p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td align="left" style="font-size:1.0em;font-weight:bold;">
+                    <strong>a)</strong>
+                </td>
+                <td align="left" style="font-size:1.0em;font-weight:bold;">
+                    <strong>Rispetto della normativa in vigore</strong>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>a.1 Definizioni</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;">
+                    Le seguenti definizioni si applicano alle disposizioni del presente articolo e, più in generale, alle obbligazioni che ne derivano:<br/>
+                    -   “Leggi Applicabili”: indica tutte le norme nazionali applicabili all'Accordo e/o alle Parti comprese quelle relative a standard di comportamento etici e responsabili, incluse, a titolo esemplificativo, le leggi anticorruzione, le leggi sul controllo del commercio, i diritti umani, divieto di lavoro minorile e forzato, non discriminazione, tutela ambientale, sviluppo sostenibile e diritto della concorrenza.</p>
+                    <p style="text-align:justify;width:100%;margin-top:-13px;">
+                    -   Normativa sull’Anti-Corruzione: la Legge italiana n. 190/2021 cd “Anticorruzione”, gli articoli 2365 e 2365 bis “Corruzione tra private” e “Istigazione alla Corruzione” del codice civile italiano, gli articoli compresi nel Libro Secondo, Titolo II, Capo 1, Capo 2 e Capo 3 del codice penale (Delitti contro la Pubblica Amministrazione), e più in generale ogni normativa in materia di anticorruzione così come aggiornata e emendata dal Legislatore italiano.</p>
+                    <p style="text-align:justify;width:100%;margin-top:-13px;">
+                    -   “Tutela dei Dati Personali”: fa riferimento alla normativa applicabile in materia di trattamento dei dati personali, quali il Regolamento Europeo 2016/679 (“GDPR”), nonché la normativa italiana e europea in vigore ed i pareri ed i provvedimenti del Garante della Privacy;</p>
+                    <p style="text-align:justify;width:100%;margin-top:-13px;">
+                    -   “Normativa sul controllo del Commercio”: fa riferimento a tutte le leggi e i regolamenti applicabili (i) in materia di sanzioni economiche, finanziarie o commerciali, embarghi o misure restrittive e (ii) leggi e regolamenti sul controllo delle importazioni e delle esportazioni, come di volta in volta modificati, delle Nazioni Unite, della Francia, del Unione Europea, Stati Uniti, del Regno Unito o qualsiasi altra giurisdizione a cui le Parti e/o le transazioni relative al presente Contratto possono essere soggette.
+                    </p>
+                </td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>a.2 Impegni dello Studio</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-bottom:0px;">
+                    Lo Studio dovrà rispettare, ed agirà di conseguenza nell’esecuzione delle attività oggetto del presente contratto, tutte le sopraelencate normative, nonché le leggi e i regolamenti relativi alla propria attività ai sensi del presente Contratto, come di volta in volta emendati; lo Studio sarà, altresì, responsabile dell’ottenimento di tutti i permessi e le eventuali licenze e/o autorizzazione per poterle eseguire.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>a.3 Lotta alla Corruzione</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;">
+                    Lo Studio dichiara e si impegna che, esso stesso, i suoi amministratori, funzionari o dipendenti non offriranno, prometteranno, concederanno, autorizzeranno, solleciteranno o accetteranno alcun vantaggio pecuniario, o di altro tipo, indebito in qualsiasi modo connesso al Contratto. Lo Studio dichiara, altresì, che ha adottato misure ragionevoli per impedire che qualsiasi altro terzo, soggetto al suo controllo o influenza determinante, dal farlo.</p>
+                    <p style="text-align:left;width:100%;margin-top:-13px;">
+                    Lo Studio si impegna ad attenersi ai seguenti controlli sui pagamenti:</p>
+                    <p style="text-align:left;width:100%;margin-top:-13px;margin-bottom:0px;">
+                    - sono vietati i pagamenti fisici in contanti;</p>
+                    <p style="text-align:justify;width:100%;margin-top:-13px;margin-top:0px;margin-bottom:0px;">
+                    - non sono ammessi pagamenti ai detentori di valuta, ai loro rappresentanti e/o ai suoi dipendenti e/o ad un intermediario; e<br/>
+                    - i pagamenti possono essere effettuati solo in presenza di idonea documentazione giustificativa.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    <strong>a.4 Tutela del Dati Personali (GDPR)</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;">
+                    Entrambe le parti si impegnano a rispettare tutte le leggi ed i regolamenti in vigore applicabili al trattamento di Dati Personali.</p>
+                    <p style="text-align:justify;width:100%;margin-top:-13px;margin-bottom:0px;">
+                    Lo Studio garantisce che tutte le informazioni ed i dati utilizzati nell’esecuzione del presente contratto sono state raccolti e trattati nel rispetto della suddetta normativa.</p>
+                    <p style="text-align:justify;width:100%;margin-top:-13px;margin-top:0px;margin-bottom:0px;">
+                    Lo Studio si impegna ad informare BTicino in caso di modifiche alla legislazione sulla protezione dei dati che potrebbero avere un impatto sostanziale sull'esecuzione del presente contratto.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    <strong>a.5 Controllo sul Commercio</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:-6px;">
+                    Lo Studio si impegna a rispettare tutte le leggi ed i regolamenti in vigore applicabili in materia di sanzioni economiche, finanziarie o commerciali, embarghi o misure restrittive e sul controllo delle importazioni e delle esportazioni.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    <strong>a.6 Audit sulla normativa</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-bottom:0px;">
+                    BTicino si riserva il diritto di effettuare, in qualsiasi momento, audit finalizzati alla verifica del rispetto, da parte dell’Studio, e dei suoi collaboratori, delle disposizioni del presente paragrafo; a tal fine lo Studio garantisce agli auditors (interni e/o esterni a BTicino), sin da ora, libero accesso alle sue, e dei propri collaboratori, sedi amministrative.</p>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-bottom:0px;">
+                    BTicino si riserva, sin da ora, il diritto di richiedere allo Studio ogni informazione e/o documentazione necessaria per la verifica di tutto quanto sopra.</p>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    Lo Studio si farà carico, manlevando BTicino, di tutte le responsabilità, sanzioni, perdite, danni, costi o spese che possono essere imposte o sostenute da BTicino, comprese eventuali spese legali e spese di transazione, in connessione con qualsiasi violazione delle Leggi Applicabili. Lo Studio si intende responsabile di qualsiasi azione od omissione nell'adempimento degli obblighi previsti dal presente articolo, sia per propria azione od omissione, sia per quella di suoi collaboratori, o qualsiasi altro soggetto alla sua direzione e autorità, di qualsiasi tipo.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    <strong>a.7 Risoluzione per inadempimento e risarcimento danni </strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:-6px;">
+                    Lo Studio riconosce espressamente, sin da ora, che il mancato o inesatto rispetto da parte sua (e/o dei propri dipendenti o consulenti) anche di uno solo degli obblighi previsti a proprio carico nel presente paragrafo costituisce grave ed inescusabile inadempimento, con la conseguenza che, al verificarsi di tale malaugurata ipotesi, il rapporto di collaborazione dovrà ritenersi risolto di diritto per fatto e colpa dello Studio, ai sensi e per gli effetti dell’articolo 1456, Codice Civile, fatto in ogni caso salvo il diritto di BTicino di chiedere ed ottenere il risarcimento da parte dello Studio di tutti i danni subiti.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td align="left" style="font-size:1.0em;font-weight:bold;">
+                    <strong>b)</strong>
+                </td>
+                <td align="left" style="font-size:1.0em;font-weight:bold;">
+                    <strong>Rispetto delle Policies di BTicino</strong>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    Lo Studio si impegna a rispettare tutte le “Policies obbligatorie” in vigore all’interno del Gruppo Legrand, cui BTicino appartiene, ed elencate di seguito, così come modificate di volta in volta.
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>b.1 Concorrenza</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    Lo Studio prende atto che BTicino è dotata di una propria Carta della Concorrenza in cui sono esposti i principali valori a cui BTicino si ispira nell’esecuzione della propria attività e nel raggiungimento del proprio oggetto sociale, principi che richiamano i valori chiave del Gruppo Legrand a cui BTicino appartiene.</p>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:-6px;">
+                    Lo Studio dichiara di averne preso visione, sul sito istituzionale www.bticino.it.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>b.2 Responsabilità Sociale di Impresa</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    BTicino, quale parte del Gruppo Legrand, applica un programma di Responsabilità Sociale di Impresa, sulla base dei principi stabiliti nelle Best Business Practices – Allegato 1 (Guida alle migliori Pratiche Commerciali) </p>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    Di conseguenza, lo Studio si impegna a conformare la propria attività ai principi ivi stabiliti, nonché a rispettare la Policy Legrand/BTicino sulla CSR (Corporate Social Responsibility) con particolare riferimento al “UN Global Compact”, e a:</p>
+                    - Sostenere e rispettare la protezione dei diritti umani proclamati a livello internazionale;<br/>
+                    - Assicurarsi di non essere complice di violazioni dei diritti umani;<br/>
+                    - Sostenere la libertà di associazione e l'effettivo riconoscimento del diritto alla contrattazione collettiva;<br/>
+                    - Eliminare ogni forma di lavoro forzato e obbligatorio;<br/>
+                    - Abolire il lavoro minorile;<br/>
+                    - Eliminare le discriminazioni in materia di impiego e occupazione;<br/>
+                    - Sostenere un approccio precauzionale alle sfide ambientali;<br/>
+                    - Intraprendere iniziative per promuovere una maggiore responsabilità ambientale;<br/>
+                    - Incoraggiare lo sviluppo e la diffusione di tecnologie rispettose dell'ambiente;<br/>
+                    - Operare contro la corruzione in tutte le sue forme, comprese l'estorsione e la concussione.
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>b.3 Conflitto di Interessi</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    Premesso che per conflitto di interessi personale si intende la situazione in cui un dipendente della Società BTicino si trova a fronteggiare una scelta fra i propri interessi personali e quelli della Società, e che, pertanto, è essenziale che le prestazioni rese alla Società non vengano subordinate al profitto e al vantaggio personale, lo Studio dichiara di non trovarsi in una situazione di conflitto di interessi con la Società, non essendo legato a uno dei dipendenti e /o collaboratori della stessa da rapporto familiare, economico o basato su altri interessi e/o collegamenti.</p>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    Inoltre, lo Studio dichiara di non trovarsi in una situazione di conflitto di interessi con i soggetti con cui lo Studio interagisce in nome e/o per conto di BTicino (es. clienti finali/installatori) per ogni specifica operazione, non essendo legato a uno dei dipendenti e/o collaboratori di questi ultimi da rapporto familiare, economico o basato su altri interessi e/o collegamenti.</p>
+                    <br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-top:0px;margin-bottom:0px;">
+                    Qualora la suddetta situazione di assenza di conflitto di interesse dovesse cambiare, lo Studio si impegna a comunicare a BTicino nel più breve tempo possibile la mutata condizione.</p>
+                </td>
+            </tr>
+        </table>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <strong>b.4 Risoluzione per inadempimento e risarcimento danni</strong><br/>
+                    <p style="text-align:justify;width:100%;margin-top:0px;margin-bottom:0px;">
+                    Lo Studio riconosce espressamente, sin da ora, che il mancato o inesatto rispetto da parte sua (e/o dei propri dipendenti o consulenti) anche di uno solo degli obblighi previsti a proprio carico del presente articolo costituisce grave ed inescusabile inadempimento, con la conseguenza che, al verificarsi di tale malaugurata ipotesi, il rapporto di collaborazione dovrà ritenersi risolto di diritto per fatto e colpa dello Studio, ai sensi e per gli effetti dell’articolo 1456, Codice Civile, fatto in ogni caso salvo il diritto di BTicino di chiedere ed ottenere il risarcimento da parte dello Studio di tutti i danni subiti.
+                    </p>
+                </td>
+            </tr>
+        </table>
+
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="padding-right:115px; font-size:1.0em;">
+                    Distinti Saluti
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    Per BTicino Spa
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    Per lo Studio
+                </td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    (Il legale rappresentante)
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    (Il legale rappresentante)
+                </td>
+            </tr>
+
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    Località
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    Data
+                </td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+            </tr>
+        </table>
+        <br></br>
+        <br></br>
+        <br></br>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    Lo Studio <b>{!acc.Name}</b> dichiara di aver ricevuto il documento Guida alle Migliori Pratiche Commerciali (AF17-1_STANDARD CONTRATTUALE – ACCORDI STUDI-STUDI TECNICI_r.3.pdf) e di accettarne interamente le indicazioni contenute. 
+                </td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    Per lo Studio
+                </td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    (Il legale rappresentante)
+                </td>   
+            </tr>
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+            </tr>   
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    Località
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    Data
+                </td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+                <td align="center" style="font-size:1.0em;">
+                    ..........................................
+                </td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30">
+                <td align="left" style="font-size:1.0em;">
+                    <br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br>
+                    <br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br>
+                    <br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br><br></br>
+                    <br></br><br></br>
+                    <b>Allegato: AF17-1_STANDARD CONTRATTUALE – ACCORDI STUDI-STUDI TECNICI_r.3.pdf</b>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- sezione finale FOOTER -->
+    <div class="footer" >
+        <hr/>
+        <table>
+            <tr>
+                <th rowspan = "6" width="250px">
+                    <img id="imgF" src="{!$Resource.LogoMarchiGruppo}" width="180px" />
+                </th>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    <strong>BTicino SpA</strong>
+                </td>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    Capitale Sociale euro 98.800.000 i.v.
+                </td>
+            </tr>
+            <tr>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    Viale Borri, 231
+                </td>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    R.I. Varese e C.F. 10991860155
+                </td>
+            </tr>
+            <tr>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    21100 Varese - Italia
+                </td>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    R.E.A. Varese 237038
+                </td>
+            </tr>
+            <tr>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    Tel. +39 0332 272111
+                </td>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    P.IVA IT10991860155
+                </td>
+            </tr>
+            <tr>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    Fax +39 0332 423675
+                </td>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    S.p.A. a socio unico
+                </td>
+                <td width="40px" align="right" style="font-size:0.8em;" >
+                    Rev. 03
+                </td>
+            </tr>
+            <tr>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    www.bticino.it
+                </td>
+                <td width="250px" align="left" style="font-size:0.8em;" >
+                    Gruppo Legrand
+                </td>
+                <td width="100px" align="right" style="font-size:0.8em;" >
+                    <span id="pagine"></span>
+                </td>
+            </tr>
+        </table>
+        
+    </div>
+    
+    </body>
+    </HTML>
+
+
+
+</apex:page>

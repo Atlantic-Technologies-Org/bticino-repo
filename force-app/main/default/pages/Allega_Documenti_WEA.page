@@ -1,0 +1,62 @@
+<apex:page standardController="Account" extensions="Allega_Documenti_WEA" id="thePage">
+    <apex:pageMessages rendered="true" id="theMessage"/>
+
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" severity="{!errorSeverity}" summary="{!errorMessage}" rendered="{!disattiva}" />
+    </apex:outputPanel> 
+        
+    <apex:form >
+        <apex:pageBlock title="Documenti WEA" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Salva" disabled="{!isError}"/>
+                <apex:commandButton action="{!cancel}" value="Indietro"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Informazioni" columns="2" showHeader="true">            
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Cliente"/>
+                    <apex:inputText disabled="true" value="{!accOrig.Name}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="ID DM"/>
+                    <apex:inputText disabled="true" value="{!dmOrig}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value=""/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="ID MF"/>
+                    <apex:inputText disabled="true" value="{!mfOrig}" required="true"/>
+                </apex:pageBlockSectionItem> 
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value=""/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="ID BA"/>
+                    <apex:inputText disabled="true" value="{!baOrig}" required="true"/>
+                </apex:pageBlockSectionItem>           
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Specifiche Documenti" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Utente inseritore"/>
+                    <apex:inputField value="{!docWea.Z_Utente_Inseritore__c}" required="true" rendered="{!IF(isError,false,true)}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Tipo Documenti"/>
+                    <apex:inputField value="{!docWea.Z_Tipo_Documenti__c}" required="true" rendered="{!IF(isError,false,true)}"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+        <apex:pageMessage title="{!errorMessage}" severity="WARNING" strength="2" rendered="{!isErroChoose}"/>
+    </apex:form>        
+    
+    
+            
+</apex:page>

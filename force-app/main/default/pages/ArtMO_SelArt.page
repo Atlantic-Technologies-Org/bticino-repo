@@ -1,0 +1,72 @@
+<apex:page controller="SelezioneArticoliMO" tabStyle="Trattativa__c" lightningStylesheets="true" id="thePage">
+    <style>
+        body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+            border-radius: .25rem;
+            background-color: {!coloreiconaTrattativa};
+            background-image: url({!iconaTrattativa});
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 2rem;
+            width: 2rem;
+            height: 2rem;
+            display: inline-block;
+        }
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+        #salesFroceSource_StatusBox {
+            z-index: 991;
+        }
+        #salesforceSource_blurybackground {
+            z-index: 990;
+        }
+    </style>
+    <apex:sectionHeader title="Ricerca gerarchica prodotti" subtitle="Livello 5 - Articoli"/>
+	<!-- <apex:actionStatus startText="Ricerca in corso..." stopText="" id="StatusFindArticoli"/> -->
+	<apex:actionStatus id="StatusFindArticoli">
+		<apex:facet name="start">
+			<c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Ricerca in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+		</apex:facet>
+    </apex:actionStatus>
+            
+        <apex:form id="theForm">
+        
+        	<apex:commandLink action="{!previusMacrofamiglie}" value="Macrofamiglie"/> - 
+			<apex:commandLink action="{!previusFamiglie}" value="Famiglie {!nomeMacrofamiglia}"/> - 
+			<apex:commandLink action="{!previusGruppi}" value="Gruppi {!nomeFamiglia}"/> - 
+			<apex:commandLink action="{!previusSottogruppi}" value="Sottogruppi {!nomeGruppo}"/>
+        	
+            <apex:pageBlock title="Articoli" mode="edit" id="theBlock">
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+            
+            	<apex:pageBlockButtons >
+		           	<apex:commandButton action="{!save5}" value="Avanti" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+		            <apex:commandButton action="{!saveOther5}" value="Aggiungi" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+		            <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+	            </apex:pageBlockButtons>
+	        	
+	        	<apex:pageMessages rendered="true" id="theMessage"/>
+	        
+                <apex:pageblockSection columns="1">  
+                    <apex:pageblockTable value="{!articoli}" var="a">
+                        <apex:column headerValue="{!nomeSottogruppo}" >
+                            <apex:inputCheckbox value="{!a.Z_Selezionato__c}" id="theCheckbox"/>
+                            <apex:outputField value="{!a.ProductCode}" />&nbsp;-&nbsp;<apex:outputField value="{!a.Name}"/>
+                        </apex:column>
+                    </apex:pageblockTable>
+                </apex:pageblockSection>
+                <apex:pageblockSection >
+                	<apex:panelGrid columns="3" cellspacing="5" id="theGrid">
+	                	<apex:commandLink action="{!prevArticoli}" value="Precedenti" id="prev" rendered="{!indexArt!=0}" status="loadArt" reRender="thePage:theForm:theBlock"/>
+	                    <apex:outputlabel value="|" rendered="{!indexArt!=0 && indexArt!=maxIndex}"/>
+	                    <apex:commandLink action="{!nextArticoli}" value="Prossimi" id="next" rendered="{!indexArt!=maxIndex}" status="loadArt" reRender="thePage:theForm:theBlock"/>
+	                </apex:panelGrid>
+                </apex:pageblockSection>
+                <apex:actionStatus startText="Caricamento in corso..." stopText="" id="loadArt" layout="block"/>
+            </apex:pageBlock>
+        </apex:form>
+</apex:page>

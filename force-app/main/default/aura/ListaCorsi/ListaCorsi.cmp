@@ -1,0 +1,83 @@
+<aura:component controller="IscrizioneCorsi"
+	implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+	access="global">
+	<aura:handler name="init" action="{!c.init}" value="{!this}" />
+	<aura:attribute name="items" type="Object[]" />
+	<!--<aura:attribute name="campaignType" type="String" />
+    <aura:attribute name="size" type="String" default="autoHeight" />-->
+	<aura:attribute name="contactName" type="String" />
+	<aura:attribute name="accountName" type="String" />
+	<aura:attribute name="contactEmail" type="String" />
+	<aura:attribute name="showEmail" type="Boolean" />
+	<aura:attribute name="searchValue" type="String" />
+	<aura:attribute name="write" type="Boolean" default="false" />
+	<aura:handler event="aura:waiting" action="{!c.showSpinner}" />
+	<aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}" />
+	<aura:handler name="change" value="{!v.searchValue}"
+		action="{!c.searchCourse}" />
+
+	<div>
+		<lightning:spinner class="slds-hide" variant="brand" aura:id="spinner" />
+		<div
+			class="slds-col slds-has-flexi-truncate slds-has-divider--bottom-space">
+			<div class="slds-media slds-no-space slds-grow">
+				<div class="slds-media__figure">
+					<!--<lightning:icon iconName="standard:contact" size="large" class="slds-icon slds-icon-standard-user" alternativeText="Nominativo"/>-->
+					<c:svgIcon size="medium" category="standard" name="contact"
+						assistiveText="Nominativo"
+						svgPath="/resource/slds213/assets/icons/standard-sprite/svg/symbols.svg#contact" />
+					<!--<svg aria-hidden="true" class="slds-icon slds-icon-standard-user">
+                    	<use xlink:href="/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#user"></use>
+                  	</svg>-->
+				</div>
+				<div class="slds-media__body">
+					<p class="slds-text-title--caps slds-line-height--reset">{!
+						v.accountName}</p>
+					<h1
+						class="slds-page-header__title slds-m-right--small slds-align-middle slds-truncate"
+						title="this should match the Record Title">{! v.contactName}</h1>
+				</div>
+			</div>
+		</div>
+		<aura:if isTrue="{!v.showEmail}">
+			<div
+				class="slds-input-has-icon slds-input-has-icon--right slds-has-divider--bottom-space">
+				<ui:inputText value="{!v.contactEmail}" keyup="{!c.keyup}"
+					placeholder="Email" />
+			</div>
+		</aura:if>
+		<div
+			class="slds-input-has-icon slds-input-has-icon--right slds-has-divider--bottom-space">
+			<!--  <c:svg ariaHidden="true" class="slds-input__icon " xlinkHref="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#search'}" /> -->
+			<!--+((v.searchValue=='')?'search':'close')}"/>-->
+			<!--  <input aura:id="searchKey" id="searchKey"  type="text" aria-autocomplete="list" role="combobox" aria-expanded="true" aria-activedescendant=""  
+                       onkeyup="{!c.searchKeyChange}" class="slds-input slds-p-vertical-small" placeholder="Cerca..."
+					/> -->
+			<div class="slds-input__icon" onclick="{!c.clear}">
+				<!--<lightning:buttonIcon class="slds-input__icon" iconName="utility:search" size="large" onclick="{!c.clear}"/>-->
+				<aura:if isTrue="{!(!v.write)}">
+					<c:svg ariaHidden="true"
+						class="slds-input__icon slds-icon-text-default"
+						xlinkHref="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#search'}" />
+					<aura:set attribute="else">
+						<c:svg ariaHidden="true"
+							class="slds-input__icon slds-icon-text-default"
+							xlinkHref="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#close'}" />
+					</aura:set>
+				</aura:if>
+			</div>
+			<ui:inputText value="{!v.searchValue}" keyup="{!c.keyup}"
+				placeholder="Cerca..." />
+
+		</div>
+
+
+		<ul class="slds-has-dividers--around-space">
+			<aura:iteration items="{!v.items}" var="campaign">
+				<li class="slds-item slds-m-bottom--medium"><c:CorsoItem item="{!campaign}" objType="Contact" recordId="{!v.recordId}"
+						contactEmail="{!v.contactEmail}" /></li>
+			</aura:iteration>
+		</ul>
+	</div>
+
+</aura:component>

@@ -1,0 +1,317 @@
+<apex:page renderas="Pdf" Controller="AccordiStudio_StampaSkChiusura" applyHtmlTag="false" showHeader="false">
+<HTML>                                
+<HEAD>
+<TITLE>Stampa Scheda Chiusura Accordo Studio {!acst.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    /*
+    21/10/2014:ABorsani:commentato
+    html { margin:5mm; }
+    */
+    body {font-family:Arial,sans-serif;font-size:1em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }   
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter5     { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter10   { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter20   { padding-bottom: 20px; }
+    tr.spaceAfter30 td, td.spaceAfter30   { padding-bottom: 30px; }
+    tr.spaceAfter40 td, td.spaceAfter40   { padding-bottom: 40px; }
+    tr.spaceAfter50 td, td.spaceAfter50   { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page { size: a4; 
+    		margin: 5mm;
+               
+                @top-center {                  
+                    content: element(header);
+                    margin-top:20px;         
+                }
+                 
+                @bottom-right {
+                    content: element(footer_pagenumber);
+                                
+                }
+               
+                @bottom-center {
+                    content: element(footer);
+                }
+               
+                /*//21/10/2014:ABorsani scommentato margin-top*/
+                margin-top: 100px; 
+    			margin-bottom:150px;
+            }
+    
+    
+    div.header{
+				/* margin-top:100px;
+				margin-left:380px;
+				margin-right:5px; */
+				
+				/*21/10/2014:ABorsani rimossa height
+				height:45px;*/
+				font-size:14px;
+				display: block;		
+				position: running(header);
+				/* 15/01/2015 Roberto rimosso bordo rosso
+				border:1px solid black;*/
+			} 
+			
+	div.content {
+				 /*21/10/2014:ABorsani rimossa top
+				 top:10px;*/
+				
+				height:800px;
+				font-family:arial,sans-serif;
+				font-size:10px;
+				display: block;
+				position:relative;
+				/* 15/01/2015 Roberto rimosso bordo rosso 
+				border:1px solid red; */
+				
+				/*21/10/2014:ABorsani rimosso margin
+				margin:100;*/
+				/* padding:0;*/
+			}
+			
+	div.footer{
+				/*21/10/2014:ABorsani rimossa height
+				height:120px; */
+				font-family:arial,sans-serif;
+				font-size:13px;
+				display: block;
+				position: running(footer);
+				/* 15/01/2015 Roberto rimosso bordo rosso
+				border:1px solid blue;*/
+			}
+			
+			.printButton {
+				position: absolute;
+			    right: 20px;
+			    top: 20px;
+			    display: none;
+			 }
+		    .checkbox {
+		        width: 50px;
+		        height: 50px;
+		        background-image: $Resource.Accepted;
+		     }
+</STYLE>
+</HEAD>
+<body>
+	<!-- sezione header con nome e indirizzo -->
+	<div class="header" width="100%">
+		<table cellpadding="0" cellspacing="0" width="100%">
+			<tr class="spaceAfter5">
+	   			<td valign="baseline" width="100px">
+	       			<img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+	   			</td>  
+			</tr>
+		</table>
+	</div>
+
+	<!-- sezione centrale -->
+	<div class="content" width="100%">
+		<table cellpadding="0" cellspacing="0" width="100%">
+		   <tr class="lineDown spaceAfter20">
+		       <td width="100px" align="left" style="font-size:18px;">
+		           <b><u>SCHEDA DI CHIUSURA ACCORDO STUDIO {!acst.Name}</u></b>   
+		        </td>   
+		    </tr>
+		</table>
+	
+		<table cellspacing="0" cellpadding="0" class="standard" border="0">
+		    <tr class="spaceAfter10" valign="top">
+		        <td class="bold">Informazioni Lavoro</td>
+		    </tr>
+		    <tr class="spaceAfter5">
+		        <td colspan="2" class="bold" width="15%" align="right">ID Lavoro</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!acst.Z_Progetto__r.Z_ID_Opportunit__c}</td>
+		        <td class="bold" width="15%" align="right">Descrizione</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!acst.Z_Progetto__r.Name}</td>
+		    </tr>
+		    <tr class="spaceAfter5">
+		        <td colspan="2" class="bold" width="15%" align="right">Indirizzo</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!indLav}</td>
+		        <td class="bold" width="15%" align="right">CAP</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!acst.z_Progetto__r.Z_CAP__c}</td>
+		    </tr>
+		    <tr class="lineDown spaceAfter5">
+		        <td colspan="2" class="bold" width="15%" align="right">Localita</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!acst.z_Progetto__r.Z_citta__c}</td>
+		        <td class="bold" width="15%" align="right">Provincia</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!acst.z_Progetto__r.Z_Provincia__c}</td>
+		    </tr>                 
+		</table>
+		<table cellspacing="0" cellpadding="0" class="standard" border="0">
+		    <tr class="spaceAfter10" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold">Informazioni Accordo - Corrispettivo Previsto</td>
+		    </tr>
+		    <tr class="spaceAfter5">
+		        <td colspan="2" class="bold" width="15%" align="right">% Standard</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left" >{!AccStu.pStd}</td>
+		        <td class="bold" width="15%" align="right">% Personalizzata</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!AccStu.pPer}</td>
+		    </tr>
+		    <tr class="lineDown spaceAfter5">
+		        <td colspan="2" class="bold" width="15%" align="right">Potenziale Gruppo (€)</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!AccStu.potGr}</td>
+		        <td class="bold" width="15%" align="right">Corrispettivo Potenziale (€)</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!AccStu.valAcPot}</td>
+		    </tr>
+		</table>   
+		<table cellspacing="0" cellpadding="0" class="standard" border="0">
+		    <tr class="spaceAfter10" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold">Informazioni Accordo - Corrispettivo Effettivo</td>
+		    </tr>
+		    <tr class="spaceAfter5">
+		        <td colspan="2" class="bold" width="15%" align="right">Risultati Bticino</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!AccStu.risBt}</td>
+		        <td class="bold" width="15%" align="right">% Corrispettivo Effettivo (€)</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!AccStu.valAcEff}</td>
+		    </tr>
+		    
+		    <tr class="spaceAfter20">
+		        <td colspan="2" class="bold" width="15%" align="right">Corrispettivo Massimo Erogabile (€)</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!AccStu.corMaxEr}</td>
+		        <td class="bold" width="15%" align="right">Corrispettivo da erogare (€)</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">{!IF(acst.Z_Valore_Accordo_Effettivo__c > acst.Z_Corr_Max_Er__c, AccStu.corMaxEr, AccStu.ValAcEff)}</td>
+		    </tr>
+
+		</table>
+		<table cellspacing="2" cellpadding="0" class="standard" border="0">   
+			<tr class="lineDown" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold">Clienti Coinvolti</td>
+		    </tr>
+		    <tr class="lineDown spaceAfter10" valign="top">
+		        <td width="27%" class="Left">Nome Cliente</td>
+		            <td width="27%" class="Left">Venditore</td>
+		            <td width="16%" class="">Ruolo Cliente</td>
+		            <!--  Roberto 07/04/2017 per dismissione campo mansione contatto
+		            <td width="15%" class="Left">Nome Contatto</td>  
+		            <td width="15%" class="Left">Mansione</td>  -->
+		           
+		              
+		    </tr>
+    		<apex:repeat value="{!laclco}" var="clco">
+        		<tr>
+		            <td width="27%" class="Left">{!clco.Z_Account__r.Name}</td>
+		            <td width="27%" class="Left">{!clco.Z_Utente__r.Name}</td>
+		            <td width="16%" class="">{!clco.Z_Ruolo_Cliente__c}</td>
+		            <!--  <td width="15%" class="Left">{!clco.Z_Referente__r.Name}</td> 
+		                  <td width="15%" class="Left">{!clco.Z_Mansione_Contatto__c}</td>
+		            -->
+		        </tr>
+    		</apex:repeat>
+    		<tr class="spaceAfter20">
+        		<td></td>
+    		</tr>
+		</table>
+
+		<!--Dario Buitta 2023-09-19 Pulizia
+		<table cellspacing="2" cellpadding="0" class="standard" border="0">   
+			<tr class="lineDown" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold">Risultati</td>
+		    </tr>
+		    <tr class="lineDown spaceAfter10" valign="top">
+		        <td width="10%" class="Left">Data Ins.</td>
+		        <td width="15%" class="Left">Squadra</td>
+		        <td width="17%" class="">Acquisiti da</td>
+		        <td width="15%" class="Left">Fatt.Target</td>
+		        <td width="15%" class="Left">Fatt.Effettivo</td>
+		        <td width="10%" class="Left">Trattativa</td>
+		        <td width="18%" class="Left">Inserito Da</td>
+		    </tr>
+
+    		<apex:repeat value="{!rl}" var="lari">
+        		<tr>
+		            <td width="10%" class="Left">{!lari.dtins}</td>
+		            <td width="15%" class="Left">{!lari.risLav.Z_SquadraID__r.Name}</td>
+		            <td width="17%" class="">{!lari.risLav.Z_Concorrente__r.Name}</td>
+		            <td width="17%" class="" align="right">{!lari.risLav.Z_Fatturato_Target__c}</td>
+		            <td width="17%" class="" align="right">{!lari.risLav.Z_Fatturato_Effettivo__c}</td> 
+	                <td width="10%" class="Left">{!lari.risLav.Z_ID_Trattativa__c}</td>
+		            <td width="18%" class="Left">{!lari.risLav.Inserito_da__c}</td>
+		        </tr>
+    		</apex:repeat>
+
+    		<tr class="spaceAfter20">
+        		<td></td>
+    		</tr>
+		</table>-->
+		<table cellspacing="0" cellpadding="0" class="standard" border="0">
+		    <tr class="spaceAfter10" valign="top">
+		        <td class="bold">Informazioni</td>
+		    </tr>
+		    <tr class="spaceAfter5">
+		        <td width="45%" align="left">Installazione Controllata da FTC  [NO] [SI]</td>
+		        <td width="5%"></td>
+		        <td width="45%" align="left">In Data _______________________</td>
+		    </tr>
+		    
+		    <tr class="lineDown spaceAfter5" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold">Note</td>
+		    </tr>
+		    <tr class="lineDown spaceAfter20" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold"></td>
+		    </tr>
+		    <tr class="lineDown spaceAfter20" valign="top">
+		        <td colspan="7" width="100%" align="left" class="bold spaceAfter20"></td>
+		    </tr>
+		</table>
+	    <table cellspacing="0" cellpadding="0" class="standard" border="0">
+		    <tr class="spaceAfter20" valign="top">
+		        <td class="bold"></td>
+		    </tr>
+		    <tr class="spaceAfter30">
+		        <td width="45%" align="left">Firma FTC _____________________________________</td>
+		        <td width="5%"></td>
+		        <td width="45%" align="left">Data ________________________</td>
+		    </tr>
+		    <tr class="spaceAfter30">
+		        <td width="30%" align="left">Firma RM _____________________________________</td>
+		        <td width="2%"></td>
+		        <td width="20%" align="left">Data ________________________</td>
+		        <td width="3%"></td>
+		    </tr>
+		 </table>
+		 
+		 <table cellspacing="0" cellpadding="0" class="standard" border="0">
+		    <tr class="spaceAfter5" valign="top">
+		        <td class="bold">Nota per i Funzionari</td>
+		    </tr>
+	    
+		    <tr class="spaceAfter5">
+		        <td width="100%" align="left">La fattura deve avere la seguente dicitura e i riferimenti al lavoro oggetto dell'accordo:
+				</td>
+		    </tr>
+		    <tr>
+		    <td width="100%" align="left">Compenso per l'attività di collaborazione finalizzato alla promozione e diffusione dei
+		                                  marchi e dei prodotti offerti dalla rete di vendita della società Bticino Spa.
+		                                  Lavoro BT: {!acst.Z_Progetto__r.Z_ID_Opportunit__c} {!acst.Z_Progetto__r.Name}  
+				</td>
+			</tr>
+		 </table>
+	
+	</div>
+</body>
+
+</HTML>
+</apex:page>

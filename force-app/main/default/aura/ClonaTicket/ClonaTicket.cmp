@@ -1,0 +1,18 @@
+<!--
+ - Created by dgagliardi on 03/12/2020.
+ -->
+
+<aura:component description="ClonaTicket"
+                implements="force:lightningQuickAction,force:hasRecordId,flexipage:availableForRecordHome"
+                access="global"
+                controller="ClonaCaso">
+
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="errMsg" type="String"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+
+    {!v.errMsg}
+
+</aura:component>

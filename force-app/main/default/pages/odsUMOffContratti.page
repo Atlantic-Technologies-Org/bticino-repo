@@ -1,0 +1,487 @@
+<apex:page renderas="Pdf" Controller="StampaDocOds" applyHtmlTag="false" applyBodyTag="false" showHeader="false">
+<HTML>
+<HEAD>
+<TITLE>Stampa del Documento per l'Ods {!ods.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:1em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page {
+    	size: a4;
+    	margin: 5mm;
+    	margin-top: 150px;
+        margin-bottom: 200px;
+        @top-center {
+            content: element(header);
+            margin-top:30px;
+        }
+
+        @bottom-right {
+            content: element(footer_pagenumber);
+        }
+
+        @bottom-center {
+            content: element(footer);
+        }
+    }
+</STYLE>
+<STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+<STYLE TYPE="text/css">
+	.columnHeader {
+		background-color: #D8D8D8;
+		border: 2px solid black;
+		padding-left: 10px;
+		padding-bottom: 2px;
+		padding-top: 2px;
+		font-size: 0.8em;
+	}
+	.columnBody {
+		background-color: #FFFFFF;
+		border: 2px solid black;
+		padding-left: 10px;
+		padding-bottom: 2px;
+		padding-top: 2px;
+		font-size: 0.8em;
+	}
+
+
+
+	div.header {
+         /*border:1px solid #FF0000;
+         margin-top:20px;margin-bottom:50px;*/
+         margin-left:25px;
+         margin-right:25px;
+         font-family:arial;
+         font-size:10pt;
+         display: block;
+         position: running(header);
+         padding-bottom: 30px;
+
+     }
+
+     div.footer {
+     	margin-left:25px;
+     	margin-right:25px;
+         /*border:1px solid #0000FF;*/
+         font-family:Arial,sans-serif;
+         /*font-size:7pt;*/
+         display: block;
+         position: running(footer);
+
+     }
+    div.content {
+    		page-break-after: auto;
+    }
+
+
+</STYLE>
+</HEAD>
+<body>
+
+<div class="header">
+    <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+</div>
+
+
+
+
+
+
+
+
+<div class="content">
+
+<table cellpadding="0" cellspacing="0" width="100%">
+    <!--
+    <tr class="spaceAfter5">
+        <td valign="baseline" width="100px">
+            <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>
+    </tr>
+    -->
+    <tr class="spaceAfter5">
+        <td width="100px" align="right" style="font-size:0.8em;">
+            Reggio Emilia, {!dtgg}
+        </td>
+    </tr>
+</table>
+<div style="height:15px;"/>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            Spett
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            {!ragSocCli}
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            {!ods.Z_Indirizzo_Cliente__c}
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            {!dettIndiCli}
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:1.0em;font-weight:bold;">
+            <b>Rif.: {!ods.Name}</b>
+        </td>
+    </tr>
+</table>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:1.2em;font-weight:bold;">
+            <strong>Oggetto: Offerta contratto di assistenza</strong>
+        </td>
+    </tr>
+</table>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            A seguito della Sua gradita richiesta, con la presente siamo a sottoporre alla Sua cortese attenzione la ns. migliore offerta relativamente ai canoni di assistenza tecnica, sotto specificati, per il Suo UPS:
+        </td>
+    </tr>
+</table>
+<div style="height:20px;"/>
+
+<!-- 20150619:SAnastasi:OdS per Contratti UM: parte commentata
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tbody>
+        <tr>
+            <td nowrap="" valign="top" width="150" style="background-color:#D8D8D8;border:2px solid black;padding-left:10px;padding-bottom:2px;padding-top:2px;font-size:0.8em;">
+                <strong>Codice</strong>
+            </td>
+            <td valign="top" width="320" style="background-color:#D8D8D8;border:2px solid black;padding-left:10px;padding-bottom:2px;padding-top:2px;font-size:0.8em;">
+                <strong>DESCRIZIONE STANDARD</strong>
+            </td>
+            <td nowrap="" valign="top" width="120" style="background-color:#D8D8D8;border:2px solid black;padding-left:10px;padding-bottom:2px;padding-top:2px;font-size:0.8em;">
+                <strong>Prezzo IVA esclusa</strong>
+            </td>
+        </tr>
+        <tr>
+            <td nowrap="" valign="top" width="150" style="background-color:#FFFFFF;border:2px solid black;padding-left:10px;padding-bottom:2px;padding-top:2px;font-size:0.8em;">
+                {!codServizio}
+            </td>
+            <td valign="top" width="320" style="background-color:#FFFFFF;border:2px solid black;padding-left:10px;padding-bottom:2px;padding-top:2px;font-size:0.8em;">
+                Voce del listino
+            </td>
+            <td nowrap="" valign="top" width="120" style="background-color:#FFFFFF;border:2px solid black;padding-left:10px;padding-bottom:2px;padding-top:2px;font-size:0.8em;">
+                    € {!ods.Z_Importo__c}
+            </td>
+        </tr>
+    </tbody>
+</table>
+-->
+
+<!-- 20150619:SAnastasi:OdS per Contratti UM -->
+<apex:dataTable value="{!listSS}" var="css" id="theTable" cellpadding="0" cellspacing="0" width="100%">
+	<apex:column width="150" headerClass="columnHeader" styleClass="columnBody">
+		<apex:facet name="header">Cod art</apex:facet>
+		<apex:outputText value="{!css.servSel.Z_Codice_Servizio__c}"/>
+	</apex:column>
+	<apex:column width="320" headerClass="columnHeader" styleClass="columnBody">
+		<apex:facet name="header">DESCRIZIONE</apex:facet>
+		<apex:outputText value="{!css.servSel.Z_Servizio__r.Name}"/>
+	</apex:column>
+	<apex:column width="120" headerClass="columnHeader" styleClass="columnBody">
+		<apex:facet name="header">Prezzo</apex:facet>
+		<!-- 12/07/2016:ABorsani:sostituzione separatori decimali/migliaia
+		 <apex:outputText value="€ {!css.servSel.Z_Prezzo_di_Vendita__c}"/> -->
+		<apex:outputText value="€ {!css.sImp}"/>
+	</apex:column>
+</apex:dataTable>
+<!--  -->
+<div style="height:10px;"/>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+        	La descrizione dei servizi acquistabili e’ riportata nel documento allegato
+        </td>
+    </tr>
+</table>
+<div style="height:10px;"/>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+        	Tutti i prezzi sono netti e IVA esclusa
+        </td>
+    </tr>
+</table>
+<div style="height:10px;"/>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="spaceAfter10">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            <strong>Validità offerta:</strong>       30 gg data offerta
+        </td>
+    </tr>
+</table>
+<table cellpadding="10" cellspacing="0" >
+    <tr class="spaceAfter0">
+        <td width="100px" align="left" style="font-size:0.8em;">
+        <div style="{!IF(visualizzaDettagliBonifico,'display:block;','display:none')}">
+          <div>  <strong>Modalità di pagamento:</strong></div>
+          - 100% all'accettazione dell'offerta con conseguente emissione di regolare fattura da parte di BTicino.<br/><br/>
+          Tale pagamento dovrà essere realizzato per mezzo di bonifico bancario. <br/>
+          Le coordinate bancarie su cui effettuare il pagamento sono presenti nel documento "Dati bonifico" inviato contestualmente a questa offerta.<br/><br/>
+          ATTENZIONE: il documento "Dati bonifico" è firmato digitalmente a nome di Fabrizio Caprioli. <br/>
+          E' IMPORTANTE verificare la validità della firma digitale e che non ci siano state alterazioni o modifiche successive alla firma. Qualora siano state apportate delle modifiche al documento vi chiediamo di contattare il call center BTicino al numero verde 800837035.<br/><br/>
+          CAUSALE: Rif.: {!ods.Name}
+        </div>
+        </td>
+        <div style="{!IF(!visualizzaDettagliBonifico,'display:block;font-size:0.8em;','display:none')}">
+          <ul type="disc">
+            <li>
+                Pagamento:            {!tipoPagamento}
+            </li>
+            <!--li style="visibility:{!visibile};">
+                Dati per Bonifico:
+            </li-->
+        </ul>
+      </div>
+    </tr>
+    <!--tr class="spaceAfter0" style="{!IF(!visualizzaDettagliBonifico,'display:block;','display:none')}">
+        <td align="right" width="200px" style="font-size:0.8em;visibility:{!visibile};">
+            <apex:outputtext value="Banca:" style="margin-right:20px;"/>
+        </td>
+        <td align="left" width="300px" style="font-size:0.8em;visibility:{!visibile};">
+            <apex:outputtext value="Unicredit SpA" style="margin-right:0px;"/>
+        </td>
+    </tr>
+    <tr class="spaceAfter0" style="{!IF(!visualizzaDettagliBonifico,'display:block;','display:none')}">
+        <td align="right" width="200px" style="font-size:0.8em;visibility:{!visibile};">
+            <apex:outputtext value="Iban:" style="margin-right:20px;"/>
+        </td>
+        <td align="left" width="300px" style="font-size:0.8em;visibility:{!visibile};">
+            <strong><apex:outputtext value="IT07 P 02008 09434 000004416964" style="margin-right:80px;"/></strong>
+        </td>
+    </tr>
+    <tr class="spaceAfter0" style="{!IF(!visualizzaDettagliBonifico,'display:block;','display:none')}">
+        <td align="right" width="200px" style="font-size:0.8em;visibility:{!visibile};">
+            <apex:outputtext value="Causale:" style="margin-right:20px;"/>
+        </td>
+        <td align="left" width="300px" style="font-size:0.8em;visibility:{!visibile};">
+            <apex:outputtext value="Rif.: {!ods.Name}" style="margin-right:80px;bold;"/>
+        </td>
+    </tr-->
+</table>
+<table cellpadding="0" cellspacing="0" width="100%" style="{!IF(!visualizzaDettagliBonifico,'display:block;','display:none')}">
+    <tr class="spaceAfter20">
+        <td>
+            <b>&nbsp;</b>
+        </td>
+    </tr>
+</table>
+
+<div style="page-break-before:always;" >
+<table cellpadding="0" cellspacing="0" width="100%" style="{!IF(!visualizzaDettagliBonifico,'display:block;','display:none')}">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            Per maggiori informazioni sulla presente offerta Vi invitiamo a contattarci al numero 800.837.035. <!-- 20151123:SAnastasi:Ticket 84846: cambiato il numero 0522/207016 con il numero verde 800.837.035-->
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            Cogliamo l'occasione per porgere cordiali saluti.
+        </td>
+    </tr>
+</table>
+<div style="height:30px;"/>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr>
+        <td align="right">
+             <apex:outputtext value="BTICINO S.P.A." style="margin-right:90px;"/>
+        </td>
+    </tr>
+    <tr>
+        <td align="right">
+             <apex:outputtext value="Ufficio Commerciale Reggio Emilia" style="margin-right:33px;"/>
+        </td>
+    </tr>
+</table>
+<div style="height:60px;"/>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="border-bottom: 8px #F00000 solid;" valign="buttom">
+        <td width="100px" align="left" style="font-size:0.8em;" >
+            Allegato:<br/>Descrizione servizi acquistabili<br/>modulo accettazione offerta da compilare e inviare a BTicino.
+        </td>
+    </tr>
+</table>
+<div style="height:40px;"/>
+</div>
+
+</div>
+
+
+
+
+
+
+
+<div class="footer">
+	<hr/>
+<!--footer cellpadding="0" cellspacing="0" -->
+    <tr>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            <strong>BTicino SpA</strong>
+        </td>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            Capitale Sociale euro 98.800.000 i.v.
+        </td>
+    </tr>
+    <tr>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            Viale Borri, 231
+        </td>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            R.I. Varese e C.F. 10991860155
+        </td>
+    </tr>
+    <tr>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            21100 Varese - Italia
+        </td>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            R.E.A. Varese 237038
+        </td>
+    </tr>
+    <tr>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            Tel. +39 0332 272111
+        </td>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            P.IVA IT10991860155
+        </td>
+    </tr>
+    <tr>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            Fax +39 0332 423675
+        </td>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            S.p.A. a socio unico
+        </td>
+    </tr>
+    <tr>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            www.bticino.it
+        </td>
+        <td width="250px" align="left" style="font-size:0.8em;color:#848484;" >
+            Gruppo Legrand
+        </td>
+    </tr>
+<!--/footer-->
+</div>
+
+
+
+</body>
+
+
+<!--
+<div style="height:20px;"/>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td valign="baseline" width="100px">
+            <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>
+    </tr>
+</table>
+<div style="height:30px;"/>
+<table cellpadding="3px" cellspacing="1px" border="1" align="center">
+	<tr>
+    	<th></th>
+		<th style="text-align:center;background-color:#FFFFFF;font-size:8px;">Canone/Standard A</th>
+		<th style="text-align:center;background-color:#FFFFFF;font-size:8px;">Canone/Standard B</th>
+		<th style="text-align:center;background-color:#FFFFFF;font-size:8px;">Canone/Standard C</th>
+		<th style="text-align:center;background-color:#FFFFFF;font-size:8px;">Canone/Standard D</th>
+		<th style="text-align:center;background-color:#FFFFFF;font-size:8px;">Canone/Standard E</th>
+	</tr>
+	<tr>
+		<td style="background-color:#FFFFFF;font-size:8px;">TEMPO INTERVENTO (dopo chiamata al CAT)</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">4 ORE(*)</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">4 ORE(*)</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">8 ORE</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">8 ORE</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">16 ORE</td>
+	</tr>
+	<tr>
+		<td style="background-color:#FFFFFF;font-size:8px;">VISITE ANNUALI MANUTENZIONE</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">2</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">1</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">2</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">1</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Nessuna</td>
+	</tr>
+	<tr>
+		<td style="background-color:#FFFFFF;font-size:8px;">AGGIORNAMENTI TECNICI</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+	</tr>
+	<tr>
+		<td style="background-color:#FFFFFF;font-size:8px;">RICAMBI (escluso batterie)</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+	</tr>
+	<tr>
+		<td style="background-color:#FFFFFF;font-size:8px;">TRASFERTA E MANODOPERA</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+		<td style="text-align:center;background-color:#FFFFFF;font-size:8px;">Inclusi</td>
+	</tr>
+</table>
+<div style="height:10px;"/>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td width="100px" align="left" style="font-size:0.8em;">
+            Il canone di manutenzione non include le batterie.
+        </td>
+    </tr>
+</table>
+-->
+</HTML>
+</apex:page>

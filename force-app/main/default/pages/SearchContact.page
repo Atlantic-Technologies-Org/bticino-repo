@@ -1,0 +1,384 @@
+<apex:page standardController="Contact" extensions="SearchContactController" tabStyle="Contact" lightningStylesheets="true">
+    <!--<head>
+        <apex:slds />
+    </head>-->
+    <apex:sectionHeader id="header" title="{!$Label.SearchContact_Title}" subtitle="{!$Label.SearchContact_Subtitle}" description="{!$Label.SearchContact_Description}" />
+    
+    <apex:actionStatus id="statusWait">
+        <apex:facet name="start">
+            <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Caricamento..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white" />
+        </apex:facet>
+    </apex:actionStatus> 
+    
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage id="errorMessage" strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel>
+    
+    <apex:form id="searchForm">
+        
+        <apex:actionFunction name="searchJS" action="{!search}" rerender="resultPanel,errorPanel" status="searchStatus"/>
+    
+        <apex:outputPanel id="searchPanel" styleClass="searchFilterFields">
+            <div class="searchFilterFieldsHolder">
+                <table class="searchFilterFields" style="width:100%">
+                    <tr>
+                        <th>{!$Label.SearchContact_Ricerca_Contatto}</th>
+                        <th>{!$Label.SearchContact_Ricerca_Cliente}</th>
+                    </tr>
+                    <tr>
+                        <td width="50%" style="vertical-align:top">
+                            <table style="width:100%">
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.telefono}" width="30px" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_Phone}" for="contactPhone" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="contactPhone" value="{!contactPhone}" onkeypress="setEnterKey(event)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.account}" width="30px" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_First_Name}" for="contactFirstName" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="contactFirstName" value="{!contactFirstName}" onkeypress="setEnterKey(event)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.address}" width="30px" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_Last_Name}" for="contactLastName" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="contactLastName" value="{!contactLastName}" onkeypress="setEnterKey(event)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.account}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_Company_Name}" for="contactAccountName" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="contactAccountName" value="{!contactAccountName}" onkeypress="setEnterKey(event)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.address}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_City}" for="contactCity" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="contactCity" value="{!contactCity}" onkeypress="setEnterKey(event)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.address}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_State}" for="contactState" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="contactState" value="{!contactState}" onkeypress="setEnterKey(event)" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td width="50%" style="vertical-align:top">
+                            <table style="width:100%">
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.account}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_Company_Name}" for="accountName" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="accountName" value="{!accountName}" onkeypress="setEnterKey(event)"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.address}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_City}" for="accountCity" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="accountCity" value="{!accountCity}" onkeypress="setEnterKey(event)"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.address}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_State}" for="accountState" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="accountState" value="{!accountState}" onkeypress="setEnterKey(event)"/> 
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.code}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_VAT}" for="accountVat" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="accountVat" value="{!accountVat}" onkeypress="setEnterKey(event)"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <apex:image value="{!$Resource.code}" width="30" />
+                                    </td>
+                                    <td>
+                                        <apex:outputLabel value="{!$Label.SearchContact_Service_Code}" for="accountServiceCode" />
+                                    </td>
+                                    <td width="100%">
+                                        <apex:inputText id="accountServiceCode" value="{!accountServiceCode}" onkeypress="setEnterKey(event)"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <table class="searchFilterFields" width="100%">
+                    <tr>
+                        <td width="45%" align="right">
+                            <apex:commandLink id="searchBtn" action="{!search}" rerender="resultPanel,errorPanel" status="searchStatus">
+                                <apex:image value="{!$Resource.Search}" height="30"/>
+                            </apex:commandLink>
+                        </td>
+                        <td width="10%" align="center">
+                            <apex:commandLink id="resetBtn" action="{!reset}" rerender="searchPanel,resultPanel,errorPanel" status="resetStatus">
+                                <apex:image value="{!$Resource.Reset}" height="30" style="margin-left:5px;"/>
+                            </apex:commandLink>
+                        </td>
+                        <td width="45%" align="left">
+                            <apex:actionStatus id="searchStatus" startText="{!$Label.sfProcessRequest}"/>
+                            <apex:actionStatus id="resetStatus" startText="Attendere ..."/>
+                        </td>
+                    </tr>
+                </table>
+            </div>  
+        </apex:outputPanel>
+        <br/>
+        <br/>
+        <apex:outputPanel id="resultPanel">
+            <apex:pageBlock id="contactResultPanel" title="{!$ObjectType.Contact.LabelPlural & IF(numberOfContacts > 0,' [' & text(numberOfContacts) & ']',' [0]')}" tabStyle="Contact" >
+                <apex:pageBlockButtons location="top"><!-- MMARINELLI AGGIUNTO LOCATION TOP-->
+                    <apex:commandButton id="ConDupl" value="Segnala Duplicato" action="{!SegnalaDuplicatoCont}"/>  
+                </apex:pageBlockButtons>
+                <apex:pageMessages Id="Msg" rendered="{!TipoDuplicato = 'Con' || TipoDuplicato = 'Lea'}"/>
+                <apex:pageMessage strength="2" severity="info" summary="{!$Label.SearchContact_Contact_Not_Found}" rendered="{!contactNotFound}" />
+                <apex:pageBlockSection title="{!$ObjectType.Contact.LabelPlural}" collapsible="true" columns="1" rendered="{!NOT(contactNotFound)}" >
+                    <apex:pageBlockTable value="{!Contacts}" var="Wrap" >
+                        
+                        <apex:column headerValue="Pri">
+                            <apex:inputCheckbox value="{!Wrap.selConPrinc}">
+                                <apex:actionSupport event="onclick" action="{!getSelectedCon}" rerender="Selected_PBS"/> 
+                            </apex:inputCheckbox>
+                        </apex:column>
+                        <apex:column headerValue="Sec">
+                            <apex:inputCheckbox value="{!Wrap.selConSec}" >
+                                  <apex:actionSupport event="onclick" action="{!getSelectedCon}" rerender="Selected_PBS" /> 
+                            </apex:inputCheckbox>
+                        </apex:column>
+                        
+                        <apex:column headerValue="{!$ObjectType.Account.Fields.Name.Label}" >
+                            <apex:outputLink value="{!URLFOR($Action.Account.View, Wrap.con.Account.Id)}" target="_blank">{!Wrap.con.Account.Name}</apex:outputLink>    
+                        </apex:column>
+                        
+                        <apex:column headerValue="Codice Cliente" value="{!Wrap.con.Account.Z_IDCliente__c}"/>
+                                
+                        <apex:column headerValue="Indirizzo" value="{!Wrap.con.Account.BillingStreet}"/>
+                        
+                        <apex:column headerValue="Località" value="{!Wrap.con.Account.BillingCity}"/>
+                        
+                        <apex:column headerValue="Provincia" value="{!Wrap.con.Account.BillingState}"/>
+                        
+                        <!-- 19.07.2016:RTocchella - Inserito campo led Freschezza -->
+                        <apex:column headerValue="Freschezza" value="{!Wrap.con.Account.Z_LedFreschezza__c}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.FirstName.Label}" value="{!Wrap.con.FirstName}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.LastName.Label}">
+                            <apex:outputLink value="{!URLFOR($Action.Contact.View, Wrap.con.Id)}" target="_blank">{!Wrap.con.LastName}</apex:outputLink>     
+                        </apex:column>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.Z_Telefono_e_Telefono_CC__c.Label}" value="{!Wrap.con.Z_Telefono_e_Telefono_CC__c}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.Z_Email_e_Email_CC__c.Label}" value="{!Wrap.con.Z_Email_e_Email_CC__c}"/>
+                        <!-- MARINELLI DIMINUTITA DIMENSIONE LABEL -->
+                        <!--<apex:column headerValue="{!$ObjectType.Contact.Fields.Z_UtentePortale__c.Label}" value="{!Wrap.con.Z_UtentePortale__c}"/>-->
+                        <apex:column headerValue="UT. PORT." value="{!Wrap.con.Z_UtentePortale__c}"/>
+
+                        <apex:column headerValue="Ticket">
+                            <apex:commandLink action="{!createTicket}" target="_blank">
+                                <apex:image value="{!$Resource.icon_ticket}" width="30" height="30"/>
+                                <apex:param name="p1" value="{!Wrap.con.Id}"/>
+                            </apex:commandLink>
+                        </apex:column>
+                    </apex:pageBlockTable>
+                </apex:pageBlockSection>
+            </apex:pageBlock>
+            <br/>
+            <apex:pageBlock id="LeadResultPanel" title="{!$ObjectType.Lead.LabelPlural & IF(numberOfLeads > 0,' [' & text(numberOfLeads) & ']',' [0]')}" tabStyle="Lead" >
+                <apex:pageMessages Id="Msg" rendered="{!TipoDuplicato = 'Lea'}"/>
+                <apex:pageMessage strength="2" severity="info" summary="{!$Label.SearchContact_Lead_Not_Found}" rendered="{!LeadNotFound}" />
+                <apex:pageBlockSection title="{!$ObjectType.Lead.LabelPlural}" collapsible="true" columns="1" rendered="{!NOT(LeadNotFound)}" >
+                    <apex:pageBlockTable value="{!Leads}" var="Lead" >
+                        
+                        <apex:column headerValue="Pri">
+                            <apex:inputCheckbox disabled="true"/>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Sec">
+                            <apex:inputCheckbox value="{!Lead.selLead}">
+                                  <apex:actionSupport event="onclick" action="{!getSelectedLead}" rerender="Selected_PBS"/> 
+                            </apex:inputCheckbox>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Ragione Sociale" value="{!Lead.lea.Company}"/>
+                        
+                        <apex:column headerValue="Indirizzo" value="{!Lead.lea.Street}"/>
+                        
+                        <apex:column headerValue="Località" value="{!Lead.lea.City}"/>
+                        
+                        <apex:column headerValue="Provincia" value="{!Lead.lea.State}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.FirstName.Label}" value="{!Lead.lea.FirstName}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.LastName.Label}">
+                            <apex:outputLink value="{!URLFOR($Action.Lead.View, Lead.lea.Id)}" target="_blank">{!Lead.lea.LastName}</apex:outputLink>     
+                        </apex:column>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.Z_Telefono_e_Telefono_CC__c.Label}" value="{!Lead.lea.Z_Telefono_e_Telefono_CC__c}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Contact.Fields.Email.Label}" value="{!Lead.lea.Z_Email_e_Email_CC__c}"/>
+                        
+                    </apex:pageBlockTable>
+                </apex:pageBlockSection>
+            </apex:pageBlock>
+            <br/>
+            <apex:pageBlock id="accountResultPanel" title="{!$ObjectType.Account.LabelPlural & IF(numberOfAccounts > 0,' [' & text(numberOfAccounts) & ']',' [0]')}" tabStyle="Account" >
+                <apex:pageBlockButtons location="top"><!-- MMARINELLI AGGIUNTO LOCATION TOP-->
+                    <apex:commandButton id="newBtn" value="{!$Label.btnNew}" action="{!newAccount}" style="margin-right:30px;"/> 
+                    <apex:commandButton id="ConDupl" value="Segnala Duplicato" action="{!SegnalaDuplicatoAcc}"/> 
+                </apex:pageBlockButtons>
+                
+                <apex:pageMessages Id="Msg" rendered="{!TipoDuplicato = 'Acc'}"/>
+                <apex:pageMessage strength="2" severity="info" summary="{!$Label.SearchContact_Account_Not_Found}" rendered="{!accountNotFound}" />
+                <apex:pageBlockSection title="{!$ObjectType.Account.LabelPlural}" collapsible="true" columns="1" rendered="{!NOT(accountNotFound)}" >
+                        <apex:pageBlockTable value="{!Accounts}" var="Group">
+                            
+                            <apex:column headerValue="{!$ObjectType.Account.Fields.Name.Label}" width="25%">
+                                <apex:outputLink value="{!URLFOR($Action.Account.View, Group.acc.Id)}" target="_blank">{!Group.acc.Name}</apex:outputLink>
+                            </apex:column>
+                            
+                            <apex:column headerValue="Indirizzo" value="{!Group.acc.BillingStreet}" width="30%"/>
+                            
+                            <apex:column headerValue="Località" value="{!Group.acc.BillingCity}" width="20%"/>
+                            
+                            <apex:column headerValue="Provincia" value="{!Group.acc.BillingState}" width="5%"/>
+                            
+                            <apex:column headerValue="Telefono" value="{!Group.acc.Phone}" width="10%"/>
+                            
+                            <apex:column headerValue="Freschezza" value="{!Group.acc.Z_LedFreschezza__c}"/>
+                            
+                            <apex:column headerValue="Contatto" width="10%">
+                                <apex:outputLink value="{!URLFOR($Page.SearchContact_NewContact, null)}" target="_blank"> <!-- Marinelli tolto target="_blank"-->
+                                    <apex:image value="{!$Resource.Icon_Contatto}" width="30" height="30"/>
+                                    <apex:param name="op" value="new_con"/>
+                                    <apex:param name="p1" value="{!Group.acc.id}"/>
+                                    <apex:param name="p2" value="false"/>
+                                    <apex:param name="c_fname" value="{!contactFirstName}"/>
+                                    <apex:param name="c_lname" value="{!contactLastName}"/>
+                                    <apex:param name="c_phone" value="{!contactPhone}"/>
+                                    <apex:param name="accMacrocat2016" value="{!Group.acc.Z_MacroCat__c}"/>
+                                </apex:outputLink>
+                            </apex:column>
+                            <apex:column colspan="6" breakBefore="true">
+                                <apex:pageBlockTable value="{!Group.cons}" var="cont" rendered="{!Group.CountCon > 0}">
+                                    <apex:column width="22%" />
+                                    
+                                    <apex:column headerValue="Pri">
+                                        <apex:inputCheckbox value="{!cont.selConPrinc}" disabled="{!Group.Countcon < 2}">
+                                            <apex:actionSupport event="onclick" action="{!getSelectedAccCon}" rerender="Selected_PBS"/>
+                                        </apex:inputCheckbox>
+                                    </apex:column>
+                                    
+                                    <apex:column width="1%" />
+                                    
+                                    <apex:column headerValue="Sec">
+                                        <apex:inputCheckbox value="{!cont.selConSec}" disabled="{!Group.Countcon < 2}">
+                                            <apex:actionSupport event="onclick" action="{!getSelectedAccCon}" rerender="Selected_PBS"/>    
+                                        </apex:inputCheckbox> 
+                                    </apex:column>
+                                    
+                                    <apex:column width="1%" />
+                                    
+                                    <apex:column headerValue="{!$ObjectType.Contact.Fields.FirstName.Label}" value="{!cont.con.FirstName}" width="15%"/>
+                                    
+                                    <apex:column headerValue="{!$ObjectType.Contact.Fields.LastName.Label}" width="15%">
+                                        <apex:outputLink value="{!URLFOR($Action.Contact.View, cont.con.Id)}" target="_blank">{!cont.con.LastName}</apex:outputLink>
+                                    </apex:column>
+                                        
+                                    <!-- 18/10/2016 Escudo : sostituiti campi telefono e cellulare con unico campo formula e Email con campo formula Email-->
+                                    <apex:column headerValue="{!$ObjectType.Contact.Fields.Z_Telefono_e_Telefono_CC__c.Label}" value="{!cont.con.Z_Telefono_e_Telefono_CC__c}" width="20%"/>
+                                    
+                                    <apex:column headerValue="{!$ObjectType.Contact.Fields.Email.Label}" value="{!cont.con.Z_Email_e_Email_CC__c}" width="20%" />
+
+                                    <apex:column headerValue="Ticket" width="10%">
+                                        <apex:commandLink action="{!createTicket}" target="_blank">
+                                            <apex:image value="{!$Resource.icon_ticket}" width="30" height="30"/>
+                                            <apex:param name="p1" value="{!cont.con.Id}"/>
+                                        </apex:commandLink>
+                                    </apex:column>
+                                </apex:pageBlockTable>
+                            </apex:column>
+                        </apex:pageBlockTable>
+                </apex:pageBlockSection>
+            </apex:pageBlock>
+        </apex:outputPanel>
+    </apex:form>
+    <script>
+        //Prevent focus losses when pressing enter on textboxes
+        function stopEnterKey(evt) {        
+            var evt = (evt) ? evt : ((event) ? event : null);
+            var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);           
+            if ((evt.keyCode == 13) && (node.type=="text" || node.type=="checkbox")) {           
+                //alert('prevent enter key');                
+                return false;
+            } else {
+                return true;
+            }
+        }
+                
+        document.onkeypress = stopEnterKey;
+        
+        function setEnterKey(evt) {
+            var evt = (evt) ? evt : ((event) ? event : null);
+            var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);           
+            if ((evt.keyCode == 13) && (node.type=="text" || node.type=="checkbox")) { 
+                searchJS();           
+                return false;
+            }
+        }
+    </script>
+</apex:page>

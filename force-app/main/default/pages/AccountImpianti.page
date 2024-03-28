@@ -1,0 +1,62 @@
+<apex:page standardController="Account" extensions="AssetOnAccount" readOnly="true">
+
+    <apex:form >
+    
+        <!--apex:pageBlock title="" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!nuovo}" value="Indietro"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock-->
+        
+        <apex:pageBlock >
+            <apex:pageblockTable value="{!listCustomIMP}" var="customImp">
+                <apex:column >
+                    <apex:facet name="header">Nome Impianto</apex:facet>
+                    <apex:outputLink value="{!'/' & customImp.imp.Id}" target="_parent" style="padding:4px">
+                        {!customImp.imp.Name}
+                    </apex:outputLink>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Codice Impianto</apex:facet>
+                    <apex:outputField value="{!customImp.imp.Z_Cod_Impianto__c}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Stato Impianto</apex:facet>
+                    <apex:outputField value="{!customImp.imp.Z_Formula_Status__c}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">{!$ObjectType.Asset.Fields.Description.Label}</apex:facet>
+                    <apex:outputField value="{!customImp.imp.Description}"/>
+                </apex:column>
+                <!-- R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto
+                <apex:column >
+                    <apex:facet name="header">Tipo Impianto</apex:facet>
+                    <apex:outputField value="{!customImp.imp.Z_Tipo_Impianto_Descr__c}"/>
+                </apex:column>
+                -->
+                <apex:column >
+                    <apex:facet name="header">Data Installazione</apex:facet>
+                    <apex:outputField value="{!customImp.imp.InstallDate}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Località</apex:facet>
+                    <apex:outputField value="{!customImp.imp.Z_Localita_Impianto__c}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Cliente Installatore</apex:facet>
+                    <apex:outputField value="{!customImp.imp.AccountId}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Cliente Finale</apex:facet>
+                    <apex:outputField value="{!customImp.imp.Z_Cliente_Finale__c}"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Altro Cliente Coinvolto</apex:facet>
+                    <apex:outputText value="{!customImp.altroAcc}"/>
+                </apex:column>
+            </apex:pageblockTable>
+        </apex:pageBlock>
+        
+    </apex:form>
+        
+</apex:page>

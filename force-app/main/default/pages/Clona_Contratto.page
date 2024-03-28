@@ -1,0 +1,27 @@
+<apex:page standardController="Contract" extensions="ClonaContratto" id="thePage">
+    <apex:sectionHeader title="Contratto" subtitle="{!titoloPag}"/>
+    <apex:pageMessages id="theMessage"/>
+    
+    <apex:form >
+        <apex:actionFunction name="clona" action="{!clonazione}" rerender="thePage:theMessage" status="myStatus"/>
+        
+        <apex:pageBlock title="" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!backContratto}" value="Indietro"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+    
+    <apex:outputPanel id="out">
+        <apex:actionStatus id="myStatus">
+            <apex:facet name="start">
+                <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Clonazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+            </apex:facet>
+            <apex:facet name="stop">
+                    Operazione non eseguita. 
+            </apex:facet>
+        </apex:actionStatus>
+    </apex:outputPanel>
+
+    <script>window.setTimeout(clona,10)</script>
+</apex:page>

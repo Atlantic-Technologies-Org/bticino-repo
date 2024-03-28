@@ -1,0 +1,73 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="InputLookupAuraController">
+	<aura:html tag="style">
+       .slds-modal__container {
+            width : 80% !important;
+            max-width : 80% !important;
+        }
+   </aura:html>
+
+	<aura:attribute name="newCC" type="Object"/>
+	<aura:attribute name="simpleNewCC" type="Z_Clienti_Coinvolti__c" default="{'sobjectType':'Z_Clienti_Coinvolti__c'}"/>
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<aura:attribute name="okMessage" type="String" default=""/>
+	<aura:attribute name="koMessage" type="String" default=""/>
+ 	<aura:attribute name="selectedUser" type="User" default="{}" description="Use,for store SELECTED sObject Record"/>
+	 <aura:attribute name="selectedAccount" type="Account" default="{}" description="Use,for store SELECTED sObject Record"/>
+	 <aura:attribute name="selectedProject" type="Z_Progetto__c" default="{}" description="Use,for store SELECTED sObject Record"/>
+	 <aura:attribute name="recordId" type="Id"/>
+	 <aura:handler name="oSelectedEntityEvent" event="c:InputLookupEvt" action="{!c.handleComponentEvent}"/>
+	 <!--aura:handler event="aura:waiting" action="{!c.waiting}"/>
+	<aura:handler event="aura:doneWaiting" action="{!c.doneWaiting}"/>
+	<aura:attribute name="HideSpinner" type="Boolean" default="true"/-->
+    	<aura:if isTrue="{!v.okMessage!=''}">
+                <ui:message title="Cliente coinvolto creato" severity="confirm" closable="true">
+                   <a href="{!'/'+v.okMessage}" target="_blank">Visualizza Cliente Coinvolto</a>
+                </ui:message>
+          </aura:if>
+          <aura:if isTrue="{!v.koMessage!=''}">
+              <ui:message title="Non è stato possibile creare il cliente coinvolto desiderato" severity="error" closable="true">
+                  {!v.koMessage}
+              </ui:message>
+          </aura:if>
+	 <div class="slds-is-relative">
+         
+		<div class="slds-grid slds-gutters slds-wrap">
+			<div class="slds-col slds-size_1-of-2 mb5">
+				<c:BS_InputLookupComponent labelString="Nome Progetto" objectType="Progetto" selectedProject="{!v.selectedProject}" simpleNewCC="{!v.simpleNewCC}" recordId="{!v.recordId}" />
+			</div>
+ 			<div class="slds-col slds-size_1-of-2 mb5">
+				<ui:inputSelect  label="Fase Ruolo" class="dynamic slds-input" aura:id="InputSelectFaseRuoloCliente" value="{!v.simpleNewCC.Fase_Ruolo__c}"/>
+			</div>
+			<div class="slds-col slds-size_1-of-2 mb5">
+				<lightning:input type="checkbox" name="Direzione Lavori" aura:id="chkDirezioneLavori" label="Direzione Lavori" onchange="{!c.handleCheckBoxChange}"  checked="{!v.simpleNewCC.Direzione_Lavori__c}"/>
+				<lightning:input type="checkbox" name="Committente" aura:id="chkCommittente" label="Committente" checked="{!v.simpleNewCC.Committente__c}"  onchange="{!c.handleCheckBoxChange}" />
+    		</div>
+ 			<div class="slds-col slds-size_1-of-2 mb5">
+				<ui:inputSelect label="Ruolo Cliente" class="dynamic slds-input" aura:id="InputSelectRuoloCliente" value="{!v.simpleNewCC.Z_Ruolo_Cliente__c}" required="true"/>
+			</div>
+			<div class="slds-col slds-size_1-of-1 slds-theme_shade slds-text-heading_small" style="margin:5px">
+				<div style="padding:5px">
+					Dettaglio cliente coinvolto
+				</div>
+
+			</div>
+			<div class="slds-col slds-size_1-of-1 mb5">
+				<c:BS_InputLookupComponent labelString="Nome Cliente Coinvolto" objectType="Account" selectedAccount="{!v.selectedAccount}" simpleNewCC="{!v.simpleNewCC}" aura:id="ccField"/>
+			</div>
+			<div class="slds-col slds-size_1-of-1 mb5">
+				<c:BS_InputLookupComponent labelString="Venditore Associato" objectType="User" selectedUser="{!v.selectedUser}" simpleNewCC="{!v.simpleNewCC}"/>
+			</div>
+		</div>
+		<!--lightning:button label="Save" variant="brand" onclick="{!c.handleSaveCC}"/-->
+         <div class="slds-col slds-size_1-of-1 mt5 slds-clearfix">
+			<div class="slds-float_right">
+				<lightning:button label="Save / New" variant="brand" onclick="{!c.handleSaveNewCC}"/>
+			</div>
+		</div>
+		
+		
+		
+
+    </div>
+</aura:component>

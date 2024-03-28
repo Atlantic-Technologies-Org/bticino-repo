@@ -1,0 +1,137 @@
+<!--
+ - Created by ftrapani on 17/07/2020.
+ -->
+
+<apex:page controller="gestioneParcoUtenti" id="page" sidebar="true" lightningStylesheets="true">
+
+    <style type="text/css">
+    .buttons { width: 250px;  }
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+    </style>
+
+    <apex:sectionHeader title="Gestione Parco Clienti" id="section_header" subtitle="Inserimento Ftc Destinatario nelle Trattative Chiuse Ftc Dimissionario"/>
+    <apex:form id="theForm">
+
+        <apex:actionFunction action="{!gestioneCheckBox}" name="gestCheck" status="section_header" rerender="block5">
+            <apex:param name="msg" assignTo="{!msg}" value="" />
+        </apex:actionFunction>
+
+        <apex:pageblock title="{!info}" id="block1">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!pageBackTratt}" value="Indietro" id="back" status="statusSalvataggio" rendered="true"/>
+                <apex:commandButton action="{!findNewTrattCh}" value="Cerca Trattative" id="findTrCh" status="statusSalvataggio" rendered="true" />
+            </apex:pageBlockButtons>
+            <apex:pageBlockSection title="Selezionare i filtri per ricavare le trattative chiuse del FTC Dimissionario" collapsible="true" showHeader="{!IF(isTrattChDim,false,true)}">
+                <apex:panelGrid columns="9" id="firstGrid" cellpadding="5" cellspacing="10">
+                    <apex:outputLabel value="Area" styleClass="labelCol" for="campoRegion"/>
+                    <apex:selectList value="{!selectedRegion}"  multiselect="false" size="1" disabled="true">
+                        <apex:selectOptions value="{!lRegion}"/>
+                    </apex:selectList>
+                    <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                    <apex:outputLabel value="FTC Dimissionario" styleClass="labelCol" for="campoFTCdim"/>
+                    <apex:selectList value="{!selectedFTCDim}"  multiselect="false" size="1" disabled="true" >
+                        <apex:selectOptions value="{!selFtcDim}"/>
+                    </apex:selectList>
+                    <apex:outputLabel value="Anno Dal" styleClass="labelCol" for="campoAnnoDal"/>
+                    <apex:selectList value="{!annoDal}"  multiselect="false" size="1">
+                        <apex:selectOptions value="{!selAnnoDal}"/>
+                    </apex:selectList>
+                    <apex:outputLabel value="Cliente di Riferimento" styleClass="labelCol" for="campoCliente"/>
+                    <apex:inputText value="{!cliTrattCh}" id="campoRicercaCliTrattativeCh"/>
+                    <apex:outputLabel value="Regional Manager" styleClass="labelCol" for="campoRM"/>
+                    <apex:outputText value="{!userRM.Name}"/>
+                    <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                    <apex:outputLabel value="FTC Destinatario" styleClass="labelCol" for="campoFTCdest"/>
+                    <apex:selectList value="{!selectedFTC}"  multiselect="false" size="1" disabled="true">
+                        <apex:selectOptions value="{!selFtc}"/>
+                    </apex:selectList>
+                    <apex:outputLabel value="Anno Al" styleClass="labelCol" for="campoAnnoAl"/>
+                    <apex:selectList value="{!annoAl}"  multiselect="false" size="1">
+                        <apex:selectOptions value="{!selAnnoAl}"/>
+                    </apex:selectList>
+                </apex:panelGrid>
+            </apex:pageBlockSection>
+            <apex:pageMessage title="{!msg}" severity="WARNING" strength="2" rendered="{!isNotCliActive}"/>
+        </apex:pageBlock>
+
+        <!--apex:pageblock title="Trattative" id="block2">
+            <apex:panelGrid columns="2" id="fifthGrid" cellpadding="0" cellspacing="10">
+                <apex:inputCheckbox value="{!riassegnaTutteTrattative}" id="campoSelTutteTratt" onclick="gestioneCheckBox('prova')"/>
+                <apex:outputLabel value="Sostituisci l'FTC Dimissionario con il Destinatario in tutte le Trattative in cui è Titolare" styleClass="labelCol" for="campoSelTutteTratt"/>
+                <apex:inputCheckbox value="{!riassegnaTrattCliSel}" id="campoSelTrattCliSel" onclick="gestioneCheckBox('prova')"/>
+                <apex:outputLabel value="Sostituisci l'FTC Dimissionario con il Destinatario in tutte le Trattative selezionate in cui è Titolare" styleClass="labelCol" for="campoSelTrattCliSel"/>
+            </apex:panelGrid>
+            <apex:pageMessage title="{!msg}" severity="WARNING" strength="2" rendered="{!isNotCliActive}"/>
+        </apex:pageBlock-->
+
+        <!--apex:pageblock title="Filtri trattative" id="block2" rendered="{!showFilterTr}">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!filtraTratt}" value="Esegui Filtro" id="filtra" status="statusSalvataggio" rendered="true" />
+            </apex:pageBlockButtons>
+            <apex:panelGrid columns="8" id="firstGrid" cellpadding="10" cellspacing="10">
+                <apex:outputLabel value="ID Trattativa" styleClass="labelCol" for="campoRicercaRagSociale"/>
+                <apex:inputText value="{!ragSociale}" id="campoRicercaRagSociale"/>
+                <apex:outputLabel value="Macrocategoria" styleClass="labelCol" for="campoRicercaMacrocategoria"/>
+                <apex:inputText value="{!macrocategoria}" id="campoRicercaMacrocategoria"/>
+                <apex:outputLabel value="Città" styleClass="labelCol" for="campoRicercaCitta"/>
+                <apex:inputText value="{!city}" id="campoRicercaCitta"/>
+                <apex:outputLabel value="Provincia" styleClass="labelCol" for="campoRicercaProvincia"/>
+                <apex:inputText value="{!prov}" id="campoRicercaProvincia"/>
+            </apex:panelGrid>
+        </apex:pageBlock-->
+
+        <apex:pageblock title="{!title_dim}" id="block2">
+            <apex:pageMessage title="{!m}" severity="WARNING" strength="2" rendered="{!isTrattChDim}"/>
+
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!selTutteNewTratt}" value="Seleziona Tutto" id="sel" status="statusSalvataggio" rendered="true" disabled="{!isTrattChDim}"/>
+                <apex:commandButton action="{!deselTutteNewTratt}" value="Deseleziona Tutto" id="desel" status="statusSalvataggio" rendered="true" disabled="{!isTrattChDim}"/>
+                <apex:commandButton action="{!salvaNewTratt}" value="Salva" id="save" status="statusSalvataggio" disabled="{!isTrattChDim}" reRender="page:theForm:block2"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageblockTable rows="" value="{!customNewTrattativeTrovate}" var="t">
+                <apex:column headerValue="Nome Trattativa">
+                    <apex:inputCheckbox value="{!t.sel}" id="theCheckbox"/>
+                    <apex:outputText value="{!t.trattativa.Descrizione__c}" id="tName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Codice Trattativa">
+                    <apex:outputText value="{!t.trattativa.Name}" id="tID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Periodo Dal">
+                    <apex:outputText value="{0,date,dd'/'MM'/'yyyy}" id="tDal" style="width:65px;">
+                        <apex:param value="{!t.trattativa.Periodo_Dal__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="Periodo Al">
+                    <apex:outputText value="{0,date,dd'/'MM'/'yyyy}" id="tAl" style="width:65px;">
+                        <apex:param value="{!t.trattativa.Periodo_Al__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="Tipo Trattativa">
+                    <apex:outputText value="{!t.tipo}" id="tTipo" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Modalità Recupero">
+                    <apex:outputText value="{!t.modalita}" id="tModalita" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Cliente di Riferimento">
+                    <apex:outputText value="{!t.trattativa.Cliente__r.Name}" id="cliName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Località Cliente">
+                    <apex:outputText value="{!t.trattativa.Cliente__r.BillingCity}" id="cliLoca" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Fase">
+                    <apex:outputText value="{!t.fase}" id="tFase" style="width:65px;"/>
+                </apex:column>
+
+            </apex:pageblockTable>
+        </apex:pageBlock>
+
+    </apex:form>
+</apex:page>

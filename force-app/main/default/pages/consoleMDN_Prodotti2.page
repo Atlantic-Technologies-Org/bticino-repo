@@ -1,0 +1,47 @@
+<apex:page controller="ConsoleMDN_Prodotti" id="thePage">
+    <apex:sectionHeader title="Ricerca gerarchica prodotti" subtitle="Livello 2 - Famiglie prodotto"/>
+    
+    <h3 class="recordTypesHeading">Legenda codici Modalità di Negoziazione</h3>
+    <apex:dataTable value="{!mdn}" var="m" id="theTable" rowClasses="odd,even" styleClass="infoTable" cellpadding="0" cellspacing="0" headerClass="headerRow">
+        <apex:column >
+            <apex:facet name="header">Codice MDN</apex:facet>
+            <apex:outputText value="{!m.Z_Codice__c}"/>
+        </apex:column>
+        <apex:column >
+            <apex:facet name="header">Descrizione</apex:facet>
+            <apex:outputText value="{!m.name}"/>
+        </apex:column>
+    </apex:dataTable>
+    
+    <div class="bDescription">Selezionare le modalità di negoziazione desiderate per abilitare la Squadra (ed i suoi prodotti figli).</div>
+    <apex:form id="theForm">
+        <apex:commandLink action="{!previusMacrofamiglie}" value="Macrofamiglie"/>
+        <apex:pageBlock title="Famiglie" mode="edit">
+            
+            <apex:pageblockButtons id="theBlock">
+                <apex:commandButton value="Salva" action="{!save2}" reRender="thePage:theForm:theBlock:panelRisultati" status="statusSalvataggio"/>
+                <apex:commandButton value="Annulla" action="{!cancel}" immediate="true"/>
+            </apex:pageblockButtons>
+            
+            <apex:outputPanel id="panelRisultati">
+                <apex:actionStatus startText="Salvataggio in corso..." stopText="" id="statusSalvataggio" layout="block"/>
+            </apex:outputPanel>
+            
+            <apex:pageblockSection columns="1">
+                <apex:pageblockTable value="{!famiglie}" var="f">
+                    <apex:column headerValue="{!nomeMacrofamiglia}" >
+                    
+                        <apex:commandLink action="{!findGruppi}" status="StatusFindGruppi" value="{!f.Name}">
+                            <apex:param name="idFamiglia" value="{!f.Id}"></apex:param>
+                            <apex:param name="nomeFamiglia" value="{!f.Name}"></apex:param>
+                        </apex:commandLink>
+                            
+                    </apex:column>
+                    <apex:column headervalue="MDN">
+                        <apex:inputField value="{!f.Z_MDN__c}"/>
+                    </apex:column>
+                </apex:pageblockTable>
+            </apex:pageblockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

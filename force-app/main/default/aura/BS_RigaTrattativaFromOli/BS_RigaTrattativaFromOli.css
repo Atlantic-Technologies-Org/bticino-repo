@@ -1,0 +1,12 @@
+.THIS .label-hidden > label {
+    display: none;
+}
+
+.THIS .labelRed label {
+    color : red
+}
+
+.THIS.errorStyle {
+    background-color: #fdedea !important;
+    border-color: #f2a199 !important;
+}

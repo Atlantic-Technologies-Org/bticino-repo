@@ -1,0 +1,84 @@
+<apex:page controller="LookupContactEmail" sidebar="false" showheader="false"> 
+    <apex:messages />
+    
+    <apex:form id="form" >
+        <div style="width 100%">
+        
+            <apex:pageBlock id="theBlock" title="{!myAccount.Name}" >
+	            <apex:pageBlockButtons rendered="{!isLoaded}">
+	            	<button type="button" onclick="buildAddrStr();">Aggiungi</button>
+	            </apex:pageBlockButtons>
+	            
+                <apex:outputPanel rendered="{!isLoaded}" layout="none">
+	                <h1><!-- Please select one or more contacts to include in the address field -->
+	                	Selezionare uno o più contatti
+	                </h1>
+	                <apex:pageBlockSection columns="1">
+	                    <apex:pageBlockTable value="{!contsWrppd}" var="c" id="contTable">
+	                        <apex:column >
+	                            <apex:inputCheckbox value="{!c.selected}" rendered="{!!ISBLANK(c.con.Email)}" />
+	                        </apex:column>
+	                        <apex:column headerValue="Name">
+	                            <apex:outputLink value="#" onclick="">{!c.con.Name}</apex:outputLink>       
+	                        </apex:column>
+	                        <apex:column headerValue="Email" value="{!c.con.Email}"/>
+	                    </apex:pageBlockTable>
+	                </apex:pageBlockSection>
+	                
+		            <apex:outputPanel id="hiddenInpPanel" rendered="true" layout="none">
+		                <apex:inputHidden id="newAddrStrInp"  value="{!currentAddrStr}" />
+		                <script type="text/javascript">
+		                        var jsName_newAddrStrInp = "{!$Component.newAddrStrInp}";
+		                </script>
+		            </apex:outputPanel>
+            	</apex:outputPanel>
+            
+	            <apex:outputPanel rendered="{!NOT(isLoaded)}" layout="block">
+	                <h1>Caricamento in corso</h1>
+	            </apex:outputPanel>
+            </apex:pageBlock>
+        </div>
+        
+    <!--#actionfunction-->
+        <apex:actionFunction action="{!populateContacts}" name="afPopulateContacts" rerender="theBlock">
+        	<apex:param name="firstParam"  assignTo="{!accId}" value="" />
+        </apex:actionFunction>
+        <apex:actionFunction oncomplete="fillIn()"  action="{!putSelectedInAddr}" name="afPutSelectedInAddr" rerender="hiddenInpPanel">
+        	<apex:param name="firstParam"  assignTo="{!currentAddrStr}" value="" />
+        </apex:actionFunction>
+	<!--/#actionfunction-->
+	
+    </apex:form>
+    
+	<script language="javascript">
+    function buildAddrStr() {
+
+        var winMain=window.opener;
+        if (null==winMain) {
+            winMain=window.parent.opener;
+        }
+        afPutSelectedInAddr(mainAddrStrInp.value);
+    }
+
+    function fillIn(){
+    	var jsNewAddrStrInp = document.getElementById(jsName_newAddrStrInp);
+        mainAddrStrInp.value = (jsNewAddrStrInp!=null) ? jsNewAddrStrInp.value : '' ;
+        CloseWindow();
+    }
+    
+    function CloseWindow() {
+        window.close();
+    }
+    
+    window.onload = new function() {
+        window.focus(); 
+        afPopulateContacts('{!$CurrentPage.parameters.accountId}');
+        winMain=window.opener;
+        if (null==winMain) {
+            winMain=window.parent.opener;
+        }
+        mainAddrStrInp=winMain.document.getElementById('{!$CurrentPage.parameters.targetFieldId}');
+    }
+    </script>
+    
+</apex:page>

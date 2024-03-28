@@ -1,0 +1,250 @@
+<apex:page controller="IAM_NewsletterUnSubscription" showHeader="false" sidebar="false" standardStylesheets="false"
+            cache="false" docType="html-5.0" language="{!$CurrentPage.parameters.lang}">
+
+    <head>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+        <title>BTicino</title>
+
+        <!-- Favicon -->        
+        <link rel="apple-touch-icon" sizes="57x57" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/img/favicon/apple-touch-icon-57x57.png')}"/>
+        <link rel="apple-touch-icon" sizes="60x60" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/img/favicon/apple-touch-icon-60x60.png')}"/>
+        <link rel="apple-touch-icon" sizes="72x72" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-72x72.png')}"/>
+        <link rel="apple-touch-icon" sizes="76x76" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-76x76.png')}"/>
+        <link rel="apple-touch-icon" sizes="114x114" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-114x114.png')}"/>
+        <link rel="apple-touch-icon" sizes="120x120" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-120x120.png')}"/>
+        <link rel="apple-touch-icon" sizes="144x144" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-144x144.png')}"/>
+        <link rel="apple-touch-icon" sizes="152x152" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-152x152.png')}"/>
+        <link rel="apple-touch-icon" sizes="180x180" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/apple-touch-icon-180x180.png')}"/>
+        <link rel="icon" type="image/png" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/favicon-32x32.png')}" sizes="32x32"/>
+        <link rel="icon" type="image/png" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/android-chrome-192x192.png')}" sizes="192x192"/>
+        <link rel="icon" type="image/png" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/favicon-96x96.png')}" sizes="96x96"/>
+        <link rel="icon" type="image/png" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/favicon-16x16.png')}" sizes="16x16"/>
+        <link rel="manifest" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/manifest.json')}"/>
+        <link rel="mask-icon" href="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'img/favicon/safari-pinned-tab.svg')}" color="#ea6721"/>
+        
+        <meta name="msapplication-TileColor" content="#ffffff"/>
+        <meta name="msapplication-TileImage" content="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/img/favicon/mstile-144x144.png')}" />
+        <meta name="theme-color" content="#ffffff"/>
+
+        <!-- Style -->
+        <!--        <link href="css/style.min.css" rel="stylesheet"/>-->
+<!--		 <link rel="stylesheet"  href="http://netdna.bootstrapcdn.com/twitter-bootstrap/2.3.1/css/bootstrap-combined.min.css"/>-->
+        
+        <apex:stylesheet value="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/css/style.min.css')}" />        
+
+<!--        <link rel="stylesheet"  href="http://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" />-->       
+        <link rel="stylesheet"  href="https://netdna.bootstrapcdn.com/font-awesome/3.0.2/css/font-awesome.css" />
+    
+        <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+          <apex:includeScript value="{!URLFOR($Resource.html5shiv, '/html5shiv/html5shiv.js')}"/>
+           <apex:stylesheet value="{!$Resource.respond}"/>
+        <![endif]-->
+        <style>
+            /******
+            .glyphicon.fast-right-spinner {
+			    -webkit-animation: glyphicon-spin-r 1s infinite linear;
+			    animation: glyphicon-spin-r 1s infinite linear;
+			}
+            *******/
+            .spinner {
+            display: inline-block;
+            opacity: 0;
+            width: 0;
+            
+            -webkit-transition: opacity 0.25s, width 0.25s;
+            -moz-transition: opacity 0.25s, width 0.25s;
+            -o-transition: opacity 0.25s, width 0.25s;
+            transition: opacity 0.25s, width 0.25s;
+            }
+
+.has-spinner.active {
+  cursor:progress;
+}
+
+.has-spinner.active .spinner {
+  opacity: 1;
+  width: auto; /* This doesn't work, just fix for unkown width elements */
+}
+
+.has-spinner.btn-mini.active .spinner {
+    width: 10px;
+}
+
+.has-spinner.btn-small.active .spinner {
+    width: 13px;
+}
+
+.has-spinner.btn.active .spinner {
+    width: 16px;
+}
+
+.has-spinner.btn-large.active .spinner {
+    width: 19px;
+}
+            </style>
+    </head>
+
+    <body>
+        <div class="main-wrap">
+            <header role="banner" class="header container">
+                <img src="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/img/logo-mybticino.svg')}" alt="MyBTicino" class="logo" />
+                <h1>Newsletter</h1>
+            </header>
+
+            <main role="main" class="main container">
+
+                <apex:form >
+
+                    <div class="form-section">
+                        <h2 class="form-section-title">Disiscrizione dalla newsletter</h2>
+                        <div class='form-group'>
+                            <div class="row" >
+
+                                <div class="col-md-6">
+                                    <label class="radio-group-label">Sei sicuro di volerti disiscrivere? *</label>
+                                </div>
+                                <div class="col-md-6">
+                                    <!--
+                                    <apex:selectRadio   value="{!isDeleted}" label="PROVA" >
+                                        <apex:selectOptions value="{!items}"></apex:selectOptions>
+                                    </apex:selectRadio>
+                                    -->
+                                    
+                                    <label class="radio-inline">
+                                        <input type="radio" name="nlSubscribtion" value="nlSubscribtion-y"/> Si
+                                    </label>
+                                    <label class="radio-inline">
+                                        <input type="radio" name="nlSubscribtion" value="nlSubscribtion-n" checked="checked"/> No
+                                    </label>
+
+                                </div>
+                            </div> <!-- /row --->
+                            <div class="row">
+                                <div class="form-group"> 
+                                    <div class="col-md-2 col-sm-6 col-xs-12">
+                                       <!-- <apex:commandButton id='button' styleClass="btn btn-warning btn-md btn-block " value="CONFERMA" action="{!deleteSubscription}" oncomplete="goToEnd()" />-->
+                                        <button id='myButton' type="submit" class="btn btn-primary has-spinner" >
+                                             <span class="spinner"><i class="icon-spin icon-refresh"></i></span>
+                                            CONFERMA
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>          
+                    
+                    <!-- Hidden field to store a new value of the variable -->
+                    <!--<apex:inputHidden value="{!likeDelete}" id="myHiddenField"/>-->
+                    <!-- A new value will be set to the apex:param -->
+                    <!---
+                    <apex:actionFunction name="passStringToController" action="{!test2}" reRender="button" >
+                        <apex:param name="p1" value="" assignTo="{!likeDelete}" />                        
+                    </apex:actionFunction>
+                    ---->
+                    <apex:actionFunction name="deleteSubscription" action="{!deleteSubscription}" reRender="mybutton" oncomplete="goToEnd()" >
+                        <apex:param name="p1" value="" assignTo="{!likeDelete}" />                        
+                    </apex:actionFunction>
+                </apex:form>
+
+            </main>       
+        </div>
+
+        <footer role="contentinfo" class="footer container">
+            <a href="#" title="BTicino Professionisti" class="footer-logo"><img src="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/img/logo-bticino.svg')}" alt="BTicino" /></a>
+            <p>Lo specialista globale delle infrastrutture elettriche e digitali dell'edificio</p>
+            <p class="copy"><span class="text-nowrap">BTicino Spa</span> &bull; <span class="text-nowrap">Viale Borri 231, 21100 Varese</span> &bull; <span class="text-nowrap">Capitale sociale 98.800.000 i.v.</span> &bull; <span class="text-nowrap">R.I. Varese e C.F. 10991860155</span> &bull; <span class="text-nowrap">R.E.A. Varese 237038</span> &bull; <span class="text-nowrap">P.I. 10991860155</span> &bull; <span class="text-nowrap">&copy;2015 BTicino S.p.A.</span></p>
+        </footer>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modal-privacy-policy" tabindex="-1" aria-labelledby="title-privacy-modal">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h2 class="modal-title" id="title-privacy-modal">Informativa privacy</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                        <h3>Titolo paragrafo</h3>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+                        <h3>Titolo paragrafo</h3>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+                        <h3>Titolo paragrafo</h3>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="{!URLFOR($Resource.IAM2_DeleteNewsLetterSubscription ,'/js/javascript.min.js')}"></script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $('#selectCompanyField').change(function () {
+                    //alert($(this).val());
+                    $('#selectUserJob').removeAttr("disabled");
+                    $('#selectUserJob option[disabled]').text("seleziona la tua professione");
+                });
+
+                $('#change-address').click(function () {
+                    $('#inputCompanyAddress').removeAttr("disabled").attr('required', true);
+                    $('#inputCompanyPostal').removeAttr("disabled").attr('required', true);
+                    $('#inputCompanyProvince').removeAttr("disabled").attr('required', true);
+                    $('#inputCompanyCity').removeAttr("disabled").attr('required', true);
+                    $(this).hide();
+                });
+                var unsubscribe=false;
+                $('input[type="radio"]').click(function () {
+                    if ($(this).attr('value') == 'nlSubscribtion-y') {
+                        //         alert("subscribtion ok");
+                        //AT_DeleteNewsLetterSubscription.setDeleted(true,function(e){console.log(e);});
+                        //$('#nl-consent').attr('required', true);
+                        //passStringToController(true);
+                        unsubscribe=true;
+                    }
+                    else {
+                        //AT_DeleteNewsLetterSubscription.setDeleted(false,function(e){console.log(e);});
+                        //$('#nl-consent').removeAttr('required');
+                        //passStringToController(false);
+                        unsubscribe=false;
+                    }
+                });
+
+            $('#myButton').click(function(){
+                console.log("myButton was clicked "+unsubscribe);
+                $(this).toggleClass('active');
+                if (unsubscribe) {
+                        //         alert("subscribtion ok");
+                        //AT_DeleteNewsLetterSubscription.setDeleted(true,function(e){console.log(e);});
+                        //$('#nl-consent').attr('required', true);
+                        //passStringToController(true);
+                        console.log("subscription yes");
+                        deleteSubscription(true);
+                    }
+                    else {
+                        //AT_DeleteNewsLetterSubscription.setDeleted(false,function(e){console.log(e);});
+                        //$('#nl-consent').removeAttr('required');
+                        //passStringToController(false);
+                        console.log("subscription no");
+                        deleteSubscription(false);
+                    }
+                return false;
+                
+                });
+            });
+        
+            function goToEnd(){
+                alert("process finished "+{!MyDeleted});
+            }
+        </script>
+
+    </body>
+
+
+</apex:page>

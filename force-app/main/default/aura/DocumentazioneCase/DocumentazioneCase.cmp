@@ -1,0 +1,38 @@
+<!--
+ - Created by dgagliardi on 29/10/2020.
+ -->
+
+<aura:component description="DocumentazioneCase" controller="ClonaCaso" implements="force:lightningQuickAction,force:hasRecordId,flexipage:availableForRecordHome,force:hasRecordId">
+
+     <aura:attribute name="recordId" type="String" />
+     <aura:attribute name="record" type="Case" />
+     <aura:attribute name="checkOggetto" type="Boolean" default="false"/>
+     <aura:attribute name="fields" type="String[]" default="['Documentazione__c']" />
+     <aura:attribute name="oggetti" type="String[]" default="Doc. Tecnica, Doc. Commerciale"/>
+
+     <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+
+     <aura:if isTrue="{!!v.checkOggetto}">
+          <lightning:select aura:id="oggettoId" name="select" label="Oggetto" required="true" class="slds-m-bottom_x-large">
+               <aura:iteration items="{!v.oggetti}" var="ogg">
+                    <option value="{!ogg}" text="{!ogg}"></option>
+               </aura:iteration>
+          </lightning:select>
+     </aura:if>
+
+     <lightning:recordForm recordId="{!v.recordId}"
+                           objectApiName="Case"
+                           mode="edit"
+                           fields="{!v.fields}"
+                           onsuccess="{!c.salvaDoc}"
+                           oncancel="{!c.annulla}"
+     />
+
+<!--          <aura:set attribute="else">
+               <div class="slds-m-top_medium">Non è possibile inserire documentazione per questa tipologia di ticket.</div>
+          </aura:set>
+     </aura:if>
+-->
+
+</aura:component>

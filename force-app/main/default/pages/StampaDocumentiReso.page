@@ -1,0 +1,36 @@
+<apex:page standardcontroller="Z_RichiestaReso__c">
+ <apex:slds />
+<script>
+  function stampaReso(){
+    window.open("/apex/StampaRichReso?Id={!Z_RichiestaReso__c.Id}");
+  }
+  function stampaAccettazione(){
+    window.open("/apex/StampaAccettazione?Id={!Z_RichiestaReso__c.Id}");
+  }
+</script>
+
+  <div style="{!IF($User.UIThemeDisplayed == 'Theme4d','display: visible;','display: none;')};">
+
+           <button class="slds-button slds-button_brand" onclick="stampaAccettazione()"  style="{!IF(or(Z_RichiestaReso__c.Z_TipoReso__c=='Commerciale DIY',Z_RichiestaReso__c.Z_TipoReso__c=='Commerciale Italia'),'display: visible;','display: none;visibility:hidden')};cursor: pointer; float:right; ">Stampa Accettazione</button>
+
+          <button class="slds-button slds-button_brand" onclick="stampaReso()" style="cursor: pointer; float:right; margin-right:10px">Stampa Reso</button>
+
+
+    </div>
+
+      <div style="{!IF($User.UIThemeDisplayed != 'Theme4d','display: visible;','display: none;')};">
+
+
+        <table style="width:100%">
+            <td style="width: 36%;"></td>
+            <td class="dataCol">
+              <button class="slds-button slds-button_brand" onclick="stampaReso()" style="cursor: pointer;">Stampa Reso</button>
+              <button class="slds-button slds-button_brand" onclick="stampaAccettazione()" style="{!IF(or(Z_RichiestaReso__c.Z_TipoReso__c=='Commerciale DIY',Z_RichiestaReso__c.Z_TipoReso__c=='Commerciale Italia'),'display: visible;','display: none;visibility:hidden')};cursor: pointer;">Stampa Accettazione</button>
+            </td>
+          </table>
+
+
+
+
+  </div>
+</apex:page>

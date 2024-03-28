@@ -1,0 +1,29 @@
+<apex:page controller="previewDocOdsController" tabStyle="Z_OrdineServizio__c" id="thePage" lightningStylesheets="true">
+
+    <apex:sectionHeader title="Documentazione" subtitle="{!oggetto}" />
+    
+    <apex:pageMessages rendered="true" id="theMessage" />
+    
+    <apex:form id="theForm">
+    
+        <apex:pageBlock id="theBlock">
+        <apex:pageBlockButtons >
+            <apex:commandButton value="Indietro" action="{!cancel}"/>
+            <apex:commandButton value="Invia Email" action="{!sendEmail}" disabled="{!error}"/>
+        </apex:pageBlockButtons>
+        
+        <apex:pageBlockSection id="theSectionDoc12" columns="2" title="Documenti" collapsible="false" rendered="{!printRigaFatt}">
+            <apex:iframe src="{!prewDocOfferta}" height="700px" frameborder="true" width="515px"/>
+            <apex:iframe src="{!prewDocAccettazione}" height="700px" frameborder="true" rendered="{!enableModAccettaz}" width="515px"/>
+        </apex:pageBlockSection>
+            
+        <!-- 28/01/2019:ABorsani:commentato per "22013 - ODS gestiti da Primetech" 
+        <apex:pageBlockSection id="theSectionDoc" columns="2" title="Documenti" collapsible="false" rendered="{!ods.Num_Articolo_non_fatturabile__c != 0 && printRigaNoFatt}">
+        	<apex:iframe src="/apex/OdsContrAssistenza?idOds={!ods.Id}" height="700px" frameborder="true" width="515px"/>
+        	<apex:iframe src="/apex/OdsAccettazioneContrAss?idOds={!ods.Id}" height="700px" frameborder="true" width="515px"/>
+        </apex:pageBlockSection> -->
+
+        </apex:pageBlock>
+             
+    </apex:form>
+</apex:page>

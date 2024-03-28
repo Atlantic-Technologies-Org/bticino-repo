@@ -1,0 +1,881 @@
+<apex:page title="Stampa Articoli Lite" controller="BS_StampaArticoliSeparati" renderas="PDF" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" showHeader="false" >
+    <!--  renderAs="pdf" -->
+    <html>
+        <head>
+            <style type="text/css" media="print">
+                @page {
+                    @bottom-right {
+                    content: element(footer_pagenumber);
+                    }
+
+                    @bottom-center {
+                    content: element(footer);
+                    }
+                }
+
+                table.myTable {-fs-table-paginate: paginate;}
+
+
+                div.footer {
+                    display: block;
+                    position: running(footer);
+                }
+
+                div.content {
+                    display: block;
+                    position: relative;
+
+                }
+
+                .pagenumber:before {content: counter(page);}
+                .pagecount:before {content: counter(pages); }
+
+
+                td.dettaglio{
+                    border-bottom-style:solid;
+                    border-color:#000000;
+                    border-bottom-width : 1px;
+                    padding-left:5px;
+                    padding:5px;
+                    word-wrap:break-word;
+                    font-size:8pt;
+                    font-family:verdana;
+                    background-color:#FFFFFF;
+                }
+                td.dettArticolo{
+                    border-bottom-style:solid;
+                    border-bottom-width : 1px;
+                    border-color:#000000;
+                    padding-left:5px;
+                    padding:5px;
+                    word-wrap:break-word;
+                    font-size:8pt;
+                    font-family:verdana;
+                    background-color:#E4E4E4;
+                }
+                th.intestazione{
+                    border:0;
+                    padding:4px;
+                    font-family:verdana;
+                    font-size:8pt;
+                    align:left;
+                    background-color:#E4E4E4;
+                }
+                h3.offerta{
+                    border-top-style:solid;
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:12pt;"
+                    font-family:verdana;
+                }
+                h3.gruppo{
+                    border-top-style:solid;
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:11pt;
+                    margin-left:20px;
+                    font-family:verdana;
+                }
+                .gruppo{
+                    text-align:left; padding:0px 2px 0px 2px;
+                    border-top-style:solid;
+                    border-left-style:solid;
+                    border-left-width:20px;
+                    padding-left:5px;
+                    font-size:11pt;
+                    font-family:verdana;
+                }
+
+                html,body {
+
+                    padding:0;
+                    height:100%;
+                }
+                .smallWidth50{
+                    width: 50px;
+                    word-wrap:break-word;
+                    white-space:pre-wrap;
+                }
+                .width100{
+                    width:90%;
+                }
+                .pbiAvoid{
+                    page-break-inside:avoid;
+                }
+                .style2{
+                    border:0;padding:2px;font-size:8pt;
+                }
+                .styleCol1{
+                    border-color:#FF6600 !important;
+                }
+                .styleCol2{
+                    border-color:#00B050 !important;
+                }
+                .styleCol3{
+                    border-color:#215867 !important;
+                }
+                .styleCol4{
+                    border-color:#953735 !important;
+                }
+                .styleCol5{
+                    border-color:#FF0000 !important;
+                }
+                .styleCol6{
+                    border-color:#FF3399 !important;
+                }
+                .styleCol7{
+                    border-color:#FFFF00 !important;
+                }
+                .styleCol8{
+                    border-color:#7F7F7F !important;
+                }
+                .styleCol9{
+                    border-color:#00B0F0 !important;
+                }
+                .styleCol10{
+                    border-color:#B0D050 !important;
+                }
+                .styleCol11{
+                    border-color:#66ff88 !important;
+                }
+                .styleCol12{
+                    border-color:#000000 !important;
+                }
+                .black8 {
+                    color:#000000;font-size:8pt;
+                }
+                .pbaAvoid{
+                    page-break-after:avoid;
+                }
+                .displayNoneClass {
+                    display: none;
+                    visibility: hidden
+                }
+                .style5{
+                    margin-left:40px;border:0px;width:90%;
+                }
+                .cebStyle1{
+                    border:0px;width:90%;table-layout:fixed;margin-left:40px;page-break-after:auto;
+                }
+                .mtmeno5{
+                    margin-top:-5px;
+                }
+                .footerLogo {
+                    width:120px;height:49px;
+                }
+                .style7{
+                    width:100%;text-align:right;
+                }
+                .ml300{
+                    margin-left:300px;
+                }
+                .height3{
+                    height:3px
+                }
+                .h01{
+                    height:0.1px
+                }
+
+                .mtm100 {
+                    margin-top: (-300px) !important;
+                     padding-top: (-300px) !important;
+
+                    font-size:10pt
+                }
+            </style>
+        </head>
+       <body>
+
+        <div class="footer" width="100%">
+            <hr />
+            <table width="100%" border="0" padding="0" spacing="0" class="mtmeno5">
+                <tr>
+                    <td>
+
+                    </td>
+                    <td class="style7">Pag. <span class="pagenumber"/> / <span class="pagecount"/>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+        </div>
+      <!--DIV FOOTER FINE
+      DIV HEADER INIZIO
+      DIV HEADER INIZIO
+        <div width="100%" class="header">
+            <table cellpadding="10" cellspacing="0" width="100%">
+                <tr>
+                    <td valign="middle" width="300px">
+                        <img id="image1" src="{!$Resource.Logo_BT_stampa}"/>
+                    </td>
+                    <td align="right" >
+                        <img src="{!$Resource.Logo_GroupBT}" class="ml300"/>
+                    </td>
+                    <td width="100px">&nbsp;
+                    </td>
+                </tr>
+                <tr height="20px;">
+                    <td valign="center" width="300px">
+                    </td>
+                    <td valign="middle" align="right" >
+                        <apex:outputText value="{!$Label.QuoteNumber & ' ' & opp.Codice_Opportunita__c}"
+                                         styleClass="style9"/>
+                        <apex:outputText value="{!$Label.QuoteDate & ' ' & sDtToday}"
+                                         styleClass="style10" />
+                    </td>
+                    <td width="100px">&nbsp;</td>
+                </tr>
+            </table>
+        </div>
+        DIV HEADER FINE -->
+        <div class="mtm100" >
+            <table cellspacing="0" width="100%" >
+                <tr>
+                    <td valign="middle" width="300px">
+                        <img id="image1" src="{!$Resource.Logo_BT_stampa}"/>
+                    </td>
+                    <td align="right" >
+                        <img src="{!$Resource.Logo_GroupBT}" class="ml300"/><br/>
+                        <apex:outputText value="{!$Label.QuoteNumber & ' ' & opp.Codice_Opportunita__c}"/><br/>
+                        <apex:outputText value="{!$Label.QuoteDate & ' ' & sDtToday}"/>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+        <div class="content" >
+            <apex:repeat value="{!listOff}" var="cOff" >
+                <!-- TABELLA INTESTAZIONE PREVENTIVI-->
+                <table  width="95%" cellpadding="0" cellspacing="0" border="0" class="{!IF(cOff.listTotOff.size>0,'pbaAvoid','displayNoneClass')}" >
+                    <tr class="pbiAvoid">
+                        <td width="0%"></td>
+                        <td class="{!IF(cOff.tipoPreventivo='Quadri', '', 'displayNoneClass')}" >
+                            <h3 class="offerta styleCol1"> {!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Sistemi terziari', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol2">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='My Home', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol3">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='GammaP speciale', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol4" >{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Media Tensione', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol5">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='EDM Italia' || cOff.tipoPreventivo='EDM Estero', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol6">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Zucchini Italia' || cOff.tipoPreventivo='Zucchini Estero', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol7">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Metasystem Energy', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol8">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Cablofil speciale', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol9">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol10">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo='Elaborazione Tipre', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol11">{!cOff.nomePreventivo}</h3>
+                        </td>
+                        <td class="{!IF(cOff.tipoPreventivo!='Quadri' && cOff.tipoPreventivo!='Sistemi terziari'
+                                    && cOff.tipoPreventivo!='My Home' && cOff.tipoPreventivo!='GammaP speciale' && cOff.tipoPreventivo!='Media Tensione'
+                                    && cOff.tipoPreventivo!='EDM Italia' && cOff.tipoPreventivo!='EDM Estero' && cOff.tipoPreventivo!='Zucchini Italia' && cOff.tipoPreventivo!='Zucchini Estero'
+                                    && cOff.tipoPreventivo!='Metasystem Energy' && cOff.tipoPreventivo!='Cablofil speciale' && cOff.tipoPreventivo!='Ceb quadri speciali'
+                                    && cOff.tipoPreventivo!='Elaborazione Tipre', '', 'displayNoneClass') }" >
+                            <h3 class="offerta styleCol12">{!cOff.nomePreventivo}</h3>
+                        </td>
+
+                    </tr>
+                </table>
+                <!-- TABELLA ARTICOLI -->
+                <!--tipoAggregazione = dettagliato-->
+                <apex:repeat value="{!cOff.listGruppoOfferta}" var="cGrpOff">
+                     <apex:outputPanel styleClass="{!IF(AND(cOff.bDettaglioArticoliLite,cOff.bVisualizzaArticoliLite),'','displayNoneClass')}">
+
+                        <table  width="95%" cellpadding="0" cellspacing="0" border="0"  class="{!IF(AND(cOff.bDettaglioArticoliLite,cOff.bVisualizzaArticoliLite),'pbaAvoid','displayNoneClass')}" >
+                            <tr class="pbiAvoid">
+                                <td class="{!IF(cOff.tipoPreventivo='Quadri', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol1"> {!cGrpOff.nomeGruppo & IF(cOff.isVariante,' **','')} </h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Sistemi terziari', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol2">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='My Home', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol3">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='GammaP speciale', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol4">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Media Tensione', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol5">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='EDM Italia' || cOff.tipoPreventivo='EDM Estero', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol6">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Zucchini Italia' || cOff.tipoPreventivo='Zucchini Estero', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol7">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Metasystem Energy', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol8"> {!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Cablofil speciale', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol9">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol10">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td class="{!IF(cOff.tipoPreventivo='Elaborazione Tipre', '', 'displayNoneClass') }" >
+                                    <h3 class="gruppo styleCol11">{!cGrpOff.nomeGruppo}</h3>
+                                </td>
+                                <td>
+                                    <h3 class="{!IF(cOff.tipoPreventivo!='Quadri' && cOff.tipoPreventivo!='Sistemi terziari'
+                                        && cOff.tipoPreventivo!='My Home' && cOff.tipoPreventivo!='GammaP speciale' && cOff.tipoPreventivo!='Media Tensione'
+                                        && cOff.tipoPreventivo!='EDM Italia' && cOff.tipoPreventivo!='EDM Estero' && cOff.tipoPreventivo!='Zucchini Italia' && cOff.tipoPreventivo!='Zucchini Estero'
+                                        && cOff.tipoPreventivo!='Metasystem Energy' && cOff.tipoPreventivo!='Cablofil speciale' && cOff.tipoPreventivo!='Ceb quadri speciali'
+                                        && cOff.tipoPreventivo!='Elaborazione Tipre', 'gruppo styleCol12', 'displayNoneClass') }"   >{!cGrpOff.nomeGruppo} </h3>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <table cellpadding="0" cellspacing="0"
+                               class="{!IF(AND(cOff.bDettaglioArticoliLite,OR(AND(cOff.bNote,AND(cGrpOff.note!='',cGrpOff.note!=null)),cOff.bVisualizzaArticoliLite)),'myTable style5','displayNoneClass')}">
+                            <tr class="{!IF(cOff.tipoPreventivo='Quadri' && !ISBLANK(cGrpOff.descrizioneGruppo),'pbiAvoid','displayNoneClass')}">
+                                <td class="{!IF(cOff.tipoPreventivo='Quadri' && !ISBLANK(cGrpOff.descrizioneGruppo),'','displayNoneClass')}">
+                                    <apex:outputText value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Descrizione__c.Label & ' : ' & cGrpOff.descrizioneGruppo}"
+                                                     styleclass="black8" escape="false"
+                                                     rendered="{!cOff.tipoPreventivo='Quadri' && !ISBLANK(cGrpOff.descrizioneGruppo)}" />
+                                    <br class="{!IF(!ISBLANK(cGrpOff.descrizioneGruppo),'','displayNoneClass')}"/>
+                                </td>
+                            </tr>
+                            <tr class="{!IF(cOff.tipoPreventivo='Quadri' && !ISBLANK(cGrpOff.descrizioneGruppo),'','displayNoneClass')}">
+                                <td class="{!IF(cOff.tipoPreventivo='Quadri' && !ISBLANK(cGrpOff.descrizioneGruppo),'','displayNoneClass')}">&nbsp;
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- CEB QUADRI DESCRIZIONE -->
+                        <table cellpadding="0" cellspacing="0"
+                               class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo),'myTable style5','displayNoneClass')}">
+                            <tr class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo),'pbiAvoid','displayNoneClass')}">
+                                <td class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo),'','displayNoneClass')}">
+                                    <apex:outputText value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Descrizione_Articolo_Speciale__c.Label & ' : ' & cGrpOff.descrizioneArticolo}"
+                                                     styleclass="black8" escape="false"
+                                                     rendered="{!cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo)}" />
+                                    <br class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo),'','displayNoneClass')}"/>
+                                </td>
+                            </tr>
+                            <tr class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo),'','displayNoneClass')}">
+                                <td class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !ISBLANK(cGrpOff.descrizioneArticolo),'','displayNoneClass')}">&nbsp;
+                                </td>
+                            </tr>
+                        </table>
+                        <!-- CEB QUADRI DESCRIZIONE FINE -->
+                        <!-- CEB QUADRI TABELLINA -->
+                        <table cellpadding="0" cellspacing="0" class="{!IF(cOff.tipoPreventivo='Ceb quadri speciali' && !cOff.bWantGestioneLotti,'myTable style5','displayNoneClass')}">
+                            <tr class="pbiAvoid">
+                                <td>
+                                    <table class="myTable cebStyle1" cellpadding="0" cellspacing="0">
+                                        <thead>
+                                        <tr class="pbiAvoid">
+                                            <th class="intestazione" align="left">{!$Label.NetPrice}</th>
+                                            <th class="intestazione" align="left">{!$Label.Preventivo_Qnt}</th>
+                                            <th class="intestazione" align="left">{!$Label.Total & ' ' & $Label.NetPrice}</th>
+                                        </tr>
+                                        </thead>
+                                        <tr class="pbiAvoid">
+                                            <td class="dettaglio">
+                                                <apex:outputText value="{!IF(isCliente,cGrpOff.sPrezzoNettoFTCUnit,cGrpOff.sTotalePrezzoGGUnit)}" styleclass="black8" escape="false" />
+                                            </td>
+                                            <td class="dettaglio">
+                                                <apex:outputText value="{!cGrpOff.sQta}" styleclass="black8" escape="false" />
+                                            </td>
+                                            <td class="dettaglio">
+                                                <apex:outputText value="{!IF(isCliente,cGrpOff.sPrezzoNettoFTC,cGrpOff.sTotalePrezzoGG)}" styleclass="black8" escape="false" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <br/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                            </tr>
+                        </table>
+
+                        <table class="{!IF(AND(cOff.tipoPreventivo='Ceb quadri speciali',!cOff.bWantGestioneLotti),'myTable cebStyle1','displayNoneClass')}"  cellpadding="0" cellspacing="0">
+                            <thead>
+                            <tr class="pbiAvoid">
+                                <th width="5%"  class="{!IF(cOff.bPosizione, 'intestazione','displayNoneClass')}">{!$Label.Position_2}&nbsp;</th>
+                                <th class="intestazione" width="14%" align="left" >{!$ObjectType.Product2.Fields.ProductCode.Label}</th>
+                                <th class="intestazione" width="26%" align="left" >{!$ObjectType.Product2.Fields.Description.Label}</th>
+                                <!--th align="right" class="{!IF(cOff.bQuantitaMinima, 'intestazione','displayNoneClass')}">
+                                    <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_QtaMinAcq__c.Label}" styleClass="smallWidth50" />
+                                </th-->
+                                <th class="intestazione" width="5%"  align="right">{!$Label.Preventivo_Qnt}</th>
+                                <th width="5%" align="right" class="{!IF(cOff.bListino, 'intestazione','displayNoneClass')}">{!$Label.List_Price_2}</th>
+                                <th width="5%" align="right" class="{!IF(AND(cOff.bListino,!cOff.bVisualizzaPrezzoElenco), 'intestazione','displayNoneClass')}">Listino Totale</th>
+                                <th width="5%"  align="right" class="{!IF(cOff.bScontoFinale, 'intestazione','displayNoneClass')}">{!$Label.Discount}</th>
+                                <th width="10%" align="right" class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), 'intestazione','displayNoneClass')}">{!$Label.Price}</th>
+                                <th width="10%" align="right" class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), 'intestazione','displayNoneClass')}">{!$Label.Preventivo_TotVendita}</th>
+                                <th align="right" class="{!IF(cOff.bNonFruibile, 'intestazione','displayNoneClass')}">
+                                    <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_NonFornibile__c.Label}" styleClass="smallWidth50" />
+                                </th>
+                            </tr>
+                            </thead>
+                            <tr class="height3"><td></td></tr>
+                            <apex:repeat value="{!cGrpOff.listCRO}" var="rowOff">
+                                <tr class="pbiAvoid">
+                                    <td width="3%" class="{!IF(cOff.bPosizione, 'dettaglio','displayNoneClass')}">{!TEXT(rowOff.rigaOff.Z_Posizione__c)}</td>
+                                    <td class="dettArticolo" width="14%">{!rowOff.rigaOff.Z_Prodotto__r.ProductCode}</td>
+                                    <td class="dettaglio" width="30%">{!IF(!ISBLANK(rowOff.rigaOff.Z_Descrizione__c),rowOff.rigaOff.Z_Descrizione__c,rowOff.rigaOff.Z_Prodotto__r.Name)}  </td>
+                                    <td width="5%"  align="right" class="{!IF(cOff.bQuantitaMinima, 'dettaglio','displayNoneClass')}">{!rowOff.sQtaMinAcq}</td>
+                                    <td class="dettaglio" width="5%"  align="right">{!rowOff.sQta}</td>
+                                    <td  width="5%" align="right" class="{!IF(cOff.bListino, '','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListino}</span>
+                                    </td>
+                                    <td width="5%" align="right" class="{!IF(AND(cOff.bListino,!cOff.bVisualizzaPrezzoElenco), 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotaleGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotale}</span>
+                                    </td>
+                                    <td  width="5%"  align="right" class="{!IF(cOff.bScontoFinale, 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sScontoGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sSconto}</span>
+                                    </td>
+                                    <td width="10%" align="right" class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezGGFinale}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezComm}</span>
+                                    </td>
+                                    <td width="10%" align="right" class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezCommGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezComm}</span>
+                                    </td>
+                                    <td width="10%" align="right" class="{!IF(cOff.bNonFruibile, 'dettaglio','displayNoneClass')}">
+                                        <apex:image value="{!'/img/checkbox_' & IF(cOff.bNonFruibile, '', 'un')& 'checked.gif'}" />
+                                    </td>
+                                </tr>
+                            </apex:repeat>
+
+                            <tr class="{!IF(OR(cOff.bListino,cOff.bVisualizzaPrezzoElenco), 'pbiAvoid','displayNoneClass')}">
+                                <td  width="3%" class="{!IF(cOff.bPosizione, 'dettaglio','displayNoneClass')}">&nbsp;</td>
+                                <td class="dettaglio" width="14%">TOTALI</td>
+                                <td class="dettArticolo" width="30%">&nbsp;</td>
+                                <td width="5%"  align="right" class="{!IF(cOff.bQuantitaMinima, 'dettArticolo','displayNoneClass')}">&nbsp;</td>
+                                <td class="dettArticolo" width="5%"  align="right">&nbsp;</td>
+                                <td width="5%" align="right" class="{!IF(cOff.bListino, 'dettArticolo','displayNoneClass')}">&nbsp;
+
+                                </td>
+                                <td width="5%" align="right" class="{!IF(AND(cOff.bListino,!cOff.bVisualizzaPrezzoElenco), 'dettArticolo','displayNoneClass')}">
+                                    <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotListQMC_GG}  </span>
+                                    <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotListQMC} </span>
+                                </td>
+                                <td width="5%"  align="right" class="{!IF(cOff.bScontoFinale, 'dettArticolo','displayNoneClass')}">
+                                    &nbsp;
+                                </td>
+                                <td  width="10%" align="right" class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), 'dettArticolo','displayNoneClass')}">
+                                    &nbsp;
+                                </td>
+                                <td width="10%" align="right" class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), 'dettArticolo','displayNoneClass')}">
+                                    <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotVendQMC_GG}</span>
+                                    <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotVendQMC}</span>
+                                </td>
+                                <td width="10%" align="right" class="{!IF(cOff.bNonFruibile, 'dettArticolo','displayNoneClass')}">
+                                    &nbsp;
+                                </td>
+                            </tr>
+                         </table>
+
+                        <table cellpadding="0" cellspacing="0" class="{!IF(AND(cOff.tipoPreventivo='Ceb quadri speciali',!ISBLANK(cGrpOff.grpOff.Z_Note_Validita__c)),'myTable style5','displayNoneClass')}">
+                            <tr class="pbiAvoid">
+                                <td>
+                                    <apex:outputText value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Note_Validita__c.Label & ' : ' & cGrpOff.grpOff.Z_Note_Validita__c}" styleclass="black8"  rendered="{!AND(cOff.tipoPreventivo='Ceb quadri speciali',!ISBLANK(cGrpOff.grpOff.Z_Note_Validita__c))}"/>
+                                    <br/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                            </tr>
+                        </table>
+                        <table class="{!IF(AND(cOff.tipoPreventivo='Ceb quadri speciali', cOff.bWantGestioneLotti),'myTable cebStyle1','displayNoneClass')}" cellpadding="0" cellspacing="0">
+                            <thead>
+                            <tr class="pbiAvoid">
+                                <th class="intestazione" width="20%"  align="left" >{!$ObjectType.Product2.Fields.ProductCode.Label}</th>
+                                <th class="intestazione" width="26%" align="left" >{!$ObjectType.Product2.Fields.Description.Label}</th>
+                                <th class="{!IF(!cOff.bWantGestioneLotti,'displayNoneClass','intestazione')}" />
+                                <th class="intestazione" width="5%"  align="right">{!$Label.Preventivo_Qnt}</th>
+                                <th class="intestazione" width="10%"  align="right">{!$Label.Price}</th>
+                                <th class="intestazione" width="10%"  align="right">{!$Label.Total} </th>
+                            </tr>
+                            </thead>
+                            <tr><td><br/></td> </tr>
+                            <apex:repeat value="{!cGrpOff.listCRO}" var="rowOff">
+
+                                <tr class="pbiAvoid">
+
+                                    <td class="dettArticolo" width="14%">
+                                        <span class="{!IF(rowOff.numLotto=1 || rowOff.numLotto=0, '','displayNoneClass')}">{!rowOff.rigaOff.Z_Prodotto__r.ProductCode}</span>
+                                    </td>
+                                    <td class="dettaglio" width="30%">
+                                        <span class="{!IF(rowOff.numLotto=1 || rowOff.numLotto=0,'','displayNoneClass')}">
+                                            {!IF(!ISBLANK(rowOff.rigaOff.Z_Descrizione__c),rowOff.rigaOff.Z_Descrizione__c,rowOff.rigaOff.Z_Prodotto__r.Name)}
+                                        </span>
+                                    </td>
+                                    <td  class="{!IF(!cOff.bWantGestioneLotti,'displayNoneClass','dettaglio')}">
+                                        <span class="{!IF(rowOff.numLotto<>0, '','displayNoneClass')}">{!rowOff.testoLotto}</span>
+                                        <span class="{!IF(rowOff.numLotto==0, '','displayNoneClass')}"></span>
+                                    </td>
+                                    <td class="dettaglio" width="5%" align="right">{!rowOff.qtaLotto}</td>
+                                    <td class="dettaglio" width="10%" align="right">
+                                        <span class="{!IF(isCliente,'displayNoneClass','')}">{!rowOff.sPrezGGFinaleLotti}</span>
+                                        <span class="{!IF(!isCliente,'displayNoneClass','')}" >{!rowOff.sPrezCommLotti}</span>
+                                    </td>
+                                    <td class="dettaglio" width="10%" align="right">
+                                        <span class="{!IF(isCliente,'displayNoneClass','')}">{!rowOff.sTotPrezGGFinale}</span>
+                                        <span class="{!IF(!isCliente,'displayNoneClass','')}" >{!rowOff.sTotPrezCommLotti}</span>
+                                    </td>
+                                </tr>
+                            </apex:repeat>
+                        </table>
+
+                        <!-- CEB QUADRI TABELLINA FINE-->
+
+                        <!-- DETTAGLIO ARTICOLI NO PREZZO NETTO --> <!-- QUI BISOGNA ESCLUDERE CEB QUADRI SPECIALI basta dire che ceb è aggregato -->
+                        <!--tipoAggregazione = aggregato-->
+                        <table class="{!IF(AND(!cGrpOff.atLeast1PN,AND(cOff.bDettaglioArticoliLite,AND(cOff.bVisualizzaArticoliLite,cOff.tipoPreventivo!='Ceb quadri speciali'))),'cebStyle1 myTable','displayNoneClass')}"  cellpadding="0" cellspacing="0" >
+                            <thead>
+                            <tr class="pbia">
+                                <th class="intestazione" width="14%" align="left" >{!$ObjectType.Product2.Fields.ProductCode.Label}</th>
+                                <th class="intestazione" width="26%" align="left" >{!$ObjectType.Product2.Fields.Description.Label}</th>
+
+                                <th class="intestazione" width="10%"  align="right">{!$Label.Preventivo_Qnt}</th>
+                                <!--th class="intestazione" width="10%" align="right">
+                                    <div style="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','display:none')}">
+                                        {!$Label.List_Price_2} (€)
+                                    </div>
+                                </th>
+                                <th class="intestazione" width="10%" align="right" style="{!IF(AND(cOff.bListino,!cOff.bPrezzoFinale), '','display:none')}">Listino Totale (€)</th>
+                                <th class="intestazione" width="10%"  align="right">
+                                    <div style="{!IF(AND(cOff.bScontoFinale,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.Discount}</div>
+                                </th-->
+                                <th class="intestazione" width="10%" align="right"><div >{!$Label.Price} (€)</div></th>
+                                <!--th class="intestazione" width="10%" align="right" >    <div style="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.Preventivo_TotVendita} (€)</div></th-->
+
+                            </tr>
+                            </thead>
+                            <tr class="height3"><td></td></tr>
+                            <apex:repeat value="{!cGrpOff.listCRO}" var="rowOff">
+                                <tr class="pbiAvoid">
+                                    <td class="dettArticolo" width="14%">{!rowOff.rigaOff.Z_Prodotto__r.ProductCode} </td>
+                                    <td class="dettaglio" width="26%">
+                                        {!IF(!ISBLANK(rowOff.rigaOff.Z_Descrizione__c),rowOff.rigaOff.Z_Descrizione__c,rowOff.rigaOff.Z_Prodotto__r.Name)}
+                                    </td>
+
+                                    <td class="dettaglio" width="10%"  align="right">{!rowOff.sQta}</td>
+                                    <!--td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoGG}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListino}</span>
+                                        </div>
+                                    </td>
+                                    <td width="10%" align="right" class="{!IF(AND(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco),!cOff.bPrezzoFinale), 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotaleGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotale}</span>
+                                    </td-->
+                                    <!--td class="dettaglio" width="10%"  align="right">
+                                        <div class="{!IF(AND(cOff.bScontoFinale,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sScontoGG}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sSconto}</span>
+                                        </div>
+                                    </td-->
+                                    <td class="dettaglio" width="10%" align="right" >
+                                        <div >
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezGGFinale} </span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezComm}</span>
+                                        </div>
+                                    </td>
+                                    <!--td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezCommGG}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezComm}</span>
+                                        </div>
+                                    </td-->
+
+                                </tr>
+                            </apex:repeat>
+                            <tr class="pbiAvoid">
+
+                                <td class="dettaglio" width="20%">TOTALI</td>
+                                <td class="dettArticolo" width="40%">&nbsp;</td>
+
+                                <td class="dettArticolo" width="20%" align="right">&nbsp;</td>
+                                <!--td class="dettArticolo" width="10%" align="right" >
+                                    &nbsp;
+                                </td>
+                                <td width="10%" align="right" class="{!IF(AND(cOff.bListino,!cOff.bPrezzoFinale), 'dettArticolo','displayNoneClass')}">
+                                    <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotListQMC_GG}</span>
+                                    <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotListQMC}</span>
+                                </td>
+                                <td class="dettArticolo" width="10%"  align="right" >
+                                    &nbsp;
+                                </td>
+                                <td class="dettArticolo" width="10%" align="right">
+                                    &nbsp;
+                                </td-->
+                                <td class="dettArticolo" width="10%" align="right" >
+                                    <div >
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotVendQMC_GG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotVendQMC}</span>
+                                    </div>
+                                </td>
+
+                            </tr>
+                            <div class="pbiAvoid width100 h01"></div>
+
+                            <table cellpadding="0" cellspacing="0" class="{!IF(cOff.isVariante,'style5','displayNoneClass')}">
+                                <tr class="pbiAvoid">
+                                    <td class="style2">
+                                        <apex:outputLabel value="{!$Label.VarianteQuadri}" />
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </table>
+                        <!-- DETTAGLIO ARTICOLI NO PREZZO NETTO FINE -->
+
+
+
+                        <!-- DETTAGLIO ARTICOLI PREZZO NETTO -->
+
+                        <!--STAMPO GLI ARTICOLI NON A PREZZO NETTO-->
+                        <apex:variable var="cnt2" value="{!0}" />
+
+                        <table class="{!IF(AND(cGrpOff.atLeast1NPN,AND(cGrpOff.atLeast1PN,AND(cOff.bDettaglioArticoliLite,AND(cOff.bVisualizzaArticoliLite,cOff.tipoPreventivo!='Ceb quadri speciali')))),'myTable cebStyle1','displayNoneClass')}"  cellpadding="0" cellspacing="0" >
+                            <apex:repeat value="{!cGrpOff.listCRO}" var="rowOff">
+                                <tr style="{!IF(cnt2 == 0,'page-break-inside:avoid;','display:none;visibility:hidden')}">
+
+                                    <th class="intestazione" width="20%" align="left" >{!$ObjectType.Product2.Fields.ProductCode.Label}</th>
+                                    <th class="intestazione" width="40%" align="left" >{!$ObjectType.Product2.Fields.Description.Label}</th>
+
+                                    <th class="intestazione" width="20%"  align="right">{!$Label.Preventivo_Qnt}</th>
+                                    <!--th class="intestazione" width="10%" align="right" ><div style="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.List_Price_2} (€)</div></th>
+                                    <th class="intestazione" width="10%" align="right" style="{!IF(AND(cOff.bListino,!cOff.bPrezzoFinale), '','display:none')}">Listino Totale (€)</th>
+                                    <th class="intestazione" width="10%"  align="right" ><div  style="{!IF(AND(cOff.bScontoFinale,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.Discount}</div></th-->
+                                    <th class="intestazione" width="10%" align="right" ><div style="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.Price} (€)</div></th>
+                                    <!--th class="intestazione" width="10%" align="right" ><div style="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.Preventivo_TotVendita} (€)</div></th-->
+
+                                </tr>
+
+                                <tr class="{!IF(cnt2 == 0,'pbiAvoid','displayNoneClass')}"><td><br/>    <apex:variable var="cnt2" value="{!cnt2+1}"/></td></tr>
+
+                                <tr class="{!IF(!rowOff.rigaOff.Prezzo_Netto__c, 'pbiAvoid','displayNoneClass')}">
+
+
+                                    <td class="dettArticolo" width="20%">{!rowOff.rigaOff.Z_Prodotto__r.ProductCode} </td>
+                                    <td class="dettaglio" width="40%">
+                                        {!IF(!ISBLANK(rowOff.rigaOff.Z_Descrizione__c),rowOff.rigaOff.Z_Descrizione__c,rowOff.rigaOff.Z_Prodotto__r.Name)}
+                                    </td>
+
+                                    <td class="dettaglio" width="20%"  align="right">{!rowOff.sQta}</td>
+                                    <!--td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoGG}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListino}</span>
+                                        </div>
+                                    </td>
+                                    <td width="10%" align="right" class="{!IF(AND(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco),!cOff.bPrezzoFinale), 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotaleGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotale}</span>
+                                    </td>
+                                    <td class="dettaglio" width="10%"  align="right">
+                                        <div  class="{!IF(AND(cOff.bScontoFinale,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sScontoGG}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sSconto}</span>
+                                        </div>
+                                    </td-->
+                                    <td class="dettaglio" width="20%" align="right" >
+                                        <div class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezGGFinale} </span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezComm} </span>
+                                        </div>
+                                    </td>
+                                    <!--td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezCommGG} </span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezComm} </span>
+                                        </div>
+                                    </td-->
+
+                                </tr>
+                            </apex:repeat>
+
+                            <!--tr class="{!IF(OR(cOff.bListino,cOff.bVisualizzaPrezzoElenco), 'pbiAvoid','displayNoneClass')}">
+
+                                <td class="dettaglio" width="14%">TOTALI</td>
+                                <td class="dettArticolo" width="26%">&nbsp;</td>
+
+                                <td class="dettArticolo" width="10%"  align="right">&nbsp;</td>
+
+                                <td class="dettArticolo" width="10%" align="right" >
+                                    &nbsp;
+                                </td>
+                                <td width="10%" align="right"  class="{!IF(AND(cOff.bListino,!cOff.bPrezzoFinale), 'dettArticolo','displayNoneClass')}" >
+                                    <div class="{!IF(cOff.bListino, '','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotListQMCNPN_GG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotDeiTotListQMCNPN}</span>
+                                    </div></td>
+                                <td class="dettArticolo" width="10%"  align="right">
+                                    &nbsp;
+                                </td>
+                                <td class="dettArticolo" width="10%" align="right">
+                                    &nbsp;
+                                </td>
+                                <td class="dettArticolo" width="10%" align="right" >
+                                    <div class="{!IF(AND(cOff.bPrezzoFinale,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotNoPrezziNettiGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotNoPrezziNetti}</span>
+                                    </div>
+                                </td>
+
+                            </tr-->
+
+                            <table cellpadding="0" cellspacing="0" class="{!IF(cOff.isVariante,'style5','displayNoneClass')}">
+                                <tr class="pbiAvoid">
+                                    <td class="style2" >
+                                        <apex:outputLabel value="{!$Label.VarianteQuadri}" />
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </table>
+                        <!--STAMPO GLI ARTICOLI NON A PREZZO NETTO FINE-->
+
+                        <!--STAMPO GLI ARTICOLI A PREZZO NETTO-->
+
+                        <apex:variable var="cnt" value="{!0}" />
+
+                        <table  class="{!IF(AND(cGrpOff.atLeast1PN,AND(cOff.bDettaglioArticoliLite,AND(cOff.bVisualizzaArticoliLite,cOff.tipoPreventivo!='Ceb quadri speciali'))),'myTable cebStyle1','displayNoneClass')}"  cellpadding="0" cellspacing="0">
+                            <tr class="pbiAvoid">
+                                <td class="style2">
+                                    <strong>Articoli a prezzo netto</strong>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="{!IF(AND(cGrpOff.atLeast1PN,AND(cOff.bDettaglioArticoliLite,AND(cOff.bVisualizzaArticoliLite,cOff.tipoPreventivo!='Ceb quadri speciali'))),'myTable cebStyle1','displayNoneClass')}"  cellpadding="0" cellspacing="0">
+
+                            <apex:repeat value="{!cGrpOff.listCRO}" var="rowOff">
+                                <tr style="page-break-inside:avoid;{!IF(cnt == 0,'','display:none;visibility:hidden')}">
+
+                                    <th class="intestazione" width="20%" align="left" >{!$ObjectType.Product2.Fields.ProductCode.Label}</th>
+                                    <th class="intestazione" width="40%" align="left" >Descrizione Prodotto</th>
+
+                                    <th class="intestazione" width="20%"  align="right">{!$Label.Preventivo_Qnt}</th>
+                                    <!--th class="intestazione" width="10%" align="right" ><div style="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.List_Price_2} (€)</div></th>
+                                    <th class="intestazione" width="10%" align="right" style="{!IF(AND(cOff.bListino,!cOff.bPrezzoFinale), '','display:none')}">Listino Totale (€)</th>
+                                    <th class="intestazione" width="10%"  align="right"></th-->
+                                    <th class="intestazione" width="10%" align="right" ><div style="{!IF(AND(cOff.bPrezzoNetto,cOff.bVisualizzaPrezzoElenco), '','display:none')}">Prezzo Netto (€)</div></th>
+                                    <!--th class="intestazione" width="10%" align="right" ><div style="{!IF(AND(cOff.bPrezzoNetto,cOff.bVisualizzaPrezzoElenco), '','display:none')}">{!$Label.Preventivo_TotVendita} (€)</div></th-->
+
+                                </tr>
+                                <tr class="{!IF(cnt == 0,'pbiAvoid','displayNoneClass')}"><td><br/>    <apex:variable var="cnt" value="{!cnt+1}"/></td></tr>
+                                <tr class="{!IF(rowOff.rigaOff.Prezzo_Netto__c, 'pbiAvoid','displayNoneClass')}">
+
+                                    <td class="dettArticolo" width="20%">{!rowOff.rigaOff.Z_Prodotto__r.ProductCode}</td>
+                                    <td class="dettaglio" width="40%">
+                                        {!IF(!ISBLANK(rowOff.rigaOff.Z_Descrizione__c),rowOff.rigaOff.Z_Descrizione__c,rowOff.rigaOff.Z_Prodotto__r.Name)}
+                                    </td>
+
+                                    <td class="dettaglio" width="20%"  align="right" >
+                                        {!rowOff.sQta}
+                                    </td>
+                                    <!--td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoGG} </span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListino} </span>
+                                        </div>
+                                    </td>
+                                    <td width="10%" align="right" class="{!IF(AND(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco),!cOff.bPrezzoFinale), 'dettaglio','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotaleGG} </span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezzoListinoTotale} </span>
+                                    </td>
+                                    <td class="dettaglio" width="10%" align="right" >&nbsp;</td-->
+
+                                    <td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bPrezzoNetto,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sPrezGGFinale}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sPrezComm}</span>
+                                        </div>
+                                    </td>
+                                    <!--td class="dettaglio" width="10%" align="right" >
+                                        <div class="{!IF(AND(cOff.bPrezzoNetto,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                            <span class="{!IF(!isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezCommGG}</span>
+                                            <span class="{!IF(isCliente,'','displayNoneClass')}">{!rowOff.sTotPrezComm}</span>
+                                        </div>
+                                    </td-->
+
+                                </tr>
+                            </apex:repeat>
+
+                            <tr class="pbiAvoid">
+
+                                <td class="dettaglio" width="20%">TOTALI</td>
+                                <td class="dettArticolo" width="40%">&nbsp;</td>
+
+                                <td class="dettArticolo" width="20%"  align="right">&nbsp;</td>
+                                <!--td class="dettArticolo" width="10%"  align="right">&nbsp;</td>
+                                <td width="10%" align="right" class="{!IF(AND(cOff.bListino,!cOff.bPrezzoFinale), 'dettArticolo','displayNoneClass')}">
+                                    <div  class="{!IF(AND(cOff.bListino,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotaleListinoPrezzoNettoGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotaleListinoPrezzoNetto}</span>
+                                    </div>
+                                </td>
+                                <td class="dettArticolo" width="10%" align="right" >&nbsp;</td>
+                                <td class="dettArticolo" width="10%" align="right" >
+                                    &nbsp;
+                                </td-->
+                                <td class="dettArticolo" width="10%" align="right" >
+                                    <div class="{!IF(AND(cOff.bPrezzoNetto,cOff.bVisualizzaPrezzoElenco), '','displayNoneClass')}">
+                                        <span class="{!IF(!isCliente,'','displayNoneClass')}">{!cGrpOff.sTotPrezziNettiGG}</span>
+                                        <span class="{!IF(isCliente,'','displayNoneClass')}">{!cGrpOff.sTotPrezziNetti}</span>
+                                    </div>
+                                </td>
+
+                            </tr>
+                            <!--tr class="pbiAvoid width100" >
+
+                                <td />
+                                <td />
+                                <td />
+                                <td/>
+                                <td/>
+                                <td colspan="2" />
+                            </tr-->
+                            <table cellpadding="0" cellspacing="0" class="{!IF(cOff.isVariante,'style5','displayNoneClass')}">
+                                <tr class="pbiAvoid">
+                                    <td class="style2">
+                                        <apex:outputLabel value="{!$Label.VarianteQuadri}" />
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </table>
+                        <!--STAMPO GLI ARTICOLI A PREZZO NETTO FINE-->
+                        <!-- DETTAGLIO ARTICOLI PREZZO NETTO FINE -->
+                    </apex:outputPanel>
+
+
+                </apex:repeat>
+             <!-- TABELLA ARTICOLI FINE -->
+            </apex:repeat>
+        </div>
+     </body>
+    </html>
+</apex:page>

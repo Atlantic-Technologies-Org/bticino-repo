@@ -1,0 +1,38 @@
+<apex:page standardController="Z_Progetto__c" extensions="ProgettoModCompetenze" tabStyle="Z_Progetto__c" id="thePage">
+    <apex:form id="theForm">
+        <apex:sectionHeader title="Modifica Competenze" subtitle="Progetto: {!prg.Name}"/>
+        <apex:pageBlock title="Competenze" mode="edit" id="theBlock">
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Salva" action="{!Save}" >
+                        <apex:actionSupport event="onclick" status="myStatus"
+                                reRender="thePage:panelRisultati,thePage:theForm:theBlock:theMessage" />
+                    </apex:commandButton>
+                    
+                    <apex:commandButton action="{!Cancel}" value="Annulla" />
+                </apex:pageBlockButtons>
+                
+                <apex:pageMessages rendered="true" id="theMessage"/>
+                
+                <apex:pageBlockSection columns="2" showHeader="false">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="ACD KAP"/>
+                         <apex:inputField value="{!prg.Z_ACD_KAP__c}" rendered="{!isprg}"/>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="Anno di competenza"/>
+                        <apex:inputField value="{!prg.Z_Anno_di_competenza__c}" rendered="{!isprg}"/>
+                    </apex:pageBlockSectionItem>
+                 </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+    
+ 	<apex:actionStatus id="myStatus">
+           <apex:facet name="start">
+               <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" 
+                                       height="50px" width="120px" ImageUrl="{!$Resource.Loading}" 
+                                       Message="Ricerca in corso..." 
+                                       messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+           </apex:facet>
+    </apex:actionStatus>
+    
+</apex:page>

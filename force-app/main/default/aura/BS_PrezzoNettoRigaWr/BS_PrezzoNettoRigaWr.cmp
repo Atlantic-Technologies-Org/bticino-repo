@@ -1,0 +1,46 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                controller="BS_PrezzoNettoController">
+
+    <aura:attribute name="bChoiceRiga" type="Boolean" default="true"/>
+    <aura:attribute name="bModifyRigaWr" type="Boolean" default="false"/>
+    <aura:attribute name="riga" type="BS_PrezzoNettoController.rigaProdWr"/>
+    <aura:attribute name="totListinoRR" type="Decimal" default=""/>
+    <!--<aura:attribute name="editedList" type="BS_PrezzoNettoController.ProductWr[]" default="[]"/>-->
+
+    <aura:handler name="change" value="{!v.bChoiceRiga}" action="{!c.verifyCheck}"/>
+    <!--<aura:handler name="change" value="{!v.riga.bPrezzoNetto}" action="{!c.verifyCheckSingleRow}"/>-->
+
+    <tr class="bckgrndRiga">
+        <td data-label="ProductCode" scope="row" class="bckgrndWhite">
+            <div aria-label="dynamicTruncate" title="{!v.riga.codiceProdotto}"><!-- {!v.riga.codiceProdotto} --></div>
+        </td>
+        <td data-label="ProductName" scope="row" colspan="2" class="fontLarge alCenter">
+            <div aria-label="dynamicTruncate" title="{!v.riga.nomeProdotto}">└></div>
+        </td>
+        <td data-label="ProductQuantity" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.qtyProdotto}">{!v.riga.qtyPezzi}</div>
+        </td>
+        <td data-label="ProductListinoRR" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.totListinoRR}">
+                <ui:outputCurrency value="{!v.riga.ListinoRR}"  format="EUR #.0000"/>
+            </div>
+        </td>
+        <td data-label="bPrezzoNetto" scope="row">
+            <!--<lightning:input type="checkbox" name="PrezzoNetto" checked="{!v.riga.bPrezzoNetto}" disabled="false"/>-->
+            <ui:inputCheckbox aura:id="chkPN" name="bPrezzoNetto" value="{!v.riga.bPrezzoNetto}" change="{!c.verifyCheckSingleRow}"/> <!-- change="{!c.changeprodottoPN}" -->
+			<!--lightning:input type="checkbox" name="PrezzoNetto" checked="{!v.riga.bPrezzoNetto}" disabled="false" onchange="{!c.changeprodottoPN}" aura:id="chkPN"/-->
+        </td>
+        <td data-label="PrezzoNetto" scope="row">
+            <aura:if isTrue="{!v.riga.bPrezzoNetto}">
+				<ui:inputNumber aura:id="chkPNvalue" value="{!v.riga.PrezzoNetto}" change="{!c.verifyCheckSingleRow}" format="EUR #.0000"/>
+				<aura:set attribute="else">
+					<ui:inputNumber aura:id="chkPNvalue" value="{!v.riga.PrezzoNetto}" change="{!c.verifyCheckSingleRow}" format="EUR #.0000" disabled="true"/>
+				</aura:set>
+			</aura:if>
+        </td>
+        <td data-label="Differenzia" scope="row" class="alCenter">
+			<!-- Empyty Col -->
+        </td>
+    </tr>
+</aura:component>

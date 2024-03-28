@@ -1,0 +1,11 @@
+.THIS {
+	
+}
+
+.THIS .slds-item--label {
+	width: 60% !important;
+}
+
+.THIS .slds-item--detail {
+	width: 40% !important;
+}

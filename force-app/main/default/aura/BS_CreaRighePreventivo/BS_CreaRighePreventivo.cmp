@@ -1,0 +1,59 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId" access="global" controller="BS_CreaRighePreventivoController" >
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="oProductList" type="Product2[]"/>  <!--lista dei prodotti selezionati -->
+    <aura:attribute name="viewComponent" type="Integer" default="1"/>
+    <aura:handler name="change" value="{!v.viewComponent}" action="{!c.closeAndRefresh}"/>
+    <aura:attribute name="returnError" type="String" />
+
+    <!--aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/-->
+    <aura:attribute name="loaded" type="Boolean" default="true" />
+
+    <aura:attribute name="gruppoOffertaList" type="Z_Gruppo_offerta__c[]"/>  <!--lista dei gruppi offerta legati al preventivo -->
+    <aura:attribute name="selectedGroup" type="String" default="new"/>
+
+    <aura:attribute name="from1to2" type="Boolean" default="true"/>
+    <aura:attribute name="resultFromWsList" type="Object[]"/>  <!--lista dei prodotti selezionati -->
+    <aura:attribute name="screenHeight" type="String" />
+    <aura:attribute name="disableScroll" type="Boolean" default="false"/>
+    <aura:attribute name="disabledButton" type="Boolean" default="false"/>
+    <aura:attribute name="selectedRecordList" type="Product2[]" default="[]" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="groupName" type="String"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="exampleHolder">
+        <aura:if isTrue="{!! v.loaded }">
+            <center> <lightning:spinner alternativeText="Loading" size="large"/></center>
+        </aura:if>
+    </div>
+
+    <div class="{!if(v.disableScroll,'slds-scrollable_none','')}" style="{!if(v.disableScroll,'height:'+v.screenHeight,'')}">
+
+        <aura:if isTrue="{!v.viewComponent==1}">
+            <c:BS_RicercaProdottiComponent oProductList="{!v.oProductList}" viewComponent="{!v.viewComponent}" from1to2="{!v.from1to2}" disableScroll="{!v.disableScroll}" metelFilter="true" selectedRecordList="{!v.selectedRecordList}"/>
+        </aura:if>
+        <aura:if isTrue="{!v.viewComponent==2}">
+            <lightning:card variant="Narrow" title="Inserisci quantità" class="slds-m-bottom_small slds-p-around_x-small" iconName="standard:product_item">
+                <aura:set attribute="actions">
+                    <lightning:button label="Avanti"
+                                    onclick="{!c.goToGeneraGruppoRighe}"
+                                    variant="brand"
+                                    disabled="{!v.disabledButton}"
+                                    />
+
+                </aura:set>
+                <div class="slds-text-color_error">{!v.returnError}</div>
+                <c:BS_ConfiguraRichiestaProdottiComponent oProductList="{!v.oProductList}" viewComponent="{!v.viewComponent}" resultFromWsList="{!v.resultFromWsList}" from1to2="{!v.from1to2}"/>
+                <c:BS_GestioneGruppoPreventivo recordId="{!v.recordId}" gruppoOffertaList="{!v.gruppoOffertaList}" selectedGroup ="{!v.selectedGroup}" groupName="{!v.groupName}"/>
+                <div class="slds-clearfix slds-m-top_x-small">
+                    <div class="slds-float_left">
+                        <lightning:button label="Indietro"
+                                        onclick="{!c.goToRicercaProdotti}"
+                                        variant="brand"
+                        />
+                    </div>
+                </div>
+            </lightning:card>
+        </aura:if>
+    </div>
+</aura:component>

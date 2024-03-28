@@ -1,0 +1,92 @@
+<aura:component access="global" description="ItemsToApprovePreviewCmp" controller="ItemsToApproveController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction">
+    <!--attributes-->
+    <aura:attribute name="showSpinner" type="Boolean" default="true" />
+    <aura:attribute name="showError" type="Boolean" default="false" />
+    <aura:attribute name="errorMessage" type="String" />
+    <aura:attribute name="itaWrapperTrattativeList" type="List" />
+    <aura:attribute name="numberOfIAT" type="String" />
+    <aura:attribute name="itaWrapperListToShow" type="List" />
+    <aura:attribute name="noItems" type="Boolean" default="false" />
+    <aura:attribute name="isTrattativeItems" type="Boolean" default="false" />
+
+
+    <!--handler-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <!--START preview degli item to approve-->
+    <aura:if isTrue="{!!v.noItems}">
+        <lightning:card variant="Narrow"  >
+            <aura:set attribute="title">
+                <b>{!$Label.c.ITAC_VociDaApprovare} ({!v.numberOfIAT}) </b>
+            </aura:set>
+            <aura:set attribute="footer">
+                <lightning:button label="{!$Label.c.ITAC_VediTutto}" onclick="{!c.goToAllITA}"/>
+                <aura:if isTrue="{!v.isTrattativeItems}">
+                    <lightning:button label="{!$Label.c.ITAC_VediTrattative}" onclick="{!c.goToTrattativeITA}"/>
+                </aura:if>
+            </aura:set>
+            <div class="slds-p-around_small">
+                <aura:if isTrue="{!v.showSpinner}">
+                    <div class="exampleHolder">
+                        <lightning:spinner alternativeText="Loading" size="small" />
+                    </div>
+                </aura:if>
+                <aura:iteration items="{!v.itaWrapperListToShow}" var="ITA" indexVar="index">
+                    <div class="{!index != 0 ? 'slds-p-top_small' : ''}"><b>{!ITA.type}</b>: <a href="{!'/'+ITA.itaId}">{!ITA.name}</a> </div>
+                    <aura:if isTrue="{!ITA.codicePreventivo!=''}">
+                        <div><b>{!$Label.c.ITAC_codicePreventivo}</b>: {!ITA.codicePreventivo}</div>
+                    </aura:if>
+                    <div><b>{!$Label.c.ITAC_SubmittedBy}</b>: {!ITA.recentApprover}</div>
+                    <div class="{!index != 2 ? 'slds-border_bottom slds-p-bottom_small' : 'slds-p-bottom_small'}"><b>{!$Label.c.ITAC_Date}</b>: <lightning:formattedDateTime value="{!ITA.submittedDate}"/></div>
+                </aura:iteration>
+                <!--START showErrorMessage-->
+                <aura:if isTrue="{!v.showError}">
+                    <!-- Show the message to ui -->
+                    <div class="slds-notify slds-notify_toast slds-theme_error slds-align_absolute-center">
+                        <span class="slds-assistive-text">error</span>
+                        <div class="slds-notify__content">
+                            <h5 class="slds-text-heading_small slds-align_absolute-center">Si è verificato un errore, contattare l'amministratore di sistema</h5>
+                            <br/>
+                            <p class="slds-align_absolute-center">{!v.errorMessage}</p>
+                        </div>
+                    </div>
+                </aura:if>
+                <!--END showErrorMessage-->
+            </div>
+        </lightning:card>
+    </aura:if>
+    <!--END preview degli item to approve-->
+    <!--START no item to approve-->
+    <aura:if isTrue="{!v.noItems}">
+        <lightning:card variant="Narrow" >
+            <aura:set attribute="title">
+                <b>{!$Label.c.ITAC_VociDaApprovare} (0) </b>
+            </aura:set>
+            <div class="slds-align_absolute-center slds-p-around_small">
+                <img src="{!$Resource.noITA}" />
+            </div>
+            <div class="slds-align_absolute-center slds-p-around_small">
+                <aura:if isTrue="{!v.showSpinner}">
+                    <div class="exampleHolder">
+                        <lightning:spinner alternativeText="Loading" size="small" />
+                    </div>
+                </aura:if>
+                {!$Label.c.ITAC_noItems}
+                <!--START showErrorMessage-->
+                <aura:if isTrue="{!v.showError}">
+                    <!-- Show the message to ui -->
+                    <div class="slds-notify slds-notify_toast slds-theme_error">
+                        <span class="slds-assistive-text">error</span>
+                        <div class="slds-notify__content">
+                            <h5 class="slds-text-heading_small slds-align_absolute-center">Si è verificato un errore, contattare l'amministratore di sistema</h5>
+                            <br/>
+                            <p class="slds-align_absolute-center">{!v.errorMessage}</p>
+                        </div>
+                    </div>
+                </aura:if>
+                <!--END showErrorMessage-->
+            </div>
+        </lightning:card>
+    </aura:if>
+    <!--END no item to approve-->
+
+</aura:component>

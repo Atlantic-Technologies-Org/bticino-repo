@@ -1,0 +1,39 @@
+<apex:page >  
+  <apex:includeScript value="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js" />
+  <apex:includeScript value="https://be-mn1.mag-news.it/be/api/v1809/mn.js" />
+  <script type="text/javascript">
+            
+            $(function() {
+                MN.init({
+                    hostname: 'https://be-mn1.mag-news.it',
+                    account: 'bticino',
+                    scope: 'loginbackend',
+                    client_id: 'salesforcejs',
+                    approval_prompt: 'auto',
+                    debug: false,
+                    autoconnect:true,
+                    usewebstorage:true,
+                    validatetoken:false,
+                    onconnect:function() {
+                        $('#message_board').show(); 
+                        $('#message_board').html('Redirecting to MagNews...'); 
+                        MN.gotopage('page:salesforceconnector:connector?CampaignId={!$CurrentPage.parameters.CampaignId}');
+                    },
+                    onerror:function() {
+                      $('#error_message').html('Sorry, there is an network/configuration error: '+MN.errorMessage);
+                      $('#error_message').show();
+                    }
+                });                
+            });
+            function connect_mn() {
+                MN.connect();
+            }
+        </script>
+        <div>
+            <div id="error_message" style="display:none;"></div>
+            <div id="connect_button" style="display:none;">You are not connected to your MagNews Account. click <a onclick='connect_mn()'>here</a> to connect</div>
+            <div id="message_board" style="display:none;"></div>
+        </div>
+  
+
+</apex:page>

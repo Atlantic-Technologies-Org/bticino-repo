@@ -1,0 +1,7 @@
+<apex:page action="{!onOpenActionHandler}" id="DilazionePagamento_New" controller="VFC_DilazionePagamento_New">
+     <!--<apex:outputPanel rendered="false">-->
+    <!--<apex:inputHidden value="{!isLightningExperience}" id="theHiddenInput"/>-->
+     <!--</apex:outputPanel>-->
+
+    <apex:pageMessages />
+</apex:page>

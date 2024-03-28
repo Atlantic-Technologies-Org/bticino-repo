@@ -1,0 +1,115 @@
+<aura:component controller="BS_ImportaPreventivo"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global" >
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+        .test{
+        height: 80%;
+        }
+    </aura:html>
+
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="sourceOff" type="Z_Offerta__c"/>
+
+    <aura:attribute name="listPrevWr" type="BS_ImportaPreventivo.PrevWr[]" default="[]"/>
+    <aura:attribute name="sizePrevWrList" type="Integer" default="0"/>
+
+    <aura:attribute name="messaggioErrore" type="String" default=""/>
+    <aura:attribute name="messaggioWarning" type="String" default=""/>
+
+    <!--<aura:attribute name="selectedOpportunity" type="Opportunity" default="{}" description="Use,for store SELECTED sObject Record"/>-->
+    <!--<aura:attribute name="prevName" type="String" default=""/>-->
+
+    <aura:attribute name="tipoList" type="String[]" />
+    <aura:attribute name="tipoFirst" type="String" default="{!v.sourceOff.Z_Tipo__c}"/>
+    <aura:attribute name="codeName" type="String" default=""/>
+    <aura:attribute name="prev2ImportId" type="String" default=""/>
+    <aura:attribute name="importOff" type="Z_Offerta__c"/>
+    <aura:attribute name="bCountRighe" type="Boolean" default="false"/>
+    <aura:attribute name="bImportaBtn" type="Boolean" default="true"/>
+
+    <!-- Variabili per Paginazione -->
+    <aura:attribute name="pageSize" type="Integer" default="12" />
+    <aura:attribute name="totalRecords" type="Integer" />
+    <aura:attribute name="startPage" type="Integer" />
+    <aura:attribute name="endPage" type="Integer" />
+    <aura:attribute name="paginationList" type="BS_ImportaPreventivo.PrevWr[]"/>
+    <!-- Variabili per Paginazione FINE -->
+
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+
+    <aura:if isTrue="{!v.messaggioErrore != ''}">
+        <ui:message title="{!v.messaggioErrore}" severity="error" closable="false"/>
+    </aura:if>
+
+    <aura:if isTrue="{!v.messaggioErrore == ''}">
+        <ui:message title="Ricerca Preventivo da Importare" severity="Information" closable="false"/>
+        <lightning:layout horizontalAlign="center" verticalAlign="center" >
+            <lightning:layoutItem flexibility="auto" padding="around-medium" size="6">
+                <lightning:input type="text" aura:id="codeName" value="{!v.codeName}" label="Codice/Nome - Opp/Prev"/>
+            </lightning:layoutItem>
+            <lightning:layoutItem flexibility="auto" padding="around-medium" size="6">
+                <!--23/09/2020:ABorsani:replaced for Modifiche a flusso di preventivazione RTA
+                <ui:inputSelect aura:id="tipiList" value="{!v.sourceOff.Z_Tipo__c}" label="Tipo Prev">
+                    <aura:iteration items="{!v.tipoList}" var="tipi">
+                        <ui:inputSelectOption text="{!tipi}" label="{!tipi}" value="{!v.tipoFirst == tipi}"/>
+                    </aura:iteration>
+                </ui:inputSelect> -->
+                <lightning:combobox label="Tipo Prev" value="{!v.sourceOff.Z_Tipo__c}" options="{!v.tipoList}" />
+                <!--<lightning:input type="text" aura:id="prevName" value="{!v.prevName}" label="Preventivo"/>-->
+            </lightning:layoutItem>
+        </lightning:layout>
+        <aura:if isTrue="{!v.messaggioWarning != ''}">
+            <ui:message title="{!v.messaggioWarning}" severity="warning" closable="false"/>
+        </aura:if>
+        <div class="slds-align_absolute-center">
+            <lightning:buttonGroup>
+                <lightning:button variant="neutral" label="Ricerca" onclick="{!c.search}" disabled="{!v.codeName==''}"/>
+                <lightning:button variant="neutral" label="Importa" onclick="{!c.importa}" disabled="{!v.bImportaBtn}"/>
+            </lightning:buttonGroup>
+        </div>
+
+        <aura:renderIf isTrue="{!v.sizePrevWrList > 0}" >
+            <c:BS_ImportaPreventivoPrevNext listPrevWr="{!v.listPrevWr}" paginationList="{!v.paginationList}" startPage="{!v.startPage}"
+                                            endPage="{!v.endPage}" totalRecords="{!v.totalRecords}" pageSize="{!v.pageSize}"/>
+            <table aria-label="responsiveTableBS">
+                <thead>
+                <tr class="slds-p-vertical_small">
+                    <th class="slds-row-select" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title=""/>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Cod Prev">Cod Prev</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Tipo Prev">Tipo Prev</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Fase">Fase</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Opportunity">Opportunità</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Note">Note</div>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <aura:iteration items="{!v.paginationList}" var="riga">
+                    <c:BS_ImportaPreventivoItem riga="{!riga}" listWr="{!v.listPrevWr}" paginationList="{!v.paginationList}" prev2ImportId="{!v.prev2ImportId}" bImportaBtn="{!v.bImportaBtn}" messaggioWarning="{!v.messaggioWarning}"/>
+                </aura:iteration>
+                </tbody>
+            </table>
+
+        </aura:renderIf>
+
+    </aura:if>
+
+
+</aura:component>

@@ -1,0 +1,27 @@
+<apex:page standardController="Contract" extensions="Cessa_Contratto" id="thePage">
+    
+    <apex:pageMessages id="theMessage"/>
+    
+    <apex:form >
+        <apex:actionFunction name="cessa" action="{!cessazione}" rerender="thePage:theMessage" status="myStatus"/>
+        
+        <apex:pageBlock title="Cessazione Contratto" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!cancel}" value="Indietro"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+    </apex:form>
+    
+    <apex:outputPanel id="out">
+        <apex:actionStatus id="myStatus">
+            <apex:facet name="start">
+                <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Attivazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+            </apex:facet>
+            <apex:facet name="stop">
+                    Operazione terminata. 
+            </apex:facet>
+        </apex:actionStatus>
+    </apex:outputPanel>
+
+    <script>window.setTimeout(cessa,10)</script>
+</apex:page>

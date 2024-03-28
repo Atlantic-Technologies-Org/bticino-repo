@@ -1,0 +1,50 @@
+<apex:page controller="ConsoleBuoni" tabstyle="Z_BuonoPrepagato__c" >
+
+	<apex:form >
+		<apex:panelGrid cellpadding="2" cellspacing="2" columns="2" width="100%" bgcolor="#e3e3d7" >
+		    <apex:outputPanel >
+		    <apex:image value="{!$Resource.icon_tickets}" width="45"/>
+		    <apex:outputText value="Console Buoni Prepagati" style="position:absolute;margin-top:11px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+		    </apex:outputPanel>
+		    <apex:commandLink action="{!closePage}" title="CHIUDI" immediate="true">
+		    	<apex:image value="{!$Resource.icon_close}" width="30" style="position:absolute;margin-top:6px;float:right;"/>
+		    </apex:commandLink>
+		</apex:panelGrid>
+		<br/><br/>
+		<apex:pageMessages />
+		<apex:pageBlock title="Creazione blocchetto">
+			<apex:pageBlockSection >
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Nome"/>
+					<apex:inputText value="{!nome}"/>
+				</apex:pageBlockSectionItem>
+				<apex:commandButton action="{!create}" value="Crea blocchetto" />
+			</apex:pageBlockSection>
+		</apex:pageBlock>
+		<br/><br/>
+		<apex:pageBlock title="Ricerca blocchetto">
+			<apex:pageBlockSection >
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Nome"/>
+					<apex:inputText value="{!searchNome}"/>
+				</apex:pageBlockSectionItem>
+				<apex:commandButton action="{!search}" value="Ricerca blocchetto" />
+			</apex:pageBlockSection>
+			<br/><br/>
+			<center>
+				<apex:commandLink action="{!deleteBuoni}" title="Cancella tutti i buoni" rendered="{!toRender}">
+		        	<apex:image value="{!$Resource.icon_delete}" width="35"/>
+		        </apex:commandLink>
+	        </center>
+	        <br/>
+			<apex:pageBlockTable value="{!listBuoni}" var="buono" rendered="{!toRender}">
+				<apex:column headerValue="Codice buono">
+					<apex:outputField value="{!buono.Name}"/>
+				</apex:column>
+				<apex:column headerValue="Modulo Intervento">
+					<apex:outputField value="{!buono.Z_ModuloIntervento__c}"/>
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+	</apex:form>
+</apex:page>

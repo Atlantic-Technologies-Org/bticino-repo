@@ -1,0 +1,28 @@
+<apex:page standardController="Campaign" extensions="selTipoCampagna" sidebar="true" id="page">
+
+    <style type="text/css">
+    .buttons { width: 250px;  } 
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+    </style>
+    
+    <apex:sectionHeader title="Gestione Campagne" id="section_header" subtitle="Creazione Nuova Campagna" />
+    
+    <!--apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!infoMSG}" severity="info" rendered="{!errSelect}" />
+    </apex:outputPanel-->
+    
+    <apex:form id="form">
+        <apex:pageblock title="{!info}" id="block">
+            <apex:pageMessage title="{!infoMSG}" severity="info" strength="2" rendered="{!errSelect}"/>                       
+            <apex:panelGrid columns="4" id="secondGrid" cellpadding="10" cellspacing="10">          
+                
+                <apex:outputLabel value=""></apex:outputlabel>          
+                <apex:commandButton styleClass="buttons" value="Crea Corso Formazione" action="{!creaCorsoFormazione}" style="color:#E42217"/>              
+                <apex:commandButton styleClass="buttons" value="Crea Campagna" action="{!creaCampagna}" style="color:#00B100"/>
+                <apex:outputLabel value=""></apex:outputlabel>
+                
+            </apex:panelGrid>
+        </apex:pageblock>
+    </apex:form>
+</apex:page>

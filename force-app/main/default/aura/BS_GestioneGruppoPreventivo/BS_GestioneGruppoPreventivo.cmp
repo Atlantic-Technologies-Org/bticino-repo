@@ -1,0 +1,19 @@
+<aura:component access="global" controller="BS_GestioneGruppoPreventivoController">
+     <aura:attribute name="recordId" type="Id"/>
+     <aura:attribute name="gruppoOffertaList" type="Z_Gruppo_offerta__c[]"/>  <!--lista dei gruppi offerta legati al preventivo -->
+     <aura:attribute name="checkBoxLabel" type="String" default="Crea nuovo gruppo offerta"/>
+     <aura:attribute name="options" type="List" default="[{'label': 'Crea nuovo Gruppo', 'value': 'new'}]"/>
+     <aura:attribute name="selectedGroup" type="String" default="new"/>
+     <aura:attribute name="groupName" type="String"/>
+     <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+     <div>
+         <lightning:input aura:id="groupName" label="Nome Gruppo" disabled="{!if(v.selectedGroup!='new',true,false)}" value="{!v.groupName}"/>
+
+         <lightning:radioGroup name="gruppoPreventivo"
+                          label="Gruppo Preventivo"
+                          options="{!v.options}"
+                          value="{!v.selectedGroup}"
+                          type="radio"/>
+     </div>
+</aura:component>

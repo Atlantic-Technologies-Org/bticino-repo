@@ -1,0 +1,10 @@
+.THIS {
+}
+
+.THIS .removeMargin{
+    margin-left: -12px;
+}
+
+.THIS .slds-th__action .slds-truncate {
+    white-space: pre-wrap !important
+    }

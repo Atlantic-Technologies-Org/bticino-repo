@@ -1,0 +1,22 @@
+<aura:component description="DilazioneScaduti" implements="force:hasRecordId,force:lightningQuickAction,force:appHostable"
+                controller="DilazioneScadutiController" access="global">
+
+    <aura:attribute name="bCheckMacrocategoria" type="Boolean" default="false"/>
+    <aura:attribute name="codiciEsic" type="Z_Codice_Cliente_Bic_Esic__c[]"/>
+    <aura:attribute name="listCodiciWrapper" type="object[]"/>
+    <aura:attribute name="columns" type="List"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:if isTrue="{!and(not(v.bCheckMacrocategoria),not(empty(v.codiciEsic)))}">
+        <lightning:datatable keyField="id" data="{!v.listCodiciWrapper}" columns="{!v.columns}" hideCheckboxColumn="true"/>
+    </aura:if>
+
+    <aura:if isTrue="{!v.bCheckMacrocategoria}">
+        <ui:message title="LA MACROCATEGORIA NON E' VALIDA" severity="error" closable="false"/>
+    </aura:if>
+    <br/>
+    <aura:if isTrue="{!empty(v.codiciEsic)}">
+        <ui:message title="NON CI SONO CODICI" severity="error" closable="false"/>
+    </aura:if>
+
+</aura:component>

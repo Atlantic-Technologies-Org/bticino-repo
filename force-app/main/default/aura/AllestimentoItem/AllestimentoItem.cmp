@@ -1,0 +1,22 @@
+<aura:component >
+    <aura:attribute name="isDisabled" type="Boolean" />
+    <aura:attribute name="allestimento" type="Z_AllestimentoPV__c" />
+    <aura:attribute name="currentAllestimento" type="Z_AllestimentoPV__c" />
+    <aura:attribute name="openAllestimento" type="Aura.Action" />
+	<div class="slds-tile__detail" onclick="{! c.openAllestimento}">
+    	<dl class="slds-list_horizontal slds-wrap">
+        	<aura:if isTrue="{! !empty(v.allestimento.Z_CaratteristicaAllestimento__c)}">
+                <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Caratteristica">Caratteristica:</dt>
+                <dd class="slds-item_detail slds-truncate" title="{!v.allestimento.Z_CaratteristicaAllestimento__c}">{!v.allestimento.Z_CaratteristicaAllestimento__c}</dd>
+            </aura:if>
+            <aura:if isTrue="{! !empty(v.allestimento.Z_Dimensione__c)}">
+                <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Dimensione">Dimensione:</dt>
+                <dd class="slds-item_detail slds-truncate" title="{!v.allestimento.Z_Dimensione__c}">{!v.allestimento.Z_Dimensione__c}</dd>
+            </aura:if>
+            <aura:if isTrue="{! !empty(v.allestimento.Z_Installazione__c)}">
+                <dt class="slds-item_label slds-text-color_weak slds-truncate" title="Installazione">Installazione:</dt>
+                <dd class="slds-item_detail slds-truncate" title="{!v.allestimento.Z_Installazione__c}">{!v.allestimento.Z_Installazione__c}</dd>
+            </aura:if>
+        </dl>
+    </div>
+</aura:component>

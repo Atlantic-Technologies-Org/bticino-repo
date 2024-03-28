@@ -1,0 +1,95 @@
+<apex:page standardController="Contact" extensions="SearchContactController" tabStyle="Contact" lightningStylesheets="true">
+	
+	<apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:sectionHeader title="Modifica del nominativo" subtitle="Nuovo nominativo"/> 
+    
+    <apex:form id="theForm">
+    	<apex:pageBlock title="Modifica Nominativo" mode="edit" id="block">
+    	
+    		<apex:pageBlockButtons location="top">
+    			<apex:commandButton action="{!saveContactAndCreateTicket}" value="Salva" rendered="{!!hasDupRes}" />
+    			<apex:commandButton action="{!saveDupConAndCreateTicket}" value="Salva (ignora avviso)" rendered="{!hasDupRes}" />
+    			<!-- Marinelli cambiato il tasto annulla
+				<apex:commandButton action="{!cancel}" value="Annulla" />-->
+				<apex:commandButton action="{!cancelNewAccount}" value="Annulla" immediate="true"/>
+    		</apex:pageBlockButtons>
+    		
+    		<apex:pageBlockSection title="Duplicati Identificati" rendered="{!hasDupRes}">
+	    		<apex:outputPanel style="background-color:#FFFFCC;width:100%;">
+					<apex:pageBlockTable value="{!dupRecords}" var="item" style="background-color:#FFFFCC;width:100%;">
+		                <apex:column >
+	                    <apex:facet name="header">Tipo</apex:facet>
+                        <apex:outputText value="{!tipoOggetto}" />
+	                </apex:column>
+	                <apex:column >
+	                    <apex:facet name="header">Nome</apex:facet>
+	                    <apex:outputLink value="/{!item['Id']}" target="_blank">{!nameObject}</apex:outputLink>
+	                </apex:column>
+	                <apex:column >
+	                    <apex:facet name="header">Via</apex:facet>
+                        <apex:outputText value="{!streetObject}"/>
+	                </apex:column>
+	                <apex:column >
+	                    <apex:facet name="header">Città</apex:facet>
+                        <apex:outputText value="{!cityObject}"/>
+	                </apex:column>
+	                <apex:column >
+	                    <apex:facet name="header">Nazione</apex:facet>
+                        <apex:outputText value="{!stateObject}"/>
+	                </apex:column>
+		            </apex:pageBlockTable>
+	            </apex:outputPanel>
+	        </apex:pageBlockSection>
+    		
+    		<apex:pageBlockSection title="Dati di contatto" columns="2" showHeader="true">
+	            <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.FirstName.Label}"/>
+	                <apex:inputField value="{!newContact.FirstName}" required="false"/>
+	            </apex:pageBlockSectionItem>
+	            
+	            <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.Email.Label}"/>
+	                <apex:inputField value="{!newContact.Email}" required="false"/>
+	            </apex:pageBlockSectionItem>
+	            
+	            <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.LastName.Label}"/>
+	                <apex:inputField value="{!newContact.LastName}" required="true"/>
+	            </apex:pageBlockSectionItem>
+            	
+                <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.Z_Email__c.Label}"/>
+	                <apex:inputField value="{!newContact.Z_Email__c}" required="false"/>
+	            </apex:pageBlockSectionItem>
+            	
+            
+	            <!-- <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.Z_Qualifica_Contatto__c.Label}"/>
+	                <apex:inputField value="{!newContact.Z_Qualifica_Contatto__c}" required="true"/>
+	            </apex:pageBlockSectionItem>-->
+	            
+	            <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.Z_MacroCat__c.Label}"/>
+	                <apex:inputField value="{!newContact.Z_MacroCat__c}" required="true"/>
+	            </apex:pageBlockSectionItem>
+                
+	            <apex:pageBlockSectionItem >        
+                	<apex:outputLabel value="{!$ObjectType.Contact.Fields.MobilePhone.Label}"/>
+                	<apex:inputField value="{!newContact.MobilePhone}" required="false"/>
+            	</apex:pageBlockSectionItem>
+                
+	            <apex:pageBlockSectionItem >        
+	                <apex:outputLabel value="{!$ObjectType.Contact.Fields.Z_Ruolo__c.Label}"/>
+	                <apex:inputField value="{!newContact.Z_Ruolo__c}" required="true"/>
+	            </apex:pageBlockSectionItem>
+                
+	            <apex:pageBlockSectionItem >        
+                	<apex:outputLabel value="{!$ObjectType.Contact.Fields.Z_Cellulare__c.Label}"/>
+                	<apex:inputField value="{!newContact.Z_Cellulare__c}" required="false"/>
+            	</apex:pageBlockSectionItem>
+        	</apex:pageBlockSection>
+        	
+    	</apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

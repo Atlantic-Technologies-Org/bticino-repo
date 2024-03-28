@@ -1,0 +1,78 @@
+<apex:page standardController="Trattativa__c" extensions="CreaTrattativaNewController" tabStyle="Trattativa__c" id="thePage"  lightningStylesheets="true"  action="{!gotoPage2}">
+
+
+    <apex:sectionheader title="Nuova trattativa" subtitle="Seleziona il tipo di trattativa" rendered="{!!erroreTO}"/>
+
+    <apex:form id="theForm">
+
+        <apex:pageBlock rendered="{!erroreTO}">
+
+            <apex:pageMessages />
+            <apex:commandButton value="{!'Torna su ' & LOWER($ObjectType.Campaign.Label)}"
+                                action="{!URLFOR('/' & $CurrentPage.parameters.idcamp, $Action.Campaign.View)}" rendered="{!$CurrentPage.parameters.skip='2'}"
+                                 />
+            <apex:commandButton value="{!'Torna su ' & LOWER($ObjectType.Account.Label)}"
+                                action="{!URLFOR('/' & $CurrentPage.parameters.idAccount, $Action.Account.View)}" rendered="{!$CurrentPage.parameters.skip='3'}"
+                                 />
+        </apex:pageBlock>
+        <!--  -->
+
+        <!-- 19/03/2018:ABorsani:aggiunto erroreTO su rendered per CRM-983:Azione  Creazione TO semplificato su SF1 -->
+        <apex:pageBlock title="Elenco trattative temporaneamente bloccate" rendered="{!viewBlocchi && !erroreTO}">
+            <table>
+                <thead>
+                    <tr>
+                        <th  ><apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_MDN__c.Label}"/> </th>
+                        <th style="margin-left:10px;" >
+                            <apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_ModalitaRecupero__c.Label}" style="margin-left:10px;"/>
+                        </th>
+                        <th  style="margin-left:10px;">
+                            <apex:outputText value=" {!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneDa__c.Label}" style="margin-left:10px;"/>
+                        </th>
+                        <th style="margin-left:10px;" >
+                            <apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneA__c.Label}" style="margin-left:10px;"/>
+                        </th>
+                        <th>
+                            <apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_PermettiAnnoSuccessivo__c.Label}" style="margin-left:10px;" />
+                        </th>
+                    </tr>
+                </thead>
+                <apex:repeat value="{!listaBlocchi}" var="l">
+                    <tr>
+                        <td>
+                            <apex:outputText value="{!mdnMap[l.Z_MDN__c]}"/>
+                        </td>
+                        <td>
+                            <apex:outputText value="{!mdrMap[l.Z_ModalitaRecupero__c]}"  style="margin-left:10px;"/>
+                        </td>
+                        <td>
+                            <apex:outputText value="{!DAY(l.Z_BloccoCreazioneDa__c)}/{!MONTH(l.Z_BloccoCreazioneDa__c)}/{!YEAR(l.Z_BloccoCreazioneDa__c)}"
+                                            style="margin-left:10px;" />
+                        </td>
+                        <td>
+                            <apex:outputText value="{!DAY(l.Z_BloccoCreazioneA__c)}/{!MONTH(l.Z_BloccoCreazioneA__c)}/{!YEAR(l.Z_BloccoCreazioneA__c)}"
+                                            style="margin-left:10px;" />
+                        </td>
+                        <td>
+                            <center>
+                                <apex:outputField value="{!l.Z_PermettiAnnoSuccessivo__c}"  style="margin-left:10px;"/>
+                            </center>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </table>
+
+        </apex:pageBlock>
+
+        <apex:pageMessages />
+        <apex:commandButton value="{!'Torna su ' & LOWER($ObjectType.Campaign.Label)}"
+                            action="{!URLFOR('/' & $CurrentPage.parameters.idcamp, $Action.Campaign.View)}" rendered="{!$CurrentPage.parameters.skip='2'}"
+                             />
+        <apex:commandButton value="{!'Torna su ' & LOWER($ObjectType.Account.Label)}"
+                            action="{!URLFOR('/' & $CurrentPage.parameters.idAccount, $Action.Account.View)}" rendered="{!$CurrentPage.parameters.skip='3'}"
+                             />
+
+    </apex:form>
+
+
+</apex:page>

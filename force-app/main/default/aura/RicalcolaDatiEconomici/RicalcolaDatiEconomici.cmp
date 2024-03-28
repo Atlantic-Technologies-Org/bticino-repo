@@ -1,0 +1,26 @@
+<!--
+ - Created by ftrapani on 06/03/2020.
+ -->
+<aura:component description="RicalcolaDatiEconomici" controller="RicalcolaDatiEconomiciController" implements="force:hasRecordId,force:lightningQuickAction"
+                access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="responseMessage" type="String"/>
+    <aura:attribute name="responseType" type="String"/>
+    <aura:attribute name="responseTitle" type="String"/>
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+
+    <div class="exampleHolder">
+        <aura:if isTrue="{! v.loaded }">
+            <ui:message title="{!v.responseTitle}" severity="{!v.responseType}" closable="false">
+            {!v.responseMessage}
+            </ui:message>
+
+            <aura:set attribute="else">
+                <lightning:spinner alternativeText="Loading" />
+            </aura:set>
+        </aura:if>
+    </div>
+
+
+
+</aura:component>

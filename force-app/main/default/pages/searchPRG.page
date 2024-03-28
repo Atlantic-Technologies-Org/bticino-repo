@@ -1,0 +1,138 @@
+<apex:page standardController="Z_Progetto__c" extensions="SearchPRGController" tabStyle="Search_Create__tab" title="Progetto: nuovo progetto">
+    <apex:sectionHeader title="{!$Label.sfTitle}" subtitle="{!$Label.sfPRGSubTitle}" description="{!$Label.sfPRGTitleDescription}"/>
+    
+    <apex:actionStatus id="statusWait">
+        <apex:facet name="start">
+            <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Caricamento..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+        </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel>
+    <apex:outputPanel id="searchPanel" styleClass="searchFilterFields">
+    <apex:form id="searchForm">
+
+    <div class="searchFilterFieldsHolder">
+        <table class="searchFilterFields" width="100%">
+        <tr>
+        <td width="250px">
+        <table width="100%">
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.Progetti}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Nome Opportunità" for="searchPrg"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchPrg}" id="searchPrg" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.account}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Cliente di riferimento" for="searchNameAccount"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchNameAccount}" id="searchNameAccount" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.address}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Città" for="searchBillingCity"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchBillingCity}" id="searchBillingCity" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.address}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Provincia" for="searchBillingState"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchBillingState}" id="searchBillingState" required="false"/>
+                </td>
+            </tr>  
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.account}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="ID Bando" for="searchIDBando"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchIDBando}" id="searchIDBando" required="false"/>
+                </td>
+            </tr>  
+            <tr> 
+                <td>
+                    &nbsp;
+                </td>
+                <td width="100%" colspan="2">
+                    <apex:commandLink id="searchBtn" action="{!search}" rerender="resultPanel,errorPanel" status="processingStatus">
+                        <apex:image value="{!$Resource.Search}" height="30"/>
+                    </apex:commandLink>
+                    <apex:commandLink action="{!reset}" rerender="searchPanel,resultPanel,errorPanel" >
+                        <apex:image value="{!$Resource.Reset}" height="30" style="margin-left:5px;"/>
+                    </apex:commandLink>
+                </td>
+            </tr>                                   
+        </table>
+        </td>
+        </tr>
+        </table>
+    </div>
+    </apex:form>
+    <center><apex:actionStatus id="processingStatus" startText="{!$Label.sfProcessRequest}"/></center>
+    </apex:outputPanel>
+    <br/>
+    <apex:outputPanel id="resultPanel">
+        <apex:form id="resultForm">
+
+        <apex:actionFunction action="{!origChange}" name="origChange" status="statusWait" rerender="accountresultPanel">
+            <apex:param name="origPRGId" assignTo="{!origPRGId}" value="" />
+        </apex:actionFunction>
+                            
+        <apex:pageBlock id="accountresultPanel" title="{!$Label.sfPRG}{!If(numPRG > 0,' [' & text(numPRG) & ']',' [0]')}" tabStyle="Z_Progetto__c" >
+            <apex:pageBlockButtons >
+                <apex:commandButton id="createNewAccount" value="{!$Label.btnNew}" action="{!createNewPRG}" styleClass="btnSharing" rendered="{!showResult}"/>
+                <!-- Commento da Roberto il 04/04/2017 per impedire creazione Cantieri da BIC -->
+                <!--  <apex:commandButton value="Nuovo Cantiere" action="{!initCantiere}" styleClass="btnSharing" rendered="{!showResult}"/> -->
+                <apex:commandButton id="alterDuplication" value="{!$Label.btnDuplicate}" action="{!alertDuplicate}" styleClass="btnSharing" rerender="accountresultPanel" rendered="{!showResult}"/>
+            </apex:pageBlockButtons>
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            <apex:pageMessage strength="2" severity="info" summary="{!$Label.sfNoPRGResultWarning}" rendered="{!noPRGResult}" />
+            
+            <apex:pageBlockSection title="{!$Label.sfMatchingPRG}" collapsible="true" columns="1" rendered="{!NOT(noPRGResult)}" >
+                <apex:pageBlockTable value="{!resultListPRG}" var="result" rendered="{!showResult}">
+                    <apex:column >
+                        <apex:facet name="header"><apex:image value="{!$Resource.PrgOriginale}" width="20" height="20"/></apex:facet>
+                        <apex:inputCheckbox value="{!result.orig}" disabled="{!result.disableOrig}" onclick="origChange('{!result.prg.Id}')"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header"><apex:image value="{!$Resource.PrgDuplicato}" width="20" height="20"/></apex:facet>
+                        <apex:inputCheckbox value="{!result.clone}" disabled="{!result.disableClon}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">{!$Label.sfPRGNomeOpp}</apex:facet>
+                        <apex:outputLink value="{!URLFOR($Action.Z_Progetto__c.View, result.prg.Id)}">{!result.prg.Name}</apex:outputLink>
+                    </apex:column>                                                                                      
+                    <apex:column value="{!result.prg.Z_Account__c}"/>
+                    <apex:column value="{!result.prg.Z_citta__c}"/>
+                    <apex:column value="{!result.prg.Z_Provincia__c}"/>
+                    <apex:column value="{!result.prg.Z_ID_Opportunit__c}"/>
+                    <apex:column value="{!result.prg.Z_Nome_Bando__c}"/>
+                    <apex:column value="{!result.prg.Z_Tipo_di_Opportunita__c}"/>
+                    <apex:column value="{!result.prg.Z_Stato_dell_Opportunit__c}"/>
+                    <apex:column value="{!result.prg.Z_Completamento_Lavoro__c}"/>                    
+                </apex:pageBlockTable>                            
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+                 
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

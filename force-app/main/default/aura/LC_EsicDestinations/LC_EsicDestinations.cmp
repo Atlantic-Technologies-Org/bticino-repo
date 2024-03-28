@@ -1,0 +1,62 @@
+<aura:component controller="LCC_EsicDestinations" implements="force:LightningQuickAction,force:hasRecordId">
+    
+    <!--ATTRIBUTES-->
+    <!--public-->
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="richistaReso" type="Z_RichiestaReso__c"/>
+    <!--private-->
+    <aura:attribute name="isLoading" type="Boolean" default="true" access="private"/>
+    <aura:attribute name="destinationPicklistOptions" type="String[]" default="[]" access="private"/>
+    <aura:attribute name="chosenDestination" type="String" default="" access="private"/>
+    <aura:attribute name="errorMessage" type="string" default=""/>
+    <aura:attribute name="warningMessage" type="string" default=""/>
+    <!--EVENTS-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <!--BODY-->
+    <!--spinner  -->
+    <aura:if isTrue="{!v.isLoading}">
+        <div >
+            <lightning:spinner variant="brand" size="large" aura:id="mySpinner"/>
+        </div>
+    </aura:if>
+
+    <!-- Display form validation errors, if any , se no null-->
+    <aura:if isTrue="{!v.errorMessage != ''}">
+            <ui:message title="Errore" severity="error" closable="false">
+                {!v.errorMessage}
+            </ui:message>
+    </aura:if>
+     <aura:if isTrue="{!v.warningMessage != ''}">
+            <ui:message title="Errore" severity="warning" closable="false">
+                {!v.warningMessage}
+            </ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.errorMessage == ''}">
+	    <div aura:id="pageMessageDiv"></div>
+	    <div class="slds-p-top--medium"></div>
+	    <div>
+	        <lightning:select name="mySelect" label="Destinazione Esic" aura:id="mySelect" value="{!v.chosenDestination}">
+	        	<option text="--None--" value="" />  
+	            <aura:iteration items="{!v.destinationPicklistOptions}" var="item">
+	                <option text="{!item}" value="{!item}" selected="{!item.selected}"/>
+	            </aura:iteration>
+	        </lightning:select>
+	    </div>
+	    <div class="slds-p-top--large"></div>
+	</aura:if>
+	 <!--   	<aura:if isTrue="{!v.errorMessage == ''}">
+	        	<lightning:button variant="brand" label="Salva" onclick="{!c.submitButtonHandler}"/>
+	        </aura:if>
+	        <lightning:button variant="brand" label="Indietro" onclick="{!c.cancelButtonHandler}"/>
+-->
+	        <div class="slds-button-group" role="group">
+	        	<aura:if isTrue="{!v.errorMessage == ''}">
+	        		<ui:button label="Salva" press="{!c.submitButtonHandler}" class="slds-button slds-button--brand" />
+                </aura:if>
+                <ui:button label="Indietro" press="{!c.cancelButtonHandler}" class="slds-button slds-button--neutral" />
+        	</div>
+
+</aura:component>

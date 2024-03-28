@@ -1,0 +1,46 @@
+<aura:component controller="InvitoCampagneServerController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+    access="global">
+
+    <!-- Costruttore -->
+    <aura:handler name="init" action="{!c.init}" value="{!this}" />
+    <aura:attribute name="recordId" type="String" />
+    
+    <!-- Campagna -->
+    <aura:attribute name="item" type="Object" />
+    <aura:attribute name="campaignsForInvite" type="Object[]" />
+    
+    <!--Altre Variabili-->
+    <aura:attribute name="checked" type="Boolean" default="false" />
+    <aura:attribute name="checkedAll" type="Boolean" default="false" /> 
+    <aura:handler name="change" value="{!v.checkedAll}" action="{!c.updateCheckboxValue}"/>
+
+    <!-- Iterazione della lista -->
+    <tr class="slds-hint-parent">
+        <td class="slds-cell-shrink" data-label="Seleziona Riga">
+            <lightning:input type="checkbox-button" name="checkProduct" checked="{!v.checked}" onchange="{!c.inputChanged}"
+            />
+        </td>
+        <th scope="row" data-label="Nome Campagna" >
+            <div class="NomeCampagna">{!v.item.promo.Name}</div>
+        </th>
+<!--        <td data-label="Data Apertura Iscrizioni" class="slds-truncate">
+            <div>{!v.item.promo.Z_CF_DataInizioIscri__c}</div> 
+        </td> -->
+        <td data-label="Data Chiusura Iscrizioni" class="slds-truncate">
+            <div>{!v.item.promo.Z_CF_DataFineIscr__c}</div>
+        </td>
+        <td data-label="Location" title="{!v.item.promo.Z_CF_Location__c}" class="slds-truncate">
+            <div>{!v.item.promo.Z_CF_Location__c}</div>
+        </td>
+        <td data-label="Invitato" class="slds-truncate">
+            <div>{! ((v.item.invitato==true) ? 'Si' : 'No')}</div>
+        </td>
+        <td data-label="Invitato Da" class="slds-truncate">
+            <div>{! ((v.item.invitatoDa=='') ? '-' : v.item.invitatoDa)}</div>
+        </td>
+        <td data-label="N° Inviti" class="slds-truncate">
+            <div>{! ((v.item.numeroInviti==null) ? '0' : v.item.numeroInviti)}</div>
+        </td>
+    </tr>
+
+</aura:component>

@@ -1,0 +1,202 @@
+<apex:page standardController="Z_Intervento__c"
+	extensions="ClonaModuloController" tabstyle="Z_Intervento__c">
+
+	<apex:form id="theForm">
+
+		<apex:pageMessages />
+		<apex:pageBlock title="Dettaglio Modulo Intervento clonato">
+			<apex:pageBlockButtons >
+				<apex:commandButton value="Conferma e Salva" action="{!customClone}" rerender="theForm" rendered="{!!error}"  />
+				<apex:commandButton value="Annulla" action="{!cancel}" />
+			</apex:pageBlockButtons>
+
+			<apex:pageBlockSection title="Informazioni" collapsible="false">
+				<apex:outputField value="{!clonedMod.Z_Tipo_Intervento__c}" />
+				<apex:outputField value="{!clonedMod.Z_CAT__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CodiceAttivazione__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CodiceImpianto__c}" />
+				<apex:outputField value="{!clonedMod.Z_DataGaranzia__c}" />
+				<!-- <apex:outputField value="{!clonedMod.Z_DataRichiesta__c}" />  -->
+				<apex:outputField value="{!clonedMod.Z_InstallatoreAnonimo__c}" />
+			</apex:pageBlockSection>
+
+			
+			<apex:pageBlockSection title="Installatore" collapsible="false">
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_Installatore__c}" />
+				<apex:outputField value="{!acc.Name}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!acc.BillingStreet}" />
+				<apex:outputField value="{!acc.BillingCity}" />
+				<apex:outputField value="{!acc.BillingState}" />
+				<apex:outputField value="{!acc.BillingPostalCode }" />
+				<apex:outputField value="{!acc.Phone}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!acc.Z_Posta_Elettronica__c}" />
+			</apex:pageBlockSection>
+			 
+			 
+			<apex:pageBlockSection title="Cliente" collapsible="false">
+				
+				<!-- <apex:outputField value="{!clonedMod.Z_CliRagSoc__c}" />  -->
+				<!-- <apex:outputText value="" /> -->
+				<!--  <apex:outputField value="{!clonedMod.Z_CliNome__c}" /> -->
+				<!-- <apex:outputField value="{!clonedMod.Z_CliCognome__c}" /> -->
+				<!-- <apex:outputField value="{!clonedMod.Z_CliLocalita__c}" /> -->
+				<!-- <apex:outputField value="{!clonedMod.Z_CliProvincia__c}" /> -->
+				<!-- <apex:outputField value="{!clonedMod.Z_CliCAP__c}" /> -->
+				
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Ragione Sociale" />
+					<apex:outputText value="{!accFinale.ragSoc}" />
+				</apex:pageBlockSectionItem>
+				
+				<apex:outputText value="" />
+				
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Nome" />
+					<apex:outputText value="{!accFinale.nome}" />
+				</apex:pageBlockSectionItem>
+				
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Cognome" />
+					<apex:outputText value="{!accFinale.cogn}" />
+				</apex:pageBlockSectionItem>
+
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Via" />
+					<apex:outputText value="{!accFinale.via}" />
+				</apex:pageBlockSectionItem>
+				
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Città" />
+					<apex:outputText value="{!accFinale.citta}" />
+				</apex:pageBlockSectionItem>
+				
+				
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Provincia" />
+					<apex:outputText value="{!accFinale.prov}" />
+				</apex:pageBlockSectionItem>
+				
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="CAP" />
+					<apex:outputText value="{!accFinale.cap}" />
+				</apex:pageBlockSectionItem>
+
+				<apex:outputField value="{!clonedMod.Z_CliTelefono__c}" />
+				<apex:outputField value="{!clonedMod.Z_CliCellulare__c}" />
+				<apex:outputField value="{!clonedMod.Z_CliEmail__c}" />
+				 
+			</apex:pageBlockSection>
+			 
+		
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='ANALOGICO' || modulo.RecordType.DeveloperName='ANALOGICO_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_TipoImpianto__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_PostiEsterni__c}" />
+				<apex:outputField value="{!clonedMod.Z_PostiInterni__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompVideocitofonia__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='ANTINTRUSIONE' || modulo.RecordType.DeveloperName='ANTINTRUSIONE_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_TipoImpianto__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CompCentrale__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompComandi_Mono__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompSireneInt__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompCavi__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompDispositiviAgg__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompSireneEst__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='DIGITALE' || modulo.RecordType.DeveloperName='DIGITALE_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_TipoImpianto__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_PostiInterni__c}" />
+				<apex:outputField value="{!clonedMod.Z_PostiEsterni__c}" />
+				<apex:outputField value="{!clonedMod.Z_Montanti__c}" />
+				<apex:outputField value="{!clonedMod.Z_Centralini__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompVideocitofonia__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompCavi__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompPulsantiera__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompComandi__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='LIGHTING' || modulo.RecordType.DeveloperName='LIGHTING_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_TipoImpianto__c}" />
+				<apex:outputField value="{!clonedMod.Z_Comandi__c}" />
+				<apex:outputField value="{!clonedMod.Z_Sensori_Parete__c}" />
+				<apex:outputField value="{!clonedMod.Z_Sensori_Incasso__c}" />
+				<apex:outputField value="{!clonedMod.Z_Sensori_Soffitto__c}" />
+				<apex:outputField value="{!clonedMod.Z_Attuatori__c}" />
+				<apex:outputField value="{!clonedMod.Z_Dimmer__c}" />
+				<apex:outputField value="{!clonedMod.Z_Unita_Controllo__c}" />
+				<apex:outputText value="" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CompSCS__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompComandi__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='MYHOME' || modulo.RecordType.DeveloperName='MYHOME_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_TipoImpianto__c}" />
+				<apex:outputText value="" />
+				<apex:outputText value="" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CompSCS__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompComandi__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='SCS' || modulo.RecordType.DeveloperName='SCS_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_CompSCS__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompComandi__c}" />
+				<apex:outputText value="" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CompCavi__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='SEGN_LUM' || modulo.RecordType.DeveloperName='SEGN_LUM_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_Tipo_Impianto_Multi__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_Chiamate__c}" />
+				<apex:outputField value="{!clonedMod.Z_Derivatori__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='TVCC' || modulo.RecordType.DeveloperName='TVCC_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_Tipo_Impianto_Multi__c}" />
+				<apex:outputField value="{!clonedMod.Z_CompCavi__c}" />
+				<apex:outputText value="" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_Monitor__c}" />
+				<apex:outputField value="{!clonedMod.Z_DVR_NVR__c}" />
+				<apex:outputField value="{!clonedMod.Z_Telecamere__c}" />
+				<apex:outputField value="{!clonedMod.Z_Telecam_SpeedDome__c}" />
+			</apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Dati impianto" collapsible="false"
+				rendered="{!modulo.RecordType.DeveloperName='TELEFONIA' || modulo.RecordType.DeveloperName='TELEFONIA_OLD'}">
+				<apex:outputField value="{!clonedMod.Z_TipoImpianto__c}" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CompMontante__c}" />
+				<apex:outputField value="{!clonedMod.Z_TelefoniPivot__c}" />
+				<apex:outputText value="" />
+				<apex:outputText value="" />
+				<apex:outputField value="{!clonedMod.Z_CompTelefonia__c}" />
+			</apex:pageBlockSection>
+			
+		</apex:pageBlock>
+
+	</apex:form>
+
+
+</apex:page>

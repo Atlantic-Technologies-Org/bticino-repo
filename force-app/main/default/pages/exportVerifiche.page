@@ -1,0 +1,207 @@
+<apex:page controller="gestioneParcoUtenti" contentType="application/vnd.ms-excel#exportVerifiche.xls" cache="true">            
+        
+        <apex:pageblock id="block2" title="FTC {!selectedFTC} - Clienti" rendered="{!isFindCliVerifiche}">              
+            <apex:pageblockSection columns="1">
+                <apex:pageblockTable value="{!customClientiTrovati}" var="c">
+                    <apex:column headerValue="Clienti">
+                        <apex:outputText value="{!c.cliente.Name}" id="Cli" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="ID Cliente">
+                        <apex:outputText value="{!c.cliente.Z_IDCliente__c}" id="IDc" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Macrocategoria">
+                        <apex:outputText value="{!c.cliente.Z_MacroCat__c}" id="Cat" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Localita'">
+                        <apex:outputText value="{!c.cliente.BillingCity}" id="Loc" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Provincia">
+                        <apex:outputText value="{!c.cliente.BillingState}" id="Prv" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Indirizzo">
+                        <apex:outputText value="{!c.cliente.BillingStreet}" id="Ind" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Cap">
+                        <apex:outputText value="{!c.cliente.BillingPostalCode}" id="Cap" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Nazione">
+                        <apex:outputText value="{!c.cliente.BillingCountry}" id="Naz" style="width:65px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Stato">
+                        <apex:outputText value="{!c.stato}" id="Sta" style="width:65px;"/>
+                    </apex:column>
+                </apex:pageblockTable>
+            </apex:pageblockSection>       
+        </apex:pageBlock>
+        
+        <apex:pageblock title="FTC {!selectedFTC} - Team Clienti" id="block3" rendered="{!isFindCliTeamVerifiche}">
+            <apex:pageblockTable rows="" value="{!lTmemb}" var="tm">
+                <apex:column headerValue="Nome Cliente">
+                    <apex:outputText value="{!tm.Account.Name}" id="accName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Cliente">
+                    <apex:outputText value="{!tm.Account.Z_IDCliente__c}" id="accID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Localita'">
+                    <apex:outputText value="{!tm.Account.BillingCity}" id="accLoc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Provincia">
+                    <apex:outputText value="{!tm.Account.BillingState}" id="accPrv" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nazione">
+                    <apex:outputText value="{!tm.Account.BillingCountry}" id="accNaz" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Ruolo in Team Cliente">
+                    <apex:outputText value="{!tm.TeamMemberRole}" id="ruoloTM" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>         
+        </apex:pageBlock>
+        
+        <apex:pageblock title="FTC {!selectedFTC} - Trattative" id="block4" rendered="{!isFindTrattativeVerifiche}">            
+            <apex:pageblockTable rows="" value="{!customTrattativeTrovate}" var="t">
+                <apex:column headerValue="Nome Trattativa">
+                    <apex:outputText value="{!t.trattativa.Name}" id="tName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Trattativa">
+                    <apex:outputText value="{!t.trattativa.Z_IDtrattativa__c}" id="tID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Cliente di Riferimento">
+                    <apex:outputText value="{!t.trattativa.Account.Name}" id="cliName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Localita' Cliente">
+                    <apex:outputText value="{!t.trattativa.Account.BillingCity}" id="cliLoca" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Codice">
+                    <apex:outputText value="{!t.trattativa.Z_Tipo_Negoziazione__c}" id="tCode" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Tipo">
+                    <apex:outputText value="{!t.trattativa.Z_Tipo_MDN__c}" id="tTipo" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>            
+        </apex:pageBlock>
+
+        <apex:pageblock title="FTC {!selectedFTC} - Trattative Chiuse" id="block4b" rendered="{!isFindTrattativeChiuseVerifiche}">            
+            <apex:pageblockTable rows="" value="{!customTrattativeTrovate}" var="t">
+                <apex:column headerValue="Nome Trattativa">
+                    <apex:outputText value="{!t.trattativa.Name}" id="tName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Trattativa">
+                    <apex:outputText value="{!t.trattativa.Z_IDtrattativa__c}" id="tID" style="width:65px;"/>
+                </apex:column>                
+                <apex:column headerValue="Anno Dal">
+                    <apex:outputText value="{!IF(t.trattativa.Z_Tipo_Negoziazione__c = '01'||t.trattativa.Z_Tipo_Negoziazione__c = '02'||t.trattativa.Z_Tipo_Negoziazione__c = '05',t.trattativa.Z_Val_Year_Dal__c,year(t.trattativa.Z_Valido_dal__c))}" id="tAnno" style="width:65px;"/>
+                </apex:column>                
+                <apex:column headerValue="Cliente di Riferimento">
+                    <apex:outputText value="{!t.trattativa.Account.Name}" id="cliName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Localita' Cliente">
+                    <apex:outputText value="{!t.trattativa.Account.BillingCity}" id="cliLoca" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Codice">
+                    <apex:outputText value="{!t.trattativa.Z_Tipo_Negoziazione__c}" id="tCode" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Tipo">
+                    <apex:outputText value="{!t.trattativa.Z_Tipo_MDN__c}" id="tTipo" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>            
+        </apex:pageBlock>
+
+        <apex:pageblock title="FTC {!selectedFTC} - Tratt Team Vendite" id="block5" rendered="{!isFindTrattTeamVendVerifiche}">
+            <apex:pageblockTable rows="" value="{!lOppTmemb}" var="tv">
+                <apex:column headerValue="Nome Trattativa">
+                    <apex:outputText value="{!tv.Opportunity.Name}" id="oppName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Trattativa">
+                    <apex:outputText value="{!tv.Opportunity.Z_IDtrattativa__c}" id="oppID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Membro Team">
+                    <apex:outputText value="{!tv.User.Name}" id="uName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Ruolo in Team Vendite">
+                    <apex:outputText value="{!tv.TeamMemberRole}" id="ruoloTV" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>             
+        </apex:pageBlock>
+
+        <apex:pageblock title="FTC {!selectedFTC} - Lavori" id="block6" rendered="{!isFindProgettiVerifiche}">
+            <apex:pageblockTable rows="" value="{!customProgettiTrovati}" var="p">
+                <apex:column headerValue="Nome Lavoro">
+                    <apex:outputText value="{!p.progetto.Name}" id="pName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Lavoro">
+                    <apex:outputText value="{!p.progetto.Z_ID_Opportunit__c}" id="pID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Tipo Opportunita'">
+                    <apex:outputText value="{!p.progetto.Z_Tipo_di_Opportunita__c}" id="tipoOpp" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Stato Opportunita'">
+                    <apex:outputText value="{!p.progetto.Z_Stato_dell_Opportunit__c}" id="statoOpp" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Citta'">
+                    <apex:outputText value="{!p.progetto.Z_citta__c}" id="city" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Provincia">
+                    <apex:outputText value="{!p.progetto.Z_Provincia__c}" id="prv" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nazione">
+                    <apex:outputText value="{!p.progetto.Z_Nazione__c}" id="naz" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>
+        </apex:pageBlock>
+
+        <apex:pageblock title="FTC {!selectedFTC} - Lav Coinvolto" id="block7" rendered="{!isFindPrgCoinvTeamVerifiche}">
+            <apex:pageblockTable rows="" value="{!lCliCoinv}" var="cc">
+                <apex:column headerValue="Cliente Coinvolto">
+                    <apex:outputText value="{!cc.Name}" id="ccName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nome Cliente Coinvolto">
+                    <apex:outputText value="{!cc.Z_Account__r.Name}" id="ccAcc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Ruolo Venditore">
+                    <apex:outputText value="{!cc.Z_Ruolo_Cliente__c}" id="ccRuolo" style="width:65px;"/>
+                </apex:column>                
+                <apex:column headerValue="Nome Lavoro">
+                    <apex:outputText value="{!cc.Z_Progetto__r.Name}" id="pName" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Lavoro">
+                    <apex:outputText value="{!cc.Z_Progetto__r.Z_ID_Opportunit__c}" id="pID" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Citta'">
+                    <apex:outputText value="{!cc.Z_Progetto__r.Z_citta__c}" id="city" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Provincia">
+                    <apex:outputText value="{!cc.Z_Progetto__r.Z_Provincia__c}" id="prv" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nazione">
+                    <apex:outputText value="{!cc.Z_Progetto__r.Z_Nazione__c}" id="naz" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>
+        </apex:pageBlock>
+
+        <apex:pageblock title="FTC {!selectedFTC} - Presenze in Oggetti" id="block9" rendered="{!isFindVerifiche}">
+            <apex:pageblockTable rows="" value="{!customNumVerifiche}" var="v">
+                <apex:column headerValue="N° Clienti di cui è Titolare">
+                    <apex:outputText value="{!v.numAcc}" id="numAcc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="N° Clienti in cui è nel Team">
+                    <apex:outputText value="{!v.numAccTM}" id="numAccTM" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="N° Trattative di cui è Titolare">
+                    <apex:outputText value="{!v.numTratt}" id="numTratt" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="N° Trattative in cui è nel Team Vendite">
+                    <apex:outputText value="{!v.numTeamVendTratt}" id="numTeamVendTratt" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="N° Lavori di cui è Titolare">
+                    <apex:outputText value="{!v.numPrg}" id="numPrg" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="N° Lavori in cui è Coinvolto">
+                    <apex:outputText value="{!v.numPrgCC}" id="numPrgCC" style="width:65px;"/>
+                </apex:column> 
+                <apex:column headerValue="N° Lavori in cui è nel Team Azione">
+                    <apex:outputText value="{!v.numPrgTAz}" id="numPrgTAz" style="width:65px;"/>
+                </apex:column>                
+            </apex:pageblockTable>
+        </apex:pageBlock>
+        
+</apex:page>

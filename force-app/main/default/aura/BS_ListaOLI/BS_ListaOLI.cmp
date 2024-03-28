@@ -1,0 +1,270 @@
+<aura:component controller="BS_UnisciPreventivi" access="global" >
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="startedSync" type="Boolean" default="false" />
+    <aura:attribute name="errorVd" type="Boolean" default="false" />
+    <aura:attribute name="selectedProduct" type="Product2" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="preventiviSelezionatiList" type="Z_Offerta__c[]" />
+    <aura:attribute name="righeCanvassList" type="Z_RigaOfferta__c[]" />
+    <aura:attribute name="oliList" type="OpportunityLineItem[]" />
+    <aura:attribute name="mapOliList" type="Map" /><!--BICSWITCHON-->
+    <aura:attribute name="mapCreaOliList" type="Map" /><!--BICSWITCHON Ricerca Gerarchica-->
+    <aura:attribute name="newOLIcount" type="Integer" />
+    <aura:attribute name="newOLIList" type="OpportunityLineItem[]" />
+    <aura:attribute name="opty" type="Opportunity" />
+    <aura:attribute name="errorMessage" type="String" default="" />
+    <aura:attribute name="mapCanali" type="Map" /><!--BICSWITCHON aggiungere HW-->
+    <aura:attribute name="mapOliCanali" type="Map" default="{}"/><!--BICSWITCHON BICSWT-981-->
+    <aura:attribute name="showMessageSave" type="Boolean" default="false" /><!--BICSWITCHON BICSWT-981-->
+    <aura:attribute name="executeCalcolaSalva" type="Boolean"  /><!--BICSWITCHON BICSWT-981-->
+    <aura:attribute name="oliWithTrattativa" type="List" /> <!--BICSWITCHON POC4 oli da cui sono state create trattative-->
+    <aura:attribute name="showPreventivista" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo prezzo preventivo-->
+    <aura:attribute name="showPrezzoNetto" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo prezzo netto-->
+    <aura:attribute name="showCodiceArticolo" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo codice prodotto-->
+    <aura:attribute name="showSemaforo" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo semaforo-->
+    <aura:attribute name="showCanale" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo canale-->
+    <aura:attribute name="showFidelizzazione" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo sconto fidelizzazione-->
+    <aura:attribute name="showRecupero" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo recupero-->
+    <aura:attribute name="showVDHW" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo VD HW-->
+    <aura:attribute name="showTH1" type="Boolean" default="false" /><!--BICSWITCHON controlli su colonne da mostrare-->
+    <aura:attribute name="showTH2" type="Boolean" default="false" /><!--BICSWITCHON controlli su colonne da mostrare-->
+    <aura:attribute name="FamArtTemplateTO" type="String" default=""/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Famiglia/Articolo -->
+    <aura:attribute name="promoKitTemplateTO" type="Boolean" default="false"/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Promo kit -->
+    <aura:attribute name="optyPassed" type="Boolean" default="false"/> <!--BICSWITCHON Segnalazioni-->
+
+    <aura:attribute name="defaultKit" type="Integer" default="1"/>
+    <aura:attribute name="messageKit" type="String" default=""/>
+
+
+    <!--aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/-->
+    <aura:attribute name="loaded" type="Boolean" />
+    <aura:attribute name="nettoTotal" type="String" default="0"/><!--//BICSWITCHON POC4-->
+    <aura:attribute name="recuperoTotal" type="String" default="0"/>
+    <aura:attribute name="vendutoTotal" type="String" default="0"/>
+
+    <aura:handler name="oSelectedEntityEvent" event="c:InputLookupEvt" action="{!c.handleComponentEvent}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+
+    <aura:handler name="change" value="{!v.oliList}" action="{!c.handleOliChange}"/>
+    <aura:handler name="change" value="{!v.opty}" action="{!c.goToHandleOptyChange}"/>
+    <aura:registerEvent name="ChangeNumberKitNegoziazione" type="c:ChangeNumberKitNegoziazione"/>
+
+    <div class="exampleHolder">
+        <aura:if isTrue="{!! v.loaded }">
+            <center> <lightning:spinner alternativeText="Loading" size="large"/></center>
+        </aura:if>
+    </div>
+    <aura:if isTrue="{!v.startedSync}">
+        <ui:message title="Il processo di sincronizzazione dei preventivi è stato avviato" severity="info" closable="true">
+            Il processo è ancora in corso.
+        </ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.errorVd}">
+        <ui:message title="Le righe negoziazione non sono state create" severity="error" closable="true">
+            Il cliente non è aperto alla vendita diretta
+        </ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.errorMessage!=''}">
+        <ui:message title="Si è verificato un errore" severity="error" closable="true">
+                {!v.errorMessage}
+        </ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.showMessageSave}"><!--BICSWITCHON-->
+        <ui:message title="Attenzione" severity="info" closable="true">
+            {!$Label.c.PremereCalcola}
+        </ui:message>
+    </aura:if>
+
+    <aura:if isTrue="{!v.messageKit!=''}">
+        <ui:message title="Attenzione" severity="error" closable="true">
+            {!v.messageKit}
+        </ui:message>
+    </aura:if>
+
+     <aura:if isTrue="{!and(!v.startedSync, !v.errorVd)}">
+
+         <!-- BICSWITCHON opportunità PROMO-->
+        <aura:if isTrue = "{!v.opty.PromoKitTemplateTO__c}">
+            <div class="slds-p-bottom_large slds-p-left_small">
+
+                <div  class="slds-text-title_caps slds-text-title_bold slds-m-top_x-small slds-m-right_xx-small" style="float:left;">
+                    {!'N° KIT'}
+
+                </div>
+                <div style="float:left">
+                    <lightning:input type="number" variant="label-hidden" step="1" value="{!v.opty.QtaKitTemplateTO__c}" formatter="integer" maximumFractionDigits="0" minimumFractionDigits="0" onchange="{!c.changeKit}" />
+                    <!--<lightning:input type="number" variant="label-hidden" step="1" value="{!v.defaultKit}" formatter="integer" maximumFractionDigits="0" minimumFractionDigits="0" />-->
+                </div>
+            </div>
+        </aura:if>
+
+        <table aria-label="responsiveTableBSListaOli" class="">
+            <thead>
+                <tr class="slds-p-vertical_small">
+                    <aura:if isTrue="{!v.showCodiceArticolo}">
+                        <th class="slds-text-title_caps" scope="col" width="7%">
+                            <div aria-label="dynamicTruncate" title="Codice Articolo">Codice<br/>Articolo</div>
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="18%">
+                        <div aria-label="dynamicTruncate" title="Articolo/Famiglia">Articolo/Famiglia</div>
+                    </th>
+                    <!--BICSWITCHON POC4 vendita al banco -->
+                    <aura:if isTrue="{!v.showPrezzoNetto}">
+                        <th class="slds-text-title_caps" scope="col" width="5%">
+                            <div aria-label="dynamicTruncate" title="Prezzo Netto">Prezzo<br/>Netto</div>
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="4%">
+                        <div aria-label="dynamicTruncate" title="Quantità">Qta</div>
+                    </th>
+                    <!--BICSWITCHON POC4 vendita al banco -->
+                    <aura:if isTrue="{!v.showCanale}">
+                        <th class="slds-text-title_caps" scope="col" width="7.4%">
+                            <div aria-label="dynamicTruncate" title="Canale">Canale</div>
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="9%">
+                        <div aria-label="dynamicTruncate" title="Listino RR">Listino<br/>RR €</div>
+                    </th>
+                    <aura:if isTrue="{!v.showPreventivista}"><!--BICSWITCHON POC3 && POC4-->
+                        <th class="slds-text-title_caps" scope="col" width="9%" >
+                            <div aria-label="dynamicTruncate" title="Prezzo Preventivista" >Prezzo<br/>Preventivo €</div>
+                        </th>
+                    </aura:if>
+                    <!--th class="slds-text-title_caps" scope="col"  width="8%">
+                        <div aria-label="dynamicTruncate" title="Prezzo Minimo" >Prezzo Minimo</div>
+                    </th-->
+                    <!--th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Sconto Promo">Sconto Promo</div>
+                    </th-->
+                    <th class="slds-text-title_caps" scope="col" width="7.3%">
+                        <div aria-label="dynamicTruncate" title="Sconto Base">Sconto<br/>Base %</div>
+                    </th>
+                    <!--BICSWITCHON POC3 fidelizzazione START-->
+                    <aura:if isTrue="{!v.showFidelizzazione}">
+                        <th class="slds-text-title_caps" scope="col" width="7.3%">
+                            <div aria-label="dynamicTruncate" title="Sconto Fidelizz">Sconto<br/>Fidelizz. %</div>
+                        </th>
+                    </aura:if>
+                    <!--BICSWITCHON POC3 fidelizzazione END-->
+                    <th class="slds-text-title_caps" scope="col" width="7.3%">
+                        <div aria-label="dynamicTruncate" title="Sconto Finale">Sconto<br/>Finale %</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col"  width="10%">
+                        <div aria-label="dynamicTruncate" title="Netto IQ">Netto IQ €</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col"   width="6%">
+                        <div aria-label="dynamicTruncate" title="Sconto Extra">Sconto<br/>Extra %</div>
+                    </th>
+                    <!--BICSWITCHON-->
+                    <!--<th class="slds-text-title_caps" scope="col" width="9%">
+                        <div aria-label="dynamicTruncate" title="Promozione">Promozione</div>
+                    </th>-->
+                    <!--BICSWITCHON POC4 vendita al banco -->
+
+                    <aura:if isTrue="{!v.showRecupero}">
+                        <th class="slds-text-title_caps" scope="col" width="10%">
+                            <div aria-label="dynamicTruncate" title="Recupero">Recupero<br/>Stimato €</div>
+                        </th> 
+                    </aura:if>
+                    <!--BICSWITCHON POC4 vendita al banco -->
+                    <aura:if isTrue="{!v.showVDHW}">
+                        <th class="slds-text-title_caps" scope="col" width="5%">
+                            <div aria-label="dynamicTruncate" title="VD/HW valida">VD/HW<br/>valida</div>
+                        </th>
+                    </aura:if>
+                    <aura:if isTrue="{!v.showSemaforo}">
+                        <th class="slds-text-title_caps" scope="col" width="5.5%"><!--BICSWITCHON POC4-->
+                            <div aria-label="dynamicTruncate" title="Semaforo">Semaforo</div>
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="5.5%"> <!--BICSWITCHON POC4 calcolo venduto-->
+                        <div aria-label="dynamicTruncate" title="Semaforo">VALORE<br/>VENDUTO</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" width='4%'>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <aura:if isTrue="{!v.newOLIcount>0}">
+                    <c:BS_CreaNuovaOLI mapOliList="{!v.mapCreaOliList}" optyPassed="{!v.optyPassed}" promoKitTemplateTO = "{!v.promoKitTemplateTO}" FamArtTemplateTO= "{!v.FamArtTemplateTO}" opty="{!v.opty}" recordId="{!v.recordId}" newOLIcount="{!v.newOLIcount}" newOLIList="{!v.newOLIList}" showMessageSave="{!v.showMessageSave}" executeCalcolaSalva="{!v.executeCalcolaSalva}" showPreventivista = "{!v.showPreventivista}" showPrezzoNetto="{!v.showPrezzoNetto}" showCanale="{!v.showCanale}" showFidelizzazione = "{!v.showFidelizzazione}" showRecupero="{!v.showRecupero}" showVDHW="{!v.showVDHW}" showSemaforo="{!v.showSemaforo}" showCodiceArticolo="{!v.showCodiceArticolo}"/>
+                    <!--BICSWITCHON POC3-->
+                </aura:if>
+
+                <aura:iteration items="{!v.oliList}" var="objectItem">
+                    <c:BS_SingleOli mapOliCanali = "{!v.mapOliCanali}" optyPassed="{!v.optyPassed}" promoKitTemplateTO = "{!v.promoKitTemplateTO}" FamArtTemplateTO= "{!v.FamArtTemplateTO}" objectItem="{!objectItem}" opty="{!v.opty}" mapCanali="{!v.mapCanali}" mapOliList="{!v.mapOliList}" newOLIList ="{!v.newOLIList}" showMessageSave="{!v.showMessageSave}" oliWithTrattativa = "{!v.oliWithTrattativa}" showPreventivista = "{!v.showPreventivista}" showPrezzoNetto="{!v.showPrezzoNetto}" showCanale="{!v.showCanale}" showFidelizzazione = "{!v.showFidelizzazione}" showRecupero="{!v.showRecupero}" showVDHW="{!v.showVDHW}" oliList = "{!v.oliList}"  showSemaforo="{!v.showSemaforo}" showCodiceArticolo="{!v.showCodiceArticolo}"/>
+                    <!--BICSWITCHON POC4-->
+                </aura:iteration>
+
+                <tr class="slds-p-vertical_large">
+                    <aura:if isTrue="{!v.showCodiceArticolo}">
+                        <th class="slds-text-title_caps" scope="col" width="5.5%"></th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="18%"></th>
+                    <aura:if isTrue="{!v.showPrezzoNetto}">
+                        <th class="slds-text-title_caps" scope="col" width="5%">
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="4%">
+                    </th>
+                    <aura:if isTrue="{!v.showCanale}">
+                        <th class="slds-text-title_caps" scope="col" width="7.4%">
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="9%">
+                    </th>
+                    <aura:if isTrue="{!v.showPreventivista}">
+                        <th class="slds-text-title_caps" scope="col" width="9%" >
+                        </th>
+                    </aura:if>
+
+                    <th class="slds-text-title_caps" scope="col" width="7.3%">
+                    </th>
+                    <aura:if isTrue="{!v.showFidelizzazione}">
+                        <th class="slds-text-title_caps" scope="col" width="7.3%">
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="7.3%">
+                    </th>
+                    <th class="slds-text-title_caps" scope="col"  width="10%">
+                        <div aria-label="dynamicTruncate" title="{!v.nettoTotal}" class="divCurrency paddingLeftNetto">
+                            <lightning:formattedNumber value="{!v.nettoTotal}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                        </div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col"   width="6%">
+
+                    </th>
+
+                    <aura:if isTrue="{!v.showRecupero}">
+                        <th class="slds-text-title_caps" scope="col" width="8%">
+                            <div aria-label="dynamicTruncate" title="{!v.recuperoTotal}" class="divCurrency">
+                                <lightning:formattedNumber value="{!v.recuperoTotal}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                            </div>
+                        </th>
+                    </aura:if>
+                    <aura:if isTrue="{!v.showVDHW}">
+                        <th class="slds-text-title_caps" scope="col" width="5%">
+                        </th>
+                    </aura:if>
+                    <aura:if isTrue="{!v.showSemaforo}">
+                        <th class="slds-text-title_caps" scope="col" width="5.5%">
+                        </th>
+                    </aura:if>
+                    <th class="slds-text-title_caps" scope="col" width="5.5%"><!--//BICSWITCHON POC4-->
+                        <div aria-label="dynamicTruncate" title="{!v.vendutoTotal}" class="divCurrency">
+                            <lightning:formattedNumber value="{!v.vendutoTotal}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                        </div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" width='4%'>
+                    </th>
+                </tr>
+            </tbody>
+        </table>
+
+
+    </aura:if>
+
+</aura:component>

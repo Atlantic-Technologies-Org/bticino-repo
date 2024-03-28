@@ -1,0 +1,352 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" 
+                controller="BS_PotenzialeEditAll">
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+        .test{
+        height: 80%;
+        }
+    </aura:html>
+    
+    <aura:attribute name="pageNumber" type="Integer" default="0" />
+    <aura:attribute name="prevPageNumber" type="Integer" default="0" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="columnsName" type="Object" />
+    <aura:attribute name="helpText" type="Object" />
+    <aura:attribute name="potenzialiList" type="Potenziale__c[]" />
+    <aura:attribute name="prog" type="Z_Progetto__c" default="{ 'sobjectType': 'Z_Progetto__c' }" />
+    <aura:attribute name="permissionField" type="Map" />
+    <aura:attribute name="permFieldWr" type="BS_PotenzialeEditAll.PermissionFieldWr[]" />
+    <aura:attribute name="listCapitolato" type="List" />
+    <aura:attribute name="listVendor" type="List" />
+    <aura:attribute name="listStato" type="List" />
+    <aura:attribute name="listConcorrenti" type="List" />
+    <aura:attribute name="mercatoList" type="List" />
+    <aura:attribute name="famigliaList" type="List" />
+    <aura:attribute name="boolSalvaNuovo" type="Boolean" default="false"/>
+    <aura:attribute name="messaggioInsertPot" type="String" default=""/>
+    <aura:attribute name="messaggioErrore" type="String" default=""/>
+    <aura:attribute name="bNewLine" type="Boolean" default="false"/>
+    
+    <aura:attribute name="totalPotenzialeFTC" type="Decimal" />
+    <aura:attribute name="totalPreventivato" type="Decimal" />
+    <aura:attribute name="totalBaseNegoziata" type="Decimal" />
+    <aura:attribute name="totalVenduto" type="Decimal" />
+    <aura:attribute name="totalVendutoManuale" type="Decimal" />
+    <aura:attribute name="totalVendutoTotale" type="Decimal" />
+    <aura:attribute name="totalPrescritto" type="Decimal" />
+
+    
+    <aura:attribute name="indexFirstShowed" type="Integer" default="1" />
+    <aura:attribute name="indexLastShowed" type="Integer" default="5" />
+    <aura:attribute name="sizePotList" type="Integer" />
+    <aura:attribute name="windowSize" type="Integer" default="5" />
+    <aura:attribute name="currentWindow" type="Integer" default="0" />
+    <aura:attribute name="potenzialiShowed" type="Potenziale__c[]" />
+    <aura:attribute name="bSaveError" type="Boolean" default="false" />
+
+    
+    <aura:handler name="init" value="{!this}" action="{!c.setup}" />
+    <aura:handler name="editRowEvent" event="c:editRowEvent" action="{!c.editEvent}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+	
+    <aura:if isTrue="{!v.messaggioErrore != ''}">
+        <ui:message title="{!v.messaggioErrore}" severity="error" closable="false"></ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.pageNumber == -2}">
+		<lightning:card variant="Narrow" title="{!v.prog.Name}" iconName="custom:custom37" >
+            <aura:set attribute="actions">
+                <lightning:buttonIcon  aura:id="showMoreInfo" iconName="utility:up" variant="border-filled" alternativeText="Show" onclick="{!c.toggleMoreInfo}"/>
+                <lightning:buttonIcon  aura:id="hideMoreInfo" class="inverseToggle" iconName="utility:down" variant="border-filled" alternativeText="Hide" onclick="{!c.toggleMoreInfo}"/>
+            </aura:set>
+            <div aura:id="moreInfo" class="toggle slds-p-horizontal_small slds-m-around_small slds-box slds-theme_shade">
+                <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Z_Progetto__c">
+                    <div class="slds-grid slds-gutters_xxx-small slds-wrap slds-grid_vertical-align-end">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Settore_di_Mercato__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Tipo_Lavoro__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_citta__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Potenziale_IE__c" />
+                        </div>
+                    </div>
+                </lightning:recordViewForm>
+            </div>
+            <ui:message title="{!$Label.c.BSpotenzialiEditAllNoPermission}" severity="warning" closable="false"></ui:message>
+        </lightning:card>
+    </aura:if> 
+    <aura:if isTrue="{!v.pageNumber == -1}">
+        <lightning:card variant="Narrow" title="{!v.prog.Name}" iconName="custom:custom37" >
+            <aura:set attribute="actions">
+                <lightning:buttonIcon  aura:id="showMoreInfo" iconName="utility:up" variant="border-filled" alternativeText="Show" onclick="{!c.toggleMoreInfo}"/>
+                <lightning:buttonIcon  aura:id="hideMoreInfo" class="inverseToggle" iconName="utility:down" variant="border-filled" alternativeText="Hide" onclick="{!c.toggleMoreInfo}"/>
+            </aura:set>
+            <div aura:id="moreInfo" class="toggle slds-p-horizontal_small slds-m-around_small slds-box slds-theme_shade">
+                <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Z_Progetto__c">
+                    <div class="slds-grid slds-gutters_xxx-small slds-wrap slds-grid_vertical-align-end">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Settore_di_Mercato__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Tipo_Lavoro__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_citta__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Potenziale_IE__c" />
+                        </div>
+                    </div>
+                </lightning:recordViewForm>
+            </div>
+            <lightning:card>
+                <aura:set attribute="actions">
+                    <lightning:buttonGroup>
+                        <lightning:button variant="neutral" label="{!$Label.c.BSpotenzialiEditAllNew}" onclick="{!c.newLine}" />
+                    </lightning:buttonGroup>
+                </aura:set>
+            </lightning:card>
+            <aura:if isTrue="{!v.bNewLine}">
+                <lightning:card>
+                    <aura:set attribute="actions">
+                        <lightning:buttonGroup>
+                            <lightning:button variant="neutral" label="{!$Label.c.BSpotenzialiCancelNewLine}" onclick="{!c.cancelNewLine}" />
+                            <lightning:button variant="brand" label="{!$Label.c.BSpotenzialiSaveNewLine}" onclick="{!c.saveNewLine}"/>
+                        </lightning:buttonGroup>
+                    </aura:set>
+                    <div  title="NewRecord">
+                        <ui:inputSelect aura:id="famigliaId" label="{! v.columnsName.Famiglia}" value="" required="true" > <!-- cchange="{!c.changeNewLine}" -->
+                            <aura:iteration items="{!v.famigliaList}" var="fam">
+                                <ui:inputSelectOption text="{!fam}" label="{!fam}" />  <!-- value="{!v.concorrentiFirst == cons}" -->
+                            </aura:iteration>
+                        </ui:inputSelect>
+                        
+                        <aura:if isTrue="{!v.messaggioInsertPot != ''}">
+                            <div style="color: red;">
+                                <div aria-label="dynamicTruncate" title="{!v.messaggioInsertPot}">
+                                    <ui:outputText value="{!v.messaggioInsertPot}"/>
+                                </div>
+                            </div>
+                        </aura:if>
+                        
+                    </div>
+                </lightning:card>
+            </aura:if >
+            <ui:message title="{!$Label.c.BSpotenzialiEditAllEmpty}" severity="warning" closable="false"></ui:message>
+        </lightning:card>
+    </aura:if>    
+    
+    <aura:if isTrue="{!v.pageNumber == 0}">
+
+        <lightning:card variant="Narrow" title="{!v.prog.Name}" iconName="custom:custom37" >
+            <aura:set attribute="actions">
+                <lightning:buttonIcon  aura:id="showMoreInfo" iconName="utility:up" variant="border-filled" alternativeText="Show" onclick="{!c.toggleMoreInfo}"/>
+                <lightning:buttonIcon  aura:id="hideMoreInfo" class="inverseToggle" iconName="utility:down" variant="border-filled" alternativeText="Hide" onclick="{!c.toggleMoreInfo}"/>
+            </aura:set>
+            <div aura:id="moreInfo" class="toggle slds-p-horizontal_small slds-m-around_small slds-box slds-theme_shade">
+                <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Z_Progetto__c">
+                    <div class="slds-grid slds-gutters_xxx-small slds-wrap slds-grid_vertical-align-end">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Settore_di_Mercato__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Tipo_Lavoro__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_citta__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12 slds-m-bottom_small">
+                            <lightning:outputField fieldName="Z_Potenziale_IE__c" />
+                        </div>
+                    </div>
+                </lightning:recordViewForm>
+            </div>
+            <aura:if isTrue="{!v.potenzialiList.length>0}">
+                <lightning:card>
+                    <aura:set attribute="actions">
+                        <lightning:buttonGroup>
+                            <lightning:button variant="neutral" label="{!$Label.c.BSpotenzialiEditAllNew}" onclick="{!c.newLine}" />
+                            <lightning:button variant="destructive" label="{!$Label.c.BSpotenzialiAzzeraPotenziali}" onclick="{!c.azzera}" />
+                            <lightning:button variant="brand" label="{!$Label.c.BSpotenzialiEditAllSave}" onclick="{!c.saveLine}" disabled="{!v.bSaveError}"/>
+                        </lightning:buttonGroup>
+                    </aura:set>
+                </lightning:card>
+                <aura:if isTrue="{!v.bNewLine}">
+                    <lightning:card>
+                        <aura:set attribute="actions">
+                            <lightning:buttonGroup>
+                                <lightning:button variant="neutral" label="{!$Label.c.BSpotenzialiCancelNewLine}" onclick="{!c.cancelNewLine}" />
+                                <lightning:button variant="brand" label="{!$Label.c.BSpotenzialiSaveNewLine}" onclick="{!c.saveNewLine}"/>
+                            </lightning:buttonGroup>
+                        </aura:set>
+                        <div  title="NewRecord">
+                            <ui:inputSelect aura:id="famigliaId" label="{! v.columnsName.Famiglia}" value="" required="true" > <!-- cchange="{!c.changeNewLine}" -->
+                                <aura:iteration items="{!v.famigliaList}" var="fam">
+                                    <ui:inputSelectOption text="{!fam}" label="{!fam}" />  <!-- value="{!v.concorrentiFirst == cons}" -->
+                                </aura:iteration>
+                            </ui:inputSelect>
+                            
+                            <aura:if isTrue="{!v.messaggioInsertPot != ''}">
+                                <div style="color: red;">
+                                    <div aria-label="dynamicTruncate" title="{!v.messaggioInsertPot}">
+                                        <ui:outputText value="{!v.messaggioInsertPot}"/>
+                                    </div>
+                                </div>
+                            </aura:if>
+                            
+                        </div>
+                    </lightning:card>
+                </aura:if >
+                <table aria-label="responsiveTableBS">
+                    <thead>             
+                        <tr class="slds-p-vertical_small">
+                            <aura:if isTrue="{!v.permFieldWr[0].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.Famiglia}">
+                                    	<lightning:helptext content="{! v.helpText.Famiglia}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.Famiglia}">{! v.columnsName.Famiglia}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[2].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.PotenzialeFTC}">
+                                        <lightning:helptext content="{! v.helpText.PotenzialeFTC}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.PotenzialeFTC}">{! v.columnsName.PotenzialeFTC}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[3].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.PrescrittoRR}">
+                                        <lightning:helptext content="{! v.helpText.PrescrittoRR}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.PrescrittoRR}">{! v.columnsName.PrescrittoRR}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[4].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.BaseNegoziata}">
+                                        <lightning:helptext content="{! v.helpText.BaseNegoziata}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.BaseNegoziata}">{! v.columnsName.BaseNegoziata}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[5].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.Venduto}">
+                                        <lightning:helptext content="{! v.helpText.Venduto}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.Venduto}">{! v.columnsName.Venduto}</div> 
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[11].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.VendutoManuale}">
+                                        <lightning:helptext content="{! v.helpText.VendutoManuale}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.VendutoManuale}">{! v.columnsName.VendutoManuale}</div> 
+                                </th>
+                            </aura:if>
+                            <!--<aura:if isTrue="{!v.permFieldWr[12].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.VendutoTotale}">
+                                        <lightning:helptext content="{! v.helpText.VendutoTotale}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.VendutoTotale}">{! v.columnsName.VendutoTotale}</div> 
+                                </th>
+                            </aura:if>-->
+                            <aura:if isTrue="{!v.permFieldWr[6].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.InVendorList}">
+                                        <lightning:helptext content="{! v.helpText.InVendorList}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.InVendorList}">{! v.columnsName.InVendorList}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[7].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.InCapitolato}">
+                                        <lightning:helptext content="{! v.helpText.InCapitolato}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.InCapitolato}">{! v.columnsName.InCapitolato}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[8].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.Stato}">
+                                        <lightning:helptext content="{! v.helpText.Stato}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.Stato}">{! v.columnsName.Stato}</div>
+                                </th>
+                            </aura:if>
+                            <aura:if isTrue="{!v.permFieldWr[9].bAccesso}">
+                                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                                    <aura:if isTrue="{! v.helpText.Concorrenti}">
+                                        <lightning:helptext content="{! v.helpText.Concorrenti}"/>
+                                    </aura:if>
+                                    <div aria-label="dynamicTruncate" title="{! v.columnsName.Concorrenti}">{! v.columnsName.Concorrenti}</div>
+                                </th>
+                            </aura:if>                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <aura:iteration items="{!v.potenzialiList}" var="potItem">
+                            <c:BS_PotenzialeEditAllItem    potenzialeItem="{!potItem}" permission="{!v.permFieldWr}" 
+                                                        capList="{!v.listCapitolato}" venList="{!v.listVendor}"
+                                                        statoList="{!v.listStato}" concorList="{!v.listConcorrenti}" /> <!-- bSaveError="{!v.bSaveError}" -->
+                            </aura:iteration>
+                    </tbody>
+                </table>
+                
+
+                <div style="margin-left: 9px; font-weight: bold; color: green;"> 
+                    <span>Tot. Potenziale:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalPotenzialeFTC}" /> 
+                </div>
+                <div style="margin-left: 9px; font-weight: bold; color: green;"> 
+                    <span>Tot. Preventivato:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalPreventivato}" />
+                </div>
+                <div style="margin-left: 9px; font-weight: bold; color: green;"> 
+                    <span>Tot. Base Negoziata:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalBaseNegoziata}" /> 
+                </div>
+                <div style="margin-left: 9px; font-weight: bold; color: green;"> 
+                    <span>Tot. Venduto Trattativa:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalVenduto}" /> 
+                </div>
+                <div style="margin-left: 9px; font-weight: bold; color: green;"> 
+                    <span>Tot. Venduto Manuale:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalVendutoManuale}" /> 
+                </div>
+                <div style="margin-left: 9px; font-weight: bold; color: green;"> 
+                    <span>Somma Venduto:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalVendutoTotale}" /> 
+                </div>
+                <div style="margin-left: 9px; font-weight: bold; color: green;">
+                    <span>Tot. Prescritto:</span>&nbsp;
+                    <ui:outputNumber value="{!v.totalPrescritto}" />
+                </div>
+
+                <lightning:card>
+                    <aura:set attribute="actions">
+                        <lightning:buttonGroup>
+                            <lightning:button variant="neutral" label="{!$Label.c.BSpotenzialiEditAllNew}" onclick="{!c.newLine}" />
+                            <lightning:button variant="destructive" label="{!$Label.c.BSpotenzialiAzzeraPotenziali}" onclick="{!c.azzera}" />
+                            <lightning:button variant="brand" label="{!$Label.c.BSpotenzialiEditAllSave}" onclick="{!c.saveLine}" disabled="{!v.bSaveError}"/>
+                        </lightning:buttonGroup>
+                    </aura:set>
+                </lightning:card>
+            </aura:if>
+        </lightning:card>    
+    </aura:if>
+</aura:component>

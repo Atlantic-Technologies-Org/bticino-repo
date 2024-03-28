@@ -1,0 +1,33 @@
+<apex:page standardController="Contact" >
+    
+    <apex:includeLightning />
+    <div style="height: 100%; width:100%; background-color:#fff;" >
+     <apex:variable value="{!$User.UIThemeDisplayed}" var="context"/>
+        <apex:pageBlock >
+            <div style="width:100%">
+                <div id="lightning" />
+            </div>
+            <script>
+            $Lightning.use("c:InvitoCampagneApp", function() {
+                $Lightning.createComponent("c:InvitoCampagne",
+                                           { recordId : "{!contact.id}",
+                                             UserContext : "{!context}",
+                                             themeName : "Theme3"},
+                                            "lightning", function(cmp) {
+                                                //added
+                                               $A.eventService.addHandler({
+                                                   event: 'force:navigateToSObject',
+                                                   handler: function(event) {
+                                                       // VF page in Classic
+                                                       var id = event.$params$.recordId;
+                                                       window.top.location = '/'+id;
+                                                   }
+                                               });
+                                               // end added
+                                           });
+            });
+            </script>
+            <apex:includeScript value="/lightning/lightning.out.js" />
+        </apex:pageBlock>   
+    </div>
+</apex:page>

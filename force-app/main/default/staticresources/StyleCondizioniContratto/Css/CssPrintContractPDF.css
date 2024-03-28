@@ -1,0 +1,376 @@
+/* INIZIO CSS PAGINA VISUALFORCE */
+
+@page {
+    size: a4;
+    margin: 15mm;
+
+    @top-center {
+        content: element(header);
+        margin-top: 20px;
+    }
+
+    @bottom-right {
+        content: element(footer_pagenumber);
+
+    }
+
+    @bottom-center {
+        content: element(footer);
+    }
+
+    margin-top: 50px;
+    margin-bottom:150px;
+}
+
+.pagenumber:before {
+    content: counter(page);
+}
+
+.pagecount:before {
+    content: counter(pages);
+}
+
+body {
+    line-height: 1.2;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+li,
+hr,
+table,
+td,
+tr,
+th,
+div {
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    margin-top: 20px;
+}
+
+.barra {
+    width: 100% height: 10px;
+    background-color: #ccc;
+}
+
+.barra p {
+    font-weight: bold;
+    padding: 2px 0 2px 15px;
+}
+
+#titoloContratto {
+    text-align: center;
+    font-weight: bold;
+}
+
+.contenuto {
+    padding-top: 20px;
+    padding-left: 15px;
+}
+
+.col1 {
+    display: inline-block;
+}
+
+.col2 {
+    display: inline-block;
+    padding-left: 15px;
+}
+
+.footer {
+    display: block;
+    position: running(footer);
+}
+
+.header {
+    margin-bottom: 50px;
+}
+
+/* FINE CSS PAGINA VISUALFORCE */
+
+/* INIZIO CSS DOCUMENTO 1 */
+
+a {
+    color: inherit;
+}
+
+.padding {
+    padding: 7px 0;
+}
+
+.paddingTop {
+    padding: 8px 0 0 0;
+}
+
+.paddingBottom {
+    padding: 0 0 8px 0;
+}
+
+.paddingLeft {
+    padding: 0 0 0 45px;
+}
+
+.margin {
+    margin: 5px 0;
+}
+
+.marginTop {
+    padding: 8px 0 0 0;
+}
+
+.marginBottom {
+    padding: 0 0 8px 0;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.elenco {
+    padding: 10px 0 10px 45px;
+}
+
+article {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.sezione1 {
+    margin-top: 20px;
+}
+
+.barra2 {
+    text-align: center;
+    background-color: #ccc;
+}
+
+.container2 {
+    padding: 20px 0;
+}
+
+.tg-wrap {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.tg {
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0px auto;
+    border: 2px solid #000;
+}
+
+.tg td {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 10px 10px;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    word-break: normal;
+    border: 2px solid #000;
+}
+
+.tg th {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    padding: 10px 10px;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    word-break: normal;
+    border: 2px solid #000;
+}
+
+.tg .tg-s6z2 {
+    text-align: center
+}
+
+.numeroVerde {
+    color: green;
+    font-weight: 700;
+}
+
+@media screen and (max-width: 767px) {
+    .tg {
+        width: auto !important;
+    }
+    .tg col {
+        width: auto !important;
+    }
+    .tg-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: auto 0px;
+    }
+}
+
+/* FINE CSS DOCUMENTO 1 */
+
+/* INZIO CSS DOCUMENTO 2 */
+
+.rosso {
+    color: red;
+    font-weight: 700;
+}
+
+.blue {
+    font-weight: 700;
+    color: blue;
+}
+
+table {
+    width: 100%;
+}
+
+td {
+    width: 30%;
+}
+
+/* FINE CSS DOCUMENTO 2 */
+
+/* INIZIO CSS DOCUMENTO 3 */
+
+/* DOCUMENTO 2 */
+
+.table {
+    font-weight: 700;
+}
+
+.tg2 {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.tg2 td {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 10px 10px;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    word-break: normal;
+}
+
+.tg2 th {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    padding: 10px 10px;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    word-break: normal;
+}
+
+.tg2 .tg-s6z22 {
+    text-align: center
+}
+
+.tg2 .tg-baqh2 {
+    text-align: center;
+    vertical-align: top
+}
+
+.tg2 .tg-yw4l2 {
+    vertical-align: top
+}
+
+@media screen and (max-width: 767px) {
+    .tg2 {
+        width: auto !important;
+    }
+    .tg2 col {
+        width: auto !important;
+    }
+    .tg-wrap2 {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+.note {
+    padding-left: 15px;
+}
+
+.elencoNote {
+    list-style: inside;
+    font-size: 80%;
+
+}
+
+/* FINE CSS DOCUMENTO 3 */
+
+/* INIZIO CSS DOCUMENTO 4 */
+
+.elencoLargo {
+    padding: 10px 0 10px 45px;
+    line-height: 1.5;
+}
+
+.tg3 {
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0px auto;
+}
+
+.tg3 td {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 10px 10px;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    word-break: normal;
+}
+
+.tg3 th {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    padding: 10px 10px;
+    border-style: solid;
+    border-width: 1px;
+    overflow: hidden;
+    word-break: normal;
+}
+
+.tg3 .tg-s6z23 {
+    text-align: center
+}
+
+.tg3 .tg-baqh3 {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tg3 .tg-yw4l3 {
+    vertical-align: middle;
+}
+
+@media screen and (max-width: 767px) {
+    .tg3 {
+        width: auto !important;
+    }
+    .tg3 col {
+        width: auto !important;
+    }
+    .tg-wrap3 {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: auto 0px;
+    }
+}
+
+/* FINE CSS DOCUMENTO 4 */

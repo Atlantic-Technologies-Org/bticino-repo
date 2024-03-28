@@ -1,0 +1,8 @@
+<!--
+ - Created by mmarinelli on 23/09/2020.
+ -->
+
+<design:component>
+    <design:attribute name="servizio" label="Servizio" description="Servizio Scelto" />
+    <design:attribute name="ownerFirst" label="Coda" description="Coda Scelta" />
+</design:component>

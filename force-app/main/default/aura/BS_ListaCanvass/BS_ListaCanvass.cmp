@@ -1,0 +1,63 @@
+<aura:component controller="BS_UnisciPreventivi" access="global" >
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="preventiviSelezionatiList" type="Z_Offerta__c[]" />
+    <aura:attribute name="righeCanvassList" type="Z_RigaOfferta__c[]" />
+    <aura:attribute name="loaded" type="Boolean" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+
+    <div class="hiddenDiv" aura:id="divCanvassList">
+    <ui:message title="Sono presenti delle righe di preventivo di tipo Canvass" severity="info" closable="true">
+            Deseleziona le righe per cui non vuoi sia applicato il Canvass.
+    </ui:message>
+
+
+    <table aria-label="responsiveTableBSListaCanvass">
+        <thead>
+            <tr class="slds-p-vertical_small">
+                <th class="slds-text-title_caps" scope="col" width="5%">
+                </th>
+                <th class="slds-text-title_caps" scope="col" width="10%">
+                    <div aria-label="dynamicTruncate" title="Nome">Nome</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" width="25%">
+                    <div aria-label="dynamicTruncate" title="Nome Univoco">Preventivo</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col"  width="15%">
+                    <div aria-label="dynamicTruncate" title="Preventivista">Codice Prodotto</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col">
+                    <div aria-label="dynamicTruncate" title="Fase">Prodotto</div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <aura:iteration items="{!v.righeCanvassList}" var="objectItem">
+                <tr class="slds-p-vertical_large">
+                    <th data-label="Seleziona " >
+                        <ui:inputCheckbox aura:id="checkboxCanvass"
+                                 value="{!objectItem.Canvass__c}"
+                                 text=""
+                                 name="{!objectItem}"
+                                 label=""
+                                 change="{!c.righeSelezionateList}"/>
+                    </th>
+                    <th data-label="Nome" scope="row" >
+                        <div aria-label="dynamicTruncate" title="{!objectItem.Name}">{!objectItem.Name}</div>
+                    </th>
+                    <th data-label="Preventivo" scope="row" >
+                        <div aria-label="dynamicTruncate" title="{!objectItem.Z_Offerta__r.Name}">{!objectItem.Z_Offerta__r.Name}</div>
+                    </th>
+                    <th data-label="Codice Prodotto" scope="row" >
+                        <div aria-label="dynamicTruncate" title="{!objectItem.Z_CodiceProdotto__c}">{!objectItem.Z_CodiceProdotto__c}</div>
+                    </th>
+                    <th data-label="Prodotto" scope="row" >
+                        <div aria-label="dynamicTruncate" title="{!objectItem.Z_Prodotto__r.Name}">{!objectItem.Z_Prodotto__r.Name}</div>
+                    </th>
+                </tr>
+            </aura:iteration>
+        </tbody>
+    </table>
+    </div>
+</aura:component>

@@ -1,0 +1,43 @@
+<apex:page id="SelezionaImpiantoCritico" standardController="Z_Intervento__c" extensions="SelezionaImpiantoCriticoCtrl">
+    <apex:form id="theForm">
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Seleziona Impianto Critico">
+            <center>
+                <apex:panelGrid columns="2" >
+                    <apex:panelGroup >
+                        <apex:outputLabel value="Impianto Critico "/>
+                        <apex:inputText value="{!searchNome}"/>
+                    </apex:panelGroup>
+                    <apex:commandLink action="{!search}" status="status" reRender="theForm">
+                        <apex:image value="{!$Resource.Search}" height="30" title="CERCA"/>
+                    </apex:commandLink>
+                </apex:panelGrid>
+            </center>
+            <br/>
+            <apex:pageBlockTable value="{!listImpiantiCritici}" var="imp" rendered="{!and(listImpiantiCritici!=null,listImpiantiCritici.size>0)}">
+                <apex:column >
+                    <input type="radio" name="impSelected" value="{!imp.Id}" onclick="changeValue(this,'{!$Component.RadioButtonValue}');"/>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_ImpCritico__c.fields.Name.Label}">
+                    <apex:outputLink value="/{!imp.Id}">
+                        {!imp.Name}
+                    </apex:outputLink>
+                </apex:column>
+            </apex:pageBlockTable>
+            <br/>
+            <div align="center" draggable="false" style="padding: 1%">
+                <apex:commandButton id="selectImpiantoCritico" action="{!substituteImpCrit}" value="Seleziona" styleClass="btnSharing"/>
+                <apex:commandButton id="indietro" action="{!Cancel}" value="Indietro" styleClass="btnSharing"/>
+            </div>
+        </apex:pageBlock>
+        <apex:inputHidden value="{!selectedValue}" id="RadioButtonValue" />
+    </apex:form>
+    <script>
+		function changeValue(input, textid) {
+			document.getElementById(textid).value = input.value;
+			console.log(input);
+			console.log(textid);
+		}
+	</script>
+</apex:page>

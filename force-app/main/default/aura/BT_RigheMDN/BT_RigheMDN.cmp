@@ -1,0 +1,55 @@
+<aura:component >
+    <aura:attribute name="item" type="Z_Righe_MDN__c" default="{'sobjectType':'Z_Righe_MDN__c'}"/>
+	<article class="slds-card slds-card--narrow">
+  <div class="slds-card__header slds-grid">
+    <header class="slds-media slds-media--center slds-has-flexi-truncate">
+      <div class="slds-media__figure">
+          <!--
+        <svg aria-hidden="true" class="slds-icon slds-icon-standard-contact slds-icon-small">
+          <use xlink:href="/assets/icons/standard-sprite/svg/symbols.svg#contact"></use>
+        </svg>
+-->
+      </div>
+      <div class="slds-media__body slds-truncate">
+        <h2>
+          <div class="slds-text-link--reset">
+            <span class="slds-text-heading--small">{!v.item.Z_Prodotto__r.Name}</span>
+          </div>
+        </h2>
+      </div>
+    </header>
+    <div class="slds-no-flex">
+        Fatt. Target
+	   <force:inputField value="{!v.item.Z_Fatt_Target_Famiglia__c}" required="true"  />
+        <force:outputField value="{!v.item.Z_Fatt_Target_Famiglia__c}" />
+       
+    </div>
+  </div>
+  <div class="slds-card__body">
+    <div class="slds-card__body--inner">
+      <div class="slds-tile">
+        <h3 class="slds-truncate" title="Family">{!v.item.Z_Prodotto__r.Name}</h3>
+        <div class="slds-tile__detail slds-text-body--regular">
+          <dl class="slds-dl--horizontal">
+            <dt class="slds-dl--horizontal__label">
+              <span class="slds-truncate" title="Code">Cod prodotto</span>
+            </dt>
+            <dd class="slds-dl--horizontal__detail slds-tile__meta">
+              <span class="slds-truncate" title="CodeValue">{!v.item.Z_Codice_prodotto__c}</span>
+            </dd>
+              <!--
+            <dt class="slds-dl-horizontal__label">
+              <span class="slds-truncate" title="Date"></span>
+            </dt>
+            <dd class="slds-dl-horizontal__detail slds-tile__meta">
+              <span class="slds-truncate" title="1/31/15 3:45PM">1/31/15 3:45PM</span>
+            </dd>
+-->
+          </dl>
+        </div>
+      </div><!-- tile -->
+    </div> <!-- inner -->
+  </div> <!-- card body -->
+  <!-- <div class="slds-card__footer"><a href="javascript:void(0);">View All <span class="slds-assistive-text">entity type</span></a></div>-->
+</article>    
+</aura:component>

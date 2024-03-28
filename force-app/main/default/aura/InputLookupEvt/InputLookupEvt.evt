@@ -1,0 +1,11 @@
+<aura:event type="COMPONENT" description="by this event we are pass the selected account in the parent component">
+    <aura:attribute name="accountByEvent" type="Account"/>
+    <aura:attribute name="progettoByEvent" type="Z_Progetto__c"/>
+    <aura:attribute name="userByEvent" type="User"/>
+    <aura:attribute name="productByEvent" type="Product2"/>
+    <aura:attribute name="campaignByEvent" type="Campaign"/>
+    <aura:attribute name="typeOfObject" type="String"/>
+    <aura:attribute name="macrocatAccount" type="String"/>
+    <aura:attribute name="accountMacrocatFilters" type="String"/>
+
+</aura:event>

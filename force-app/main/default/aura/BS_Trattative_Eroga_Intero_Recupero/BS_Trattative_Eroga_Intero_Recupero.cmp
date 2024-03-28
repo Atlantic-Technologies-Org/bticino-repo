@@ -1,0 +1,35 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName,flexipage:availableForRecordHome"
+	controller="BS_ErogaInteroRecupero" access="global" >
+
+	<aura:html tag="style">
+			.slds-modal__container {
+			width : 80% !important;
+			max-width : 80% !important;
+			}
+			.test{
+			height: 80%;
+			}
+	</aura:html>
+
+	<aura:attribute name="retval" type="String" />
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+
+	<section role="dialog" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_large">
+		<div class="test">
+			<header class="slds-modal__header">
+					<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Erogazione Intero Recupero</h2>
+			</header>
+			<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="height: 65%;">
+				<aura:if isTrue="{!v.retval != ''}">
+						<ui:message title="{!v.retval}" severity="warning" closable="false"/>
+				</aura:if>
+			</div>
+			<footer class="slds-modal__footer">
+				<lightning:button variant="brand" label="OK" onclick="{!c.close}"/>
+			</footer>
+		</div>
+	</section>
+
+</aura:component>

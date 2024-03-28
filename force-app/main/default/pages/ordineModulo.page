@@ -1,0 +1,75 @@
+<apex:page controller="OrdiniController">
+	
+	<apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:form id="theForm">
+	
+		<apex:pageMessages />
+		
+		<apex:panelGrid cellpadding="2" cellspacing="2" columns="3" width="100%" bgcolor="#e3e3d7">
+		    <apex:outputPanel >
+		    	<apex:image value="{!$Resource.icon_casse}" width="45"/>
+		    	<apex:outputText value="ORDINI SOSTITUZIONE ANTICIPATA" style="position:absolute;margin-top:11px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+		    	<center>
+		    		<apex:outputLabel value="{! 'Stato Modulo Intervento: '&modulo.Z_Stato__c}" 
+		    					  	  style="font-size:14px;font-weight:bold;text-align:center;{!IF(isBlocked,'color:red;','color:green;')}" />
+		    	</center>
+		    </apex:outputPanel>
+		    <apex:commandLink action="{!closePage}" title="CHIUDI" immediate="true">
+		    	<apex:image value="{!$Resource.icon_close}" width="30" style="float:right;"/>
+		    </apex:commandLink>
+		</apex:panelGrid>
+		
+		<apex:pageBlock title="Elenco Ordini Collegati">
+			<apex:pageBlockTable value="{!linkedOrder}" var="o">
+				<apex:column width="40">
+					<apex:image value="{!$Resource.icon_cassa}" width="35"/>
+				</apex:column>
+				<!-- <apex:column value="{!o.Z_NumOrdine__c}"/>  -->
+				<apex:column headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_NumOrdine__c.Label}">
+					<apex:outputLink value="{!'/'& o.id}" target="_blank">{!o.Z_NumOrdine__c}</apex:outputLink> 
+				</apex:column>
+				<apex:column value="{!o.Z_NumBollaCliente__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_NumBollaCliente__c.Label}"/>
+				<apex:column value="{!o.Z_DataBollaCliente__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_DataBollaCliente__c.Label}"/>
+				<apex:column value="{!o.Z_Data__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_Data__c.Label}"/>
+				<apex:column value="{!o.Z_CodiceMagazzino__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_CodiceMagazzino__c.Label}"/>
+				<apex:column value="{!o.Z_CodiceCentro__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_CodiceCentro__c.Label}"/>
+				<apex:column width="30">
+					<apex:commandLink action="{!unlinkOrder}" rendered="{!!isBlocked}" reRender="theForm" status="status">
+					<apex:image value="{!$Resource.icon_invalid}" height="30" title="SCOLLEGA"/>
+					<apex:param value="{!o.Id}" assignTo="{!toUnlink}" name="unlinkO"/>
+					</apex:commandLink>	
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+		
+		<apex:pageBlock title="Elenco Ordini Disponibili">
+			<apex:pageBlockTable value="{!unlinkedOrd}" var="o">
+				<apex:column width="40">
+					<apex:image value="{!$Resource.icon_cassa}" width="35"/>
+				</apex:column>
+				<!-- <apex:column value="{!o.Z_NumOrdine__c}"/>  -->
+				<apex:column headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_NumOrdine__c.Label}">
+					<apex:outputLink value="{!'/'& o.id}" target="_blank">{!o.Z_NumOrdine__c}</apex:outputLink> 
+				</apex:column>
+				<apex:column value="{!o.Z_NumBollaCliente__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_NumBollaCliente__c.Label}"/>
+				<apex:column value="{!o.Z_DataBollaCliente__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_DataBollaCliente__c.Label}"/>
+				<apex:column value="{!o.Z_Data__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_Data__c.Label}"/>
+				<apex:column value="{!o.Z_CodiceMagazzino__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_CodiceMagazzino__c.Label}"/>
+				<apex:column value="{!o.Z_CodiceCentro__c}" headerValue="{!$ObjectType.Z_Ordine__c.Fields.Z_CodiceCentro__c.Label}"/>
+				<apex:column width="30">
+					<apex:commandLink action="{!linkOrder}" rendered="{!!isBlocked}" reRender="theForm" status="status">
+					<apex:image value="{!$Resource.icon_valid}" height="30" title="COLLEGA"/>
+					<apex:param value="{!o.Id}" assignTo="{!toLink}" name="linkO"/>
+					</apex:commandLink>	
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+		
+	</apex:form>
+	
+</apex:page>

@@ -1,0 +1,69 @@
+<apex:page standardcontroller="Z_Tariffa__c" extensions="TariffaClonaController">
+	
+	<apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:form id="theForm">
+		<apex:pageMessages />
+		<apex:pageBlock id="listBlock" tabStyle="Z_Tariffa__c">
+		<apex:panelGrid cellpadding="2" cellspacing="2" columns="3" width="100%" bgcolor="#e3e3d7">
+            <apex:outputPanel >
+            <apex:image value="{!$Resource.icon_tariffa}" width="30"/>
+            <apex:outputText value="Elenco Tariffe" style="position:absolute;margin-top:6px;margin-left:20px;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+            <apex:commandLink action="{!cloneAll}" >
+            	<apex:image value="{!$Resource.icon_save}" width="30" title="CLONA TARIFFE"/>
+            </apex:commandLink>
+            <!--<apex:outputText value="Clona Tariffe" style="margin-top:3px;font-size:14px;font-weight:bold;text-align:center;color:grey;"/>-->
+        	</apex:outputPanel>
+        	<apex:commandLink action="{!closePage}" >
+            	<apex:image value="{!$Resource.icon_close}" width="30" title="CHIUDI" style="float:right;"/>
+            </apex:commandLink>
+        </apex:panelGrid>
+        <br/>
+        <apex:pageBlockTable value="{!tariffe}" var="t">
+        	<apex:column width="30">
+        		<apex:facet name="header">
+        		<apex:outputPanel >
+	        	<apex:commandLink action="{!selectAll}" status="status" rendered="{!!allCheck}" reRender="theForm">
+	            	<apex:image value="{!$Resource.icon_valid}" width="20" title="SELEZIONA TUTTI"/>
+	            </apex:commandLink>
+	            <apex:commandLink action="{!deselectAll}" status="status" rendered="{!allCheck}" reRender="theForm">
+	            	<apex:image value="{!$Resource.icon_invalid}" width="20" title="DESELEZIONA TUTTI"/>
+	            </apex:commandLink>
+	            </apex:outputPanel>
+        		</apex:facet>
+        		<apex:inputCheckbox value="{!t.selected}" rendered="{!!t.isHeader}"/>
+        	</apex:column>
+        	<apex:column value="{!t.tariffa.Name}"/>
+        	<apex:column value="{!t.tariffa.Z_TipologiaIntervento__c}" />
+        	<apex:column value="{!t.tariffa.Z_TipoServizio__c}" />
+        	<apex:column headerValue="Data Inizio Validità">
+        		<apex:panelGrid columns="2" >
+        		<apex:inputField value="{!t.tariffa.Z_ValidaDal__c}"/>
+        		<apex:commandLink action="{!fromAll}" status="status" reRender="theForm" rendered="{!t.isHeader}">
+            		<apex:image value="{!$Resource.icon_set}" width="20"/>
+            	</apex:commandLink> 
+        		</apex:panelGrid>
+        	</apex:column>
+        	<apex:column headerValue="Data Fine Validità">
+        	<apex:panelGrid columns="2" >
+        		<apex:inputField value="{!t.tariffa.Z_ValidaAl__c}"/>
+        		<apex:commandLink action="{!toAll}" status="status" reRender="theForm" rendered="{!t.isHeader}">
+            		<apex:image value="{!$Resource.icon_set}" width="20"/>
+            	</apex:commandLink> 
+        		</apex:panelGrid>
+        	</apex:column>
+        	<!--<apex:column width="30">
+        		<apex:outputText value="{!t.catNum}" rendered="{!!t.isHeader}"/>
+        	</apex:column>-->
+        </apex:pageBlockTable>		
+		</apex:pageBlock>
+		
+	</apex:form>
+	
+</apex:page>

@@ -1,0 +1,146 @@
+body{
+    /*font-size: 14px;*/
+    font: 90%/1.2 serif;
+}
+
+hr{
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+td, th {
+  padding: 3px 0 !important;
+  text-align: left;
+}
+
+p{
+  font-weight: bold; 
+  margin: 2px 0 10px !important;
+}
+
+.logo{
+  display: block;
+}
+
+.divNB {
+  border-bottom: 1px solid #000;
+}
+
+.tableHeader{
+  border-bottom: 1px solid #000;
+  border-top: 3px solid #000;
+}
+
+table.tableHeader {
+  width: 100%;
+  text-align: center;
+}
+
+table.tableHeader tbody td {
+  width: 25%
+}
+
+.divTableFrom{
+  margin-bottom: 15px;
+  padding-top: 10px;
+}
+
+.tableFrom{
+    padding-top: 5px;
+}
+
+table.tableFrom {
+  width: 100%;
+  text-align: center;
+}
+
+table.tableFrom tbody td {
+  width: 25%
+}
+
+.tableMotive{
+    border-bottom: 1px solid #000;
+}
+
+table.tableMotive {
+  width: 100%;
+  text-align: center;
+}
+
+table.tableMotive tbody td {
+  width: 25%
+}
+
+.divTableDetails {
+
+}
+
+.tableDetailsUp{
+    border-bottom: 1px solid #000;
+}
+
+table.tableDetailsUp {
+  width: 100%;
+  text-align: center;
+}
+
+table.tableDetailsUp tbody td {
+  /*font-size: 10px;*/
+  width: 25%
+}
+
+table.tableDetailsBottom {
+  width: 100%;
+  text-align: center;
+  
+}
+
+table.tableDetailsBottom tbody td {
+  /*font-size: 10px;*/
+  width: 25%
+}
+
+.tableNote{
+    border-bottom: 1px solid #000;
+}
+
+table.tableNote {
+  width: 100%;
+  text-align: center;
+  min-height: 100px;
+}
+
+table.tableNote tbody td {
+  /*font-size: 10px;*/
+  width: 25%
+}
+
+.tableBottom{
+    border-bottom: 1px solid #000;
+}
+
+table.tableBottom {
+  width: 100%;
+  text-align: center;
+}
+
+table.tableBottom thead th {
+  text-align: center;
+}
+
+table.tableBottom tbody td {
+  text-align: center;
+  /*font-size: 10px;*/
+  width: 25%
+}
+
+table.tableSignature {
+  width: 100%;
+  text-align: center;
+}
+
+table.tableSignature tbody td {
+  /*font-size: 10px;*/
+  width: 25%
+} 

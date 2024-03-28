@@ -1,0 +1,19 @@
+<apex:page Controller="AccordoStudio" id="thePage">
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    
+    <apex:form >
+        <apex:actionFunction name="AccordoStudio" action="{!Revoca}" rerender="thePage:theMessage, out" status="statusSalvataggio"/>
+   	    <apex:outputPanel id="out">
+	        <apex:actionStatus id="statusSalvataggio">
+	            <apex:facet name="start">
+	               <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Operazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>                                 
+	            </apex:facet>
+	            <apex:facet name="stop">
+	                    Operazione terminata.
+	                    <apex:commandButton value="Indietro" action="{!Back}" rendered="{!showButton}" />
+	            </apex:facet>
+	        </apex:actionStatus>
+	    </apex:outputPanel>
+	    <script>window.setTimeout(AccordoStudio,10)</script>
+    </apex:form>
+</apex:page>

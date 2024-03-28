@@ -1,0 +1,8 @@
+<apex:page controller="InviaMailUfficioLegale" action="{!postConstructorAction}">
+	<apex:form id="pageForm">
+		<apex:outputpanel id="Errore" rendered="{!errorLogShow}">
+			<apex:pagemessage summary="{!sErrorMessage}" strength="2" severity="{!sErrorLevel}"/>
+		</apex:outputpanel>
+		<apex:commandLink action="{!back}" value="Torna alla pagina precedente"/>
+	</apex:form>
+</apex:page>

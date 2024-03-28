@@ -1,0 +1,18 @@
+<!--
+ - Created by mmarinelli on 21/09/2020.
+ -->
+
+<aura:component description="NormalizzaTemplate"
+                implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader"
+                controller="NormalizzaTemplateController"
+                access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+
+    <ui:message title="Attenzione" severity="info" closable="false">
+        Il nome del template verrà normalizzato in pochi minuti.
+    </ui:message>
+    <div class="slds-align_absolute-center">
+    <lightning:button variant="brand" label="Chiudi" onclick="{!c.chiudi}" />
+    </div>
+</aura:component>

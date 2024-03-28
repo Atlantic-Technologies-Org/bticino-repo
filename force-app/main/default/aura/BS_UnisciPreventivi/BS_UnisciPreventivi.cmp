@@ -1,0 +1,329 @@
+<aura:component implements="lightning:actionOverride,force:lightningQuickAction,force:hasRecordId" controller="BS_UnisciPreventivi" >
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 98% !important;
+        max-width : 98% !important;
+        }
+    </aura:html>
+    <!--aura:attribute name="recordId" type="Id" /-->
+    <lightning:quickActionAPI aura:id="quickActionAPI" />  <!--BICSWITCHON vendita al banco, aggiunte condizioni-->
+    <aura:attribute name="preventiviSelezionatiList" type="Z_Offerta__c[]" default="[]" />
+    <aura:attribute name="righeCanvassList" type="Z_RigaOfferta__c[]" />
+    <aura:handler name="change" value="{!v.righeCanvassList}" action="{!c.changeStepComponent}"/>
+    <aura:attribute name="viewComponent" type="Integer" default="0"/>
+    <aura:attribute name="whatComponent" type="String" default="oliComponent"/>
+    <aura:attribute name="titleCard" type="String" default="Gestisci righe Negoziazione"/>
+    <aura:attribute name="verifyOliInProgress" type="Boolean" />
+    <aura:attribute name="startedSync" type="Boolean"  default="false"/>
+    <aura:attribute name="errorVd" type="Boolean" default="false"/>
+    <aura:attribute name="moltiplicatoriNull" type="Boolean" default="false"/>
+    <aura:attribute name="optyPassed" type="Boolean" default="false"/> <!--BICSWITCHON Segnalazioni-->
+    <aura:attribute name="qmcNoPreventivo" type="Boolean" default="false"/> <!--MRicotta BICSWT-1217-->
+
+
+    <aura:attribute name="reportURL" type="String" default=''/>
+    <aura:attribute name="componentMessage" type="String" default=''/>
+    <aura:attribute name="notValid" type="Boolean" default="false" />
+    <aura:attribute name="errorMessage" type="String" default="" />
+
+
+    <aura:attribute name="newOLIcount" type="Integer" default="0" />
+    <aura:attribute name="oliList" type="OpportunityLineItem[]" /> 
+    <aura:attribute name="newOLIList" type="OpportunityLineItem[]" />
+    <aura:attribute name="mapOliList" type="Map" default="{}"/><!--BICSWITCHON-->
+    <aura:attribute name="mapCreaOliList" type="Map" default="{}"/><!--BICSWITCHON-->
+    <aura:attribute name="mapOliCanali" type="Map" default="{}"/><!--BICSWITCHON-->
+    <aura:attribute name="showMessageSave" type="Boolean"  default="false"/><!--BICSWITCHON-->
+
+    <aura:attribute name="oliProductList" type="OpportunityLineItem[]" />
+    <aura:attribute name="opty" type="Opportunity" />
+    <aura:attribute name="blockButton" type="Boolean" default="false"/><!--BICSWITCHON POC3-->
+    <aura:attribute name="goToSGTrattativa" type="Boolean" default="false"/><!--BICSWITCHON POC3/4-->
+    <aura:attribute name="FamArtTemplateTO" type="String" default=""/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Famiglia/Articolo -->
+    <aura:attribute name="promoKitTemplateTO" type="Boolean" default="false"/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Promo kit -->
+    <aura:attribute name="showUnisciPreventivi" type="Boolean" default="true"/> <!--BICSWITCHON POC4 blocco negoziazione da preventivo -->
+
+
+    <aura:attribute name="goToGestisciRighe" type="Boolean" default="false"/>
+    <aura:attribute name="nettoTotal" type="String" default="0"/>
+    <aura:attribute name="recuperoTotal" type="String" default="0"/>
+    <aura:attribute name="vendutoTotal" type="String" default="0"/><!--//BICSWITCHON POC4-->
+    <aura:attribute name="executeCalcolaSalva" type="Boolean" default="false" /><!--BICSWITCHON BICSWT-981-->
+    <aura:attribute name="oliWithTrattativa" type="List" /> <!--BICSWITCHON POC4 oli da cui sono state create trattative-->
+    <aura:attribute name="vfHost" type="String" default="bicbticino--bicswitch.lightning.force.com"/>
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+    <aura:attribute name="buttonEnabled" type="Boolean" default="false" />
+    <aura:attribute name="idNewOli" type="List"  />
+
+    <aura:attribute name="defaultKit" type="Integer"/>
+
+
+    <aura:handler name="change" value="{!v.goToGestisciRighe}" action="{!c.changeViewComponent}"/>
+    <aura:handler name="change" value="{!v.oliList}" action="{!c.calcolaTotali}"/>
+    <aura:handler name="change" value="{!v.newOLIList}" action="{!c.calcolaTotali}"/>
+    <aura:handler name="change" value="{!v.showMessageSave}" action="{!c.resetMessageSave}"/><!--BICSWITCHON BICSWT-981-->
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:handler name="ChangeNumberKitNegoziazione" event="c:ChangeNumberKitNegoziazione" action="{!c.disableSave}"/>
+    <aura:attribute name="disableSave" type="Boolean" default="false" />
+
+
+    <!-- Modal/Popup Box starts here-->
+    <div role="dialog" tabindex="-1" aria-labelledby="header43" aura:id="Modalbox" class="slds-modal slds-modal_medium slds-align_absolute-center" style="width:25%">
+
+        <!-- <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">-->
+        <div class="slds-modal__container" style="width: 25%; ">
+            <div class="slds-modal__header">
+                <p class="slds-text-heading_medium">Ricerca gerarchica</p>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium" style="height: 61%;">
+                <c:RicercaGerarchica idNewOli ="{!v.idNewOli}" />
+            </div>
+            <div class="slds-modal__footer">
+                <lightning:button label="Aggiungi prodotti" onclick="{!c.addNewProduct}" />
+                <lightning:button label="Chiudo" onclick="{!c.closeRicercaGerarchica}" />
+            </div>
+        </div>
+        <!--</section>-->
+    </div>
+
+
+    <div class="slds-backdrop " aura:id="Modalbackdrop"></div>
+
+
+    <lightning:card title="{!v.titleCard}" class="slds-m-bottom_small slds-p-around_x-small" >
+        <aura:set attribute="actions" >
+            <aura:if isTrue="{!v.buttonEnabled}">
+                <lightning:button label="Visualizza gerarchia"
+                                  onclick="{!c.goToReport}"
+                                  variant="brand"
+                                  disabled="{!v.blockButton}"
+                />
+
+                <lightning:button label="Info cambio struttura"
+                                  onclick="{!c.goToPDF}"
+                                  variant="brand"
+                                  iconName="utility:info"
+                                  iconPosition="left"
+                                  disabled="{!v.blockButton}"
+                />
+
+
+                <aura:if isTrue="{!v.viewComponent==1}">
+
+                    <aura:if isTrue="{!and(!v.errorVd,and(!v.startedSync,!v.verifyOliInProgress))}">
+
+                        <lightning:button label="Gestisci righe"
+                                          onclick="{!c.goToComponentOli}"
+                                          variant="neutral"
+                                          disabled="{!or(or(v.verifyOliInProgress,v.moltiplicatoriNull),or(v.blockButton,not(v.optyPassed)))}"
+                        /><!--BICSWITCHON-->
+                    </aura:if>
+                </aura:if>
+
+                <!--torno indietro solo se sono la pagina della lista dei canvass-->
+                <aura:if isTrue="{!and(v.viewComponent>1,3>v.viewComponent)}">
+                    <lightning:button label="Indietro"
+                                      onclick="{!c.goBack}"
+                                      variant="brand"
+                                      disabled="{!v.blockButton}"
+                    />
+                </aura:if>
+
+                <aura:if isTrue="{!v.whatComponent!='oliComponent'}">
+
+
+                    <!--Avanti se non ci sono operazioni in corso e se ho selezionato un preventivo-->
+                    <aura:if isTrue="{!3>v.viewComponent}">
+                        <lightning:button label="Crea Righe Negoziazione"
+                                          onclick="{!c.goNext}"
+                                          variant="brand"
+                                          disabled="{!or(or(or(v.verifyOliInProgress,v.moltiplicatoriNull),or(v.preventiviSelezionatiList.length==0,v.blockButton)),not(v.optyPassed))}"
+                        /><!--BICSWITCHON-->
+                    </aura:if>
+                    <!--Creo Riga solo se non ci sono operazioni in corso-->
+
+                    <aura:if isTrue="{!and(v.viewComponent==3,and(!v.errorVd,and(!v.startedSync,!v.verifyOliInProgress)))}">
+                        <aura:if isTrue="{!v.showUnisciPreventivi}">
+                            <lightning:button label="Unisci / Modifica preventivi "
+                                              onclick="{!c.goToComponentPrev}"
+                                              variant="neutral"
+                                              disabled="{!or(or(v.verifyOliInProgress,v.blockButton),not(v.optyPassed))}"
+                            />
+                        </aura:if>
+
+                        <aura:if isTrue="{!v.FamArtTemplateTO!='Articolo'}">
+                            <lightning:button label="Aggiungi Riga"
+                                              onclick="{!c.goToAddRiga}"
+                                              variant="brand"
+                                              disabled="{!or(or(v.verifyOliInProgress,v.blockButton),not(v.optyPassed))}"
+                            />
+                            <!--//BICSWITCHON POC4 Ricerca gerarchica-->
+                            <lightning:button label="Ricerca gerarchica"
+                                              variant="brand"
+                                              onclick="{!c.openRicercaGerarchica}"
+                                              disabled="{!or(or(v.verifyOliInProgress,v.blockButton),not(v.optyPassed))}"/>
+                        </aura:if>
+
+
+                        <lightning:button label="Calcola"
+                                          onclick="{!c.goToCalcolaRighe}"
+                                          variant="brand"
+                                          disabled="{!or(v.verifyOliInProgress,v.blockButton)}"
+                        />
+
+                        <!--Salvo Righe eventualmente modificate + nuove inserite-->
+
+                        <lightning:button label="Salva"
+                                          onclick="{!c.salvaOLI}"
+                                          variant="brand"
+                                          disabled="{!or(
+                                                            v.disableSave,
+                                                            or(v.verifyOliInProgress,v.blockButton)
+                                                        )}"
+
+
+                        />
+
+                        <aura:if isTrue="{!v.goToSGTrattativa}">
+                            <lightning:button label="Salva e genera trattativa"
+                                              onclick="{!c.salvaOLIandGoToTrattativa}"
+                                              variant="brand"
+                                              disabled="{!or(
+                                                                v.disableSave,
+                                                                or(
+                                                                    or(v.verifyOliInProgress,v.blockButton),
+                                                                    and(v.oliList.length==0,v.newOLIList.length==0)
+                                                                )
+                                                            )}"
+                            />
+
+                        </aura:if>
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!v.whatComponent=='oliComponent'}">
+
+                    <!--BICSWITCHON vendita al banco, aggiunte condizioni-->
+                    <aura:if isTrue="{!v.showUnisciPreventivi}">
+                        <lightning:button label="Unisci / Modifica preventivi "
+                                          onclick="{!c.goToComponentPrev}"
+                                          variant="neutral"
+                                          disabled="{!or(or(v.verifyOliInProgress,v.blockButton),not(v.optyPassed))}"
+                        />
+                    </aura:if>
+                    <aura:if isTrue="{!v.FamArtTemplateTO!='Articolo'}">
+                        <lightning:button label="Aggiungi Riga"
+                                          onclick="{!c.goToAddRiga}"
+                                          variant="brand"
+                                          disabled="{!or(or(v.verifyOliInProgress,v.blockButton),not(v.optyPassed))}"
+                        />
+                        <!--//BICSWITCHON POC4 Ricerca gerarchica-->
+                        <lightning:button label="Ricerca gerarchica"
+                                          variant="brand"
+                                          onclick="{!c.openRicercaGerarchica}"
+                                          disabled="{!or(or(v.verifyOliInProgress,v.blockButton),not(v.optyPassed))}"/>
+                    </aura:if>
+
+
+                    <lightning:button label="Calcola"
+                                      onclick="{!c.goToCalcolaRighe}"
+                                      variant="brand"
+                                      disabled="{!or(or(v.verifyOliInProgress,v.blockButton),and(v.oliList.length==0,v.newOLIList.length==0))}"
+                    />
+
+
+                    <lightning:button label="Salva"
+                                      onclick="{!c.salvaOLI}"
+                                      variant="brand"
+                                      disabled="{!or(
+                                                        v.disableSave,
+                                                        or(
+                                                            or(v.verifyOliInProgress,v.blockButton),
+                                                            and(v.oliList.length==0,v.newOLIList.length==0)
+                                                        )
+                                                    )}"
+
+                    />
+                    <!--BICSWITCHON vendita al banco e promo, aggiunto salva e geenra trattativa-->
+                    <aura:if isTrue="{!v.goToSGTrattativa}">
+                        <lightning:button label="Salva e genera trattativa"
+                                          onclick="{!c.salvaOLIandGoToTrattativa}"
+                                          variant="brand"
+                                          disabled="{!or(
+                                                            v.disableSave,
+                                                            or(
+                                                                or(v.verifyOliInProgress,v.blockButton),
+                                                                and(v.oliList.length==0,v.newOLIList.length==0)
+                                                            )
+                                                        )}"
+                        />
+
+                    </aura:if>
+
+                </aura:if>
+                <div>
+                    <aura:if isTrue="{!! v.optyPassed }">
+                        <center> <lightning:spinner alternativeText="Loading" size="large"/></center>
+                    </aura:if>
+                </div>
+            </aura:if>
+        </aura:set>
+        <aura:if isTrue="{!v.componentMessage!=''}">
+            <ui:message title="{!if(v.notValid,'Popolare tutti i campi obbligatori o rivedere i seguenti errori','Dati aggiornati correttamente')}" severity="{!if(v.notValid,'error','confirm')}" closable="true">
+                {!v.componentMessage}
+            </ui:message>
+        </aura:if>
+        <aura:if isTrue="{!v.errorMessage!=''}">
+            <ui:message title="Si è verificato un errore" severity="error" closable="true">
+                {!v.errorMessage}
+            </ui:message>
+        </aura:if>
+        <aura:if isTrue="{!v.qmcNoPreventivo}">
+            <ui:message title="Attenzione" severity="warning" closable="true">
+                {!$Label.c.AlertQMCNoPreventivo}
+            </ui:message>
+        </aura:if>
+        <aura:if isTrue="{!v.whatComponent!='oliComponent'}">
+
+            <aura:if isTrue="{!v.verifyOliInProgress}">
+                <ui:message title="Impossibile unire i preventivi" severity="warning" closable="true">
+                    E' già in corso una sincronizzazione di preventivi. Attendi fino al completamento dell'operazione.
+                </ui:message>
+            </aura:if>
+            <!--MRicotta BICSWT-1217 -->
+
+
+            <aura:if isTrue="{!v.viewComponent==0}">
+                <c:BS_ListaOLI loaded="{!v.loaded}"  optyPassed="{!v.optyPassed}" recordId="{!v.recordId}" preventiviSelezionatiList="{!v.preventiviSelezionatiList}" righeCanvassList="{!v.righeCanvassList}" newOLIcount="{!v.newOLIcount}" newOLIList="{!v.newOLIList}" oliList="{!v.oliList}" nettoTotal="{!v.nettoTotal}" vendutoTotal="{!v.vendutoTotal}" recuperoTotal="{!v.recuperoTotal}" mapOliList="{!v.mapOliList}" mapCreaOliList="{!v.mapCreaOliList}"  mapOliCanali="{!v.mapOliCanali}" showMessageSave="{!v.showMessageSave}" executeCalcolaSalva="{!v.executeCalcolaSalva}" oliWithTrattativa = "{!v.oliWithTrattativa}"/><!--BICSWITCHON anche POC3 e BICSWT-981, POC 4 oliWithTrattativa-->
+            </aura:if>
+
+            <!--START TABLE CON LISTA PREVENTIVI-->
+            <aura:if isTrue="{!v.viewComponent==1}">
+                <c:BS_ListaPreventivi promoKitTemplateTO = "{!v.promoKitTemplateTO}"  optyPassed="{!v.optyPassed}"  FamArtTemplateTO= "{!v.FamArtTemplateTO}" opty = "{!v.opty}" loaded="{!v.loaded}" recordId="{!v.recordId}" preventiviSelezionatiList="{!v.preventiviSelezionatiList}" verifyOliInProgress="{!v.verifyOliInProgress}" goToGestisciRighe="{!v.goToGestisciRighe}" moltiplicatoriNull="{!v.moltiplicatoriNull}"/>
+            </aura:if>
+            <!--END TABLE CON LISTA PREVENTIVI-->
+            <!--START TABLE CON LISTA CANVASS-->
+            <aura:if isTrue="{!v.viewComponent==2}">
+                <c:BS_ListaCanvass loaded="{!v.loaded}" recordId="{!v.recordId}" righeCanvassList="{!v.righeCanvassList}" preventiviSelezionatiList="{!v.preventiviSelezionatiList}"/>
+            </aura:if> 
+            <!--END TABLE CON LISTA CANVASS-->
+            <!--START TABLE CON LISTA OLI-->
+            <aura:if isTrue="{!v.viewComponent==3}">
+                <c:BS_ListaOLI  promoKitTemplateTO = "{!v.promoKitTemplateTO}" optyPassed="{!v.optyPassed}" FamArtTemplateTO= "{!v.FamArtTemplateTO}" loaded="{!v.loaded}" opty="{!v.opty}" startedSync="{!v.startedSync}" errorVd="{!v.errorVd}" recordId="{!v.recordId}" preventiviSelezionatiList="{!v.preventiviSelezionatiList}" righeCanvassList="{!v.righeCanvassList}" newOLIcount="{!v.newOLIcount}" newOLIList="{!v.newOLIList}" oliList="{!v.oliList}" nettoTotal="{!v.nettoTotal}" vendutoTotal="{!v.vendutoTotal}" recuperoTotal="{!v.recuperoTotal}" mapOliList="{!v.mapOliList}" mapCreaOliList="{!v.mapCreaOliList}" mapOliCanali="{!v.mapOliCanali}" showMessageSave="{!v.showMessageSave}" executeCalcolaSalva="{!v.executeCalcolaSalva}" oliWithTrattativa = "{!v.oliWithTrattativa}"/><!--BICSWITCHON anche POC3 e BICSWT-981, POC 4 oliWithTrattativa-->
+            </aura:if>
+            <!--END TABLE CON LISTA OLI-->
+        </aura:if>
+
+        <aura:if isTrue="{!v.whatComponent=='oliComponent'}">
+            <!--<ui:message title="{!'SIMONE' +v.opty+ 'CIAO ' +v.opty.Id}" severity="error" closable="true">
+                {!'SIMONE' +v.opty+ 'CIAO ' +v.opty.Id + 'CIPOLLINO' +v.defaultKit}
+            </ui:message>-->
+            <c:BS_ListaOLI  promoKitTemplateTO = "{!v.promoKitTemplateTO}" optyPassed="{!v.optyPassed}" FamArtTemplateTO= "{!v.FamArtTemplateTO}" loaded="{!v.loaded}" opty="{!v.opty}" recordId="{!v.recordId}" oliList="{!v.oliList}" newOLIcount="{!v.newOLIcount}" newOLIList="{!v.newOLIList}" nettoTotal="{!v.nettoTotal}" vendutoTotal="{!v.vendutoTotal}" recuperoTotal="{!v.recuperoTotal}" mapOliList="{!v.mapOliList}" mapCreaOliList="{!v.mapCreaOliList}" mapOliCanali="{!v.mapOliCanali}" showMessageSave="{!v.showMessageSave}" executeCalcolaSalva="{!v.executeCalcolaSalva}" oliWithTrattativa = "{!v.oliWithTrattativa}"/><!--BICSWITCHON anche POC3 e BICSWT-981 , POC 4 oliWithTrattativa-->
+        </aura:if>
+
+
+    </lightning:card>
+
+
+</aura:component>

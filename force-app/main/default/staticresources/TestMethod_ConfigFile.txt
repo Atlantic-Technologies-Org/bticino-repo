@@ -1,0 +1,11 @@
+Id,Name,Z_CreaNuovoProdotto__c,Z_DescrLineaInclusaFile__c,Z_Enti__c,Z_IDEsterno__c,Z_Linea_inclusa_nel_file__c,Z_LineeSeparate__c,Z_Numero_di_righe_da_ignorare__c,Z_NumRighePediceIgnorare__c,Z_RaggruppamentoSquadra__c,Z_SeparatoreLinea__c,Z_Separatore__c,Z_SW_Tecnico__c,Z_Tipologia_separazione__c
+a23M0000000CgCXIA0,YouProject,false,false,"Sistemi terziari;My Home (MH)",,false,false,1.0,0.0,false,---,,YouProject,Posizionale
+a23M0000000CgCZIA0,YouDiagram,false,false,"Sistemi terziari;My Home (MH)",,false,false,1.0,0.0,false,---,",",YouDiagram,Posizionale
+a23M0000000CgCaIAK,Tquadri,false,false,"Quadri;Ceb quadri speciali",,false,false,0.0,0.0,false,,",",Tiquadri,Posizionale
+a23M0000000CgCbIAK,PSZ,true,true,"Zucchini Italia;Zucchini Estero",PSZ,true,false,1.0,0.0,false,,;,PSZ,Separatore
+a23M0000000ChONIA0,MTQ,false,false,"Media Tensione",,true,false,0.0,0.0,false,,;,"csv manuale",Separatore
+a23M0000000ChOIIA0,Metasystem,false,false,"Ups - Metasystem",,false,false,0.0,0.0,true,,",",UPS,Separatore
+a23M0000000CgpuIAC,"Tipre (SDF)",false,false,"Quadri;Sistemi terziari;My Home (MH);Elaborazione Tipre",,false,false,0.0,1.0,true,,,TiPre,Posizionale
+a23M0000000CgxoIAC,"QMT Project",false,false,"Media Tensione",,false,false,0.0,0.0,false,,;,QMTProject,Posizionale
+a23M0000000CgRMIA0,"YouProject - Full",false,false,"Sistemi terziari;My Home (MH)",,true,true,1.0,0.0,false,-------------,",",QMTProject,Separatore
+a23M0000000ChA4IAK,PSE,true,true,"EDM Italia;EDM Estero",,true,false,1.0,0.0,false,,",",PSE,Separatore

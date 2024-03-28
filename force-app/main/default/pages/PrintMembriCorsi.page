@@ -1,0 +1,129 @@
+<apex:page renderas="Pdf" standardController="Campaign" extensions="PrintMembriCorsi" language="IT">
+<HTML>
+<HEAD>
+<TITLE>Stampa Membri del Corso {!corso.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:0.6em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }   
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page {size: a4; margin: 10mm;}
+</STYLE>
+<STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+<body>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter20">
+        <td valign="baseline" width="100px" align="right">
+            <img id="myimg" src = "{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="lineDown spaceAfter20">
+        <td colspan="1" class="bold" width="15%" style="font-size:1.2em;" align="right">Nome Corso: </td>
+        <td width="0.5%"></td>
+        <td width="84.5%" align="left" style="font-size:1.4em;">{!corso.Name}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold" style="font-size:1.2em;">Dettaglio Corso</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Tipo Corso</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!corso.Type}</td>
+        <td width="24%" align="right">N.Max Partecipanti</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!maxPartecipanti}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Data Iniziale</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!dataIniziale}</td>
+        <td width="24%" align="right">N. Invitati</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!numInvitati}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Data Finale</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!dataFinale}</td>
+        <td width="24%" align="right">N. Iscritti</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!numIscritti}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Località</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!corso.Z_CF_Localita__c}</td>
+        <td width="24%" align="right">N. Partecipanti</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!numPartecipanti}</td>
+    </tr>
+    <tr class="spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">Descrizione</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!corso.Description}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown spaceAfter10" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Dettaglio Membri</td>
+    </tr>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="15%" align="left" class="bold">Stato</td>       
+        <td width="25%" align="left" class="bold">Cognome</td>
+        <td width="25%" align="left" class="bold">Nome</td>
+        <td width="25%" align="left" class="bold">Società</td>
+        <td width="10%" align="left" class="bold">Pranzo</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">   
+    <apex:repeat value="{!campMemb}" var="cm">
+        <tr>           
+            <td width="15%" class="Left">{!cm.Stato}</td>
+            <td width="25%" class="Left">{!cm.Cognome}</td>
+            <td width="25%" class="Left">{!cm.Nome}</td>
+            <td width="25%" class="Left">{!cm.Societa}</td>
+            <td width="10%" class="Left">{!IF(cm.Pranzo=true,'si','no')}</td>
+       </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table> 
+</table>   
+</body>
+</HEAD>
+</HTML>
+</apex:page>

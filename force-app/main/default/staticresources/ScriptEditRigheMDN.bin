@@ -1,0 +1,19 @@
+// JavaScript Document
+function checkTargetQuantity(qtyTarget) 
+{
+   
+   
+   var arrayName = qtyTarget.id.split(":");
+   var qtyConfId = "";
+   for(var i = 0; i < arrayName.length-1; i++)
+	{
+    	qtyConfId = qtyConfId+arrayName[i]+":";
+    }
+	
+	qtyConfId = qtyConfId+'qtyConfezione';
+	
+	var mod = parseInt(qtyTarget.value) % parseInt(document.getElementById(qtyConfId).value);
+	
+	if(mod!=0)
+		alert('ATTENZIONE: Quantit\340 target non \350 multiplo della quantit\340 per confezione.');
+}

@@ -1,0 +1,57 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="BS_NuovoAccordo">
+
+  <!-- dichiaro una variabile per gestire la scelta al click del pulsante accSTd o accImm  -->
+  <aura:attribute name="varAccStd" type="Boolean" default="false" />
+  <aura:attribute name="showAccStd" type="Boolean"/>
+  <!--aura:attribute name="showAccImm" type="Boolean" default="false" /-->
+  <aura:attribute name="recordId" type="String"/>
+  <aura:attribute name="cliSel" type="String"/>
+  <aura:attribute name="errMsg" type="String"/>
+
+  <aura:attribute name="flagCreaAccImm" type="Boolean"/>
+
+
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+  <!-- Gestione dei due radio button -->
+  <fieldset class="slds-form-element">
+    <legend class="slds-form-element__legend slds-form-element__label">TIPO DI ACCORDO </legend>
+    <div><br/><br/></div>
+    <div class="slds-form-element__control">
+      <div class="slds-radio_button-group">
+
+        <span class="slds-button slds-radio_button">
+          <input name="radio" type="radio" id="accStd" value="accStd" />
+          <label class="slds-radio_button__label" for="accStd" onclick = "{!c.creaAccStd}">
+            <span class="slds-radio_faux">Accordi Studio</span>
+          </label>
+        </span>
+
+
+        <aura:if isTrue="{!v.flagCreaAccImm}">
+          <span class="slds-button slds-radio_button">
+            <input name="radio" type="radio" id="accImm" value="accImm" />
+            <label class="slds-radio_button__label" for="accImm" onclick = "{!c.creaAccImm}">
+              <span class="slds-radio_faux">Accordi Immobiliari</span>
+            </label>
+          </span>
+        </aura:if>
+      </div>
+    </div>
+    <div><br/><br/></div>
+  </fieldset>
+
+  <!--serve per richiamare il componente figlio e gli passo le variabili che voglio che veda-->
+  <aura:if isTrue="true"> <c:NuovoAccStd recordId="{!v.recordId}" cliSel="{!v.cliSel}" showAccStd="{!v.showAccStd}"/> </aura:if>
+
+
+  <div class="slds-text-color_error"><br/>
+  {!v.errMsg}
+
+  <br/></div>
+   
+  <div>
+    <lightning:button label="CREA" variant="brand" onclick = "{!c.goToCreaAccordo}" disabled="{!or(v.cliSel=='',v.cliSel==null)}"/>
+  </div>
+       
+</aura:component>

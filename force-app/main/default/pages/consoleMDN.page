@@ -1,0 +1,20 @@
+<apex:page >
+    
+    <apex:sectionHeader title="Console MDN" subtitle="Abilitazione e gestione"/>
+    
+    <!-- <apex:toolbar id="theToolbar">
+        <apex:toolbarGroup itemSeparator="line" id="toobarGroupLinks">
+            <apex:outputLink value="/apex/consoleMDN">MDN</apex:outputLink>
+            <apex:outputLink value="/apex/consoleMDN_Profili">Abilitazione utenti</apex:outputLink>
+            <apex:outputLink value="/apex/consoleMDN_Prodotti1">Abilitazione prodotti</apex:outputLink>
+        </apex:toolbarGroup>
+    </apex:toolbar> -->
+    
+    <apex:pageBlock title="Pannello di controllo">
+        <apex:panelGrid columns="2" id="theGrid">
+            1. <apex:outputLink value="/apex/consoleMDN_Profili">Abilitazione profili utente</apex:outputLink>
+            2. <apex:outputLink value="/apex/consoleMDN_Prodotti1">Abilitazione prodotti</apex:outputLink>
+        </apex:panelGrid>
+    </apex:pageBlock>
+    
+</apex:page>

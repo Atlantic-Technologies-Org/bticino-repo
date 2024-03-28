@@ -1,0 +1,40 @@
+<aura:component controller="CreateNoteRecord"
+                implements="lightning:actionOverride,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader"
+                access="global" >
+    <!-- Define Attribute-->
+
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="eventName" type="String"/>
+    <aura:attribute name="saveMessage" type="String"/>
+
+    <aura:attribute name="note" type="ContentNote" default="{'sobjectType': 'ContentNote','Title': '','Content': ''}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+        <div class="modal-content">
+    <div class="slds-m-around--xx-large">
+        <div role="dialog" tabindex="-1" aria-labelledby="header99" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <button class="slds-button slds-modal__close slds-button--icon-inverse" title="Close" onclick="{!c.closeModel}">
+                        X
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="header99" class="slds-text-heading--medium">Crea {!v.eventName}</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around--medium">
+					<lightning:input type="text" value="{!v.note.Title}" label="Titolo" />
+                    <br/>
+                    <lightning:inputRichText value="{!v.note.Content}" placeholder="Nuova Nota" label="Contenuto"/>
+                    <div>&nbsp;
+                        <aura:if isTrue="{!v.saveMessage}">
+                            {!v.saveMessage} <a href="#" onclick="{!c.closeModel}">chiudi</a>
+                        </aura:if>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <lightning:button variant="brand" label="Crea" title="Crea" onclick="{!c.create}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</aura:component>

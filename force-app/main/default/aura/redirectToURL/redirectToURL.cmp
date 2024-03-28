@@ -1,0 +1,8 @@
+<!--
+ - Created by dgagliardi on 11/09/2020.
+ -->
+
+<aura:component description="redirectToURL" implements="force:lightningQuickAction,lightning:availableForFlowActions">
+  <aura:attribute name="url" type="String" />
+    <lightning:utilityBarAPI aura:id="utilitybar" />
+</aura:component>

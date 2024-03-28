@@ -1,0 +1,65 @@
+<apex:page standardController="Z_Progetto__c" extensions="IncongruenzeProgetti" id="thePage">
+    <!--apex:sectionHeader title="Elenco incongruenze presenti in Team Azione e Clienti Coinvolti" subtitle="Incongruenze"/-->
+    <apex:form id="theForm">
+                      
+        <apex:pageBlock mode="edit" id="theBlock">
+
+            <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <!--apex:commandButton action="{!correggiTitolare}" value="Correggi Titolare"/-->
+                <apex:commandLink value="Correggi Titolare Cliente Coinvolto" action="{!correggiTitolare}" rendered="{!Owner}" target="_parent"/><apex:image value="{!$Resource.ChiaveInglese}" rendered="{!Owner}"/>            
+            </apex:pageBlockButtons>
+        
+            <apex:pageMessages rendered="true" id="theMessage"/>
+        
+            <apex:pageblockSection columns="1">
+                <apex:pageblockTable value="{!Incongruenze}" var="i">
+                    <apex:column headerValue="" style="width:10px;">
+                        <apex:inputCheckbox value="{!i.selezionato}" id="theCheckbox" rendered="{!IF(i.elCorr='Cliente Coinvolto' && i.checkVisible=true,true,false)}"/>
+                    </apex:column>
+                    <apex:column headerValue="Elenco Correlato">
+                        <apex:outputText value="{!i.elCorr}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Cliente</apex:facet>
+                        <apex:outputLink value="{!UrlFor($Action.Account.View,i.clCoinv.Z_Account__c)}" rendered="{!IF(i.elCorr='Cliente Coinvolto',true,false)}" target="_blank">{!i.clCoinv.Z_Account__r.Name}</apex:outputLink>
+                        <!--apex:outputField value="{!i.clCoinv.Z_Account__c}" /-->
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Venditore Associato</apex:facet> 
+                        <apex:outputLink value="{!'/' & i.clCoinv.Z_Utente__c}" rendered="{!IF(i.elCorr='Cliente Coinvolto',true,false)}" target="_blank">{!i.vendAss}</apex:outputLink>                       
+                        <apex:outputLink value="{!'/' & i.tAz.Z_Utente__c}" rendered="{!IF(i.elCorr='Cliente Coinvolto',false,true)}" target="_blank">{!i.vendAss}</apex:outputLink>                       
+                        <!--apex:outputField value="{!i.clCoinv.Z_Utente__c}" rendered="{!IF(i.elCorr='Cliente Coinvolto',true,false)}" /-->
+                        <!--apex:outputField value="{!i.tAz.Z_Utente__c}" rendered="{!IF(i.elCorr='Cliente Coinvolto',false,true)}" /-->
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Ruolo</apex:facet>
+                        <apex:outputField value="{!i.clCoinv.Z_Ruolo_Cliente__c}" rendered="{!IF(i.elCorr='Cliente Coinvolto',true,false)}" />
+                        <apex:outputField value="{!i.tAz.Z_Ruolo_Venditore__c}" rendered="{!IF(i.elCorr='Cliente Coinvolto',false,true)}" />
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Titolare Specificato</apex:facet>
+                        <apex:outputLink value="{!'/' & i.clCoinv.Z_Titolare_Cliente__c}" target="_blank">{!i.titSpec}</apex:outputLink>                       
+                        <!--apex:outputField value="{!i.clCoinv.Z_Titolare_Cliente__c}"/-->
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Titolare Cliente</apex:facet>
+                        <apex:outputLink value="{!'/' & i.titolareClCoinv.Z_Titolare_Cliente__c}" target="_blank">{!i.titAtt}</apex:outputLink>
+                        <!--apex:outputField value="{!i.titolareClCoinv.Z_Titolare_Cliente__c}"/-->
+                        </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Stato</apex:facet>
+                        <apex:outputText value="{!i.statoUtenteTAz }"/>
+                    </apex:column>
+    
+                </apex:pageblockTable>
+            </apex:pageblockSection>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

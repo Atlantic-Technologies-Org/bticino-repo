@@ -1,0 +1,60 @@
+<apex:page controller="SelezioneModelloUPS" tabStyle="Z_Modello_UPS__c" id="thePage" showHeader="false" sidebar="false">
+    <script>
+        function DisableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=true;
+        }
+        
+        function EnableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=false;
+        }        
+    </script>
+    
+    <div style="height:480px;overflow:scroll;">
+    
+        <apex:sectionHeader title="Selezionare il Modello UPS da inserire" subtitle="Selezione Modello UPS"/>
+        <apex:form id="theForm">
+
+            <apex:pageBlock title="Elenco Modelli UPS" mode="edit" id="theBlock">
+            
+                <apex:actionStatus id="statusSalvataggio" onstart="DisableButton()" onstop="EnableButton()">
+                    <apex:facet name="start">                   
+                        <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                    </apex:facet>
+                </apex:actionStatus>
+                
+                <apex:pageMessages rendered="true" id="theMessage"/>    
+                
+                    <apex:pageblockSection columns="1">
+                        <apex:pageblockTable value="{!modUPS}" var="mod">
+                
+                            <apex:column headerValue="Modello UPS">
+                                <apex:outputLink onclick="top.window.opener.lookupPick2('thisPage:theForm','thisPage:theForm:block:pbsInfoContr:pbsiModUps:itModUps_lkid','thisPage:theForm:block:pbsInfoContr:pbsiModUps:itModUps','{!mod.Id}','{!mod.Name}',false)">                            
+                                {!mod.Name}                           
+                                </apex:outputLink>        
+                            </apex:column>                
+                            <apex:column >
+                                <apex:facet name="header">Codice Modello UPS</apex:facet>
+                                <apex:outputText value="{!mod.Z_Codice_Modello_UPS__c}" id="modCode" style="width:65px;"/>
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Descrizione</apex:facet>
+                                <apex:outputText value="{!mod.Z_Descrizione_Modello_UPS__c}" id="modDescr" style="width:65px;"/>
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Etichetta</apex:facet>
+                                <apex:outputText value="{!mod.Z_Etichetta__c}" id="modEti" style="width:65px;"/>
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Prodotto BT</apex:facet>
+                                <apex:outputText value="{!mod.Z_Prodotto_BT__c}" id="modPrdBT" style="width:65px;"/>
+                            </apex:column>               
+                        </apex:pageblockTable>
+                    </apex:pageblockSection>
+    
+            </apex:pageBlock>
+
+        </apex:form>
+    </div>
+</apex:page>

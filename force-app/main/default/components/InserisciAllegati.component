@@ -1,0 +1,8 @@
+<apex:component controller="InserisciAllegatiController" access="global">
+    <apex:attribute name="resoId"
+        description="Richiesta Reso Id"
+        assignTo="{!richiestaResoId}"
+        type="Id" />
+
+    <apex:outputText value="{!PageContents}" escape="false" />
+</apex:component>

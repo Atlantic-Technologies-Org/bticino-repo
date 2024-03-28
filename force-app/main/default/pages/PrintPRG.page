@@ -1,0 +1,970 @@
+<apex:page renderas="Pdf" standardController="Z_Progetto__c" extensions="PrintPRG" language="IT">
+<HTML>
+<HEAD>
+<TITLE>Stampa del Progetto {!prg.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:0.6em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+
+    .noShowElement {noShowElement; visibility:hidden}
+
+    @page {size: a4; margin: 10mm;}
+</STYLE>
+<STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+<body>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter5">
+        <td valign="baseline" width="100px">
+            <!--img id="myimg" src = "{!logoBTPath}" width="100px" /-->
+            <img id="myimg" src = "{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>
+        <td valign="baseline" width="50px" align="right">
+            <!--img id="myimg" src = "{!ledStato}" width="30px" /-->
+            <img id="myimg" src = "{!IF(ledStato=='IN PROGETTAZIONE',$Resource.In_Prog,IF(ledStato=='AGGIUDICATA',$Resource.Aggiudicata,
+                                     IF(ledStato=='IN GARA',$Resource.In_Gara_Imm,IF(ledStato=='ESECUZIONE',$Resource.Esecuzione,
+                                     IF(ledStato=='SOSPESA',$Resource.Sospeso,IF(ledStato=='BANDO',$Resource.Bando,
+                                     IF(ledStato=='Tutto OK',$Resource.Accepted,IF(ledStato=='Tutto KO',$Resource.Chiuso,
+                                     IF(ledStato=='Parziale',$Resource.YellowSmile,'')))))))))}" width="30px" />
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="spaceAfter20">
+        <td align="right" width="400px">
+            <b>Stato del Progetto: {!faseProgetto}</b>
+        </td>
+    </tr>
+</table>
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr class="lineDown spaceAfter20">
+        <td colspan="1" class="bold" width="15%" align="right">Nome Progetto: </td>
+        <td width="0.5%"></td>
+        <td width="84.5%" align="left" style="font-size:1.2em;">{!prg.Name}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Mercato</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Mercato__c}</td>
+        <td class="bold" width="24%" align="right"> Settore di Mercato</td>
+        <td width="1%"></td>
+        <td width="25%" align="left"> {!prg.Z_Settore_di_Mercato__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">ID Progetto</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_ID_Opportunit__c}</td>
+        <td class="bold" width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Categoria Lavoro</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Categoria_Lavoro__c}</td>
+        <td class="bold" width="24%" align="right">Studio Tecnico</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.StudioTecnico__r.Name}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Committente/Immobiliare</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!cliRiferimento.Name}</td>
+        <td class="bold" width="24%" align="right">ID Bando</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Nome_Bando__c}</td>
+    </tr>
+    <!--tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Codice Cliente</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_ID_Cliente__c}</td>
+        <td class="bold" width="24%" align="right">Stadio Bando</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Stadio_Bando__c}</td>
+    </tr-->
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Progetto Originale</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prgOrig.Name}</td>
+        <td class="bold" width="24%" align="right">Segnalato da</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!segnalatoDa.Name}</td>
+    </tr>
+    <!--tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Provincia Cliente</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Provincia_Cliente__c}</td>
+        <td class="bold" width="24%" align="right">Sospesa Fino a</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!sospesaFinoA}</td>
+    </tr-->
+    <!--tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Region</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Region_Cliente__c}</td>
+        <td class="bold" width="24%" align="right">Progetto Originale</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prgOrig.Name}</td>
+    </tr-->
+
+    <tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">Accordo Commerciale</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Accordo_S_Tecnico__c}</td>
+        <td class="bold" width="24%" align="right">Fonte Progetto</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Fonte_Opportunita__c}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni LAVORO</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Tipo Lavoro</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Tipo_Lavoro__c}</td>
+        <td class="bold"  width="24%" align="right">Indirizzo</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Indirizzo__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Numero Unità</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!numUnit}</td>
+        <td class="bold"  width="24%" align="right">CAP</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_CAP__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Area di Competenza</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_AreaCompetenza__c}</td>
+        <td class="bold"  width="24%" align="right">Città</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_citta__c}</td>
+
+    </tr>
+
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+        <td class="bold"  width="24%" align="right">Provincia</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Provincia__c}</td>
+    </tr>
+
+    <tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+        <td class="bold" width="24%" align="right">Nazione</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Nazione__c}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Tempistica</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Data di Gara</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!garaIE }</td>
+        <td class="bold" width="24%" align="right">Apertura Effettiva del Progetto</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!aperturaEff}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Data di Gara ST</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!dataGaraST}</td>
+        <td class="bold" width="24%" align="right">Data Effettiva chiusura lavori</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!chiusuraEff}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Trimestre Previsto Primo Ordine</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Trimestre_primo_ordine__c}</td>
+        <td class="bold" width="24%" align="right">Trimestre Previsto Ultimo Ordine</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.TrimestreUltimoOrdine__c}</td>
+    </tr>
+    <tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">Sospesa Fino a</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!sospesaFinoA}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Competenze</td>
+    </tr>
+    <tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">ACD KAP</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!uAcdKap.Name}</td>
+        <td class="bold" width="24%" align="right">Anno di competenza</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Anno_di_competenza__c}</td>
+    </tr>
+</table>
+
+<!--
+Potenziale IE: RINOMINARE in Potenziale BTicino
+
+    Totale potenziale gruppo: ELIMINARE
+
+    Totale progettato/prescritto: ELIMINARE
+
+totale base offerta: ELIMINARE
+
+    Totale risultati BT: ELIMINARE
+
+Potenziale Prescritto: AGGIUNGERE
+
+Base Negoziata: AGGIUNGERE
+
+Vendto: AGGIUNGERE
+-->
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Valorizzazioni Progetto (€ netti)</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Potenziale FTC</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!potBTsum}</td>
+        <td class="bold" width="24%" align="right">Prescritto</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!potPrescrittoRR}</td>
+    </tr>
+    <tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">Base Negoziata</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!baseNegoziata}</td>
+        <td class="bold" width="24%" align="right">Venduto</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!venduto}</td>
+    </tr>
+    <!--tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Totale Potenziale Gruppo</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!totalePotGr}</td>
+        <td width="24%" align="right">Totale Risultati BT</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!totaleRisBT}</td>
+    </tr-->
+    <!--tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">Totale Progettato / Prescritto</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!totaleProgPrescr}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr-->
+</table>
+<!--table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Potenziale Gruppo (€ netti)</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Media Tensione - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!mediaTens}</td>
+        <td width="24%" align="right">Lighting - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!lighting}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Bassa Tensione - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!bassaTens}</td>
+        <td width="24%" align="right">Interlink - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!interlink}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">EDM - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!edm}</td>
+        <td width="24%" align="right">BTNET - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!btnet}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Zucchini - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!zucchini}</td>
+        <td width="24%" align="right">TVCC - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!tvcc}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">LG2/Cablofil - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!lg2Cablo}</td>
+        <td width="24%" align="right">UPS - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!ups}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">LG3-LG4-LG5 - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!lg345}</td>
+        <td width="24%" align="right">Testaletto - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!testaLetto}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Comunicazione - RES</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!comunicaz}</td>
+        <td width="24%" align="right">Sistema di chiamata - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!sistChiam}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">BT/LG Civile - RES</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!btCiv}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+    <tr class="lineDown spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">MH - RES</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!mh}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Progettato / Prescritto (€ netti)</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Media Tensione - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!mediaTensPP}</td>
+        <td width="24%" align="right">Lighting - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!lightingPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Bassa Tensione - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!bassaTensPP}</td>
+        <td width="24%" align="right">Interlink - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!interlinkPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">EDM - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!edmPP}</td>
+        <td width="24%" align="right">BTNET - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!btnetPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Zucchini - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!zucchiniPP}</td>
+        <td width="24%" align="right">TVCC - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!tvccPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">LG2/Cablofil - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!lg2CabloPP}</td>
+        <td width="24%" align="right">UPS - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!upsPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">LG3-LG4-LG5 - IND</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!lg345PP}</td>
+        <td width="24%" align="right">Testaletto - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!testaLettoPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Comunicazione - RES</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!comunicazPP}</td>
+        <td width="24%" align="right">Sistema di chiamata - TER</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!sistChiamPP}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">BT/LG Civile - RES</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!btCivPP}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+    <tr class="lineDown spaceAfter50">
+        <td colspan="2" class="bold" width="24%" align="right">MH - RES</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!mhPP}</td>
+        <td width="24%" align="right"></td>
+        <td width="1%"></td>
+        <td width="25%" align="left"></td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni sul sistema</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="24%" align="right">Creato da</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!uCreatedBy.Name}</td>
+        <td class="bold" width="24%" align="right">Ultima modifica di</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!uLastModify.Name}</td>
+    </tr>
+    <tr class="spaceAfter20">
+        <td colspan="2" class="bold" width="24%" align="right">Titolare</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!uTitolare.Name}</td>
+        <td class="bold" width="24%" align="right">Progetto Origine</td>
+        <td width="1%"></td>
+        <td width="25%" align="left">{!prg.Z_Progetto_orig__c}</td>
+    </tr>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Clienti Coinvolti</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="5%" align="left" class="bold">Led</td>
+        <td width="20%" align="left" class="bold">Nome Cliente Coinvolto</td>
+        <td width="20%" align="left" class="bold">Venditore Associato</td>
+        <td width="18%" align="left" class="bold">Ruolo Cliente</td>
+        <td width="5%" align="left" class="bold">Region</td>
+        <!--  Roberto 13/7/2017 per dismissione campi -->
+        <!--      <td width="16%" align="left" class="bold">Nome Contatto</td> -->
+        <!--      <td width="16%" align="left" class="bold">Mansione Contatto</td> -->
+
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!clCoinv}" var="cc">
+        <tr>
+            <td width="5%;{!IF(!cc.ledVisible,'VISIBILITY: hidden;','')}" align="Left">
+                <img id="myimg" src = "{!cc.Led}" width="10px" visible="{!cc.ledVisible}"/>
+            </td>
+            <td width="20%" class="Left">{!cc.nome}</td>
+            <td width="20%" class="Left">{!cc.vend}</td>
+            <td width="18%" class="Left">{!cc.ruolo}</td>
+            <td width="5%" class="Left">{!cc.reg}</td>
+            <!-- Roberto 13/7/2017 per dismissione campi  -->
+            <!--    <td width="16%" class="Left">{!cc.ref}</td>  -->
+            <!--    <td width="16%" class="Left">{!cc.mans}</td>  -->
+
+       </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Team Azione</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="20%" align="left" class="bold">Azione</td>
+        <td width="20%" align="left" class="bold">Nome Venditore Associato</td>
+        <td width="20%" align="left" class="bold">ID Venditore Associato</td>
+        <td width="20%" align="left" class="bold">Ruolo Venditore</td>
+        <!--td width="15%" align="left" class="bold">Scadenza</td-->
+        <td width="20%" align="left" class="bold">Azione</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!teamAz}" var="ta">
+        <tr>
+            <td width="20%" class="Left">{!ta.azione}</td>
+            <td width="20%" class="Left">{!ta.nomeVendAss}</td>
+            <td width="20%" class="Left">{!ta.IDVendAss}</td>
+            <td width="20%" class="Left">{!ta.ruoloVend}</td>
+            <!--td width="15%" class="Left">{!ta.dtScadenza}</td-->
+            <td width="20%" class="Left">{!ta.IDAZ}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="{!if(pContrTA=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Contributi Team Azione" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pContrTA=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="9%" align="left" class="bold">
+            <apex:outputText value="N.Contributo" style="bold"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="bold">
+            <apex:outputText value="Descrizione sintetica" style="bold"></apex:outputText>
+        </td>
+        <td width="18%" align="left" class="bold">
+            <apex:outputText value="Creato da" style="bold"></apex:outputText>
+        </td>
+        <td width="11%" align="left" class="bold">
+            <apex:outputText value="Data creazione" style="bold"></apex:outputText>
+        </td>
+        <td width="34%" align="left" class="bold">
+            <apex:outputText value="Descrizione Estesa" style="bold"></apex:outputText>
+        </td>
+        <td width="8%" align="left" class="bold">
+            <apex:outputText value="Allegati" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<!--table cellspacing="2" cellpadding="0" class="{!if(pContrTA=true,'standard','noShowElement')}" border="0">
+    <apex:repeat value="{!cta}" var="c">
+        <tr class="boxleft">
+            <td width="9%" class="boxleft" >
+                <apex:outputText value="{!c.numContr}" style="bold"></apex:outputText>
+            </td>
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!c.descrSint}" style="bold"></apex:outputText>
+            </td>
+            <td width="18%" class="boxleft" >
+                <apex:outputText value="{!c.creatoDa}" style="bold"></apex:outputText>
+            </td>
+            <td width="11%" class="boxleft" >
+                <apex:outputText value="{!c.dtCreaz}" style="bold"></apex:outputText>
+            </td>
+            <td width="34%" class="boxleft" >
+                <apex:outputText value="{!c.descr}" style="bold"></apex:outputText>
+            </td>
+            <td width="8%" class="boxleft" >
+                <apex:outputText value="{!IF(c.allegati=true,'si','no')}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pContrTA=true,'spaceAfter20','noShowElement')}" >
+        <td class="boxleft"></td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="{!if(pVL=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Vendor List" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(pVL=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="20%" align="left" class="bold">
+            <apex:outputText value="Linea di Prodotto" style="bold"></apex:outputText>
+        </td>
+        <td width="18%" align="left" class="bold">
+            <apex:outputText value="Marchio 1" style="bold"></apex:outputText>
+        </td>
+        <td width="18%" align="left" class="bold">
+            <apex:outputText value="Marchio 2" style="bold"></apex:outputText>
+        </td>
+        <td width="18%" align="left" class="bold">
+            <apex:outputText value="Marchio 3" style="bold"></apex:outputText>
+        </td>
+        <td width="13%" align="left" class="bold">
+            <apex:outputText value="Capitolato Bticino" style="bold"></apex:outputText>
+        </td>
+        <td width="13%" align="left" class="bold">
+            <apex:outputText value="Progettaz. PSI" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<!--table cellspacing="2" cellpadding="0" class="{!if(pVL=true,'standard','noShowElement')}" border="0">
+    <apex:repeat value="{!vl}" var="vli">
+        <tr class="boxleft">
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!vli.lineaPrd}" style="bold"></apex:outputText>
+            </td>
+            <td width="18%" class="boxleft" >
+                <apex:outputText value="{!vli.mar1}" style="bold"></apex:outputText>
+            </td>
+            <td width="18%" class="boxleft" >
+                <apex:outputText value="{!vli.mar2}" style="bold"></apex:outputText>
+            </td>
+            <td width="18%" class="boxleft" >
+                <apex:outputText value="{!vli.mar3}" style="bold"></apex:outputText>
+            </td>
+            <td width="13%" class="boxleft" >
+                <apex:outputText value="{!IF(vli.capitolatoBT=true,'si','no')}" style="bold"></apex:outputText>
+            </td>
+            <td width="13%" class="boxleft" >
+                <apex:outputText value="{!IF(vli.progettazKAP=true,'si','no')}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(pVL=true,'spaceAfter20','noShowElement')}" >
+        <td class="boxleft"></td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="{!if(BaseOff=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Base Offerta" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(BaseOff=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="25%" align="left" class="bold">
+            <apex:outputText value="Macrofamiglia" style="bold"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="bold">
+            <apex:outputText value="Squadra" style="bold"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="bold">
+            <apex:outputText value="Valore Potenziale (€ netti)" style="bold"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="bold">
+            <apex:outputText value="Codice Preventivo" style="bold"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="bold">
+            <apex:outputText value="Inserito da" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<!--table cellspacing="2" cellpadding="0" class="{!if(BaseOff=true,'standard','noShowElement')}" border="0">
+    <apex:repeat value="{!bo}" var="b">
+        <tr class="boxleft">
+            <td width="25%" class="boxleft" >
+                <apex:outputText value="{!b.macrofamiglia}" style="bold"></apex:outputText>
+            </td>
+            <td width="25%" class="boxleft" >
+                <apex:outputText value="{!b.squadra}" style="bold"></apex:outputText>
+            </td>
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!b.valPotenz}" style="bold"></apex:outputText>
+            </td>
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!b.codPrev}" style="bold"></apex:outputText>
+            </td>
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!b.inseritoDa}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(BaseOff=true,'spaceAfter20','noShowElement')}" >
+        <td class="boxleft"></td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="{!if(PrevFatt=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Previsioni di Fatturato" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(PrevFatt=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="18%" align="left" class="bold">
+            <apex:outputText value="Macrofamiglia" style="bold"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="bold">
+            <apex:outputText value="Squadra" style="bold"></apex:outputText>
+        </td>
+        <td width="5%" align="left" class="bold">
+            <apex:outputText value="Anno" style="bold"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="bold">
+            <apex:outputText value="Trimestre" style="bold"></apex:outputText>
+        </td>
+        <td width="17%" align="left" class="bold">
+            <apex:outputText value="Val. Potenziale (€ netti)" style="bold"></apex:outputText>
+        </td>
+        <td width="12%" align="left" class="bold">
+            <apex:outputText value="Cod. Preventivo" style="bold"></apex:outputText>
+        </td>
+        <td width="13%" align="left" class="bold">
+            <apex:outputText value="Inserito da" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<!--table cellspacing="2" cellpadding="0" class="{!if(PrevFatt=true,'standard','noShowElement')}" border="0">
+    <apex:repeat value="{!pf}" var="p">
+        <tr class="boxleft">
+            <td width="18%" class="boxleft" >
+                <apex:outputText value="{!p.macrofamiglia}" style="bold"></apex:outputText>
+            </td>
+            <td width="25%" class="boxleft" >
+                <apex:outputText value="{!p.squadra}" style="bold"></apex:outputText>
+            </td>
+            <td width="5%" class="boxleft" >
+                <apex:outputText value="{!p.anno}" style="bold"></apex:outputText>
+            </td>
+            <td width="10%" class="boxleft" >
+                <apex:outputText value="{!p.trimestre}" style="bold"></apex:outputText>
+            </td>
+            <td width="17%" class="boxleft" >
+                <apex:outputText value="{!p.valPotenz}" style="bold"></apex:outputText>
+            </td>
+            <td width="12%" class="boxleft" >
+                <apex:outputText value="{!p.codPrev}" style="bold"></apex:outputText>
+            </td>
+            <td width="13%" class="boxleft" >
+                <apex:outputText value="{!p.inseritoDa}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(PrevFatt=true,'spaceAfter20','noShowElement')}" >
+        <td class="boxleft"></td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="{!if(Ris=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Risultati" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(Ris=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="15%" align="left" class="bold">
+            <apex:outputText value="Data di Inserimento" style="bold"></apex:outputText>
+        </td>
+        <td width="22%" align="left" class="bold">
+            <apex:outputText value="Squadra" style="bold"></apex:outputText>
+        </td>
+        <td width="10%" align="left" class="bold">
+            <apex:outputText value="Acquisito da" style="bold"></apex:outputText>
+        </td>
+        <td width="14%" align="left" class="bold">
+            <apex:outputText value="Fatt.Target (€ netti)" style="bold"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="bold">
+            <apex:outputText value="Fatt.Effettivo (€ netti)" style="bold"></apex:outputText>
+        </td>
+        <td width="9%" align="left" class="bold">
+            <apex:outputText value="ID Trattativa" style="bold"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="bold">
+            <apex:outputText value="Inserito da" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<!--table cellspacing="2" cellpadding="0" class="{!if(Ris=true,'standard','noShowElement')}" border="0">
+    <apex:repeat value="{!risul}" var="r">
+        <tr class="boxleft">
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!r.dtInserimento}" style="bold"></apex:outputText>
+            </td>
+            <td width="22%" class="boxleft" >
+                <apex:outputText value="{!r.squadra}" style="bold"></apex:outputText>
+            </td>
+            <td width="10%" class="boxleft" >
+                <apex:outputText value="{!r.acquisitoDa}" style="bold"></apex:outputText>
+            </td>
+            <td width="14%" class="boxleft" >
+                <apex:outputText value="{!r.fattTarget}" style="bold"></apex:outputText>
+            </td>
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!r.fattEff}" style="bold"></apex:outputText>
+            </td>
+            <td width="9%" class="boxleft" >
+                <apex:outputText value="{!r.idTratt}" style="bold"></apex:outputText>
+            </td>
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!r.inseritoDa}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(Ris=true,'spaceAfter20','noShowElement')}" >
+        <td class="boxleft"></td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="{!if(Prev=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">
+            <apex:outputText value="Preventivo" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(Prev=true,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="35%" align="left" class="bold">
+            <apex:outputText value="Numero Preventivo" style="bold"></apex:outputText>
+        </td>
+        <td width="40%" align="left" class="bold">
+            <apex:outputText value="Preventivo" style="bold"></apex:outputText>
+        </td>
+        <td width="25%" align="left" class="bold">
+            <apex:outputText value="Utilizzato in" style="bold"></apex:outputText>
+        </td>
+    </tr>
+</table>
+<!--table cellspacing="2" cellpadding="0" class="{!if(Prev=true,'standard','noShowElement')}" border="0">
+    <apex:repeat value="{!preventivo}" var="p">
+        <tr class="boxleft">
+            <td width="35%" class="boxleft" >
+                <apex:outputText value="{!p.numPrev}" style="bold"></apex:outputText>
+            </td>
+            <td width="40%" class="boxleft" >
+                <apex:outputText value="{!p.prev}" style="bold"></apex:outputText>
+            </td>
+            <td width="25%" class="boxleft" >
+                <apex:outputText value="{!p.usatoIn}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="{!if(Prev=true,'spaceAfter20','noShowElement')}" >
+        <td class="boxleft"></td>
+    </tr>
+</table-->
+
+<table cellspacing="2" cellpadding="0" class="{!if(isPotenziali,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left" colspan="6">
+            <apex:outputText value="Dati Economici" style="bold"></apex:outputText>
+        </td>
+    </tr>
+    <tr class="lineDown" valign="buttom">
+        <td width="21%" align="left" class="bold">Famiglia</td>
+        <td width="17%" align="left" class="bold">Potenziale FTC</td>
+        <td width="17%" align="left" class="bold">Prescritto RR</td>
+        <td width="17%" align="left" class="bold">Base Negoziata</td>
+        <td width="17%" align="left" class="bold">Venduto</td>
+        <td width="11%" align="left" class="bold">Stato</td>
+    </tr>
+    <apex:repeat value="{!potenzialiPrg}" var="pot">
+        <tr class="boxleft">
+            <td width="21%" align="left" class="boxleft"><apex:outputText value="{!pot.Famiglia}" style="bold"></apex:outputText></td>
+            <td width="17%" align="left" class="boxleft"><apex:outputText value="{!pot.potenzialeFTC}" style="bold"></apex:outputText></td>
+            <td width="17%" align="left" class="boxleft"><apex:outputText value="{!pot.prescrittoRR}" style="bold"></apex:outputText></td>
+            <td width="17%" align="left" class="boxleft"><apex:outputText value="{!pot.baseNegoziata}" style="bold"></apex:outputText></td>
+            <td width="17%" align="left" class="boxleft"><apex:outputText value="{!pot.venduto}" style="bold"></apex:outputText></td>
+            <td width="11%" align="left" class="boxleft"><apex:outputText value="{!pot.stato}" style="bold"></apex:outputText></td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td class="boxleft" colspan="6"></td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="{!if(isNote,'standard','noShowElement')}" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left" colspan="5">
+            <apex:outputText value="Note e allegati" style="bold"></apex:outputText>
+        </td>
+    </tr>
+    <tr class="lineDown" valign="buttom">
+        <td width="10%" align="left" class="bold">
+            <apex:outputText value="Tipo" style="bold"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="bold">
+            <apex:outputText value="Titolo" style="bold"></apex:outputText>
+        </td>
+        <td width="15%" align="left" class="bold">
+            <apex:outputText value="Ultima modifica" style="bold"></apex:outputText>
+        </td>
+        <td width="20%" align="left" class="bold">
+            <apex:outputText value="Creato da" style="bold"></apex:outputText>
+        </td>
+        <td width="35%" align="left" class="bold">
+            <apex:outputText value="Descrizione" style="bold"></apex:outputText>
+        </td>
+    </tr>
+    <apex:repeat value="{!allegatiPrg}" var="a">
+        <tr class="boxleft">
+            <td width="10%" class="boxleft" >
+                <apex:outputText value="{!a.tipoN}" style="bold"></apex:outputText>
+            </td>
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!a.titoloN}" style="bold"></apex:outputText>
+            </td>
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!a.dtUltimaMod}" style="bold"></apex:outputText>
+            </td>
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!a.creatoDa}" style="bold"></apex:outputText>
+            </td>
+            <td width="35%" class="boxleft" >
+                <apex:outputText value="{!a.descrizioneN}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <apex:repeat value="{!notePrg}" var="n">
+        <tr class="boxleft">
+            <td width="10%" class="boxleft" >
+                <apex:outputText value="{!n.tipoN}" style="bold"></apex:outputText>
+            </td>
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!n.titoloN}" style="bold"></apex:outputText>
+            </td>
+            <td width="15%" class="boxleft" >
+                <apex:outputText value="{!n.dtUltimaMod}" style="bold"></apex:outputText>
+            </td>
+            <td width="20%" class="boxleft" >
+                <apex:outputText value="{!n.creatoDa}" style="bold"></apex:outputText>
+            </td>
+            <td width="35%" class="boxleft" >
+                <apex:outputText value="{!n.descrizioneN}" style="bold"></apex:outputText>
+            </td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20" >
+        <td class="boxleft" colspan="5"></td>
+    </tr>
+</table>
+
+
+</body>
+</HEAD>
+</HTML>
+</apex:page>

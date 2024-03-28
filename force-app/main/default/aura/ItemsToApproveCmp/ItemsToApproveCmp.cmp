@@ -1,0 +1,113 @@
+<aura:component description="ItemsToApproveCmp" controller="ItemsToApproveController"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+                access="global">
+    <!--attributes-->
+    <aura:attribute name="itaWrapperTrattativeList" type="List"/>
+    <aura:attribute name="selectedRowsList" type="List"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="sortedBy" type="String"/>
+    <aura:attribute name="sortedDirection" type="Boolean" default="true"/>
+    <aura:attribute name="selectedRowsList4Action" type="List"/>
+    <aura:attribute name="approvalAction" type="String"/>
+    <aura:attribute name="modalTitle" type="String"/>
+    <aura:attribute name="approvalComment" type="String"/>
+    <aura:attribute name="approvalReassignUser" type="String"/>
+    <aura:attribute name="selectedUser" type="User"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="true"/>
+    <aura:attribute name="clickToSave" type="Boolean" default="false"/>
+    <aura:attribute name="noItems" type="Boolean" default="false"/>
+
+    <aura:html tag="style">.toastMessage.forceActionsText{white-space : pre-line !important;}</aura:html> 
+    <!--handler-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:if isTrue="{!!v.noItems}">
+        <lightning:card variant="Narrow" iconName="standard:approval">
+            <aura:if isTrue="{!v.showSpinner}">
+                <div class="exampleHolder">
+                    <lightning:spinner alternativeText="Loading" size="medium"/>
+                </div>
+            </aura:if>
+            <aura:set attribute="title">
+                <b>{!$Label.c.ITAC_VociDaApprovare} ({!v.itaWrapperTrattativeList.length}) </b>
+            </aura:set>
+            <aura:set attribute="actions">
+                <lightning:buttonMenu aura:id="menu" onselect="{! c.handleSelectItemAction }" variant="border-filled"
+                                      alternativeText="Approval Actions" menuAlignment="right"
+                                      disabled="{!v.selectedRowsList.length==0}">
+                    <lightning:menuItem value="Approve" label="Approva"/>
+                    <lightning:menuItem value="Reject" label="Rifiuta"/>
+                    <lightning:menuItem value="Reassign" label="Riassegna"/>
+                </lightning:buttonMenu>
+                <lightning:buttonIcon iconName="utility:approval" variant="border-filled"
+                                      alternativeText="Tutte le voci da approvare" onclick="{!c.goAllItem}"/>
+                <lightning:buttonIcon iconName="utility:home" variant="border-filled" alternativeText="Homepage"
+                                      onclick="{!c.goHome}"/>
+            </aura:set>
+            <lightning:datatable
+                    showRowNumberColumn="true"
+                    columns="{!v.columns}"
+                    data="{!v.itaWrapperTrattativeList}"
+                    keyField="id"
+                    onrowaction="{!c.handleRowAction}"
+                    onsort="{!c.updateColumnSorting}"
+                    sortedBy="{!v.sortedBy}"
+                    sortedDirection="{!v.sortedDirection}"
+                    onrowselection="{!c.updateSelectedRows}"/>
+        </lightning:card>
+        <div class="slds">
+            <div aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"
+                 role="dialog" class="slds-modal slds-modal--prompt slds-fade-in-hide" aura:id="modaldialog">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate"> {!v.modalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around--medium">
+                        <aura:if isTrue="{!v.approvalAction=='Reassign'}">
+                            <c:BS_InputLookupComponent isRequired="true" labelString="Riassegna a" objectType="User"
+                                                       selectedRecord="{!v.selectedUser}" allRecords="true"/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.approvalAction!='Reassign'}">
+                            <div class="row">
+                                <lightning:textarea name="inputCommento" value="{!v.approvalComment}" label="Commento"/>
+                            </div>
+                        </aura:if>
+                        <aura:if isTrue="{!v.showSpinner}">
+                            <div class="exampleHolder slds-is-relative">
+                                <lightning:spinner alternativeText="Loading" size="medium"/>
+                            </div>
+                        </aura:if>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick="{!c.hideModal}">Cancel</button>
+                        <button class="slds-button slds-button_brand"
+                                disabled="{!or(v.clickToSave,and(v.selectedUser==null,v.approvalAction=='Reassign'))}"
+                                onclick="{!c.sendApprovalAction}">Save
+                        </button>
+                    </footer>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--hide" aura:id="backdrop"></div>
+    </aura:if>
+    <!--START no item to approve-->
+    <aura:if isTrue="{!v.noItems}">
+        <lightning:card variant="Narrow">
+            <aura:set attribute="title">
+                <b>{!$Label.c.ITAC_VociDaApprovare} (0) </b>
+            </aura:set>
+            <div class="slds-align_absolute-center slds-p-around_small">
+                <img src="{!$Resource.noITA}"/>
+            </div>
+            <div class="slds-align_absolute-center slds-p-around_small">
+                <aura:if isTrue="{!v.showSpinner}">
+                    <div class="exampleHolder">
+                        <lightning:spinner alternativeText="Loading" size="small"/>
+                    </div>
+                </aura:if>
+                {!$Label.c.ITAC_noItems}
+            </div>
+        </lightning:card>
+    </aura:if>
+
+    <!--END no item to approve-->
+</aura:component>

@@ -1,0 +1,24 @@
+<!--
+ - Created by Mattia on 19/02/2021.
+ -->
+
+<aura:component description="RicercaGerarchica" controller="RicercaGerarchicaController">
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:attribute name="gridColumns" type="List" />
+    <aura:attribute name="gridData" type="Object" />
+    <aura:attribute name="gridExpandedRows" type="List" />
+    <aura:attribute name="idNewOli" type="List" />
+
+    <div>
+        <lightning:treeGrid
+                columns="{! v.gridColumns }"
+                data="{! v.gridData }"
+                onrowselection="{!c.selectRow}"
+                aura:id="tableProduct"
+                keyField="idProduct"
+                selectedRows="{!v.idNewOli}"
+        />
+    </div>
+
+</aura:component>

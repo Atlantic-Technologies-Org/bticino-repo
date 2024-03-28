@@ -1,0 +1,6 @@
+<aura:event type="APPLICATION">
+    <aura:attribute name="type" type="String"/>
+    <aura:attribute name="duration" type="Integer"/>
+    <aura:attribute name="text" type="String"/>
+    <aura:attribute name="close" type="Boolean" default="false"/>
+</aura:event>

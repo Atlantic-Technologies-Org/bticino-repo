@@ -1,0 +1,134 @@
+<apex:page standardcontroller="Z_RichiestaReso__c" lightningStylesheets="true" extensions="CaricaRigheReso" cache="false" ><!--sidebar="false" showheader="false"-->
+    <apex:param value="Z_RichiestaReso__c.Id" assignTo="{! richiestaResoId }"/>
+    <apex:stylesheet value="{! $Resource.CaricaRigheResoCss }" /> 
+    
+    <apex:slds />
+    <div class="containerBox">
+        <apex:pagemessages />
+        <apex:outputPanel rendered="{! alert }">
+            <div class="messageWarning">
+                <p><i class="fa fa-exclamation-triangle fa-1x faWarning" aria-hidden="true"></i>
+                    <b>Attenzione! </b>{! message }</p>
+            </div>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{! success }">
+            <div class="messageSuccess">
+                <p><i class="fa fa-check-circle fa-1x faSuccess" aria-hidden="true"></i>
+                    <b>Operazione Riuscita </b>
+                <apex:outputText value=" con errori" rendered="{!someRowFailed}"></apex:outputText>
+                </p>
+            </div>	
+        </apex:outputPanel>
+    	
+        <div class="slds-scope">
+            <apex:form styleClass="slds-form slds-form_stacked" >
+                <div class="slds-form-element" style="padding-left: 20px;">
+                    <apex:outputPanel rendered="{! IF(preview == true, 'false', 'true' ) }">
+                        <span class="slds-form-element__label" id="file-selector-primary-label">Carica file CSV</span>
+                        <div class="slds-form-element__control">
+                            <div class="slds-file-selector slds-file-selector_files">
+                                <div class="slds-file-selector__dropzone">
+                                    <!--<input type="file" name="file" value="{!csvFileBody}" accept=".csv" filename="{!csvAsString}" id="file" class="inputfile" />-->
+                                    <!--<label for="file">Scegli File</label>-->
+                                    <apex:inputFile value="{!csvFileBody}" accept=".csv" filename="{!csvAsString}" id="file" styleclass="slds-file-selector__body prova" style="padding: 1rem 0;" />
+                                </div>
+                            </div>
+                        </div>
+                    </apex:outputPanel>
+                    <div>
+                        <apex:outputPanel rendered="{! IF(preview == true, 'false', 'true' ) }">
+                            <apex:commandButton styleClass="slds-button bntInputFile" value="Import File" action="{!importCSVFile}" disabled="{!importButtonVisible}" /><!-- SLantini::BICSWT-973 Impedire il caricamento di un file se lo stato è Approvato/Inviato::added disabled="" -->
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{!importButtonVisible}">
+                            <br/><h2 style="color:red;">{!$Label.RichiestaResoImportFile_Errore}</h2>
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{! preview }">
+                            <div class="slds-text-body_regular divCountRighe">Righe caricate: {!resoList.size}</div>
+                        </apex:outputPanel>
+                    </div>
+                </div>
+            </apex:form>
+        </div>
+    </div>
+    <apex:outputPanel rendered="{! preview }">
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-no-row-hover containerBox">
+            <thead>
+                <tr class="slds-text-title_caps" >
+                    <th scope="col">
+                        <div class="slds-truncate" title="Nome">Nome Prodotto</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate" title="Codice">Codice Prodotto</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate" title="Quantità">Quantità</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{! righeResoList }" var="wrap" >
+                    <tr>
+                        <td data-label="Valore Prodotto">
+                            <div class="slds-truncate" title="Valore Prodotto">{! wrap.prodName }</div>
+                        </td>
+                        <td data-label="Valore Codice">
+                            <div class="slds-truncate" title="Valore Codice">{! wrap.prodCode }</div>
+                        </td>
+                        <td data-label="Valore Quantita">
+                            <div class="slds-truncate" title="Valore Quantita">{! wrap.rigaReso.Z_Quantita__C }</div> 
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{! AND(preview, someRowFailed) }" title="Errori">
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-no-row-hover containerBox" title="errori">
+            <thead>
+                <tr class="slds-text-title_caps" >
+                    <th scope="col">
+                        <div class="slds-truncate headerError" title="Nome" >Errore</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate headerError" title="Codice">Codice Prodotto</div>
+                    </th>
+                    <th scope="col">
+                        <div class="slds-truncate headerError" title="Quantità">Quantità</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{! righeResoErroriList }" var="error" >
+                    <tr>
+                        <td data-label="Valore Prodotto">
+                            <div class="slds-truncate" title="Valore Prodotto">{! error.prodName }</div>
+                        </td>
+                        <td data-label="Valore Codice">
+                            <div class="slds-truncate" title="Valore Codice">{! error.prodCode }</div>
+                        </td>
+                        <td data-label="Valore Quantita">
+                            <div class="slds-truncate" title="Valore Quantita">{! error.rigaReso.Z_Quantita__C }</div> 
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+    </apex:outputPanel>
+    <div class="containerBox" id="divBack">
+        <button class="slds-button slds-button__neutral btn" id="back" onclick="backTo()" >Indietro</button>
+    </div>
+    <apex:includeScript value="https://use.fontawesome.com/b835523012.js" />
+    <script type="text/javascript">
+    function backTo(){
+        var resoId = "{! resoId }" + "";
+        var context = "{!$User.UITheme}";
+        if(context == 'Theme4t' || context == 'Theme4d') {
+            console.log('VF in S1 or LEX');
+            sforce.one.navigateToSObject(resoId);
+        } else {
+            console.log('VF in Classic');
+            window.location.assign('/' + resoId);
+        }
+    };
+    </script>
+</apex:page>

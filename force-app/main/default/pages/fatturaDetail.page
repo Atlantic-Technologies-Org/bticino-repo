@@ -1,0 +1,67 @@
+<apex:page controller="FatturaDetailController" tabstyle="Z_FatturaMensileCAT__c">
+    <apex:form id="theForm">
+        
+        <apex:pageBlock title="Dettaglio Pre-Fattura Mensile CAT">
+            
+        <apex:pageBlockSection title="Informazioni" collapsible="false">
+            <apex:outputField value="{!fattura.Name}"/>
+            <apex:outputField value="{!fattura.Z_CAT__c}"/>
+            <!--
+                //23/12/2011:ABorsani: formattazione in rosso dello stato "Documentazione incompleta" 
+                <apex:outputField value="{!fattura.Z_Stato__c}" />  
+            -->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_RigheFatturaCAT__c.Fields.Z_Stato__c.Label}"/>
+                <apex:outputText value="{!fattura.Z_Stato__c}" style="{!IF(fattura.Z_Stato__c='Documentazione Incompleta','color:red;font-weight:bold','')}" /> 
+            </apex:pageBlockSectionItem>
+            <!--<apex:outputField value="{!fattura.Z_Periodo__r.Name}"/>-->
+        </apex:pageBlockSection>
+        
+        <!-- 20/01/2012 Lcoccia Aggiunti cmapi Importo per differenziare la tipologia di importo  -->
+        <apex:pageBlockSection title="Dati aggregati moduli" collapsible="false">          
+            <apex:outputField value="{!fattura.Z_Importo_Inter_Spese__c }"/>
+            <apex:outputField value="{!fattura.Z_ModuliNum__c}"/>
+            <apex:outputField value="{!fattura.Z_ImportoTotale__c}"/>
+            <apex:outputText value=""/>
+            <apex:outputField value="{!fattura.Z_Mod_Amministrativi__c}"/>
+            <apex:outputText value=""/>
+            <apex:outputField value="{!fattura.Z_Spesa__c}"/>
+        </apex:pageBlockSection>
+        
+        </apex:pageBlock>
+        
+        <br/>
+        <br/>
+        
+        <apex:pageBlock title="Righe Pre-Fattura CAT">
+            <apex:pageBlockTable value="{!righe}" var="r">
+            
+               <!--  //20/01/2012:ABorsani: commenatata perché ridondante
+               			<apex:column value="{!r.Name}"/>  
+               	-->
+                <!-- //23/12/2011:ABorsani: commentata e sostituita con numero intervento e link intervento in popup  
+                    <apex:column value="{!r.Z_ModuloIntervento__c}"/> 
+                -->
+                <apex:column headerValue="Numero Intervento" width="50px">
+                    <apex:outputText value="{!r.Z_NumeroIntervento__c}"/>
+                </apex:column>
+                <apex:column headerValue="Intervento" >
+                    <apex:outputLink value="{!'/' & r.Z_ModuloIntervento__c}" target="_blank">{!r.Z_ModuloIntervento__r.Name}</apex:outputLink>
+                </apex:column>
+                
+                <apex:column value="{!r.Z_Data_Intervento__c}"/>
+                <apex:column value="{!r.Z_TotaleInterventi__c}"/>
+                <apex:column value="{!r.Z_Importo_ModAmm__c}"/>
+                <apex:column value="{!r.Z_Spese_Int__c}"/>
+                <!-- //23/12/2011:ABorsani: formattazione in rosso delle note
+                    <apex:column value="{!r.Z_Note__c}"/>
+                 -->
+                <apex:column headerValue="Note" style="color:red;font-weight:bold;" >
+                    <apex:outputField value="{!r.Z_Note__c}"  />
+                </apex:column>
+                
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

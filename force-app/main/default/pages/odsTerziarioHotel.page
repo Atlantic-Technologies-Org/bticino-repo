@@ -1,0 +1,340 @@
+<apex:page Controller="StampaDocOds" renderas="advanced_pdf" applyBodyTag="false" showHeader="false">
+
+    <head>
+        <title>Stampa documento per ODS {!ods.Name}</title>
+
+        <style type="text/css" media="all">
+
+            body {
+                font-family:    Arial, sans-serif;
+                font-size:      12px;
+                margin:         0px;
+                padding:        0px;
+            }
+
+            @page {
+                margin-top: 4cm;
+                @top-center {
+                    content: element(header);
+                }
+            }
+
+            div.header {
+                display: block;
+                padding: 20px;
+                position: running(header);
+            }
+
+            td.footer {
+                font-size: 1em;
+                line-height: 90%
+            }
+
+            @page {
+                margin-bottom: 3.2cm;
+                @bottom-center {
+                    content: element(footer);
+                }
+            }
+
+            .pagenumber:before {
+                content: counter(page);
+            }
+
+            .pagecount:before {
+                content: counter(pages);
+            }
+
+            @bottom-right {
+                content: element(footer_pagenumber);
+            }
+
+            div.footer {
+                font-family:    cambria;
+                font-size:      12px;
+                color:          #666666;
+                display:        block;
+                position:       running(footer);
+            }
+
+            @media print {
+              div.pageBreak{
+                  page-break-after: always;
+               }
+            }
+
+            .square{
+                height: 10px;
+                width: 10px;
+                border: 2px solid black;
+                display: flex;
+            }
+
+        </style>
+    </head>
+
+    <div class="header" width="100%" name="header">
+        <!-- 24/09/2019:SLantini:modificato riferimento al logo - 25144 - ODS Terziario -->
+        <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+        <!-- <img src="https://bicbticino--partial.cs88.my.salesforce.com/resource/1365066018000/Logo_BT"/> -->
+    </div>
+
+    <div>
+        <center>
+            <h3>Offerta di rinnovo per servizi di post vendita su Hotel</h3>
+        </center>
+    </div>
+
+    <div class="footer">
+        <div style="text-align: center; font-size: 12px;">
+            <span class="pagenumber"/> / <span class="pagecount" />
+        </div>
+        <hr />
+        <tr>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                <strong>BTicino SpA</strong>
+            </td>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                Capitale Sociale euro 98.800.000 i.v.
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                Viale Borri, 231
+            </td>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                R.I. Varese e C.F. 10991860155
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                21100 Varese - Italia
+            </td>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                R.E.A. Varese 237038
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                Tel. +39 0332 272111
+            </td>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                P.IVA IT10991860155
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                Fax +39 0332 423675
+            </td>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                S.p.A. a socio unico
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                www.bticino.it
+            </td>
+            <td width="250px" align="left" style="font-size:0.7em;color:#848484;" >
+                Gruppo Legrand
+            </td>
+        </tr>
+    </div>
+
+    <div></div>
+
+    <div>
+        <table align="center" style="border-spacing: 30px;">
+            <tr>
+                <td>
+                    <b><span>Offerta numero:</span></b>
+                </td>
+                <td>
+                    <b><span>OS - {!ods.Name}</span></b>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Cliente:</span>
+                </td>
+                <td>
+                    <span>{!ods.Z_Cliente__r.Name}</span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Data di compilazione:</span>
+                </td>
+                <td>
+                    <apex:outputText value="{0, date, dd'/'MM'/'yyyy}">
+                         <!--Ramona 29/01/21 Modificata Data su Richiesta di Simone Martinelli
+                            apex:param value="{!ods.Z_Data_Acquisto__c}" /-->
+                        <apex:param value="{!TODAY()}" /> 
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Validità:</span>
+                </td>
+                <td>
+                    <span>30gg</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div>
+        <b>
+            <p>Oggetto:</p>
+        </b>
+        <span>
+            Rinnovo di servizi di post vendita per sistema di gestione camere Hotel
+        </span>
+    </div>
+
+    <div>
+        <b>
+            <p>Servizi inclusi nel pacchetto post vendita:</p>
+        </b>
+        <span>L’acquisto del pacchetto da diritto ai seguenti servizi sul sistema di gestione camere Hotel :</span>
+        <ul>
+            <li>
+                <p>Supporto di Help Desk telefonico 8.30-18.30 da Lunedi a Venerdì chiamando numero verde 800.219.999</p>
+            </li>
+            <li>
+                <p>Servizio post-vendita: interventi gratuiti da parte del Centro Assistenza Tecnica di zona autorizzato per la
+                    sostituzione e/o riparazione di dispositivi eventualmente non funzionanti.</p>
+            </li>
+            <li>
+                <p>Estensione della garanzia sui prodotti che fanno parte del sistema per tutta la durata del contratto.</p>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <b>
+            <p>Durata:</p>
+        </b>
+        <span>
+            1 anno dalla data di accettazione dell'offerta.
+        </span>
+    </div>
+
+    <div class="pageBreak"/>
+
+    <div>
+        <b>
+            <p>Valorizzazione:</p>
+        </b>
+        <table width="100%">
+            <tr>
+                <td>
+                    Rinnovo contratto post vendita gestione camere Hotel
+                </td>
+                <td align="right">€ {!prezzoVendita} (IVA 22% esclusa)</td>
+            </tr>
+        </table>
+    </div>
+
+    <div>
+        <b>
+            <p>Modalità di pagamento:</p>
+        </b>
+        <span>
+            Il pagamento dovrà avvenire secondo le seguenti modalità:
+        </span>
+        <p>- 100% all’accettazione dell’offerta con conseguente emissione di regolare fattura da parte di BTicino;</p><br/>
+        <span>Tale pagamento dovrà essere realizzato per mezzo di bonifico bancario.</span>
+        <p>Le coordinate bancarie su cui effettuare il pagamento sono presenti nel documento “Dati bonifico” inviato contestualmente a questa offerta.</p>
+        <p>ATTENZIONE:  il documento “Dati bonifico” è firmato digitalmente a nome di Fabrizio Caprioli.</p><br/>
+        <span>E’ IMPORTANTE verificare la validità della firma digitale e che non ci siano state alterazioni o modifiche successive alla firma.</span><br/>
+        <span>Qualora siano state apportate delle modifiche al documento vi chiediamo di contattare il call center BTicino al numero verde 800.837.035.</span>
+        <p><b>Causale: Rinnovo servizi di post vendita</b>: {!ods.Name}</p>
+        <p>LA PRESENTE OFFERTA <b>NON</b> COMPRENDE tutto quanto non espressamente indicato nei capitoli precedenti.</p>
+    </div>
+
+    <div class="pageBreak"/>
+
+
+
+    <div>
+        <center>
+            <h4>MODULO D’ORDINE DA INVIARE UNITAMENTE ALLA PRESENTE OFFERTA <br/> E A COPIA DEL BONIFICO ALL’INDIRIZZO MAIL</h4>
+            <br/>
+            <a href="mailto:servizi-postvendita@bticino.com">"SERVIZI-POSTVENDITA@BTICINO.COM"</a>
+            <p>Con il presente modulo d'ordine vi confermo l'accettazione dei servizi contenuti nell'allegata offerta</p>
+            <p>OS N° {!ods.Name} &nbsp;&nbsp;&nbsp; €  {!prezzoVendita} + IVA 22%</p>
+            <p>Vi trasmetto pertanto i miei dati per la realizzazione del servizio e relativa fatturazione</p>
+        </center>
+    </div>
+
+    <div>
+        <b>
+            <p>DATI FATTURAZIONE:</p>
+        </b>
+        <p>Ragione Sociale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Cod. fiscale / P.IVA _ _ _ _ _ _ _ _ _ _ _ _ </p>
+        <p>Località _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Via / Piazza_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </p>
+        <p>C.A.P _ _ _ _ _ Provincia _ _ _ _ _ Telefono _ _ _ _ _ _ _ _ _ _ _ Fax_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </p>
+        <p>Email  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </p>
+    </div>
+
+    <br/>
+
+    <div>
+        <p>Per accettazione:</p>
+        <table width="100%">
+            <tr>
+                <td align="left">
+                    Data
+                </td>
+                <td align="right">Timbro e Firma Cliente _ _ _ _ _ _ _ _ _ _ _ _ _</td>
+            </tr>
+        </table>
+        <p>Presa visione dell’informativa di cui alla pagina successiva, barrando le rispettive caselle, Lei può decidere liberamente di
+            prestare il consenso a BTicino S.p.A. per l'utilizzazione dei suoi dati per attività non
+            strettamente collegate ai servizi forniti, ma utili per migliorarli e per conoscere i nuovi
+            servizi offerti da BTicino S.p.A. e da altre società.</p>
+        <p>
+            In particolare,
+            <ul>
+                <li>
+                    <p>esprimo il consenso al trattamento dei miei dati da parte di BTicino S.p.A. per le
+                        finalità di marketing diretto sopra indicate: invio, con modalità automatizzate di contatto
+                        (come sms, e-mail etc.) e tradizionali (come telefonate con operatore e posta tradizionale),
+                        di comunicazioni promozionali e commerciali relative a prodotti/servizi offerti dalla Società,
+                        ivi incluso l’invio di documentazione tecnica (newsletter, cataloghi, scontistica, partecipazione a community di vario genere).
+                        L’attività può riguardare inoltre la rilevazione del grado di soddisfazione dei clienti sulla qualità dei prodotti/servizi resi da BTicino S.p.A.</p>
+                    <table align="center" width="50%">
+                        <tr>
+                            <td>
+                                ACCONSENTO &nbsp;<span class="square"> &nbsp;&nbsp;&nbsp;</span>
+                            </td>
+                            <td>
+                                NON ACCONSENTO &nbsp;<span class="square"> &nbsp;&nbsp;&nbsp;</span>
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    <p>esprimo il consenso alla cessione dei miei dati personali a Società terze, ivi incluse
+                        Società del Gruppo Legrand, per l’effettuazione di attività di marketing, in particolare invio,
+                        con modalità automatizzate di contatto (come sms, e-mail etc.) e tradizionali (come telefonate con operatore e posta tradizionale),
+                        di comunicazioni promozionali e commerciali relative a prodotti/servizi offerti dalla Società,
+                        ivi incluso l’invio di documentazione tecnica (newsletter, cataloghi, scontistica, partecipazione a community di vario genere).</p>
+                    <table align="center" width="50%">
+                        <tr>
+                            <td>
+                                ACCONSENTO &nbsp;<span class="square"> &nbsp;&nbsp;&nbsp;</span>
+                            </td>
+                            <td>
+                                NON ACCONSENTO &nbsp;<span class="square"> &nbsp;&nbsp;&nbsp;</span>
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+            </ul>
+        </p>
+    </div>
+    <div class="pageBreak"/>
+    <apex:outputText value="{!bodyGdpr}" escape="false"/>
+</apex:page>

@@ -1,0 +1,74 @@
+<apex:page standardController="Z_Offerta__c" extensions="Offerta_Clona" lightningStylesheets="true">
+        
+    <apex:sectionHeader title="Clonazione {!$ObjectType.Z_Offerta__c.Label}"
+                        subTitle="Clonazione {!$ObjectType.Z_Offerta__c.Label & ' ' & Z_Offerta__c.Name}" />
+
+    <apex:form id="theForm">
+
+        <apex:pageMessages />
+
+        <apex:actionStatus id="myStatus">
+            <apex:facet name="start">
+                <c:CustomStatus BackColor="#FFF" ImageWidth="55" ImageHeight="55" borderColor="#FFFFFF"
+                                borderSize="0" height="0px" width="0px" ImageUrl="{!$Resource.Loading}"/>
+            </apex:facet>
+        </apex:actionStatus>
+
+        <apex:pageBlock >
+            <apex:pageBlockButtons >
+				<apex:commandButton action="{!goToNewOff}" value="Vai a Preventivo Clonato" rendered="{!iswarning}" status="myStatus" />
+				<!-- 20150807:SAnastasi: PPM - Luglio 2015 - task 80953: disabilita il clona se lo Stato Rich. Quadri e' In Approvazione -->
+				<apex:commandButton action="{!clona}" value="Revisiona/Duplica" rendered="{!!isVariante && !isDisabled && !iswarning}" rerender="theForm" status="myStatus" />
+                <!--  -->
+                <apex:commandButton action="{!cancel}" value="Esci" />
+            </apex:pageBlockButtons>
+
+            <apex:selectRadio value="{!selChoice}" rendered="{!!isVariante}" disabled="{!isDisabled}">
+                <apex:selectOptions value="{!listChoices}" />
+                <apex:actionSupport event="onchange" action="{!showPanelListini}" rerender="theForm" status="myStatus" />
+            </apex:selectRadio>
+
+            <apex:outputPanel rendered="{!!isVariante && revConProd}">
+                <br/>
+            </apex:outputPanel>
+            <apex:pageBlockSection columns="1" title="Modalità di revisione dei prodotti" rendered="{!!isVariante && revConProd}" collapsible="false">
+                <apex:selectRadio value="{!selRevType}" disabled="{!isDisabled}" >
+                    <apex:selectOptions value="{!listRevType}" />
+                    <apex:actionSupport event="onchange" action="{!showPanelListini}" rerender="theForm" status="myStatus" />
+                </apex:selectRadio>
+            </apex:pageBlockSection>
+            <br/>
+
+            <apex:panelGrid columns="7" cellspacing="0" cellpadding="10px">
+
+                    <apex:outputLabel value="Listino offerta" />
+                    <apex:outputField value="{!Z_Offerta__c.Z_Listino__c}" />
+                    <apex:outputField value="{!Z_Offerta__c.Z_Listino__r.Z_Validita_Listino__c}" style="width:40px;height:40px" />
+                    <apex:panelGroup >
+                        <div style="margin-left:50px" />
+                    </apex:panelGroup>
+
+                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_ListinoGG__c.Label}" />
+                    <apex:outputField value="{!Z_Offerta__c.Z_ListinoGG__c}" />
+                    <apex:outputField value="{!Z_Offerta__c.Z_Listino__r.Z_Validita_Listino__c}" style="width:40px;height:40px" />
+
+                    <apex:outputLabel value="Listino offerta di revisione" rendered="{!showPanel}"  />
+                    <apex:selectList value="{!selPb}" multiselect="false" size="1"  rendered="{!showPanel}" disabled="{!isDisabled}">
+                        <apex:selectOptions value="{!listPbs}" />
+                        <apex:actionSupport event="onchange" action="{!checkListinoRef}" rerender="theForm" status="myStatus" />
+                    </apex:selectList>
+                    <apex:panelGroup rendered="{!showPanel}" />
+                    <apex:panelGroup rendered="{!showPanel}" />
+
+                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_ListinoGG__c.Label & ' di revisione'}" rendered="{!showPanel}"  />
+                    <apex:selectList value="{!selPbGG}" multiselect="false" size="1" rendered="{!showPanel}" disabled="{!isGGReadOnly || isDisabled}" >
+                        <apex:selectOptions value="{!listPbsGG}" />
+                    </apex:selectList>
+
+            </apex:panelGrid>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

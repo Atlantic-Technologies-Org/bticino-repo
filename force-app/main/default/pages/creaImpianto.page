@@ -1,0 +1,429 @@
+<apex:page standardController="Asset" extensions="SearchAssetController" id="thisPage" lightningStylesheets="true">
+
+    <script type="text/javascript">
+        function selChkBoxInst() {
+            var chkBoxTitInstId = document.getElementById("thisPage:theForm:block:pbsInst:pbsiInst:chkBoxTitInst");
+            var chkBoxTitClFinId = document.getElementById("thisPage:theForm:block:pbsCliFin:pbsiCliFin:chkBoxTitClFin");
+            if(chkBoxTitInstId.checked == true) {
+                chkBoxTitClFinId.checked = false; 
+            } else
+                chkBoxTitClFinId.checked = true;
+        }
+    </script>
+    <script type="text/javascript">
+        function selChkBoxClFin() {
+            var chkBoxTitInstId = document.getElementById("thisPage:theForm:block:pbsInst:pbsiInst:chkBoxTitInst");
+            var chkBoxTitClFinId = document.getElementById("thisPage:theForm:block:pbsCliFin:pbsiCliFin:chkBoxTitClFin");
+            if(chkBoxTitClFinId.checked == true) {
+                chkBoxTitInstId.checked = false; 
+            } else
+                chkBoxTitInstId.checked = true;
+        }
+    </script>
+    <script type="text/javascript">
+        function resetContrSerNum() {
+            var contrId = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkid");          
+            contrId.value = '000000000000000';
+            var contrIdOld = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkold");
+            contrIdOld.value = '';
+            //var serNumId = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiSerNum:itSerNum_lkid");          
+            //serNumId.value = '000000000000000';
+            //var serNumIdOld = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiSerNum:itSerNum_lkold");
+            //serNumIdOld.value = '';         
+        }
+    </script>
+    <script type="text/javascript">
+        function resetSerNum() {
+            var serNumId = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiSerNum:itSerNum_lkid");          
+            serNumId.value = '000000000000000';
+            var serNumIdOld = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiSerNum:itSerNum_lkold");
+            serNumIdOld.value = '';         
+        }
+    </script>
+    <script type="text/javascript">
+    	/* INIZIO - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto
+        function openLookup(baseURL, width, modified, searchParam){
+        var originalbaseURL = baseURL;
+        var originalwidth = width;
+        var originalmodified = modified;
+        var originalsearchParam = searchParam;
+     
+        var lookupType = baseURL.substr(baseURL.length-3, 3);
+        if (modified == '1') baseURL = baseURL + searchParam;
+     
+        var isCustomLookup = false;
+     
+        // Following "01t" is the lookup type for Product object so change this as per your standard or custom object
+        if(lookupType == "01t"){
+     
+          var urlArr = baseURL.split("&");
+          var txtId = '';
+          var thtIdArr = '';
+          if(urlArr.length > 2) {
+            urlArr = urlArr[1].split('=');
+            txtId = urlArr[1];
+            thtIdArr = txtId.split("%3A");
+          }
+          
+          // Recupero il campo di ricerca che sto cliccando
+          var idField = thtIdArr[thtIdArr.length - 1];
+     
+          // Verifico il Tipo Contratto/i selezionato/i che deve essere solo un 'UM' per poter inserire il Prodotto\Servizio corrispondente
+          var tipoContratto = document.getElementById("{!$Component.thisPage.theForm.block.pbsTipo.pbsiTipo.contrType}").options;          
+          var cont = 0;
+          var sel = 0;
+          for(var a=0; a<tipoContratto.length; a++) {
+              if(tipoContratto[a].selected) {
+                  sel = 1;
+                  cont=++cont;
+                  if(cont > 1) {
+                      alert('ATTENZIONE: è possibile impostare il Prodotto-Servizio se si seleziona una sola Tipologia Contratto.');
+                      return;
+                  }
+              }
+          }
+          if(sel != 1) {
+              alert('Attenzione: occorre specificare la Tipologia Contratto per poter selezionare un Prodotto-Servizio!');
+              return;
+          }          
+          for(var a=0; a<tipoContratto.length; a++) {
+              if(tipoContratto[a].selected) {
+                  if(idField=='itCodPrd') {
+                      if(!tipoContratto[a].value.match("UM -")) {
+                          alert('ATTENZIONE: è possibile selezionare il Prodotto-Servizio solamente se si seleziona una Tipologia Contratto UM.');
+                          return;
+                      }
+                  }
+                  if(idField=='itCodPrdMH') {
+                      if(!tipoContratto[a].value.match("MH -")) {
+                          alert('ATTENZIONE: è possibile selezionare questo Prodotto-Servizio solamente se si seleziona una Tipologia Contratto MH.');
+                          return;
+                      }
+                  }
+              }      
+          }
+     
+          // Following is the url of Custom Lookup page. You need to change that accordingly
+          var prdCode;
+          for(var a=0; a<tipoContratto.length; a++) {
+              if(tipoContratto[a].selected) {
+                  prdCode = tipoContratto[a].value;
+              }
+          }
+          if(idField=='itCodPrd') {
+              baseURL = "/apex/SelezionePrdServizio?txt=" + txtId+"&contrCode=" + prdCode;
+          }
+     
+          // Following is the id of apex:form control "theForm". You need to change that accordingly
+          baseURL = baseURL + "&frm=" + escapeUTF("{!$Component.theForm}");
+          if (modified == '1') {
+            baseURL = baseURL + "&lksearch=" + searchParam;
+          }
+          
+          // Following is the ID of inputField that is the lookup to be customized as custom lookup
+          if(txtId.indexOf('itCodPrd') > -1 ){
+            isCustomLookup = true;
+          }
+        } else if(lookupType == "a1x"){
+
+          var urlArr = baseURL.split("&");
+          var txtId = '';
+          if(urlArr.length > 2) {
+            urlArr = urlArr[1].split('=');
+            txtId = urlArr[1];
+          }
+          
+          // Following is the url of Custom Lookup page. You need to change that accordingly
+          var prdCode = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkid");
+          if(prdCode.value == '000000000000000') {
+              alert('Attenzione: occorre specificare il Prodotto-Servizio per poter selezionare un Serial Number!');
+              return;
+          }
+
+          baseURL = "/apex/SelezioneSerialNumber?txt=" + txtId +"&prdCode=" + prdCode.value;
+     
+          // Following is the id of apex:form control "theForm". You need to change that accordingly
+          baseURL = baseURL + "&frm=" + escapeUTF("{!$Component.theForm}");
+          if (modified == '') {
+            baseURL = baseURL + "&lksearch=" + searchParam;
+          }
+          
+          // Following is the ID of inputField that is the lookup to be customized as custom lookup
+          if(txtId.indexOf('itSerNum') > -1 ){
+            isCustomLookup = true;
+          }
+        
+        }
+ 
+        if(isCustomLookup == true){
+          openPopup(baseURL, "lookup", 350, 480, "width="+width+",height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=no,scrollable=no", true);
+        }
+        else {
+          if (modified == '1') originalbaseURL = originalbaseURL + originalsearchParam;
+          openPopup(originalbaseURL, "lookup", 350, 480, "width="+originalwidth+",height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=no,scrollable=no", true);
+        } 
+      }
+      FINE - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto */
+    </script>
+    
+    <apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+
+    <apex:sectionHeader title="Inserimento Impianto" subtitle="Nuovo Impianto"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+
+    <apex:form id="theForm">
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva"/>
+            <apex:commandButton action="{!saveAndNew}" value="Salva e Nuovo" reRender="thisPage:theForm:block,thisPage:theMessage" status="myStatus"/>
+            <apex:commandButton action="{!cancel}" value="Annulla"/>
+        </apex:pageBlockButtons>
+    
+        <apex:pageBlockSection title="Informazioni Impianto" columns="2" showHeader="true">            
+            <!--apex:pageBlockSectionItem >
+                <apex:outputLabel value="Codice Impianto (*)"/>
+                <apex:outputText value="{!newImpianto.Z_Cod_Impianto__c}"/>
+            </apex:pageBlockSectionItem-->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nome Impianto"/>
+                <apex:inputField value="{!newImpianto.Name}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <!--<apex:pageBlockSectionItem >
+                <apex:outputLabel value="Impianto Critico"/>
+                <apex:inputField value="{!newImpianto.Z_Impianto_Critico__c}"  required="false"/>
+            </apex:pageBlockSectionItem>-->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Data di Attivazione"/>
+                <apex:inputField value="{!newImpianto.InstallDate}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <!--<apex:pageBlockSectionItem >
+                <apex:outputLabel value="Impianto Comm. Critico"/>
+                <apex:inputField value="{!newImpianto.Z_Impianto_Comm_Critico__c}"  required="false"/>
+            </apex:pageBlockSectionItem>-->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <!--apex:pageBlockSectionItem >
+                <apex:outputLabel value="Teleassistenza"/>
+                <apex:inputField value="{!newImpianto.Z_TeleAssistenza__c}"  required="false"/>
+            </apex:pageBlockSectionItem-->             
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Descrizione"/>
+                <apex:inputField value="{!newImpianto.Description}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <!--apex:pageBlockSectionItem >
+                <apex:outputLabel value="Telegestione"/>
+                <apex:inputField value="{!newImpianto.Z_TeleGestione__c}"  required="false"/>
+            </apex:pageBlockSectionItem-->
+        </apex:pageBlockSection>
+
+        <apex:pageBlockSection id="pbsInst" title="Installatore" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Cliente"/>
+                <apex:inputField value="{!newImpianto.AccountId}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiInst" >
+                <apex:outputLabel value="Titolare Contratto"/>
+                <apex:inputCheckBox onclick="selChkBoxInst()" value="{!newImpianto.Z_Flag_Installatore_Titolare__c}" id="chkBoxTitInst" required="false" selected="false"/>
+            </apex:pageBlockSectionItem>        
+       </apex:pageBlockSection>
+       
+       <apex:pageBlockSection id="pbsCliFin" title="Proprietario" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <span id="project_help" class="helpButton">
+                    Cliente a CRM
+                    <img class="helpOrb" style="margin-right:5px" title="E'possibile selezionare il Proprietario nella categoria Clienti Finali a CRM, in questo caso verranno riportati in automatico tutti i campi di dettaglio presenti a sistema." src="/s.gif"/>
+                </span>
+                <apex:inputField value="{!newImpianto.Z_Cliente_Finale__c}" required="false">
+                </apex:inputField>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiCliFin" >
+                <apex:outputLabel value="Titolare Contratto"/>
+                <!--apex:inputField value="{!newImpianto.Z_Cliente_Titolare__c}"  required="false"/-->
+                <apex:inputCheckBox onclick="selChkBoxClFin()" value="{!newImpianto.Z_Flag_Titolare_Cliente_Finale__c}" id="chkBoxTitClFin" required="false" selected="true"/>
+            </apex:pageBlockSectionItem>     
+            <apex:pageBlockSectionItem >
+                <span id="project_help" class="helpButton">
+                    Cliente non Fatturabile
+                    <img class="helpOrb" style="margin-right:5px" title="Ragione Sociale del Proprietario nel caso in cui non occorra che sia fatturabile." src="/s.gif"/>
+                </span>
+                <apex:inputField value="{!newImpianto.Z_Ragione_Sociale_Proprietario__c}" required="false">
+                </apex:inputField>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Cognome"/>
+                <apex:inputField value="{!newImpianto.Z_Cognome_Cliente_Finale__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nome"/>
+                <apex:inputField value="{!newImpianto.Z_Nome_Cliente_Finale__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Via/Piazza"/>
+                <apex:inputField value="{!newImpianto.Z_Indirizzo_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!newImpianto.Z_CAP_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Località"/>
+                <apex:inputField value="{!newImpianto.Z_Localita_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Provincia"/>
+                <apex:inputField value="{!newImpianto.Z_Provincia_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Telefono"/>
+                <apex:inputField value="{!newImpianto.Z_Telefono_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Fax"/>
+                <apex:inputField value="{!newImpianto.Z_Fax_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Codice Fiscale"/>
+                <apex:inputField value="{!newImpianto.Z_Codice_Fiscale_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Email"/>
+                <apex:inputField value="{!newImpianto.Z_Email_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+                       
+       </apex:pageBlockSection>
+        
+       <apex:pageBlockSection id="pbsImpianto" title="Indirizzo Impianto" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Stesso Indirizzo Proprietario"/>
+                <apex:inputField value="{!newImpianto.Z_Flag_Stesso_Indirizzo_Proprietario__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Via/Piazza"/>
+                <apex:inputField value="{!newImpianto.Z_Indirizzo_Impianto__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!newImpianto.Z_CAP_Impianto__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Località"/>
+                <apex:inputField value="{!newImpianto.Z_Localita_Impianto__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Provincia"/>
+                <apex:inputField value="{!newImpianto.Z_Provincia_Impianto__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nazione"/>
+                <apex:inputField value="{!newImpianto.Z_Nazione_Impianto__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+		<!-- INIZIO - R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto 
+        <apex:pageBlockSection id="pbsTipo" title="Tipologia Impianto e Contratto" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Tipologia Impianto (*)"/>
+                <apex:inputField value="{!newImpianto.Z_Tipo_Impianto_Descr__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiTipo">
+                <apex:outputLabel value="Tipologia Contratto (*)" />
+                <apex:inputField value="{!newImpianto.Z_Tipo_Contratto__c}" required="false" id="contrType"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        FINE - R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto -->
+        <apex:pageBlockSection id="pbsInfoContr" title="Informazioni Contratto (da inserire solo se è stata selezionata la casella di controllo Contratto)" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="(*) campi obbligatori"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Contratto"/>
+                <apex:inputCheckbox value="{!flagCreazioneContratto}"/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Codice Contratto (*)"/>
+                <apex:inputField value="{!newContratto.Name}"  required="false"/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>          
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Data di Acquisto"/>
+                <apex:inputField value="{!newContratto.Z_Data_Acquisto__c }"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <!-- INIZIO - R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto
+            <apex:pageBlockSectionItem id="pbsiPrdServMH" labelStyle="color:#0040FF" dataStyle="" >
+                <span id="project_help" class="helpButton">
+                    Contratto/Servizio
+                    <img class="helpOrb" style="margin-right:5px" title="Codice Servizio inseribile nel caso di contratti di tipo MH - MyHome." src="/s.gif"/>
+                </span>
+                <apex:inputField id="itCodPrdMH" value="{!newContratto.Z_Codice_Prodotto_MH__c}"  required="false">                    
+                </apex:inputField>
+            </apex:pageBlockSectionItem>
+            FINE - R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto -->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Data Inizio (*)"/>
+                <apex:inputField value="{!newContratto.StartDate}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiPrdServ" labelStyle="color:#72949E;" dataStyle="" >
+                <apex:outputLabel value="Contratto/Servizio"/> <!-- R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto (tolta dicitura UM)-->
+                <apex:outputPanel >
+                <apex:inputField id="itCodPrd" value="{!newContratto.Z_Codice_Prodotto__c}"/>
+                <!-- R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto
+                <script>document.getElementById('{!$Component.itCodPrd}').disabled = true; </script>
+                <!--apex:commandLink onclick="resetContrSerNum()" value="" id="reset" style="border-width:24px" title="Cancella Contratto/Servizio e Serial Number"-->
+                <!-- INIZIO - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto
+                <apex:commandLink onclick="resetContrSerNum()" value="" id="reset" style="border-width:24px" title="Cancella Contratto/Servizio">
+                <apex:image value="{!$Resource.cestino}"/>
+                </apex:commandlink>
+                FINE - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto -->
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>            
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Data Scadenza"/>
+                <apex:inputField value="{!newContratto.Z_Data_Scadenza__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <!--apex:pageBlockSectionItem id="pbsiSerNum">
+                <apex:outputLabel value="Serial Number UM"/>
+                <apex:outputPanel >
+                <apex:inputField id="itSerNum" value="{!newContratto.Z_Ser_Number__c}"/>
+                <script>document.getElementById('{!$Component.itSerNum}').disabled = true; </script>
+                <apex:commandLink onclick="resetSerNum()" value="" id="reset" style="border-width:24px" title="Cancella Serial Number">
+                <apex:image value="{!$Resource.cestino}"/>
+                </apex:commandlink>
+                </apex:outputPanel>           
+            </apex:pageBlockSectionItem-->  
+            <apex:pageBlockSectionItem labelStyle="color:#72949E;" dataStyle=""  >
+                <apex:outputLabel value="Serial Number"/> <!-- R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto (tolta dicitura UM)-->
+                <apex:inputField value="{!newContratto.Z_Serial_Number_UM__c}"  required="false"/>
+            </apex:pageBlockSectionItem>          
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Intervallo di Allert"/>
+                <apex:inputField value="{!newContratto.Z_Intervallo_di_Allert__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem labelStyle="color:#8A2908;" >
+                <apex:outputLabel value="Altro Cliente Titolare"/>
+                <apex:inputField value="{!newContratto.AccountId}"  required="false"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+    </apex:pageBlock>
+    </apex:form>
+</apex:page>

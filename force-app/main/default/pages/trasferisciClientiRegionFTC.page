@@ -1,0 +1,182 @@
+<apex:page controller="trasferisciClientiRegionFTC" id="page" sidebar="true"> <!--tabStyle="gestioneParchiClienti__tab"-->
+    <script src="/soap/ajax/15.0/connection.js" type="text/javascript"></script>
+    <script src="/soap/ajax/15.0/apex.js" type="text/javascript"></script>
+    <script language="javascript">
+      function x() { 
+            sforce.connection.login('{!user}', '{!pwd}');
+        }
+    
+        function deselect(obj) {
+            var i = 0;
+            var el = document.getElementById('page:form:block:change_owner_section:section_item_1:table:' + i + ':checkbox');           
+           while (el != null) {
+            if (el != obj && obj.checked) el.checked = false;
+            el = document.getElementById('page:form:block:change_owner_section:section_item_1:table:' + i + ':checkbox');           
+                i++;
+            }
+        }
+    </script>
+  <apex:sectionHeader title="Gestione Parco Clienti" subtitle="Trasferisci da Region {!region} a FTC" id="section_header" />
+  <apex:form id="form">
+
+        <apex:outputText value="{!USER_TERRITORY}" id="user_territory_to_insert" style="display: none; " />
+        <apex:outputText value="{!ACCOUNT_IDS}" id="account_ids_for_roolback" style="display: none; " />
+        <apex:outputText value="{!OWNER_ID}" id="owner_id_for_roolback" style="display: none; " />
+  
+    <p><apex:outputLink value="/apex/gestioneParcoClienti">Torna a Gestione Parco Clienti</apex:outputLink></p>
+
+     <apex:pageblock title="Region {!region}" id="block" >
+     <apex:panelGrid columns="2" id="grid">
+        <apex:image title="Region {!region}" url="{!CASE(region,'01',$Resource.Region01,
+                                                               '02',$Resource.Region02,
+                                                               '05',$Resource.Region05,
+                                                               '06',$Resource.Region06,
+                                                               '08',$Resource.Region08,
+                                                               '09',$Resource.Region09,
+                                                               '14',$Resource.Region14,
+                                                               '15',$Resource.Region15,
+                                                               '31',$Resource.Region31,
+                                                               '32',$Resource.Region32,
+                                                               'DIY', $Resource.DIY,
+                                                               '' )}"/>
+            <apex:panelGroup id="group">
+              <apex:pageMessage title="Seleziona il FTC a cui assegnare il cliente" severity="info" strength="2" rendered="{!ISNULL(selFTC)}" />
+              <apex:pageMessage title="Seleziona un territorio/zona ed inserisci i parametri utili all'individuazione dei clienti da trasferire" severity="info" strength="2" rendered="{!AND( ISNULL(selProv), NOT(region='DIY') ) }" />
+              <apex:pageMessage title="FTC Selezionato: {!selFTC_Name}"   severity="info" strength="2" rendered="{!AND(NOT(user_role = 'FTC'), NOT( ISNULL( selFTC ) ) )}" />
+              <apex:pageMessage title="Territorio/zona selezionata: {!selProv_Name}"    severity="info" strength="2" rendered="{!NOT(ISNULL(selProv))}" /> 
+              <apex:pageMessage title="Seleziona il cliente dall'elenco per acquisirlo dalla Region {!region}."  severity="info" strength="2" rendered="{!AND(user_role = 'FTC', NOT( ISNULL( selFTC ) ), OR( NOT( ISNULL( selProv ) ), region = 'DIY' ) ) }" />
+              <apex:pageMessage title="Il campo Ragione Sociale è obbligatorio e deve essere di almeno 3 caratteri." severity="WARNING" strength="2" rendered="{!OR(ISNULL(ragSoc),ragSoc = '',LEN(ragSoc)<3)}" />
+            <apex:pageMessages id="messages" escape="true" />
+           </apex:panelGroup>
+      </apex:panelGrid>
+      <apex:pageBlockSection title="Seleziona {!IF(region = 'DIY','','Territorio/zona')} {!IF(NOT(OR(user_role='FTC', region='DIY')),' e ','')} {!IF(NOT(user_role = 'FTC'),'FTC','')}" columns="2" id="sel_aree_section">
+          <apex:pageBlockSectionItem id="section_item_1" rendered="{!NOT( user_role = 'FTC' )}">
+             <apex:outputLabel value="FTC" for="sel_ftc" id="sel_ftc_label" />
+             <apex:selectList value="{!selFTC}" size="1" id="sel_ftc">
+                <apex:selectOptions value="{!FTC}"></apex:selectOptions>
+             </apex:selectList>
+          </apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem id="section_item_2"  rendered="{!NOT( region = 'DIY' )}">
+             <apex:outputLabel value="Territorio/zona" for="sel_aree" id="sel_prov_label" />
+             <apex:selectList value="{!selProv}" size="1" id="sel_aree">
+                <apex:selectOptions value="{!Aree}"></apex:selectOptions>
+             </apex:selectList>
+          </apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem id="section_item_1_bis" rendered="{!OR(AND (user_role = 'FTC',NOT(region='DIY')),AND(region = 'DIY',NOT(user_role = 'FTC')))}">
+          </apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem id="section_item_4">
+             <apex:outputLabel value="Ragione sociale" for="ragSoc" id="ragSoc_label" />
+             <apex:inputText id="ragSoc" value="{!ragSoc}" required="true"/>
+         </apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem id="section_item_5">
+             <apex:outputLabel value="Codice Cliente" for="codCli" id="codCli_label" />
+             <apex:inputText id="codCli" value="{!codCli}"/>
+         </apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem id="section_item_6">
+             <apex:outputLabel value="Città" for="citta" id="citta_label" />
+             <apex:inputText id="citta" value="{!citta}"/>
+         </apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem id="section_item_7">
+             <apex:outputLabel value="Provincia" for="provincia" id="prov_label" />
+             <apex:inputText id="provincia" value="{!provincia}"/>
+         </apex:pageBlockSectionItem>
+         <apex:pageBlockSectionItem id="section_item_3">
+            <apex:commandButton value="Seleziona" />
+          </apex:pageBlockSectionItem>
+       </apex:pageBlockSection>
+        <apex:pageBlockSection title="Trasferisci Cliente a {!selFTC_Name}" columns="1" id="change_owner_section" rendered="{!NOT(ragSoc = '')}">
+        <apex:pageBlockSectionItem id="section_item_1">
+     <apex:pageBlockTable value="{!accountWrappers}" var="aw" id="table">
+        <apex:column >
+           <apex:inputCheckbox id="checkbox" value="{!aw.is_selected}" onclick="deselect(this)" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Ragione Sociale</apex:facet>
+          <apex:outputLink value="/{!aw.account_instance.id}">{!aw.account_instance.name}</apex:outputLink>
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Codice Cliente</apex:facet>
+          <apex:outputField value="{!aw.account_instance.Z_IDCliente__c}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Città</apex:facet>
+          <apex:outputField value="{!aw.account_instance.billingCity}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Provincia</apex:facet>
+          <apex:outputField value="{!aw.account_instance.billingState}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Macrocategoria</apex:facet>
+          <apex:outputField value="{!aw.account_instance.Z_Macrocategoria__c}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Cognome titolare</apex:facet>
+          <apex:outputField value="{!aw.account_instance.owner.LastName}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Nome titolare</apex:facet>
+          <apex:outputField value="{!aw.account_instance.owner.FirstName}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Alias titolare</apex:facet>
+          <apex:outputField value="{!aw.account_instance.owner.Alias}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Sede principale</apex:facet>
+          <apex:outputField value="{!aw.account_instance.Z_Sede_Principale__c}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Territorio</apex:facet>
+          <apex:outputLink value="/{!aw.territory_instance.id}">{!aw.territory_instance.name}</apex:outputLink>
+        </apex:column><!--/*Migrazione Territory CHECK-->
+      </apex:pageBlockTable>
+       </apex:pageBlockSectionItem>
+         <apex:pageBlockSectionItem id="section_item_3">
+            <apex:commandButton value="Trasferisci a {!selFTC_Name}" id="trasferisci" action="{!changeOwner}" />
+      </apex:pageBlockSectionItem>
+       </apex:pageBlockSection>
+    </apex:pageBlock>
+  </apex:form>
+  
+        <script language="javascript">
+           var val = document.getElementById("page:form:user_territory_to_insert");
+              if (val != null) {
+               var user_territory = eval( val.innerHTML );
+
+                if (user_territory != undefined && user_territory.length > 0) {
+                    var user_territory_conv = new Array ();
+                    for (var index = 0;  index < user_territory.length; index++) {
+                        var obj = new sforce.SObject("UserTerritory2Association"); /*Migrazione Territory CHECK*/
+                        obj.UserId = user_territory[ index ].UserId;
+                        obj.Territory2Id = user_territory[ index ].Territory2Id; /*Migrazione Territory CHECK*/
+                        user_territory_conv.push( obj );
+                    }
+                    
+                    function success(result) {
+                        if (result[0].getBoolean("success")) {
+                            // TODO
+                        } else {
+                            a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                            o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                                     x();
+                            sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                        }
+                    }
+                    
+                    function failed(error) {
+                        a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                        o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                               x();
+                        sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                    }
+
+                   sforce.connection.sessionId='{!$Api.Session_ID}';
+                         x();
+                   sforce.connection.create( user_territory_conv, {onSuccess : success, onFailure : failed} );
+                }
+              }
+            
+    </script>
+  
+</apex:page>

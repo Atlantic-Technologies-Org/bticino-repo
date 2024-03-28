@@ -1,0 +1,15 @@
+<aura:component  implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+	<aura:attribute name ="recordId" type="id" />
+    <aura:attribute name ="errorMsg" type="string" />
+    <aura:attribute name ="pageNumnber" type="integer" default="0" />
+    <aura:attribute name ="Accordo" type= "Z_Accordo_Studio__c" />
+    <aura:attribute name ="UserPerm" type="Boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.setup}" />
+
+    <aura:if isTrue="{!v.pageNumber== -1}" >
+    	<ui:message severity="warning" closable="false">
+            <aura:unescapedHtml value="{!v.errorMsg}"/>
+        </ui:message>
+    </aura:if>
+</aura:component>

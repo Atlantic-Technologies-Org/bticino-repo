@@ -1,0 +1,288 @@
+<apex:page standardController="Account" extensions="SearchFirstController" tabStyle="Search_Create__tab" lightningStylesheets="true" title="Cliente: nuovo cliente">
+
+    <apex:sectionHeader title="{!$Label.sfTitle}" subtitle="{!IF(!isCAT,$Label.sfSubTitle,'Ricerca Installatori')}" description="{!$Label.sfTitleDescription}"/>
+    
+    <apex:actionStatus id="statusWait">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Caricamento..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel>
+    <apex:outputPanel id="searchPanel" styleClass="searchFilterFields">
+    <apex:form id="searchForm">
+    
+    <div class="searchFilterFieldsHolder">
+        <table class="searchFilterFields" width="100%">
+        <tr>
+            <!-- <td width="250px">  -->
+            <td width="125px">
+            <table width="100%">
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.account}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Ragione Sociale" for="searchName"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchName}" id="searchName" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.address}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Via" for="searchBillingStreet"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchBillingStreet}" id="searchBillingStreet" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.address}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Città" for="searchBillingCity"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchBillingCity}" id="searchBillingCity" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.address}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Provincia" for="searchBillingState"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchBillingState}" id="searchBillingState" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.telefono}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Telefono" for="searchPhone"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchPhone}" id="searchPhone" required="false"/>
+                </td>
+            </tr>
+            <!-- 03/10/2011:ABorsani: spostata colonna codice servizi 
+                <tr>
+                <td>
+                    <apex:image value="{!$Resource.code}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Codice Servizi" for="searchCodiceServizi"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchCodiceServizi}" id="searchCodiceServizi" required="false"/>
+                </td>
+            </tr>
+             -->
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.icon_enabled}" width="20" rendered="false"/>
+                    </td><td>
+                    <apex:outputLabel value="Zona di assistenza" for="sServiceZone" rendered="{!isCAT}"/>
+                </td>
+                <td width="100%">
+                    <apex:inputCheckbox value="{!sServiceZone}" id="sServiceZone" rendered="{!isCAT}"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.icon_enabled}" width="20" rendered="false"/>
+                    </td><td>
+                    <apex:outputLabel value="Installatore abituale" for="sRecentInst" rendered="{!isCAT}"/>
+                </td>
+                <td width="100%">
+                    <apex:inputCheckbox value="{!sRecentInst}" id="sRecentInst" rendered="{!isCAT}"/>
+                </td>
+            </tr>
+            <tr>    
+                <td>
+                    &nbsp;
+                </td>
+                <td width="100%" colspan="2">
+                    <apex:commandLink id="searchBtn" action="{!search}" rerender="resultPanel,errorPanel" status="processingStatus">
+                        <apex:image value="{!$Resource.Search}" height="30"/>
+                    </apex:commandLink>
+                    <apex:commandLink action="{!reset}" rerender="searchPanel,resultPanel,errorPanel" >
+                        <apex:image value="{!$Resource.Reset}" height="30" style="margin-left:5px;"/>
+                    </apex:commandLink>
+                </td>
+                <!-- 
+                <td>
+                    &nbsp;
+                </td>
+                <td width="100%">
+                    <apex:commandButton value="{!$Label.btnSearch}" action="{!search}" rerender="resultPanel,errorPanel" styleClass="searchFilterButton" status="processingStatus"/>
+                    &nbsp;
+                    <apex:commandButton value="{!$Label.btnReset}" action="{!reset}" rerender="searchPanel,resultPanel,errorPanel" styleClass="searchFilterButton"/>
+                </td>
+                 -->
+            </tr>
+        </table>
+        </td>
+         <!-- 23/08/2011: ABorsani: aggiunta nuova colonna per codice servizi e codice attivazione -->
+        <td width="125px">
+            <table width="100%">
+                <!-- 13.12.2013:AFranzini - aggiunto campo di ricerca P.IVA -->
+                <tr>
+                    <td>
+                        <apex:image value="{!$Resource.code}" width="30"/>
+                        </td><td>
+                        <apex:outputLabel value="Partita Iva" for="searchPIva"/>
+                    </td>
+                    <td width="100%">
+                        <apex:inputText value="{!searchPIva}" id="searchPIva" required="false"/>
+                    </td>
+                </tr>
+                <!-- 13.12.2013:AFranzini -->        
+                <tr>
+                    <td>
+                        <apex:image value="{!$Resource.code}" width="30"/>
+                        </td><td>
+                        <apex:outputLabel value="Codice Servizi" for="searchCodiceServizi"/>
+                    </td>
+                    <td width="100%">
+                        <apex:inputText value="{!searchCodiceServizi}" id="searchCodiceServizi" required="false"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <apex:image value="{!$Resource.code}" width="30" rendered="{!isCAT}"/>
+                        </td><td>
+                        <apex:outputLabel value="Codice Attivazione" for="searchCodiceAtt" rendered="{!isCAT}"/>
+                    </td>
+                    <td width="100%">
+                        <apex:inputText value="{!searchCodiceAtt}" id="searchCodiceAtt" required="false" rendered="{!isCAT}"/>
+                    </td>
+              </tr>
+            </table>
+          </td>
+        <!--  <td align="center" valign="middle"><table style="font-size:80%;"><tr><td width="20%" align="right"><strong>{!$Label.sfAsterik}</strong></td><td width="80%">{!$Label.sfAsterikText}</td></tr><tr><td width="20%" align="right"><strong>{!$Label.sfQuestionmark}</strong></td><td width="80%">{!$Label.sfQuestionmarkText}</td></tr></table></td> -->
+
+        </tr>
+        </table>
+    </div>
+    </apex:form>
+    <center><apex:actionStatus id="processingStatus" startText="{!$Label.sfProcessRequest}"/></center>
+    </apex:outputPanel>
+    <br/>
+    <apex:outputPanel id="resultPanel">
+        <apex:form id="resultForm">
+        
+        <apex:actionFunction action="{!origChange}" name="origChange" status="statusWait" rerender="accountresultPanel">
+            <apex:param name="origAccountId" assignTo="{!origAccountId}" value="" />
+        </apex:actionFunction>
+        
+        <apex:pageBlock id="accountresultPanel" title="{!$Label.sfAccounts}{!If(numAccounts > 0,' [' & text(numAccounts) & ']',' [0]')}" tabStyle="Account" >
+            <apex:pageBlockButtons location="top"> <!-- Marinelli aggiunto location="top" -->
+                <apex:commandButton id="createNewAccount" value="{!$Label.btnNew}" action="{!createNewAccount}" styleClass="btnSharing" rendered="{!showResult}"/>
+                <apex:commandButton id="installAnonimo" value="{!$Label.btnIstallAnonimo}" action="{!setInstallAnonimo}" rendered="{! showResult && isCAT && !ISBLANK(idModInt)}" />
+                <apex:commandButton id="alterDuplication" value="{!$Label.btnDuplicate}" status="{!IF(isCAT,'statusWait','')}" action="{!alertDuplicate}" rerender="accountresultPanel" rendered="{!showResult}"/>
+            </apex:pageBlockButtons>
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            <apex:pageMessage strength="2" severity="info" summary="{!$Label.sfNoAccountResultWarning}" rendered="{!noAccountResult}" />
+            <apex:pageBlockSection title="{!$Label.sfMatchingAccounts}" collapsible="true" columns="1" rendered="{!NOT(noAccountResult)}" >
+                <apex:pageBlockTable value="{!resultListAccounts}" var="result" rendered="{!showResult}">
+                    <apex:column >
+                        <apex:facet name="header"><apex:image value="{!$Resource.ClienteOriginale}" width="20" height="20"/></apex:facet>
+                        <apex:inputCheckbox value="{!result.orig}" disabled="{!result.disableOrig}" onclick="origChange('{!result.acc.Id}')"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header"><apex:image value="{!$Resource.ClienteDuplicato}" width="28" height="20"/></apex:facet>
+                        <apex:inputCheckbox value="{!result.clone}" disabled="{!result.disableClon}"/>
+                    </apex:column>
+                    <apex:column rendered="{! isCat && !ISBLANK(idModInt)}">
+                        <apex:commandLink value="{!$Label.btnAssocia}" action="{!bindInstallatore}" rerender="resultPanel,errorPanel" status="processingStatus">
+                            <apex:param name="inst" assignTo="{!selectedInst}" value="{!result.acc.Id}" />
+                        </apex:commandLink>
+                    </apex:column>
+                    <apex:column rendered="{! !isCat && !ISBLANK(idTkt)}">
+                        <apex:commandLink value="{!$Label.btnAssocia}" action="{!bindTicket}" rerender="resultPanel,errorPanel" status="processingStatus">
+                            <apex:param name="inst" assignTo="{!selectedCliTkt}" value="{!result.acc.Id}" />
+                        </apex:commandLink>
+                    </apex:column>
+                    <apex:column rendered="{! !isCat && !ISBLANK(idContract)}" width="80px">
+                    
+                        <span class="helpButton" style="margin-right:5px">
+                            <apex:commandLink value="{!$Label.btnAssocia}" action="{!bindContract}" rerender="resultPanel,errorPanel" status="statusWait">
+                                <apex:param name="inst" assignTo="{!selectedCliContract}" value="{!result.acc.Id}" />
+                            </apex:commandLink>
+                        <img class="helpOrb" title="ATTENZIONE: il cliente non è fatturabile, associandolo al contratto partirà il WF di approvazione. Si raccomanda la CONSEGNA DEI DATI CARTACEI all'approvatore altrimenti il processo non verrà portato a termine!" 
+                         alt="" src="/img/msg_icons/warning16.png" style="{!IF(result.acc.Z_Stato_Fatt__c && iswea=='true','','display:none')}"/>
+                        </span>
+
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">{!$Label.sfAccountName}</apex:facet>
+                        <apex:outputLink value="{!URLFOR($Action.Account.View, result.acc.Id)}">{!result.acc.Name}</apex:outputLink>
+                    </apex:column>
+                    <apex:column value="{!result.acc.BillingStreet}"/>
+                    <apex:column value="{!result.acc.BillingCity}"/>
+                    <apex:column value="{!result.acc.BillingState}"/>
+                    <!-- 18.07.2016:RTocchella - Inserito campo led Freschezza -->
+                    <apex:column value="{!result.acc.Z_LedFreschezza__c}"/>
+                    <apex:column value="{!result.acc.Phone}"/>
+                    <apex:column value="{!result.acc.Z_Partita_IVA__c}"/>
+                    <!-- 18.07.2016:RTocchella - commentata perchè non è più utilizzata -->    
+                    <!--apex:column rendered="{!isCCUser}" value="{!result.acc.Z_Partita_IVA_CC__c}"/--> 
+                    <apex:column rendered="{!isCat}"  value="{!result.acc.Z_Macrocategoria__c}" />
+                    <apex:column value="{!result.acc.Z_Codice_Servizi__c}"/>
+                    <apex:column value="{!result.acc.Z_IDCliente__c}"/>
+                    <apex:column value="{!result.acc.Z_Stato_Cliente__c}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+
+
+        <apex:pageBlock id="leadresultPanel" title="{!$Label.sfLeads}{!If(numLeads > 0,' [' & text(numLeads) & ']',' [0]')}" rendered="{!((!isCat || (isCat && !sRecentInst)) && currUserLicenseName != 'Salesforce Platform')}" > 
+            <apex:pageMessage strength="2" severity="info" summary="{!$Label.sfNoLeadResultWarning}" rendered="{!noLeadResult}" />
+            <apex:pageBlockSection title="{!$Label.sfMatchingLeads}" collapsible="true" columns="1" rendered="{!NOT(noLeadResult)}">
+                <apex:pageBlockTable value="{!resultListLeads}" var="leadItem" rendered="{!showResult}">
+                    <apex:column >
+                        <apex:facet name="header"><apex:image value="{!$Resource.ClienteOriginale}" width="20" height="20"/></apex:facet>
+                        <apex:inputCheckbox value="{!leadItem.orig}" disabled="true" onclick="origChange('{!leadItem.lea.Id}')"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header"><apex:image value="{!$Resource.ClienteDuplicato}" width="28" height="20"/></apex:facet>
+                        <apex:inputCheckbox value="{!leadItem.clone}" disabled="{!leadItem.disableClon}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">{!$Label.sfLeadCompany}</apex:facet>
+                        <apex:outputLink value="{!URLFOR($Action.Lead.View, leadItem.lea.Id)}">{!leadItem.lea.Company}</apex:outputLink>
+                    </apex:column>
+                    <apex:column value="{!leadItem.lea.Street}"/>
+                    <apex:column value="{!leadItem.lea.City}"/>
+                    <apex:column value="{!leadItem.lea.State}"/>
+                    <apex:column value="{!leadItem.lea.Z_Telefono_e_Telefono_CC__c}"/>
+                    <apex:column value="{!leadItem.lea.Z_Partita_IVA__c}"/>  
+                    <apex:column value="{!leadItem.lea.Z_Macrocategoria__c}" rendered="{!isCat}" />
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+
+        <!-- 
+        <apex:pageBlock id="contactresultPanel" title="{!$Label.sfContacts}{!If(numContacts > 0,' [' & text(numContacts) & ']',' [0]')}" tabStyle="Contact">
+            <apex:pageMessage strength="2" severity="info" summary="{!$Label.sfNoContactResultWarning}" rendered="{!noContactResult}" />
+            <apex:pageBlockSection title="{!$Label.sfMatchingContacts}" collapsible="true" columns="1" rendered="{!NOT(emptyContactList)}">
+                <apex:pageBlockTable value="{!resultListContacts}" var="contactItem">
+                    <apex:column >
+                        <apex:facet name="header">{!$Label.sfContactName}</apex:facet>
+                        <apex:outputLink value="{!URLFOR($Action.Contact.View, contactItem.Id)}">{!contactItem.Firstname}&nbsp;{!contactItem.Lastname}</apex:outputLink>
+                    </apex:column>
+                    <apex:column value="{!contactItem.Phone}"/>
+                    <apex:column value="{!contactItem.Email}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            <apex:commandButton id="createNewLead" value="{!$Label.btnNew}" action="{!createNewContact}"/>
+        </apex:pageBlock>
+         -->
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

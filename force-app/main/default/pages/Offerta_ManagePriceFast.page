@@ -1,0 +1,1182 @@
+<apex:page standardController="Z_Offerta__c" lightningStylesheets="true"
+    extensions="Offerta_ManagePriceFast" sidebar="false"
+    tabStyle="Z_Offerta__c" id="thePage" docType="html-5.0">
+
+    <apex:outputPanel id="opJquery">
+        <apex:includeScript value="{!$Resource.jQuery_Tools}" />
+        <apex:stylesheet value="{!$Resource.CSS_Tab}" />
+    </apex:outputPanel>
+
+    <style type="text/css">
+        /*NECESSARIO PER CONSENTIRE LA VISUALIZZAZIONE DELLE INTESTAZIONI ALL'INTERNO DEL FIELDSET
+            Ad esempio <!--apex:column headerValue="{!header}" styleClass="empty-column-content" -->
+        */
+        .empty-column-content {
+            display: none;
+        }
+
+        body .detailList .dataCol input[type="text"]{
+            min-width: 0rem !important;
+            min-height: 1.6rem !important;
+        }
+
+    </style>
+
+    <script>
+
+
+    function syncScrolls()
+   {
+       document.getElementById('divSectionScrollable1').scrollLeft = document.getElementById('divSectionScrollable').scrollLeft
+   }
+
+        var primaParteComm      = 'thePage:theForm:theBlock';
+        var prefixRepeatComm    = primaParteComm+':repeatGrpComm:';
+        var prefixTableComm     = ':pbGrpComm:pbtComm:';
+
+        //Colonne tabella commissioning
+        var idExclude       = "idExclude";
+        var idImportoComm   = "idImportoComm";
+        var idSaldo         = "idSaldo";
+        var idSaldoPerc     = "idSaldoPerc";
+        var idAccontoPerc   = "idAccontoPerc";
+        var idAcconto       = "idAcconto";
+
+        var prefixTotComm   = 'pbsiTotComm:totComm';
+        var prefixTotAcc    = 'pbsiTotAcc:totAcconto';
+        var prefixTotSaldo  = 'pbsiTotSaldo:totSaldo';
+
+
+        //Restituisce il valore all'interno di una casella di testo
+        function getValueInput(objId){
+
+            var objDoc = document.getElementById(objId);
+            var retVal;
+            if(objDoc!=null){
+
+                retVal = objDoc.value;
+                if(retVal!=null){
+
+                    retVal= retVal.trim();
+                    //alert('retVal input '+retVal);
+                    //retVal= retVal.replace(",",".");//.replace(currency,"");
+                    objDoc.value = retVal;
+                    //retVal= retVal.replace(",",".");
+
+                    //Verifico l'ultimo separatore a dx
+                    var posPoint = retVal.lastIndexOf('.');
+                    var posComma = retVal.lastIndexOf(',');
+
+                    if(posPoint>posComma){  //Considero il punto
+
+                        if(posPoint>-1)
+                            retVal= retVal.substring(0,posPoint).replace(/,/g,"").replace(/\./g,"")
+                                    +retVal.substring(posPoint);
+                    }else
+                        if(posPoint<posComma){ //Considero la virgola
+
+                            if(posComma>-1){
+                                retVal= retVal.substring(0,posComma).replace(/,/g,"").replace(/\./g,"")
+                                        +retVal.substring(posComma);
+
+                                //alert(retVal);
+                                retVal= retVal.replace(",",".");
+                            }
+                        }
+
+
+                    /*
+                    if(lastPointPos>-1)
+                         retVal= retVal.substring(0,lastPointPos).replace(/,/g,"")+retVal.substring(lastPointPos);
+
+                    alert('retVal '+retVal+' - lastPointPos '+lastPointPos);
+                    */
+                }
+
+                if(retVal==null || retVal==undefined || isNaN(retVal) ||
+                    (retVal!=null && retVal=='')){
+
+                        retVal = 0;
+                        objDoc.value = '0';
+                }
+            }else
+                retVal = 0;
+
+            return parseFloat(retVal);
+        }
+
+        //Restituisce il valore all'interno di un tag span/div
+        function getValueOutput(objId){
+
+            var objDoc = document.getElementById(objId);
+            var retVal;
+            if(objDoc!=null){
+
+                retVal = objDoc.innerHTML;
+                if(retVal!=null){
+
+                    retVal= retVal.trim();
+                    //alert('objId '+ objId+' - retVal output '+retVal);
+                    //.replace(currency,"");
+                    objDoc.innerHTML = retVal;
+                    retVal= retVal.replace(",",".");
+
+                    //Verifico la presenza di un solo punto
+                    var lastPointPos = retVal.lastIndexOf('.');
+                    //alert('lastPointPos '+lastPointPos);
+                    if(lastPointPos>-1)
+                         retVal= retVal.substring(0,lastPointPos).replace(".","")+retVal.substring(lastPointPos);
+
+                    //alert('objId '+ objId+' - retVal output fine '+retVal);
+                }
+
+                if(retVal==null || retVal==undefined || isNaN(retVal) ||
+                    (retVal!=null && retVal=='')){
+
+                        retVal = 0;
+                        objDoc.innerHTML = '0';
+                }
+            }else
+                retVal = 0;
+
+            return parseFloat(retVal);
+        }
+
+        function arrotonda(n){
+            return round(n,4);
+        }
+
+        function round(n,dec) {
+            n = parseFloat(n);
+            if(!isNaN(n)){
+                if(!dec) var dec= 0;
+                var factor= Math.pow(10,dec);
+                return Math.floor(n*factor+((n*factor*10)%10>=5?1:0))/factor;
+            }else{
+                return n;
+            }
+        }
+
+        function formatValue(val){
+
+            var value = ''+val;
+            //alert('formatValue '+value.replace(".",","));
+            return value.replace(".",",");
+        }
+
+        //Restituisce il numero di riga all'interno del repeat del commissioning
+        function returnIndiceTabComm(elemId, devId){
+
+            var indiceTmp = elemId.replace(prefixRepeatComm,'');
+            var indice = indiceTmp.split(':')[0];
+            //alert('prefixRepeatComm '+prefixRepeatComm+'\nelemId '+elemId+
+            //    '\nindiceTmp '+indiceTmp+'\nindice '+indice);
+            return indice;
+        }
+
+        //Restituisce l'id della tabella del commissioning che contiene l'elemento da aggiornare
+        function returnPrefixComm(elemId,devId){
+            var indiceTab = returnIndiceTabComm(elemId,devId);
+            var prefisso = prefixRepeatComm+indiceTab+prefixTableComm;
+            return prefisso;
+        }
+
+        function changeImporto(elemId,devId){
+            //alert('changeImporto');
+
+            setAcconto(elemId, devId);
+            setSaldo(elemId, devId);
+            setTotali(elemId, devId);
+        }
+
+        //Calcola l'acconto sul prodotto di commissioning
+        function setAcconto(elemId, devId){
+
+            var prefisso = returnPrefixComm(elemId,devId);
+            var indiceTmp = elemId.replace(prefisso,'');
+            var indice = indiceTmp.replace(':'+devId,'');
+
+            //alert(prefisso+indice);
+
+            var objAcconto = document.getElementById(prefisso+indice+':'+idAcconto);
+            if(objAcconto!=null){
+
+                //alert(prefisso+indice+':'+idImportoComm);
+                var importoComm = getValueInput(prefisso+indice+':'+idImportoComm);
+                var accontoPerc = getValueInput(prefisso+indice+':'+idAccontoPerc);
+                var acconto = arrotonda(importoComm*accontoPerc/100,2);
+
+                //alert('importoComm '+importoComm+' - accontoPerc '+accontoPerc+ '- acconto '+acconto);
+                objAcconto.innerHTML = formatValue(acconto);
+                objAcconto.className += " edited";
+            }
+
+        }
+
+        //Calcola l'acconto sul prodotto di commissioning
+        function setSaldo(elemId, devId){
+
+            var prefisso = returnPrefixComm(elemId,devId);
+            var indiceTmp = elemId.replace(prefisso,'');
+            var indice = indiceTmp.replace(':'+devId,'');
+
+            var objSaldo = document.getElementById(prefisso+indice+':'+idSaldo);
+            if(objSaldo!=null){
+
+                var importoComm = getValueInput(prefisso+indice+':'+idImportoComm);
+                var saldoPerc = getValueInput(prefisso+indice+':'+idSaldoPerc);
+                var saldo = arrotonda(importoComm*saldoPerc/100,2);
+
+                objSaldo.innerHTML = formatValue(saldo);
+                objSaldo.className += " edited";
+            }
+        }
+
+        //Calcola l'acconto a seguito della modifica della percentuale
+        function changeAccontoPerc(elemId, devId){
+
+            setAccontoSaldo(elemId, devId, true);
+            setTotali(elemId, devId);
+        }
+
+        //Calcola il saldo a seguito della modifica della percentuale
+        function changeSaldoPerc(elemId, devId){
+
+            setAccontoSaldo(elemId, devId, false);
+            setTotali(elemId, devId);
+        }
+
+        //In base alla variazione della percentuale, sono ricalcolati acconto e saldo
+        function setAccontoSaldo(elemId, devId, isChangedAcconto){
+
+            var prefisso = returnPrefixComm(elemId,devId);
+            var indiceTmp = elemId.replace(prefisso,'');
+            var indice = indiceTmp.replace(':'+devId,'');
+
+            var accontoPerc, saldoPerc;
+            if(isChangedAcconto){
+
+                //Recupero la percentuale di acconto
+                accontoPerc = getValueInput(prefisso+indice+':'+idAccontoPerc);
+                accontoPerc = arrotonda(accontoPerc,2);
+                if(accontoPerc>100){
+
+                    accontoPerc = 0;
+                    document.getElementById(prefisso+indice+':'+idAccontoPerc).value = formatValue(accontoPerc);
+
+                }else
+                    if(accontoPerc<0){
+
+                        accontoPerc = 0;
+                        document.getElementById(prefisso+indice+':'+idAccontoPerc).value = formatValue(accontoPerc);
+                    }
+
+                //Ricalcolo l'importo dell'acconto
+                setAcconto(elemId, devId);
+
+                //Calcolo la percentuale di saldo e il relativo importo
+                saldoPerc = 100 - accontoPerc;
+                var objSaldoPerc = document.getElementById(prefisso+indice+':'+idSaldoPerc);
+                if(objSaldoPerc!=null){
+
+                    objSaldoPerc.value = formatValue(arrotonda(saldoPerc,2));
+                    objSaldoPerc.className += " edited";
+                    setSaldo(elemId, devId);
+                }
+
+            }else{ //E' cambiata la percentuale di saldo
+
+                //Recupero la percentuale di saldo
+                saldoPerc = getValueInput(prefisso+indice+':'+idSaldoPerc);
+                saldoPerc = arrotonda(saldoPerc,2);
+                if(saldoPerc>100){
+
+                    saldoPerc = 0;
+                    document.getElementById(prefisso+indice+':'+idSaldoPerc).value = formatValue(saldoPerc);
+
+                }else
+                    if(saldoPerc<0){
+
+                        saldoPerc = 0;
+                        document.getElementById(prefisso+indice+':'+idSaldoPerc).value = formatValue(saldoPerc);
+                    }
+
+                //Ricalcolo l'importo di saldo
+                setSaldo(elemId, devId);
+
+                //Calcolo la percentuale di acconto e il relativo importo
+                accontoPerc = 100 - saldoPerc;
+                var objAccontoPerc = document.getElementById(prefisso+indice+':'+idAccontoPerc);
+                if(objAccontoPerc!=null){
+
+                    objAccontoPerc.value = formatValue(arrotonda(accontoPerc,2));
+                    objAccontoPerc.className += " edited";
+                    setAcconto(elemId, devId);
+                }
+
+            }
+
+        }
+
+        //Calcola i totali di commissioning, escludendo i prodotti rimossi
+        function setTotali(elemId, devId){
+
+            var indiceTab = returnIndiceTabComm(elemId,devId);
+            var prefixTableTotComm = prefixRepeatComm+indiceTab+':pbGrpComm:pbsGrpComm:';
+            var prefisso = returnPrefixComm(elemId,devId);
+
+            //Calcolo i 3 totali: importo, acconto e saldo
+            var totImporto  = 0;
+            var totAcconto  = 0;
+            var totSaldo    = 0;
+            var rowIndex    = 0;
+
+            var importo, acconto, saldo;
+
+            var objFlag = document.getElementById(prefisso+rowIndex+':'+idExclude);
+            while(objFlag!=null){
+
+                if(!objFlag.checked){
+
+                    importo     = getValueInput(prefisso+rowIndex+':'+idImportoComm);
+                    acconto     = getValueOutput(prefisso+rowIndex+':'+idAcconto);
+                    saldo       = getValueOutput(prefisso+rowIndex+':'+idSaldo);
+
+                    totImporto  += importo;
+                    totAcconto  += acconto;
+                    totSaldo    += saldo;
+
+                } //if(!objFlag.value)
+
+                rowIndex++;
+                objFlag = document.getElementById(prefisso+rowIndex+':'+idExclude);
+
+            } //while(objFlag!=null)
+
+            //alert('totImporto '+totImporto+'\ntotAcconto '+totAcconto+
+            //    '\ntotSaldo '+totSaldo+'\nprefixTotComm '+prefixTotComm+
+            //    '\nprefixTableTotComm '+prefixTableTotComm);
+
+            //alert(prefixTableTotComm+prefixTotComm);
+            var objTotImporto = document.getElementById(prefixTableTotComm+prefixTotComm);
+            if(objTotImporto!=null){
+
+                objTotImporto.innerHTML = formatValue(arrotonda(totImporto,2));
+                objTotImporto.className += " edited";
+            }
+
+            var objTotAcconto = document.getElementById(prefixTableTotComm+prefixTotAcc);
+            if(objTotAcconto!=null){
+
+                objTotAcconto.innerHTML = formatValue(arrotonda(totAcconto,2));
+                objTotAcconto.className += " edited";
+            }
+
+            var objTotSaldo = document.getElementById(prefixTableTotComm+prefixTotSaldo);
+            if(objTotSaldo!=null){
+
+                objTotSaldo.innerHTML = formatValue(arrotonda(totSaldo,2));
+                objTotSaldo.className += " edited";
+            }
+
+        }
+
+        //Gestisce il ricalcolo nel caso sia aggiunto o rimosso un flag
+        function changeEscludi(elemId,devId){
+
+            showHideRowElements(elemId, devId);
+            setTotali(elemId, devId);
+        }
+
+        //Mostra o nasconde gli elementi all'interno della riga
+        //qualora il prodotto sia incluso o escluso
+        function showHideRowElements(elemId, devId){
+
+            var prefisso = returnPrefixComm(elemId,devId);
+            var indiceTmp = elemId.replace(prefisso,'');
+            var indice = indiceTmp.replace(':'+devId,'');
+
+            var objFlag = document.getElementById(prefisso+indice+':'+idExclude);
+            if(objFlag!=null){
+
+                var objImportoComm = document.getElementById(prefisso+indice+':'+idImportoComm);
+                if(objImportoComm!=null)
+                    objImportoComm.style.display = objFlag.checked? 'none' : '';
+
+                var objAccontoPerc = document.getElementById(prefisso+indice+':'+idAccontoPerc);
+                if(objAccontoPerc!=null)
+                    objAccontoPerc.style.display = objFlag.checked? 'none' : '';
+
+                var objAcconto = document.getElementById(prefisso+indice+':'+idAcconto);
+                if(objAcconto!=null)
+                    objAcconto.style.display = objFlag.checked? 'none' : '';
+
+                var objSaldoPerc = document.getElementById(prefisso+indice+':'+idSaldoPerc);
+                if(objSaldoPerc!=null)
+                    objSaldoPerc.style.display = objFlag.checked? 'none' : '';
+
+                var objSaldo = document.getElementById(prefisso+indice+':'+idSaldo);
+                if(objSaldo!=null)
+                    objSaldo.style.display = objFlag.checked? 'none' : '';
+
+
+            } //if(objFlag!=null)
+
+        }
+
+        function formatNumber(elemId){
+
+            var value = document.getElementById(elemId).value;
+            if(value!=null){
+
+                value = value.trim();
+
+                var pos = value.indexOf('.');
+
+                //alert('pos '+pos+ '- value.substring(pos) '+value.substring(pos));
+                if(pos>-1 && value.substring(pos)=='.0')
+                    document.getElementById(elemId).value = value.substring(0,pos);
+            }
+
+        }
+
+        //20/07/2018:ABorsani:aggiunto per CRM-1111
+
+        function getElement(elemId){
+
+            return document.getElementById(elemId);
+        }
+
+        function runJSRemoteForn(elemId){
+
+            console.log('invoke remote');
+
+            var objForn = {};
+            objForn.htmlIdSelOpt = elemId;
+
+            var objFornSel = getElement(elemId);
+            if(objFornSel!=null)
+                objForn.idFornSel = objFornSel.value;
+
+            Visualforce.remoting.Manager.invokeAction(
+                    '{!$RemoteAction.Offerta_ManagePriceFast.retrieveInfoForn}',
+                    objForn,
+                    handleFornResult
+                );
+        }
+
+        function handleFornResult(result, event){
+
+            if (event.status) {
+
+                console.log('$$$ result '+ JSON.stringify(result));
+                var msg = result.msgInfo;
+
+                var isValidForn = (result.idFornSel!=null);
+                var objText     = getElement(result.htmlIdSelOpt+':myImg');
+
+                console.log('$$$ objText '+objText+' - isValidForn '+isValidForn);
+
+                if(objText!=null){
+
+                    objText.style.display = (isValidForn? '' : 'none');
+                    objText.title = unescape(msg);
+                }
+
+                var objInputManQMC = getElement(result.htmlIdRow+':inputManQMC');
+                if(objInputManQMC)
+                    objInputManQMC.style.display = (isValidForn? 'none' : '');
+
+
+
+            } else if (event.type === 'exception') {
+                alert(''+event.message+' '+event.where);
+
+            } else {
+                alert(''+event.message);
+            }
+
+        }
+
+        function onBlurRicalcola(){
+
+            calcolaFromBlur();
+            return false;
+        }
+
+        function onBlurRicalcolaPrezzoNetto(){
+
+            propagaValorePrezzo();
+            return false;
+        }
+        //
+
+    </script>
+
+
+
+    <apex:sectionHeader title="{!$Label.Title_PriceDefinition & ' ' & Z_Offerta__c.Name}" />
+    <!--Dario Buitta 2023-09-11 Pulizia
+		<apex:variable var="isVendDiretta"
+			value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c}" />-->
+
+    <apex:variable var="CostoOffField"
+        value="{!$ObjectType.Z_Offerta__c.Fields.Z_Costo__c}" />
+
+    <apex:variable var="CostoGrpOffField"
+        value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_TotaleCosto__c}" />
+
+    <apex:variable var="PrezzoGrpOffField"
+        value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_TotaleVendita__c.Name}" />
+
+    <apex:variable var="ScontoGrpOffField"
+        value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Sconto__c.Name}" />
+
+    <apex:variable var="MargineGrpOffField"
+        value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Margine__c.Name}" />
+
+    <apex:variable var="MargMedGGField"
+        value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Name}" />
+
+    <apex:variable var="isOffMargMedGG"
+        value="{!Z_Offerta__c.Z_Tipo__c=='Zucchini Italia' || Z_Offerta__c.Z_Tipo__c=='EDM Italia' ||
+                            Z_Offerta__c.Z_Tipo__c=='Media Tensione' || Z_Offerta__c.Z_Tipo__c=='Ceb quadri speciali' || Z_Offerta__c.Z_Tipo__c=='GammaP speciale' || Z_Offerta__c.Z_Tipo__c=='Cablofil speciale' || Z_Offerta__c.Z_Tipo__c=='Quadri'}" />
+
+    <apex:variable var="totalPriceListOffField"
+        value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_TotaleListino__c.Name}" />
+
+    <!-- 17/07/2018:ABorsani:aggiunto per qdr -->
+    <apex:variable var="FornGrpOffField" value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Fornitore__c.Name}" />
+    <apex:variable var="QdrGrpOffField" value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_QDR__c.Name}" />
+
+    <apex:actionStatus id="statusWait" >
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px"
+                                    width="120px" ImageUrl="{!$Resource.Loading}"
+                                    messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+    <!--  -->
+
+    <apex:pageMessages id="theMsg" />
+
+    <apex:pageMessage id="msgBatch" severity="warning" strength="2"
+                        rendered="{!need2runBatch}" summary="{!$Label.MsgRunBatchDefPrezzi}" />
+
+    <apex:form id="theForm">
+        <apex:outputPanel id="refreshPanel" rendered="{!refreshPage}">
+
+            <!-- This panel is only shown when the controller wants the parent page to perform a 'reload' -->
+            <script>
+            // force the browser to reload the 'top' page using the current URL
+            //location.reload();
+            window.location.href = window.location.href;
+        </script>
+        </apex:outputPanel>
+        <apex:pageBlock id="theBlock" >
+        <script type="text/javascript">
+                    $ = jQuery.noConflict();
+
+
+                    $(document).ready(function(){
+                        //$("body").css("overflow", "hidden");
+                        adjustHtmlSectionWidth('80%', '80%', '80%', '10.5%', '80%', '80%', '80%');
+                        adjustHtmlOnTableGroups('80%');
+                        resizeHeight();
+                        $(window).resize(function() {
+                           resizeHeight();
+                         });
+                     });
+
+                    function resizeHeight(){
+                        var w = window.outerWidth;
+                        var h = window.outerHeight;
+                        h = h- (45*h/100);
+                        var txt = "Window size: width=" + w + ", height=" + h;
+                        console.log(txt);
+                        //$('body .pbBody').css('height', h+'px !important');
+                        $('.divSectionTotal').height(h);
+
+                    }
+
+                    function adjustHtmlOnTableGroups(inputWidth){
+
+                        $('table[id*=pbtFr] input[type=text]').css('width', inputWidth);
+
+
+                    }
+
+                    function adjustHtmlSectionWidth(listinoWidth,
+                                                    offertaWidth,
+                                                    modLivWidth,
+                                                    margineM,
+                                                    gruppiHeadWidth,
+                                                    prezzoWidth,
+                                                    scontoWidth){
+
+                        $('div[id*=pageBlockListinoId] div.pbSubsection').css('width', listinoWidth);
+                        //$('div[id*=pageBlockListinoId] div.pbSubsection').css('border', '1px solid red');
+                        $('div[id*=pageBlockSectionOffertaId] div.pbSubsection').css('width', offertaWidth);
+                        //$('div[id*=pageBlockSectionOffertaId] div.pbSubsection').css('border', '1px solid black');
+                        //$('div[id*=pageBlockSectionModificaLivelloId] div.pbSubsection').css('width', modLivWidth);
+                        //$('div[id*=pageBlockSectionModificaLivelloId] div.pbSubsection').css('border', '1px solid blue');
+
+                        //$('table[id*=pageBlockSectionMargineId]').css('margin-left', margineM);
+                        $('div[id*=pageBlockModificaTable]>div.pbSubsection').css('width', listinoWidth);
+                        //$('table[id*=pageBlockSectionMargineId]').css('border', '1px solid green');
+                        $('div[id*=pbsGruppi] div.pbSubsection').css('width', gruppiHeadWidth);
+                        //$('div[id*=pbsGruppi] div.pbSubsection').css('border', '1px solid pink');
+                        $('div[id*=pageBlockSectionPrezzoId] div.pbSubsection').css('width', prezzoWidth);
+                        $('div[id*=pageBlockSectionScontoId] div.pbSubsection').css('width', scontoWidth);
+                        $('div[id*=pageBlockSectionOffertaId] div.pbSubsection table td').css({'width':'16%','padding':'4px'});
+                        $('div[id*=pageBlockSectionOffertaId] div.pbSubsection table th').css({'width':'17%','padding':'4px'});
+                        //$('div[id*=pageBlockSectionPrezzoId] div.pbSubsection').css('border', '1px solid orange');
+
+                        //$('table[id*=pageBlockSectionScontoId]').css('border', '1px solid grey');
+
+
+
+
+                        //$( "#thePage:theForm:theBlock:pbsGruppi" ).css( "position", "relative" );
+
+
+
+                    }
+
+
+                </script>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton value="{!$Label.Btn_Save}" action="{!salva}"
+                    rendered="{!isValidOff}" rerender="theForm,theMsg"
+                    status="statusSalvataggio" />
+                <apex:commandButton value="{!$Label.Btn_Exit}" action="{!esci}"
+                    immediate="true" />
+            </apex:pageBlockButtons>
+
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699"
+                        borderSize="1" height="50px" width="120px"
+                        ImageUrl="{!$Resource.Loading}"
+                        messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+                </apex:facet>
+            </apex:actionStatus>
+
+            <!-- ######################################### OFFERTA SECTION ########################################### -->
+
+
+                <div class="divSectionTotal">
+            <!-- Inizio FieldSet sull'offerta -->
+            <apex:pageBlockSection columns="3" rendered="{!!ISBLANK(offerta.listFields)}" id="pageBlockSectionOffertaId" title="Informazioni Offerta ">
+
+
+                <!-- ########################################## LISTINO SECTION ########################################### -->
+
+                <apex:outputPanel rendered="{!!ISBLANK(Z_Offerta__c.Id)}" >
+
+                    <div style="text-align:center">
+                        <label><strong>{!$ObjectType.Z_Offerta__c.Fields.Z_Listino__c.Label}</strong></label>
+                        <apex:outputLink value="{!URLFOR($Action.Z_Listino__c.View, Z_Offerta__c.Z_Listino__c)}" rendered="{!!ISBLANK(Z_Offerta__c.Z_Listino__c)}" target="_blank">
+                            {!Z_Offerta__c.Z_Listino__r.Name}
+                        </apex:outputLink>
+                    </div>
+
+                </apex:outputPanel>
+
+
+
+                <apex:repeat value="{!offerta.listFields}" var="field">
+
+                    <apex:pageBlockSectionItem rendered="{!!($ObjectType.Z_Offerta__c.fields[field].Updateable && $ObjectType.Z_Offerta__c.fields[field].Accessible)}">
+                        <apex:outputPanel >
+                            <span class="helpButton"> <apex:outputLabel value="{!IF(field.fieldPath=totalPriceListOffField && Z_Offerta__c.Z_Tipo__c='Quadri', field.Label ,field.Label)}" />
+                                <img class="helpOrb"
+                                title="{!$ObjectType.Z_Offerta__c.Fields[field].InlineHelpText}"
+                                alt="" src="/s.gif"
+                                style="IF (!ISBLANK($ObjectType.Z_Offerta__c.Fields[field].InlineHelpText),'','display: none')" />
+                            </span>
+                        </apex:outputPanel>
+                        <apex:outputPanel >
+                            <apex:outputField value="{!offerta.off[field.fieldPath]}" />
+                            <apex:image value="/img/msg_icons/warning16.png"
+                                rendered="{!CostoOffField==$ObjectType.Z_Offerta__c.Fields[field] && offerta.MissingCost && fieldVisible.Z_Margine__c}"
+                                title="Valore parziale per presenza di prodotti senza costo"
+                                style="margin-left:10px;" />
+                        </apex:outputPanel>
+                    </apex:pageBlockSectionItem>
+
+                    <apex:pageBlockSectionItem rendered="{!$ObjectType.Z_Offerta__c.fields[field].Updateable && $ObjectType.Z_Offerta__c.fields[field].Accessible}">
+                        <apex:outputPanel >
+                            <span class="helpButton"> <apex:outputLabel value="{!field.Label}" /> <img class="helpOrb"
+                                title="{!$ObjectType.Z_Offerta__c.Fields[field].InlineHelpText}"
+                                alt="" src="/s.gif"
+                                style="IF (!ISBLANK($ObjectType.Z_Offerta__c.Fields[field].InlineHelpText),'','display: none')" />
+                            </span>
+                        </apex:outputPanel>
+                        <apex:inputField value="{!offerta.off[field.fieldPath]}"
+                            required="{!OR(field.Required,CONTAINS(offerta.off.Z_Sistemi__c, 'Testaletto'))}"
+                            rendered="{!$ObjectType.Z_Offerta__c.fields[field]!=$ObjectType.Z_Offerta__c.fields.Z_MargMedGGFTC__c}" />
+                    </apex:pageBlockSectionItem>
+
+
+
+
+                </apex:repeat>
+
+                <apex:pageBlockSectionItem rendered="{!offerta.MissingCost}" />
+
+            </apex:pageBlockSection>
+
+
+
+
+            <!-- ############################### MODIFICA LIVELLO SECTION ###################################### -->
+            <apex:pageBlockSection columns="2" id="pageBlockModificaTable">
+
+                    <apex:panelGrid id="pageBlockSectionModificaLivelloId"  style="width:30%">
+
+                            <apex:outputpanel rendered="{!fieldVisible.Z_LivelloGrpPrevSist__c}" style="width:30% !important">
+                                <label><strong>{!$Label.Lbl_ChangeLevel}</strong></label>
+
+                            </apex:outputpanel>
+
+                            <apex:outputpanel rendered="{!fieldVisible.Z_LivelloGrpPrevSist__c}" >
+                                <apex:selectRadio value="{!selectedVal}" onclick="enableColumn()">
+                                    <apex:selectOptions value="{!listSelOpt}" />
+                                </apex:selectRadio>
+
+
+                            </apex:outputpanel>
+
+
+
+                        <apex:actionFunction name="enableColumn" action="{!enableColumn}"
+                            rerender="outputPanelSectionEdited, pageBlockFakeRowTableId, thePage:theMsg, thePage:theMsgBtm"
+                        status="statusSalvataggio" />
+
+                    </apex:panelGrid>
+                <!-- ######################################## PREZZO SECTION ########################################## -->
+
+                <apex:outputpanel style="width:50%" id="outputPanelSectionEdited">
+
+                    <apex:panelGrid id="pageBlockSectionPrezzoId"
+                        rendered="{!selectedVal=PrezzoGrpOffField && fieldVisible.Z_LivelloGrpPrevSist__c}" columns="2">
+
+                        <apex:pageBlockSectionItem rendered="{!userPermission.ModificaScontoGrp__c || userPermission.ModificaMargineGrp__c}">
+
+                            <label><strong>Al&nbsp;salvataggio&nbsp;salva&nbsp;i&nbsp;valori&nbsp;in&nbsp;base&nbsp;a</strong></label>
+                            <apex:selectList value="{!selectedPropVal}" multiselect="false"  size="1">
+                                <apex:selectOptions value="{!listSelOptProp}" />
+                            </apex:selectList>
+
+                        </apex:pageBlockSectionItem>
+
+                        <!--apex:commandButton value="Applica Prezzo"
+                            rendered="{!isValidOff}" action="{!propagaValore}"
+                            rerender="theBlock,thePage:theMsg, thePage:theMsgBtm, thePage:theForm:theBlock:pbsGruppi"
+                            status="statusSalvataggio" /-->
+
+                    </apex:panelGrid>
+
+                <!-- #################################### SCONTO SECTION ################################################# -->
+
+                <!-- Inizio pannello sconto -->
+                    <apex:panelGrid id="pageBlockSectionScontoId"
+                        rendered="{!selectedVal=ScontoGrpOffField && userPermission.ModificaScontoGrp__c && fieldVisible.Z_LivelloGrpPrevSist__c && fieldVisible.Z_Sconto__c}" columns="3">
+
+
+                            <label><strong><span id="project_help" class="helpButton">Sconto:<img class="helpOrb" title="Valore fisso da applicare sui gruppi" src="/s.gif" /></span></strong></label>
+
+                            <apex:inputField value="{!fakeObjSconto.Z_Perc3Int2Dec__c}" />
+
+                            <apex:commandButton value="Applica Sconto"
+                                rendered="{!isValidOff}" action="{!propagaValore}"
+                                rerender="theBlock,thePage:theMsg, thePage:theMsgBtm, thePage:theForm:theBlock:pbsGruppi"
+                                status="statusSalvataggio" />
+
+                    </apex:panelGrid>
+
+                <!-- #################################################### MARGINE ####################################### -->
+
+                    <apex:pageMessage severity="warning" strength="2" title="Attenzione:"
+                        rendered="{!selectedVal=ScontoGrpOffField && (!userPermission.ModificaScontoGrp__c || !fieldVisible.Z_LivelloGrpPrevSist__c || !fieldVisible.Z_Sconto__c)}"
+                        summary="Sconto non applicabile in quanto utente non abilitato oppure parametro non previsto sull'offerta" />
+
+                    <apex:panelGrid rendered="{!selectedVal=MargineGrpOffField && userPermission.ModificaMargineGrp__c && fieldVisible.Z_LivelloGrpPrevSist__c && fieldVisible.Z_Margine__c }"
+                        columns="3" id="pageBlockSectionMargineId">
+
+                        <label><strong><span id="project_help" class="helpButton">Margine:<img class="helpOrb" title="Valore fisso da applicare sui gruppi" src="/s.gif" /></span></strong></label>
+                        <apex:inputField value="{!fakeObjMargine.Z_Perc3Int2Dec__c}" />
+
+                        <apex:commandButton value="Applica Margine" rendered="{!isValidOff}"
+                            action="{!propagaValore}"
+                            rerender="theBlock,thePage:theMsg, thePage:theMsgBtm, thePage:theForm:theBlock:pbsGruppi"
+                            status="statusSalvataggio" />
+                    </apex:panelGrid>
+
+                    <apex:pageMessage severity="warning" strength="2" title="Attenzione:"
+                        rendered="{!selectedVal=MargineGrpOffField && userPermission.ModificaMargineGrp__c && offerta.missingCost && fieldVisible.Z_LivelloGrpPrevSist__c && fieldVisible.Z_Margine__c}"
+                        summary="Margine non applicabile per presenza di prodotti senza costo: impostarlo manualmente in tabella dove consentito" />
+
+                    <apex:pageMessage severity="warning" strength="2" title="Attenzione:"
+                        rendered="{!selectedVal=MargineGrpOffField && (!userPermission.ModificaMargineGrp__c || !fieldVisible.Z_LivelloGrpPrevSist__c || !fieldVisible.Z_Margine__c)}"
+                        summary="Margine non applicabile in quanto utente non abilitato oppure parametro non previsto sull'offerta" />
+
+                    <!-- Fine pannello margine -->
+                </apex:outputpanel>
+
+            </apex:pageBlockSection>
+
+
+            <!-- Inizio tabella riassuntiva dei gruppi -->
+            <!-- && !ISBLANK(fsGrp) -->
+
+            <apex:pageBlockSection id="pbsGruppi"
+                title="{!$ObjectType.Z_Gruppo_offerta__c.LabelPlural}"
+                rendered="{!!gruppi.empty}" columns="1">
+
+                <!-- Applica Manodopera STC -->
+                <apex:pageBlockSectionItem rendered="{!showManodopera}">
+                    <label>
+                            <strong>Manodopera STC ({!Z_Offerta__c.currencyIsoCode})</strong>
+                            <span id="project_help" class="helpButton">
+                                <img class="helpOrb" title="Valore fisso da applicare sui gruppi" src="/s.gif" />
+                            </span>
+                    </label>
+                    <apex:outputPanel id="opMandop" >
+                        <apex:inputField value="{!fakeObjCostoManQMC.Z_Num14Int4Dec__c}" />
+                        <apex:commandButton value="Applica valore"
+                            action="{!applicaManodopera}" rendered="{!isValidOff}"
+                            rerender="theBlock,thePage:theMsg, thePage:theMsgBtm"
+                            status="statusSalvataggio" />
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+
+                <!-- Applica Marginalità Media GG -->
+                <apex:pageBlockSectionItem rendered="{!isOffMargMedGG && $ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Accessible}">
+
+                    <label> <strong>{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Label}</strong>
+                    </label>
+                    <apex:outputPanel >
+                        <apex:inputField value="{!fakeObjMargGG.Z_Num3Int2Dec__c}" />
+                        <apex:commandButton value="Applica valore"
+                            action="{!applicaMargGG}" rendered="{!isValidOff}"
+                            rerender="theBlock,thePage:theMsg, thePage:theMsgBtm, theForm:msgBatch, theForm:msgBatchBottom"
+                            status="statusSalvataggio" />
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+
+            <apex:actionFunction name="calcolaFromBlur" action="{!calcolaFromBlur}" status="statusSalvataggio" rerender="pageBlockFakeRowTableId,thePage:theMsg, thePage:theMsgBtm"/>
+            <apex:actionFunction name="propagaValorePrezzo" action="{!propagaValorePrezzo}" status="statusSalvataggio" rerender="pageBlockFakeRowTableId"/>
+
+            <!-- START TABELLA FAKE ROW-->
+            <apex:pageBlockSection id="pageBlockFakeRowTableId">
+            <apex:outputPanel id="outputPanel">
+                <center>
+                    <div style="margin-bottom: 0; margin-left: 0; margin-top: 0; margin-right: 0px; position: relative; text-align: center; white-space: nowrap; float: left;">
+                        <apex:commandLink action="{!doPrevious}" rendered="{!hasPrevious}" value="Previous" />
+
+                        <apex:outputLabel rendered="{!NOT(hasPrevious)}" value="Previous" />
+                        <span>
+                            <apex:outputLabel value="Pagina " rendered="{!hasPrevious || hasNext}" /> <apex:inputText value="{!tmpPageIndex}"
+                                style="width:60px"
+                                onChange="goToPage()" rendered="{!hasPrevious || hasNext}"
+                            />
+                            <apex:outputLabel value="{!' di '& TEXT(totalPages)}"
+                                rendered="{!hasPrevious || hasNext}"
+                            />
+                        </span>
+                        <apex:outputLabel value="Righe totali: {!totalRecords} " />
+
+                        <apex:commandLink action="{!doNext}" rendered="{!hasNext}" value="Next" />
+
+                        <apex:outputLabel rendered="{!NOT(hasNext)}" value="Next" />
+
+                    </div>
+                </center>
+                <br />
+
+            </apex:outputPanel>
+
+
+                <apex:actionFunction name="goToPage" action="{!goToPage}"
+                    rerender="pbtFr,outputPanelNav" status="statusSalvataggio" />
+                <apex:pageBlockTable id="pbtFr" value="{!fakeRowsListPagin}" var="sR">
+                    <!--apex:column value="{!fakeRow.ListinoRR__c}" /-->
+                    <apex:column value="{!sR.Name}" />
+
+                    <apex:column headerValue="Ordine stampa"  >
+                        <apex:inputField value="{!sR.OrdineStampa__c}" style="width:100px" />
+                    </apex:column>
+
+
+                    <!--START costo manodopera-->
+                    <apex:column headerValue="Costo Manodopera ({!Z_Offerta__c.CurrencyIsoCode})" rendered="{!showManodopera && fildestLabel=='Quadri'}" >
+                        <apex:inputField id="inputManQMC" value="{!sR.CostoManodopera__c}"
+                            rendered="{!sR.QMC__c && ISBLANK(sR.Fornitore__c)}" onblur="onBlurRicalcola()" />
+                        <apex:outputField value="{!sR.CostoManodopera__c}"
+                            rendered="{!!sR.QMC__c || (!ISBLANK(sR.Fornitore__c) && sR.QDR__c)}" />
+
+                        <!-- 23/07/2018:ABorsani:aggiunto per CRM-1111 Definizione Prezzi QDR -->
+                        <apex:outputText id="ManQDR" style="{!IF(ISBLANK(sR.Fornitore__c) && !sR.QDR__c,'display:none','')}" />
+                        <!--  -->
+                    </apex:column>
+                    <!--END costo manodopera-->
+                    <!--START MAX COSTO MANODOPERA STC-->
+                    <apex:column value="{!sR.CostoManodopera__c}" rendered="{!fildestLabel=='Quadri'}" />
+
+                    <!--END MAX COSTO MANODOPERA STC-->
+                    <!--START QMC-->
+                    <apex:column headerValue="QMC"  rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:inputField value="{!sR.QMC__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <!--END QMC-->
+                    <!--START QDR-->
+                    <apex:column headerValue="QDR"  rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:inputField value="{!sR.QDR__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <!--END QDR-->
+                    <!--START fornitore-->
+                    <apex:column headerValue="Fornitore"  rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:selectList id="selForn" value="{!sR.Fornitore__c}" multiselect="false" size="1"
+                                        style="max-width:170px; min-width: auto;line-height:0rem"
+                                        onchange="runJSRemoteForn(this.id)" onblur="onBlurRicalcola()">
+                            <apex:selectOptions value="{!fakeRowListForn}" />
+                        </apex:selectList>
+                    </apex:column>
+                    <!--END fornitore-->
+                    <!--START RICARICA QDR-->
+                    <apex:column headerValue="RICARICA QDR (%)"  rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:inputField value="{!sR.RicaricaQDR__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <!--END RICARICA QDR-->
+                    <!--START QUANTITÀ-->
+                    <apex:column headerValue="QUANTITÀ"  rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:inputField value="{!sR.Quantita__c}" onblur="onBlurRicalcola()" style="width:60px"/>
+                    </apex:column>
+                    <!--END QUANTITÀ-->
+                    <!--START TEMPO MONTAGGIO-->
+                    <apex:column value="{!sR.TempoMontaggio__c}" rendered="{!fildestLabel=='Quadri'}" />
+                    <!--END TEMPO MONTAGGIO-->
+                    <!--START ORE MDO EXTRA (UNITARIO)-->
+                    <apex:column headerValue="ORE MDO EXTRA (UNITARIO)"  rendered="{!fildestLabel=='Quadri'}">
+                        <apex:inputField value="{!sR.OreMDOExtra__c}" onblur="onBlurRicalcola()" />
+                    </apex:column>
+                    <!--END ORE MDO EXTRA (UNITARIO)-->
+                    <!--START COSTO DI MONTAGGIO (UNITARIO)-->
+                    <apex:column value="{!sR.CostoMontaggio__c}"  rendered="{!fildestLabel=='Quadri'}"/>
+                    <!--END COSTO DI MONTAGGIO (UNITARIO)-->
+                    <!--START COSTO PRI UNIT.-->
+                    <apex:column value="{!sR.CostoPRI__c}" rendered="{!fildestLabel=='Quadri'}" />
+                    <!--END COSTO PRI UNIT.-->
+                    <!--START COSTO NON BT UNIT-->
+                    <apex:column value="{!sR.CostoNONBT__c}"  rendered="{!fildestLabel=='Quadri'}" />
+                    <!--END COSTO NON BT UNIT-->
+                    <!--START COSTO NON BT UNIT-->
+                    <apex:column headerValue="COSTO ACQ EXTRA (UNITARIO)"  rendered="{!fildestLabel=='Quadri'}">
+                        <apex:inputField value="{!sR.ValoreACQExtra__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <!--END COSTO NON BT UNIT-->
+                    <!--START COSTO MAT.CONSUMO UNIT.-->
+                    <apex:column headerValue="COSTO MAT.CONSUMO UNIT." rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:inputField value="{!sR.CostoMatConsumo__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <!--END COSTO MAT.CONSUMO UNIT.-->
+                    <!--START COSTO DI TRASPORTO UNIT.-->
+                    <apex:column headerValue="COSTO DI TRASPORTO UNIT." rendered="{!fildestLabel=='Quadri'}" >
+                        <apex:inputField value="{!sR.CostoTrasporto__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <!--END COSTO DI TRASPORTO UNIT.-->
+                    <!--START COSTO DI TRASFORMAZIONE UNIT.-->
+                    <apex:column value="{!sR.CostoTrasformazione__c}"  rendered="{!fildestLabel=='Quadri'}" />
+                    <!--END COSTO DI TRASFORMAZIONE UNIT.-->
+                    <!--START TOTALE COSTO UNIT.-->
+                    <apex:column value="{!sR.CostoTotale__c}" rendered="{!fildestLabel!='My Home'}"/>
+                    <!--END TOTALE COSTO UNIT.-->
+                    <!--START LISTINO RR-->
+                    <apex:column value="{!sR.ListinoRR__c}" rendered="{!fildestLabel!='My Home'}"/>
+                    <!--END LISTINO RR-->
+                    <!--START Prezzo acq. Fornitore MRicotta BICSWT-976-->
+                    <apex:column value="{!sR.PrezzoAcqFornitore__c}" rendered="{!fildestLabel!='My Home'}"/>
+                    <!--END Prezzo acq. Fornitore-->
+                    <!--START Sconto RR-->
+                    <apex:column headerValue="SCONTO RR" rendered="{!selectedVal == 'Z_Sconto__c' && fildestLabel!='My Home'}" >
+                        <apex:inputField value="{!sR.ScontoRR__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <apex:column value="{!sR.ScontoRR__c}" rendered="{!selectedVal != 'Z_Sconto__c' && fildestLabel!='My Home'}" />
+
+
+                    <!--END Sconto RR-->
+                    <!--START PREZZO MATERIALE IQ UNIT.-->
+                    <apex:column value="{!sR.PrezzoMaterialeIQ__c}" rendered="{!fildestLabel!='My Home' && fildestLabel!='EDM/MT/ZI'}"/>
+                    <!--END PREZZO MATERIALE IQ UNIT.-->
+
+                    <!--START PREZZO TRASFORMAZIONE IQ UNIT.-->
+                    <apex:column value="{!sR.PrezzoTrasformazioneIQ__c}" rendered="{!fildestLabel=='Quadri'}" />
+                    <!--END PREZZO TRASFORMAZIONE IQ UNIT.-->
+                    <!--START PREZZO TOTALE IQ UNIT.-->
+                    <apex:column headerValue="PREZZO TOTALE IQ UNIT." rendered="{!selectedVal == 'Z_TotaleVendita__c'}" >
+                        <apex:inputField value="{!sR.PrezzoNettoIQ_Input__c}" onblur="onBlurRicalcolaPrezzoNetto()"/>
+                    </apex:column>
+                    <apex:column value="{!sR.PrezzoNettoIQ__c}" rendered="{!selectedVal != 'Z_TotaleVendita__c'}" />
+                    <!--END PREZZO TOTALE IQ UNIT.-->
+                    <!--START MARGINE GG-->
+                    <apex:column headerValue="MARGINE GG"  rendered="{!fildestLabel!='My Home'}" >
+                        <apex:inputField value="{!sR.MargineGG__c}" onblur="onBlurRicalcola()" style="width:100px" />
+                    </apex:column>
+                    <!--END MARGINE GG-->
+                    <!--START PREZZO MATERIALE GG UNIT.-->
+                    <apex:column value="{!sR.PrezzoMaterialeGG__c}"  rendered="{!fildestLabel=='Quadri'}"/>
+                    <!--END PREZZO MATERIALE GG UNIT.-->
+                    <!--START PREZZO TRASFORMAZIONE GG UNIT.-->
+                    <apex:column value="{!sR.PrezzoTrasformazioneGG__c}"  rendered="{!fildestLabel=='Quadri'}"/>
+                    <!--END PREZZO TRASFORMAZIONE GG UNIT.-->
+                    <!--START PREZZO TOTALE GG UNIT.-->
+                    <apex:column value="{!sR.PrezzoNettoGG__c}" />
+                    <!--END PREZZO TOTALE GG UNIT.-->
+                    <!--START TOTALE COSTO PDB-->
+                    <apex:column value="{!sR.TotaleCostoPDB__c}"  rendered="{!fildestLabel=='Catalogo Estero'}"/>
+                    <!--END TOTALE COSTO PDB-->
+                    <!--START TOTALE COSTO PDB GROUP-->
+                    <apex:column value="{!sR.TotaleCostoPDBGroup__c}"  rendered="{!fildestLabel=='Catalogo Estero'}"/>
+                    <!--END TOTALE COSTO PDB GROUP-->
+
+
+
+                    <!--START MARGINE BT-->
+                    <apex:column headerValue="MARGINE BT" rendered="{!selectedVal == 'Z_Margine__c' && fildestLabel!='My Home'}" >
+                        <apex:inputField value="{!sR.MargineBT_Input__c}" onblur="onBlurRicalcola()"/>
+                    </apex:column>
+                    <apex:column value="{!sR.MargineBT_Input__c}" rendered="{!selectedVal != 'Z_Margine__c' && fildestLabel!='My Home'}" />
+                    <!--END MARGINE BT.-->
+                </apex:pageBlockTable>
+                <!-- paginazione -->
+
+
+
+            </apex:pageBlockSection>
+            <!-- END TABELLA FAKE ROW-->
+
+            <br style="" />
+
+            <!-- ######################################### COMMISSIONING ############################################### -->
+
+            <ul class="tabs">
+                <!-- Gruppo commissioning -->
+                <apex:repeat id="tabComm" value="{!listGrpComm}" var="grpComm">
+                    <li><apex:outputLink value="#" id="idTab">{!grpComm.grpOff.name}</apex:outputLink>
+                    </li>
+                </apex:repeat>
+            </ul>
+
+            <!-- Inizio repeat per commissioning -->
+            <apex:repeat id="repeatGrpComm" value="{!listGrpComm}" var="grpComm">
+                <div id="divGrpComm">
+
+                    <apex:pageBlock id="pbGrpComm">
+                        <!--Dario Buitta 2023-09-11 Pulizia
+					   <apex:pageBlockSection id="pbsGrpComm" columns="3"
+						   showHeader="false">
+
+						   <apex:pageBlockSectionItem id="pbsiTotComm"
+							   dataStyle="width:16.66%" labelStyle="width:16.66%">
+							   <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotCommissioning__c.Label}" />
+							   <apex:outputField id="totComm"
+								   value="{!offerta.off.Z_TotCommissioning__c}" />
+						   </apex:pageBlockSectionItem>
+
+						   <apex:pageBlockSectionItem id="pbsiTotAcc"
+							   dataStyle="width:16.66%" labelStyle="width:16.66%">
+							   <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotaleAcconto__c.Label}" />
+							   <apex:outputField id="totAcconto"
+								   value="{!offerta.off.Z_TotaleAcconto__c}" />
+						   </apex:pageBlockSectionItem>
+
+						   <apex:pageBlockSectionItem id="pbsiTotSaldo"
+							   dataStyle="width:16.66%" labelStyle="width:16.66%">
+							   <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotaleSaldo__c.Label}" />
+							   <apex:outputField id="totSaldo"
+								   value="{!offerta.off.Z_TotaleSaldo__c}" />
+						   </apex:pageBlockSectionItem>
+					   </apex:pageBlockSection>-->
+                        <br />
+
+                        <!--Dario Buitta 2023-08-03 Pulizia
+
+                        <apex:pageBlockTable id="pbtComm" value="{!grpComm.listProdComm}"
+                            var="prodComm">
+
+                            <apex:column headerValue="Escludi">
+                                <apex:inputCheckBox id="idExclude"
+                                    onchange="changeEscludi(this.id,'idExclude')"
+                                    value="{!prodComm.selected}" />
+                            </apex:column>
+
+                            <apex:column value="{!prodComm.prodServ.Name}" />
+
+                            <apex:column value="{!prodComm.prodServ.Z_Descrizione__c}" />
+
+
+                            <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_Importo__c.Label}">
+                                <apex:inputField id="idImportoComm"
+                                    onchange="changeImporto(this.id,'idImportoComm')"
+                                    value="{!prodComm.prodServ.Z_Importo__c}"
+                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                            </apex:column>
+
+                            <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_PercentualeAcconto__c.Label}">
+                                <apex:inputField id="idAccontoPerc"
+                                    onchange="changeAccontoPerc(this.id,'idAccontoPerc')"
+                                    value="{!prodComm.prodServ.Z_PercentualeAcconto__c}"
+                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                            </apex:column>
+
+                            <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_Acconto__c.Label}">
+                                <apex:outputField id="idAcconto"
+                                    value="{!prodComm.prodServ.Z_Acconto__c}"
+                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                            </apex:column>
+
+                            <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_PercentualeSaldo__c.Label}">
+                                <apex:inputField id="idSaldoPerc"
+                                    onchange="changeSaldoPerc(this.id,'idSaldoPerc')"
+                                    value="{!prodComm.prodServ.Z_PercentualeSaldo__c}"
+                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                            </apex:column>
+
+                            <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_Saldo__c.Label}">
+                                <apex:outputText id="idSaldo"
+                                    value="{!prodComm.prodServ.Z_Saldo__c}"
+                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                            </apex:column>
+                        </apex:pageBlockTable>-->
+
+                    </apex:pageBlock>
+
+
+
+                </div>
+            </apex:repeat>
+            </div>
+            <!-- Fine repeat per commissioning -->
+
+            <script>
+                    $(function() {
+                        $("ul.tabs").tabs("div.panes > div");
+                    });
+
+            </script>
+
+
+
+        </apex:pageBlock>
+        <apex:pageMessages id="theMsgBtm" />
+        <apex:pageMessage id="msgBatchBottom" severity="warning" strength="2"
+                    rendered="{!need2runBatch}" summary="{!$Label.MsgRunBatchDefPrezzi}" />
+
+    </apex:form>
+
+</apex:page>

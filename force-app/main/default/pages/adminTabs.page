@@ -1,0 +1,380 @@
+<apex:page tabStyle="Account">
+
+    <apex:form id="theForm">
+        <apex:panelGrid cellpadding="5" cellspacing="5" columns="1" width="100%" bgcolor="#afdc98">
+            <apex:outputPanel >
+            <apex:image value="{!$Resource.icon_tabs}" width="50"/>
+            <apex:outputText value="Configurazioni MDN - CALL CENTER - BIC " style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:20px;font-weight:bold;text-align:center;color:black"/>
+            </apex:outputPanel>
+        </apex:panelGrid>
+        
+        <br/>
+        
+        <apex:outputPanel >
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#fdfe80">
+                
+               <apex:outputPanel >
+                   <apex:outputLink value="{!URLFOR($Action.Z_MDN__c.List,$ObjectType.Z_MDN__c)}">
+                        <apex:image value="{!$Resource.icon_mdn}" width="45"/>
+                        <apex:outputText value="MDN" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                   </apex:outputLink>
+                </apex:outputPanel>
+               
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/ConsoleAmministrazione">
+                        <apex:image value="{!$Resource.ConsoleAmminMDN_Icon}" width="45" />
+                        <apex:outputText value="Console Amministrazione MDN" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+             
+               <!-- 
+               <apex:outputPanel >
+                    <apex:outputLink value="/apex/consoleMDN">
+                        <apex:image value="{!$Resource.icon_console}" width="45"/>
+                        <apex:outputText value="CONSOLE PROFILI UTENTE E PRODOTTI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                 -->
+            
+                <apex:outputPanel >
+                     <apex:outputLink value="/apex/consoleMDN_Prodotti1">
+                            <apex:image value="{!$Resource.icon_console}" width="45"/>
+                            <apex:outputText value="CONSOLE PRODOTTI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                     </apex:outputLink>
+                </apex:outputPanel> 
+             
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/consoleProdotti">
+                        <apex:image value="{!$Resource.icon_MKO}" width="45" />
+                        <apex:outputText value="Configurazione MKO e Sconto/Valore " style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+             
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_Soglia_Approvazione__c.List,$ObjectType.Z_Soglia_Approvazione__c)}"> <!-- value="/a10" -->
+                        <apex:image value="{!$Resource.icon_soglie}" width="45"/>
+                        <apex:outputText value="SOGLIE" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/ConsoleFamigliaSconti">
+                        <apex:image value="{!$Resource.icon_FamSconto}" width="45" />
+                        <apex:outputText value="Configurazione Famiglie di Sconto" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                <!--
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_AbilitaFS__c.List,$ObjectType.Z_AbilitaFS__c)}"> 
+                        <apex:image value="{!$Resource.icon_FamSconto}" width="45" />
+                        <apex:outputText value="Elenco Famiglie di Sconto" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                 -->
+                <!-- 
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/Blocco_modalita_Recupero">
+                        <apex:image value="{!$Resource.icon_blocco_mdn}" width="45"/>
+                        <apex:outputText value="BLOCCO MDN" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                 -->
+                
+            </apex:panelGrid>
+        </apex:outputPanel>
+        <br/>
+        
+        <apex:outputPanel >
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#EA6401">
+            
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/ConsoleBuoni" >
+                        <apex:image value="{!$Resource.icon_ticket}" width="45"/>
+                        <apex:outputText value="AMMINISTRAZIONE BUONI PREPAGATI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink> 
+                </apex:outputPanel>
+            
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_ContoAmministrativo__c.List,$ObjectType.Z_ContoAmministrativo__c)}" >
+                        <apex:image value="{!$Resource.icon_tariffa}" width="45"/>
+                        <apex:outputText value="CONTI AMMINISTRATIVI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_BuonoPrepagato__c.List,$ObjectType.Z_BuonoPrepagato__c)}" >
+                        <apex:image value="{!$Resource.icon_ticket}" width="45"/>
+                        <apex:outputText value="ELENCO BUONI PREPAGATI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+            </apex:panelGrid>
+        </apex:outputPanel>
+        
+        <br/>
+        <apex:outputPanel >
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#b7a752">
+            
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_Caso_Costi__c.List,$ObjectType.Z_Caso_Costi__c)}" >
+                        <apex:image value="{!$Resource.icon_costiticket}" width="45"/>
+                        <apex:outputText value="COSTI TICKET" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_DocTecnica__c.List,$ObjectType.Z_DocTecnica__c)}" >
+                        <apex:image value="{!$Resource.icon_documentazione}" width="45"/>
+                        <apex:outputText value="DOCUMENTAZIONE TECNICA" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+            
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/CustSettingFattCC">
+                        <apex:image value="{!$Resource.icon_costiticket}" width="45"/>
+                        <apex:outputText value="CONFIGURAZIONE FATTURE CC" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="/apex/templateConfig">
+                        <apex:image value="{!$Resource.icon_templateconfig}" width="45"/>
+                        <apex:outputText value="TEMPLATE CONFIGURATION" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_FatturaCC__c.List,$ObjectType.Z_FatturaCC__c)}">
+                        <apex:image value="{!$Resource.icon_costiticket}" width="45"/>
+                        <apex:outputText value="GENERAZIONE FATTURE CC" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_Caso_CostoOggetto__c.List,$ObjectType.Z_Caso_CostoOggetto__c)}" >
+                        <apex:image value="{!$Resource.icon_costiticket}" width="45"/>
+                        <apex:outputText value="{!UPPER($objectType.Z_Caso_CostoOggetto__c.Label)}" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+            
+             </apex:panelGrid>
+        </apex:outputPanel>
+        <br/>
+        <apex:outputPanel >
+        <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#7aa8d7">
+            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Liste_Valori__c.List,$ObjectType.Z_Liste_Valori__c)}" >
+                    <apex:image value="{!$Resource.icon_elencovalori}" width="45"/>
+                    <apex:outputText value="ELENCO VALORI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Qualifica_Contatto__c.List,$ObjectType.Z_Qualifica_Contatto__c)}" >
+                    <apex:image value="{!$Resource.Icon_Contatto}" width="45"/>
+                    <apex:outputText value="QUALIFICA CONTATTO" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+<!-- MMARINELLI            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Incidenze__c.List,$ObjectType.Z_Incidenze__c)}" >
+                    <apex:image value="{!$Resource.icon_incidenze}" width="45"/>
+                    <apex:outputText value="INCIDENZE" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+-->            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_CAP__c.List,$ObjectType.Z_CAP__c)}">
+                    <apex:image value="{!$Resource.icon_cappario}" width="45"/>
+                    <apex:outputText value="CAPPARIO" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Concorrente_tab__c.List,$ObjectType.Z_Concorrente_tab__c)}" >
+                    <apex:image value="{!$Resource.icon_concorrenti}" width="45"/>
+                    <apex:outputText value="CONCORRENTI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+            <!--Dario Buitta 2023-09-19 Pulizia
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Marchio__c.List,$ObjectType.Z_Marchio__c)}" >
+                    <apex:image value="{!$Resource.icon_marchiAccount}" width="45"/>
+                    <apex:outputText value="MARCHI ACCOUNT" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Provenienza__c.List,$ObjectType.Z_Provenienza__c)}" >
+                    <apex:image value="{!$Resource.icon_provenienze}" width="45"/>
+                    <apex:outputText value="PROVENIENZE" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>-->
+
+            <!--Dario Buitta 2023-07-31 Pulizia
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Costo_Km__c.List,$ObjectType.Z_Costo_Km__c)}" >
+                    <apex:image value="{!$Resource.icon_costo_km}" width="45"/>
+                    <apex:outputText value="Costi KM" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_Codice_Voce_Spesa__c.List,$ObjectType.Z_Codice_Voce_Spesa__c)}" >
+                    <apex:image value="{!$Resource.icon_elencovalori}" width="45"/>
+                    <apex:outputText value="CODICI VOCE SPESA" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>
+            
+            <apex:outputPanel >
+                <apex:outputLink value="{!URLFOR($Action.Z_NotificheTrigger__c.List,$ObjectType.Z_NotificheTrigger__c)}" >
+                    <apex:image value="{!$Resource.icon_templateconfig}" width="45"/>
+                    <apex:outputText value="NOTIFICHE TRIGGER" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink>
+            </apex:outputPanel>-->
+            
+        </apex:panelGrid>
+        </apex:outputPanel>
+        
+        <br/>
+        <apex:outputPanel >
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#747e96">
+            
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_MH_Funzioni_Impianti__c.List,$ObjectType.Z_MH_Funzioni_Impianti__c)}" >
+                        <apex:image value="{!$Resource.FunzionalitaMHImpianto}" width="45"/>
+                        <apex:outputText value="FUNZIONALITA' MH/IMPIANTO" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_MH_Funzionalit__c.List,$ObjectType.Z_MH_Funzionalit__c)}" >
+                        <apex:image value="{!$Resource.FunzioniMH}" width="45"/>
+                        <apex:outputText value="FUNZIONI MH" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_Elenco_Dispositivi_Impianti__c.List,$ObjectType.Z_Elenco_Dispositivi_Impianti__c)}" >
+                        <apex:image value="{!$Resource.FunzioniMH}" width="45"/>
+                        <apex:outputText value="{!$ObjectType.Z_Elenco_Dispositivi_Impianti__c.Label}" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+            
+             </apex:panelGrid>
+        </apex:outputPanel>
+        <br/>
+  
+        <apex:outputPanel >
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#FFFFCC">
+            
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_Configuration_File__c.List,$ObjectType.Z_Configuration_File__c)}" >
+                        <apex:image value="{!$Resource.ConfigFile}" width="45"/>
+                        <apex:outputText value="CONFIGURAZIONE FILE CARICAMENTO PREVENTIVI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_Preventivista__c.List,$ObjectType.Z_Preventivista__c)}" >
+                        <apex:image value="{!$Resource.preventivatori}" width="45"/>
+                        <apex:outputText value="TABELLA DI CONFIGURAZIONE PREVENTIVATORI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_Listino__c.List,$ObjectType.Z_Listino__c)}" >
+                        <apex:image value="{!$Resource.icon_elencovalori}" width="45"/>
+                        <apex:outputText value="TABELLA DI ESTENSIONE LISTINI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_WorkflowCoda__c.List,$ObjectType.Z_WorkflowCoda__c)}" >
+                        <apex:image value="{!$Resource.preventivatori}" width="45"/>
+                        <apex:outputText value="TABELLA DI WORKFLOW CODE PREVENTIVATORI" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+            
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_VisibilitaCampiPrevSistema__c.List,$ObjectType.Z_VisibilitaCampiPrevSistema__c)}" >
+                        <apex:image value="{!$Resource.icon_elencovalori}" width="45"/>
+                        <apex:outputText value="CONFIGURAZIONE VISIBILITA' CAMPI PREVENTIVI DETTAGLIO" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                                
+                </apex:outputPanel>
+                <!--Dario Buitta 2023-07-31 Pulizia
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_ProdCommissioning__c.List,$ObjectType.Z_ProdCommissioning__c)}" >
+                        <apex:image value="{!$Resource.Icon_Commissioning}" width="45"/>
+                        <apex:outputText value="PRODOTTI COMMISSIONING" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                                
+                </apex:outputPanel>-->
+                
+            </apex:panelGrid>
+        </apex:outputPanel> 
+        <br/> 
+        <apex:outputPanel >
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#D0A4AA">
+                          
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_Portale__c.List,$ObjectType.Z_Portale__c)}" >
+                        <apex:image value="{!$Resource.icon_webportal}" width="45"/>
+                        <apex:outputText value="Portali Web" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                                
+                </apex:outputPanel>
+                 <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_Nazione__c.List,$ObjectType.Z_Nazione__c)}" >
+                        <apex:image value="{!$Resource.icon_nazioni}" width="45"/>
+                        <apex:outputText value="Elenco Nazioni" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>             
+                </apex:outputPanel>
+                
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_PortalUser__c.List,$ObjectType.Z_PortalUser__c)}" >
+                        <apex:image value="{!$Resource.icon_portal_user}" width="45"/>
+                        <apex:outputText value="Utenti portali" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>          
+                </apex:outputPanel>
+                                                
+                <apex:outputPanel >
+                    <apex:outputLink value="{!URLFOR($Action.Z_TraduzioneIAM__c.List,$ObjectType.Z_TraduzioneIAM__c)}" >
+                        <apex:image value="{!$Resource.icon_nazioni}" width="45"/>
+                        <apex:outputText value="{!$ObjectType.Z_TraduzioneIAM__c.LabelPlural}" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>
+                </apex:outputPanel>
+                
+            </apex:panelGrid>
+        </apex:outputPanel>
+        <br/> 
+        <apex:outputPanel >
+        
+            <apex:panelGrid cellpadding="5" cellspacing="5" columns="2" width="100%" bgcolor="#F1BA48">
+            
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_OrdineBIC__c.List,$ObjectType.Z_OrdineBIC__c)}" >
+                        <apex:image value="{!$Resource.Icon_Commissioning}" width="45"/>
+                        <apex:outputText value="{!UPPER($ObjectType.Z_OrdineBIC__c.Label)}" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>                
+                </apex:outputPanel>
+            
+                <apex:outputLink value="/setup/ui/listCustomSettingsData.apexp?id={!$ObjectType.Elenco_Articoli_per_Tipo_Ods__c.keyPrefix}" >
+                    <apex:image value="/img/icon/custom51_100/keys32.png" width="45"/>
+                    <apex:outputText value="{!UPPER($ObjectType.Elenco_Articoli_per_Tipo_Ods__c.Label)}" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputLink> 
+                
+                <apex:outputPanel >
+                     <apex:outputLink value="{!URLFOR($Action.Z_ServizioProdotto__c.List,$ObjectType.Z_ServizioProdotto__c)}" >
+                        <apex:image value="{!$Resource.icon_elencovalori}" width="45"/>
+                        <apex:outputText value="{!UPPER($ObjectType.Z_ServizioProdotto__c.Label)}" style="position:absolute;margin-top:15px;margin-left:20px;font-family:calibri;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+                    </apex:outputLink>             
+                </apex:outputPanel>
+                
+            </apex:panelGrid>
+            
+        </apex:outputPanel>     
+    </apex:form>
+    
+</apex:page>

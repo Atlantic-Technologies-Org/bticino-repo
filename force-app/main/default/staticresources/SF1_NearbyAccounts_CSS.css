@@ -1,0 +1,411 @@
+.oneAlohaPage {
+    overflow: inherit;
+}
+
+html,
+body,
+body >.container-fluid,
+body >.container-fluid > div.row,
+body >.container-fluid > div.row > div.col-sm-9,
+body >.container-fluid > div.row > div.col-sm-9 > #map-canvas
+{
+    height: 100%;
+    display: block;
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    font-size: 14px;
+}
+
+div.applogo span.logo > i {
+    margin: 0 -0.3em;
+}
+
+div.applogo span.logo > i:first-child,
+div.applogo span.logo > i:last-child {
+    font-size: 60%;
+    margin: 0;
+}
+
+.navbar-collapse .navbar-nav {
+    margin-bottom: 0;
+}
+
+.datetime-container input {
+    cursor: pointer !important;
+    text-align: center;
+    background-color: white !important;
+    /*border: none;
+    box-shadow: none;*/
+    width: 49%;
+    display: inline-block;
+}
+
+.filters-container.hidden-xs .slider.slider-horizontal{
+    width: 96%;
+    margin-left: 4%;
+}
+
+.filters-container form .categories-container {
+    list-style: none;
+    margin: 0px;
+    padding-left: 0;
+}
+
+.filters-container form .categories-container > li > label {
+    font-weight: bold;
+    width: 100%;
+    border-bottom: 1px solid #bbb;
+}
+
+.filters-container form .categories-container ul {
+    list-style: none;
+    margin: 0 0 0 20px;
+    padding-left: 0;
+    margin-bottom: 1em;
+}
+
+.filters-container form .categories-container li {
+    margin: 0 0 0px 0;
+}
+.filters-container form .categories-container label {
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.filters-container form .categories-container label i.fa {
+    float: right;
+    text-shadow: 0px 1px 1px rgba(0,0,0,0.24);
+    font-size: 1.5em;
+}
+
+.filters-container form .btn-container div[class^="col-"] {
+    padding: 0 .25em !important;
+}
+
+.filters-container form .eraser-container {
+    margin-bottom: 0.5em;
+}
+
+
+/*
+ * User calendar infowindow
+ */
+.user-calendar ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.user-calendar ul > li .event-date {
+  color: #888;
+  padding-top: 3px;
+}
+
+
+/* Segment colors */
+i.lob-clubs {
+    color: #9309f7;
+}
+i.lob-home {
+    color: #7be600;
+}
+i.lob-hospitality {
+    color: #fdda00;
+}
+i.lob-hcp {
+    color: #ff0027;
+}
+i.lob-other {
+    color: #999;
+}
+i.lob-google {
+    color: #5ac4ff;
+}
+
+.info-window {
+    text-align: center;
+    min-height: 10em;
+}
+.info-window .name {
+    margin: 0;
+}
+.info-window .app-link, .info-window .sfdc-link {
+    color: #428bca;
+    display: inline-block;
+    font-size: 2em;
+    width: 3em;
+    cursor: pointer;
+}
+.info-window .app-link > span, .info-window .sfdc-link > span {
+    color: black;
+    display: block;
+    font-size: .5em;
+}
+.info-window .place-icon {
+    height: 1em;
+    margin: 0 .15em .1em 0;
+}
+.no-right-padding {
+    padding-right: 0;
+}
+#map-canvas {
+    text-align: center;
+}
+#map-canvas .map-loader {
+    color: #ccc;
+    /* background-image: url('/resource/1412687332000/SF1_Commons/img/nearby_accounts/nearby_accounts-logo-blur.png'); */
+    background-image: url('/resource/1412687332000/SF1_Commons/img/nearby_accounts/atlanticLogo.png');
+    height: 100%;
+    width: 100%;
+    background-size: 256px auto;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+
+
+
+/*
+* Check In form
+*/
+.modal-body .section-label {
+    font-size: 18px;
+    display: block;
+    width: 100%;
+    line-height: 2;
+    margin-bottom: .5em;
+    /*border-bottom: 1px solid #2a94d6;*/
+    text-transform: uppercase;
+    color: #fff;
+    background-color: #2a94d6;
+    padding-left: .5em;
+}
+
+.multiselect-options > .btn-group > label {
+    line-height: 1.5;
+    margin: 0 .5em .5em 0;
+    font-weight: normal;
+}
+
+.multiselect-options > .btn-group > label {
+    background-color: #eee !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.multiselect-options > .btn-group > label.active {
+    background-color: #5ac4ff !important;
+}
+.input-string {
+	width: 100%;
+}
+
+
+/*
+*
+*/
+.slider.slider-horizontal > .slider-track > .slider-selection {
+    background-image: none;
+    background-color: #ddd;
+}
+
+.radius-label {
+    font-weight: bold;
+}
+
+.form-group > a > label > i {
+    color: #ccc;
+}
+
+.form-group > a > label {
+    color: #333;
+}
+
+/*
+* Fixing messed up buttons
+*/
+.btn {
+    /*background: none !important;*/
+    line-height: 3em;
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+    min-width: 3.5em;
+    background-image: none !important;
+}
+.search-places-btn {
+    background-color: #5ac4ff !important;
+}
+
+.search-accounts-btn {
+    background-color: #fff87d !important;
+}
+
+.clockpicker-popover {
+    z-index: 1050;
+}
+
+/*
+* Smartphone
+*/
+@media (max-width: 767px) {
+    #map-canvas {
+        position: fixed !important;
+        top: 0px;
+        left: 0;
+        bottom: 50px;
+        width: 100%;
+        height: initial !important;
+    }
+    .navbar-collapse {
+        max-height: 400px;
+    }
+    .filters-container form {
+        padding: 0 2em;
+    }
+
+    .navbar-toggle {
+        float: left;
+        margin-left: 8px;
+        margin-right: 0;
+    }
+
+    .navbar-toggle .fa {
+        display: block;
+    }
+
+    .navbar-toggle:not(.collapsed) .fa.collapsed-only {
+        display: none;
+    }
+    .navbar-toggle.collapsed > .fa.collapsed-hide {
+        display: none;
+    }
+    .navbar-toggle:not(.collapsed) > .fa.collapsed-hide {
+        display: inline-block;
+    }
+	.filter-label {
+		font-size: 18px;
+		display: block;
+		width: 100%;
+		line-height: 2;
+		margin-top: .5em;
+		/* border-bottom: 1px solid #2a94d6; */
+		text-transform: uppercase;
+		color: #fff;
+		/*background-color: #2a94d6;*/
+		padding-left: .5em;
+	}
+.searchbar {
+	background-color: #2a94d6;
+    border-color: #2a94d6
+}
+	
+}
+
+/*
+*  Desktop / Tablet
+*/
+@media (min-width: 768px) {
+    .eraser-container {
+        padding: 0 !important;
+        margin: 0 0 0.5em 0 !important;
+    }
+    .navbar-default {
+        background-color: transparent;
+        border: none;
+
+    }
+    .filters-container {
+        position: fixed;
+        left: 16px;
+        top: 0px;
+        width: 26%;
+        overflow: auto;
+        max-height: 100%;
+        padding: 0px 3em 0px 1em;
+    }
+	.filter-label {
+		visibility: hidden;
+	}
+}
+
+
+/*
+ * CSS Loader
+ */
+.loader {
+    text-align: center;
+    padding: 50% 0;
+}
+
+/* TABS */
+ul.tab {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+}
+
+/* Float the list items side by side */
+ul.tab li {float: left;}
+
+/* Style the links inside the list items */
+ul.tab li a {
+    display: inline-block;
+    color: black;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+/* Change background color of links on hover */
+ul.tab li a:hover {background-color: #ddd;}
+
+/* Create an active/current tablink class */
+ul.tab li a:focus, .active {background-color: #ccc;}
+
+/* MVitamia Ovverride Lightnig class */
+
+.form-group {
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* MVitamia Support class */
+
+.marginTop {
+    margin-top: 1rem !important;
+} 
+
+.marginBottom {
+    margin-bottom: 1rem !important;
+} 
+
+.marginRight {
+    margin-right: 1rem !important;
+} 
+
+.marginLeft {
+    margin-left: 1rem !important;
+} 
+
+.paddingTop {
+    padding-top: 1rem !important;
+} 
+
+.paddingBottom {
+    padding-bottom: 1rem !important;
+} 
+
+.paddingRight {
+    padding-right: 1rem !important;
+} 
+
+.paddingLeft {
+    padding-left: 1rem !important;
+} 

@@ -1,0 +1,22 @@
+<!--
+ - Created by dgagliardi on 25/09/2020.
+ -->
+
+<aura:component implements="force:lightningQuickAction,force:hasRecordId,flexipage:availableForRecordHome"
+                description="AggiornaFreschezza"
+                access="global"
+                controller="AggiornaFreschezzaController">
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="caso" type="Case"/>
+
+    <!--<aura:handler name="init" value="{! this }" action="{! c.doInit }"/>-->
+    <!--<div class="slds-col slds-size_1-of-1 mt5 slds-clearfix">-->
+
+        <div class="slds-align_absolute-center slds-m-top_medium">
+            <lightning:button variant="brand" label="Conferma dati Cliente" onclick="{!c.conferma}"/>
+        </div>
+    <!--</div>-->
+
+
+
+</aura:component>

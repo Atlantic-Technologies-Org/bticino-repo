@@ -1,0 +1,25 @@
+<!--
+ - Created by MRicotta on 10/05/2021.
+ -->
+
+<aura:component description="TrattativeInChiusura" controller="TrattativeInChiusuraController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable" access="global">
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="listTrattative" type="List" />
+    <aura:attribute access="private" name="tableHeader" type="List" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:if isTrue="{!and(v.listTrattative != null, v.listTrattative.length > 0)}" >
+        <div class="slds-card_boundary" style="padding-bottom: 1px">
+            <lightning:card iconName="custom:custom53" title="Trattative in lavorazione"  >
+
+                   <!--<lightning:datatable aura:id="tableComponent" hideCheckboxColumn="true" keyField="id" columns="{!v.tableHeader}" data="{!v.listTrattative}" />-->
+                <div class="slds-notify slds-notify_alert slds-alert_warning " role="alert" style="margin-bottom:-9px;border-bottom-left-radius: 3px;border-bottom-right-radius: 3px;">
+
+                    <h2>{!$Label.c.TrattativeInCorso}
+                    </h2>
+                </div>
+            </lightning:card>
+        </div>
+    </aura:if>
+</aura:component>

@@ -1,0 +1,254 @@
+<!--
+ - Created by ftrapani on 02/02/2021.
+ -->
+
+<aura:component description="BS_SingleOli" access="global" controller="BS_UnisciPreventivi" >
+    <aura:attribute name="objectItem" type="OpportunityLineItem" />
+    <aura:attribute name="opty" type="Opportunity" />
+    <aura:attribute name="mapCanali" type="Map" /><!--BICSWITCHON aggiungere HW-->
+    <aura:attribute name="mapOliList" type="Map" /><!--BICSWITCHON-->
+    <aura:attribute name="newOLIList" type="OpportunityLineItem[]" />
+    <aura:attribute name="oliList" type="OpportunityLineItem[]" />
+    <aura:attribute name="showMessageSave" type="Boolean" default="false" /><!--BICSWITCHON BICSWT-981-->
+    <aura:attribute name="mapOliCanali" type="Map" default="{}"/><!--BICSWITCHON BICSWT-981-->
+    <aura:attribute name="oliWithTrattativa" type="List" /> <!--BICSWITCHON POC4 oli da cui sono state create trattative-->
+    <aura:attribute name="hasMdn" type="Boolean" default="false"/> <!--BICSWITCHON POC4 oli da cui sono state create trattative-->
+    <aura:attribute name="FamArtTemplateTO" type="String" default=""/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Famiglia/Articolo -->
+    <aura:attribute name="promoKitTemplateTO" type="Boolean" default="false"/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Promo kit -->
+    <aura:attribute name="showPreventivista" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo prezzo preventivo-->
+    <aura:attribute name="showPrezzoNetto" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo prezzo netto-->
+    <aura:attribute name="showCanale" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo canale-->
+    <aura:attribute name="disableCanale" type="Boolean" default="false" /><!--BICSWITCHON controlli sul disable canale-->
+    <aura:attribute name="showFidelizzazione" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo sconto fidelizzazione-->
+    <aura:attribute name="showRecupero" type="Boolean"  /><!--BICSWITCHON controlli sul campo recupero-->
+    <aura:attribute name="showVDHW" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo VD HW-->
+    <aura:attribute name="optyPassed" type="Boolean" default="false"/> <!--BICSWITCHON Segnalazioni-->
+    <aura:attribute name="showCodiceArticolo" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo codice prodotto-->
+    <aura:attribute name="showSemaforo" type="Boolean" default="false" /><!--BICSWITCHON controlli sul campo semaforo-->
+    <aura:attribute name="utility" type="Utility__c"/><!--BICSWT-1188 - Inserire il limite a 6 cifre per il campo quantità nella pagina di negoziaizone-->
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.opty}" action="{!c.setOptyPassed}"/><!--BICSWITCHON Segnalazioni-->
+    <aura:handler name="change" value="{!v.oliWithTrattativa}" action="{!c.handleOliChange}"/>
+
+    <aura:if isTrue="{!v.objectItem}">
+    <tr class="slds-p-vertical_large">
+        <aura:if isTrue="{!v.showCodiceArticolo}"><!--BICSWITCHON POC4-->
+            <th data-label="Codice Articolo" scope="row" >
+                <div  >
+                    <lightning:input type="text" value="{!v.objectItem.ProductCode}" disabled="true" variant="label-hidden" />
+                </div>
+            </th>
+        </aura:if>
+        <th data-label="Prodotto/Famiglia" scope="row" >
+            <div style="float:left; width:90%;margin-right:5px">
+                <lightning:input type="text" value="{!'('+v.objectItem.Product2.RecordType.Name+') '+v.objectItem.Product2.Name}" disabled="true" variant="label-hidden" />
+            </div>
+            <div style="float:left;margin-top:5px" title="Prodotto non attivo">
+                <ui:outputRichText value="{!v.objectItem.NotActiveProduct__c}"/>
+            </div>
+            <div style="clear:both"></div>
+
+
+
+        </th>
+        <!--BICSWITCHON POC4 vendita al banco -->
+
+        <aura:if isTrue="{!v.showPrezzoNetto}">
+            <th data-label="Prezzo Netto" scope="row" >
+                <div aria-label="dynamicTruncate" title="{!v.objectItem.PrezzoNetto__c}">
+
+                    <ui:inputCheckbox aura:id="checkboxPN"
+                                      value="{!v.objectItem.PrezzoNetto__c}"
+                                      text=""
+                                      name="{!v.objectItem}"
+                                      label=""
+                                      disabled="true"
+                                      class="slds-color__background_gray-8"
+                    /> <!--BICSWITCHON POC2 Aggiunta la class-->
+                </div>
+            </th>
+        </aura:if>
+        <th data-label="Quantità" scope="row" >
+            <aura:if isTrue="{!v.FamArtTemplateTO=='Articolo'}">
+                <lightning:input type="number" variant="label-hidden" step="1" value="{!v.objectItem.QuantityMDNPromo__c}" formatter="integer" maximumFractionDigits="0" minimumFractionDigits="0" disabled="{!v.promoKitTemplateTO}" maxlength="{!v.utility.NegoziazioneMaxQuantity__c}"/>
+                <aura:set attribute="else">
+                    <div aria-label="dynamicTruncate" title="{!v.objectItem.Quantity}" disabled="{!v.objectItem.CreatoDaWizard__c}">{!v.objectItem.Quantity}</div>
+                </aura:set>
+            </aura:if>
+        </th>
+        <!--BICSWITCHON aggiungere HW-->
+        <!--BICSWITCHON POC4 vendita al banco -->
+        <aura:if isTrue="{!v.showCanale}">
+            <th data-label="Canale" scope="row" >
+                <div style="float:left;margin-top:-19px">
+                    <lightning:select name="selectCanale"  aura:id="selectCanale" class="label-hidden" variant="label-hidden" value="{!v.objectItem.Canale_di_Vendita__c}" onchange="{!c.resetSconti}" disabled="{!or(or(v.hasMdn,v.opty.RecordTypeDevName__c=='Cliente'),or(v.disableCanale,v.promoKitTemplateTO))}"><!--BICSWITCHON POC3 -->
+                        <aura:iteration items="{!v.mapCanali}" var="item" indexVar="key" >
+                            <option text="{!item.key}" value="{!item.value}" selected="{!if(item.value == v.objectItem.Canale_di_Vendita__c,true,false)}" />
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+            </th>
+        </aura:if>
+        <th data-label="Listino RR" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.UnitPrice}" class="divCurrency" >
+
+                <aura:if isTrue="{!v.objectItem.OliType__c=='QMC'}">
+                    <!--BICSWT-1189 18/10/2021 modificato caclolo unitprice adesso è comprensivo di trasformazione (old v.objectItem.UnitPrice+v.objectItem.TotaleTrasformazione__c) -->
+                    <lightning:formattedNumber value="{!v.objectItem.UnitPrice}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                    &nbsp;<lightning:helptext content="Il prezzo indicato è comprensivo del costo di trasformazione"/>
+
+                    <aura:set attribute="else">
+                        <lightning:formattedNumber value="{!v.objectItem.UnitPrice}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                    </aura:set>
+                </aura:if>
+            </div>
+        </th>
+
+        <aura:if isTrue="{!v.showPreventivista}"><!--BICSWITCHON POC3 && POC4-->
+            <th data-label="Prezzo Preventivista" scope="row" >
+                <div aria-label="dynamicTruncate" title="{!v.objectItem.Name}"  class="divCurrency">
+                    <aura:if isTrue="{!v.objectItem.OliType__c=='QMC'}">
+                        <lightning:formattedNumber value="{!v.objectItem.PrezzoPreventivista__c}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                        &nbsp;<lightning:helptext content="Il prezzo indicato è comprensivo del costo di trasformazione"/>
+
+                        <aura:set attribute="else">
+                            <lightning:formattedNumber value="{!v.objectItem.PrezzoPreventivista__c}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                        </aura:set>
+                    </aura:if>
+                </div>
+            </th>
+        </aura:if>
+        <!--th data-label="Prezzo Minimo" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.PrezzoMinimo__c}">
+                <ui:inputCheckbox aura:id="checkboxCanvass"
+                         value="{!v.objectItem.PrezzoMinimo__c}"
+                         text=""
+                         name="{!v.objectItem}"
+                         label=""
+                         disabled="true"/>
+            </div>
+
+        </th-->
+        <!--th data-label="Sconto Promo" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.ScontoPromo__c}">{!v.objectItem.ScontoPromo__c}</div>
+        </th-->
+        <th data-label="Sconto Base" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.ScontoBase__c}"><!-- v.opty.Vendita_Diretta__c condizione rimossa da disabled BICSWITCHON aggiungere HW-->
+                <!--BICSWT-1189 18/10/2021  implementato controllo disabled se qmc-->
+                <lightning:input type="number" variant="label-hidden" step="0.01" formatter="decimal"  disabled="{!or(v.objectItem.OliType__c=='QMC',or(v.hasMdn,or(v.objectItem.Canale_di_Vendita__c == 'VD',v.objectItem.Canale_di_Vendita__c=='HW')))}"  value="{!v.objectItem.ScontoBase__c}" required = "true" maximumFractionDigits="2" minimumFractionDigits="2" onblur ="{!c.formattedDecimal}" id="{!v.objectItem.Id+'scontoBase'}" max="100" messageWhenRangeOverflow="Sconto errato"/>
+            </div>
+        </th>
+        <!--BICSWITCHON POC3 fidelizzazione START-->
+        <aura:if isTrue="{!v.showFidelizzazione}">
+            <th data-label="Sconto Fidelizzazione" scope="row" >
+                <div aria-label="dynamicTruncate" title="{!v.objectItem.ScontoFidelizzazione__c}" >
+                    <lightning:formattedNumber value="{!v.objectItem.ScontoFidelizzazione__c}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2"  />
+                </div><!--BICSWITCHON POC3 renderlo non editabile-->
+
+            </th> 
+        </aura:if>
+        <!--BICSWITCHON POC3 fidelizzazione END-->
+        <th data-label="Sconto finale" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.ScontoFinale__c}">
+                <lightning:input type="number" variant="label-hidden" step="0.01" formatter="decimal" value="{!v.objectItem.ScontoFinale__c}" maximumFractionDigits="2" minimumFractionDigits="2" disabled="{!or(v.promoKitTemplateTO,or(v.FamArtTemplateTO=='Famiglia',or(v.FamArtTemplateTO=='Articolo',or(v.hasMdn,or(v.objectItem.PrezzoNetto__c,and(v.objectItem.Erogata_Trattativa__c,v.opty.RecordTypeDevName__c!='Cliente'))))))}" required="true" id="{!v.objectItem.Id+'scontoFinale'}"  onblur ="{!c.formattedDecimal}" max="100" messageWhenRangeOverflow="Sconto errato"/>
+            </div>
+        </th>
+        <th data-label="Netto IQ" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.NettoIQ__c}" class="divCurrency">
+
+                <!--BICSWT-1189 18/10/2021 modificato caclolo unitprice adesso è comprensivo di trasformazione (old v.objectItem.NettoIQ__c+v.objectItem.TotaleTrasformazione__c) -->
+                <aura:if isTrue="{!and(v.objectItem.OliType__c=='QMC',v.objectItem.CreatoDaWizard__c)}">
+                    <lightning:input type="number" variant="label-hidden" step="0.0001" value="{!v.objectItem.NettoIQ__c}" formatter="decimal" maximumFractionDigits="4" minimumFractionDigits="4"   required="true" disabled="true" class="{!if(v.objectItem.OliType__c=='QMC','inputWithHT','')}" />
+                </aura:if>
+
+                <aura:if isTrue="{!or(!v.objectItem.CreatoDaWizard__c,and(v.objectItem.OliType__c!='QMC',v.objectItem.CreatoDaWizard__c))}">
+                    <lightning:input type="number" value="{!v.objectItem.NettoIQ__c}" step="0.0001" formatter="decimal" maximumFractionDigits="4" minimumFractionDigits="4" variant="label-hidden"  required="true" disabled="{!or(v.promoKitTemplateTO,or(v.FamArtTemplateTO=='Articolo',or(v.hasMdn,or(v.objectItem.CreatoDaWizard__c,and(v.objectItem.Erogata_Trattativa__c,v.opty.RecordTypeDevName__c!='Cliente')))))}" class="{!if(v.objectItem.OliType__c=='QMC','inputWithHT','')}" id="{!v.objectItem.Id+'nettoIQ'}"  onblur ="{!c.formattedDecimal}"/>
+                    <!--disabled="{!or(v.opty.Vendita_Diretta__c,or(and(v.objectItem.PrezzoNetto__c,v.objectItem.CreatoDaWizard__c)))}"-->
+                </aura:if>
+                <aura:if isTrue="{!v.objectItem.OliType__c=='QMC'}">
+                    &nbsp;<lightning:helptext content="Il prezzo indicato è comprensivo del costo di trasformazione" class="customHT"/>
+                </aura:if>
+            </div>
+        </th>
+        <th data-label="Sconto Extra" scope="row" >
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.ScontoExtra__c}" >
+                <lightning:formattedNumber value="{!v.objectItem.ScontoExtra__c}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2" />
+            </div>
+        </th>
+        <!--BICSWITCHON-->
+        <!--<th data-label="Promozione" scope="row" >
+            <div title="{!v.objectItem.Promozione__r.Name}">
+                <aura:if isTrue="{!v.objectItem.Canvass__c}">
+                    <lightning:input type="text" value="{!v.objectItem.Promozione__r.Name}" step="0.001" variant="label-hidden"  disabled="true"/>
+                </aura:if>
+                <aura:if isTrue="{!!objectItem.Canvass__c}">
+                        <c:BS_InputLookupComponent labelString="" objectType="Campaign" selectedCampaign="{!v.selectedCampaign}" oli="{!objectItem}" recordId="{!objectItem.Promozione__c}"/>
+                </aura:if>
+            </div>
+        </th>-->
+        <!--BICSWITCHON POC4 vendita al banco -->
+        <aura:if isTrue="{!v.showRecupero}">
+            <th data-label="Recupero" scope="row" >
+                <div aria-label="dynamicTruncate" title="{!v.objectItem.Recupero__c}">
+                    <lightning:formattedNumber value="{!v.objectItem.Recupero__c}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                </div>
+            </th>
+        </aura:if>
+        <!--BICSWITCHON POC4 vendita al banco -->
+        <aura:if isTrue="{!v.showVDHW}">
+            <th class="slds-text-title_caps" scope="col">
+                <!--BICSWITCHON aggiungere HW
+                <aura:if isTrue="{!!v.opty.Vendita_Diretta__c}">
+                    n/a
+                </aura:if>
+
+                <aura:if isTrue="{!and(v.opty.Vendita_Diretta__c,v.objectItem.validVD__c)}">
+                    <img src="{!$Resource.icon_valid}" style="width:30px"/>
+                </aura:if>
+                <aura:if isTrue="{!and(v.opty.Vendita_Diretta__c,!v.objectItem.validVD__c)}">
+                    <img src="{!$Resource.icon_invalid}" style="width:30px"/>
+                </aura:if>-->
+                <aura:if isTrue="{!v.objectItem.Canale_di_Vendita__c=='GG'}">
+                    n/a
+                </aura:if>
+                <aura:if isTrue="{!v.objectItem.Canale_di_Vendita__c!='GG'}">
+                    <aura:if isTrue="{!or(and(v.objectItem.Canale_di_Vendita__c=='VD',v.objectItem.validVD__c),and(v.objectItem.Canale_di_Vendita__c=='HW',v.objectItem.validHW__c))}">
+                        <img src="{!$Resource.icon_valid}" style="width:30px"/>
+                        <aura:set attribute="else">
+                            <img src="{!$Resource.icon_invalid}" style="width:30px"/>
+                        </aura:set>
+                    </aura:if>
+                </aura:if>
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.showSemaforo}">
+            <th data-label="Semaforo" scope="row"><!--BICSWITCHON POC4-->
+                <div class="slds-align_absolute-center">
+                    <aura:if isTrue="{!v.objectItem.Valori_Semaforo__c =='Rosso'}">
+                        <img src="{!$Resource.cerchio_rosso}" style="width:30px;" />
+                    </aura:if>
+                    <!--<aura:if isTrue="{!v.objectItem.Valori_Semaforo__c =='Verde'}">
+                        <img src="{!$Resource.cerchio_verde}" style="width:30px;" />
+                    </aura:if>-->
+                </div>
+            </th>
+        </aura:if>
+        <th data-label="Valore Venduto" scope="row"><!--BICSWITCHON POC4 calcolo venduto-->
+            <div aria-label="dynamicTruncate" title="{!v.objectItem.ValoreVenduto__c}" >
+                <lightning:formattedNumber value="{!v.objectItem.ValoreVenduto__c}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="4" minimumFractionDigits="4" />
+            </div>
+        </th>
+        <th data-label="Cancella" scope="row">
+
+            <aura:if isTrue="{!and(or(v.FamArtTemplateTO=='',and(v.FamArtTemplateTO!='',v.objectItem.RigaMDNTO__c==null)),and(!v.hasMdn,and(v.opty.StageName!='Chiusa Persa',and(!v.objectItem.CreatoDaWizard__c,and(v.opty.StageName!='Chiusa',v.opty.StageName!='Chiusa Vinta')))))}">
+                <img src="{!$Resource.cestino}" disabled="{!v.objectItem.CreatoDaWizard__c}" style="width:30px;cursor:pointer" onclick="{!c.deleteRow}" id="{!v.objectItem.Id}" type="button"/>
+            </aura:if>
+            <aura:if isTrue="{!or(and(v.FamArtTemplateTO!='',and(v.objectItem.RigaMDNTO__c!=null,v.objectItem.RigaMDNTO__c!=null)),or(v.hasMdn,or(v.objectItem.CreatoDaWizard__c,or(v.opty.StageName=='Chiusa Vinta',or(v.opty.StageName=='Chiusa Persa',v.opty.StageName=='Chiusa')))))}">
+
+                <img src="{!$Resource.cestino}" style="width:30px;opacity:0.5" type="button"/>
+            </aura:if>
+        </th>
+    </tr>
+    </aura:if>
+</aura:component>

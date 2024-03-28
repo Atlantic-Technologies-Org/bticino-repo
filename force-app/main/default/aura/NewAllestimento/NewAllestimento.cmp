@@ -1,0 +1,107 @@
+<aura:component controller="RichiestaAllestimentoController">
+    <!-- handlers -->
+	<aura:handler name="init" action="{!c.init}" value="{!this}" />
+    
+    <aura:method name="saveAllestimento" action="{!c.saveAllestimento}" description="Save the current allestimento" >
+    	<aura:attribute name="openNew" type="Boolean" default="false"/>
+    </aura:method>
+    
+    <aura:attribute name="closeModal" type="Aura.Action" />
+    <aura:attribute name="closeModalAndOpenNew" type="Aura.Action" />
+    <aura:attribute name="allestimenti" type="Z_AllestimentoPV__c[]" default="[]" />
+    <aura:attribute name="prodottiAllestimento" type="Z_ProdottoAllestimento__c[]" default="[]" />
+    <aura:attribute name="prodottiAllestimentoToDelete" type="Z_ProdottoAllestimento__c[]" default="[]" />
+    <aura:attribute name="disableSave" type="Boolean" default="true" />
+    <aura:attribute name="richiestaId" type="String" />
+    <aura:attribute name="allestimento" type="Z_AllestimentoPV__c" default="{'sobjectType':'Z_AllestimentoPV__c', 'Z_TipologiaAllestimento__c':null}" />
+    <aura:attribute name="tipologieAllestimento" type="String[]" default="[]" />
+    <aura:attribute name="configurazioniTipologia" type="Object" />
+    <aura:attribute name="configurazioneSelezionata" type="Z_TipologiaAllestimento__c" default="{'sobjectType':'Z_TipologiaAllestimento__c',
+		'Z_CaratteristicaAllestimento__c': false,
+		'Z_DimensionePersonalizzata__c': false,
+		'Z_ImmagineProdotto__c': false,
+	}" />
+    <aura:attribute name="Z_ValoriCaratteristicaAllestimento__c" type="String[]" default="[]" />
+    <aura:attribute name="Z_ValoriInstallazione__c" type="String[]" default="[]" />
+    <aura:attribute name="Z_ValoriDimensione__c" type="String[]" default="[]" />
+    <aura:attribute name="selectedProducts" type="Object[]" default="[]" />
+    <aura:attribute name="showDetails" type="Boolean" default="false" />
+    <aura:attribute name="productsModalBody" type="Aura.Component" />
+    
+    <lightning:select disabled="{! (v.prodottiAllestimento.length > 0)}" class="slds-m-top_small" name="tipologieAllestimento" label="Tipologia allestimento" onchange="{!c.typeChanged}" value="{!v.allestimento.Z_TipologiaAllestimento__c}" required="true">
+        <option value="hide"  selected="{!empty(v.allestimento.Z_TipologiaAllestimento__c)}"></option>
+        <aura:iteration items="{!v.tipologieAllestimento}" var="tipologia">
+            <option value="{! tipologia}" selected="{!v.allestimento.Z_TipologiaAllestimento__c == tipologia}">{! tipologia}</option>
+        </aura:iteration>
+    </lightning:select>
+    <aura:if isTrue="{! v.showDetails}" >
+        <aura:if isTrue="{! v.configurazioneSelezionata.Z_ImmagineProdotto__c}" >
+            <label for="pillCont" class="slds-form-element__label slds-no-flex slds-m-top_small" lightning-input_input=""><abbr title="obbligatorio" class="slds-required" lightning-input_input="">*</abbr>Prodotti</label>
+            <div id="pillCont" class="slds-grid">
+            	<div class="slds-col slds-size_5-of-6">
+                	<div class="slds-box slds-m-right_x-small">
+                        <aura:iteration items="{!v.prodottiAllestimento}" var="prod">
+                            <lightning:pill name="{! prod.Z_ImmagineProdotto__c}" onremove="{!c.removeProdottoAllestimento}" label="{!prod.Z_ImmagineProdotto__r.Name}" href="">
+                                <aura:set attribute="media">
+                                    <lightning:avatar src="{! prod.Z_ImmagineProdotto__c.Z_URLImmagine__c}" fallbackIconName="standard:product" variant="circle"  alternativeText="{!prod.Z_ImmagineProdotto__r.Name}"/>
+                                </aura:set>
+                            </lightning:pill>
+                        </aura:iteration>
+                    </div>
+              	</div>
+              	<div class="slds-col slds-size_1-of-6">
+                	<span><lightning:button label="" title="Prodotti" onclick="{! c.openProducts }" iconName="utility:touch_action" /></span>
+              	</div>
+            </div>
+        </aura:if>
+        <aura:if isTrue="{! and(v.configurazioneSelezionata.Z_CaratteristicaAllestimento__c != null, v.configurazioneSelezionata.Z_CaratteristicaAllestimento__c)}" >
+            <lightning:select class="slds-m-top_small" name="caratteristicaAllestimento" label="Caratteristica Allestimento" value="{!v.allestimento.Z_CaratteristicaAllestimento__c}" required="true">
+                <aura:iteration items="{!v.Z_ValoriCaratteristicaAllestimento__c}" var="caratt">
+                    <option value="{! caratt}" selected="{!v.allestimento.Z_CaratteristicaAllestimento__c == caratt}">{! caratt}</option>
+                </aura:iteration>
+            </lightning:select>
+        </aura:if>
+            <aura:if isTrue="{! !v.configurazioneSelezionata.Z_DimensionePersonalizzata__c}" >
+				<lightning:select class="slds-m-top_small" name="valoriDimensione" label="Dimensione" value="{!v.allestimento.Z_Dimensione__c}" required="true">
+                    <aura:iteration items="{!v.Z_ValoriDimensione__c}" var="dimensione">
+                        <option value="{! dimensione}" selected="{!v.allestimento.Z_Dimensione__c == dimensione}">{! dimensione}</option>
+                    </aura:iteration>
+                </lightning:select>
+                <aura:set attribute="else">
+                    <lightning:input class="slds-m-top_small" name="valoriDimensione" label="Dimensione" value="{!v.allestimento.Z_Dimensione__c}" required="true" />
+                </aura:set>
+            </aura:if>
+        <aura:if isTrue="{!v.configurazioneSelezionata.Z_ValoriInstallazione__c != null}">
+            <lightning:select class="slds-m-top_small" name="valoriInstallazione" label="Installazione" value="{!v.allestimento.Z_Installazione__c}" required="true">
+                <aura:iteration items="{!v.Z_ValoriInstallazione__c}" var="installazione">
+                    <option value="{! installazione}" selected="{!v.allestimento.Z_Installazione__c == installazione}">{! installazione}</option>
+                </aura:iteration>
+            </lightning:select>
+        </aura:if>
+        <aura:if isTrue="{! !empty(v.allestimento.Z_TipologiaAllestimento__c)}">
+        	<lightning:textarea class="slds-m-top_small" name="note" label="Note" value="{!v.allestimento.Z_Note__c}" required="false" />
+        </aura:if>
+    </aura:if>
+    
+    <!-- Finestra modale Seleziona Prodotti -->
+    <div role="dialog" tabindex="-1" aria-labelledby="header43" aura:id="productsModalbox" class="slds-modal">
+        <div class="slds-modal__container no_margin" style="padding: 0rem !important; margin: 0rem !important;">
+            <div class="slds-modal__header slds-grid slds-gutters">
+            	<div class="slds-col slds-size_1-of-3">
+                	<span><lightning:button label="Fatto" variant="brand" onclick="{!c.closeProdotti}"/></span>
+              	</div>
+              	<div class="slds-col slds-size_2-of-3">
+                	<span><h2 id="header43" class="slds-text-heading--medium">Seleziona Prodotti</h2></span>
+              	</div>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium" style="height: 100%;">
+                <div >
+                    {!v.productsModalBody}
+                </div>
+            </div>
+            <div class="slds-modal__footer">
+            	<lightning:button label="Fatto" variant="brand" onclick="{!c.closeProdotti}" />
+            </div>
+        </div>
+    </div>
+</aura:component>

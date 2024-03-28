@@ -1,0 +1,34 @@
+<apex:page controller="SelezionaDispositiviImpianti" tabStyle="Z_Dispositivi_Impianto__c" id="thePage">
+    <apex:sectionHeader title="Seleziona Dispositivi Impianto" subtitle="{!subTitle}"/>
+
+    <apex:outputPanel id="panelRisultati">  
+        <apex:form id="theForm2">
+            <apex:pageBlock title="Selezionare i Dispositivi" mode="edit" id="theBlock2">
+                    <apex:actionStatus id="statusRicerca" startText="Ricerca in corso..."/>
+                    <apex:actionStatus id="statusSalvataggio">
+                    <apex:facet name="start">
+                        <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                        </apex:facet>
+                    </apex:actionStatus>
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!cancel}" value="Indietro"/>
+                        <apex:commandButton action="{!save}" value="Salva" reRender="thePage:panelRisultati" status="statusSalvataggio" disabled="{!isError}"/>
+                    </apex:pageBlockButtons>
+                    
+                    <apex:pageMessages rendered="true" id="theMessage"/>   
+                    
+                    <apex:pageblockTable value="{!customDisp}" var="cd">
+                        <apex:column headerValue="Dispositivi"><apex:inputCheckbox value="{!cd.selezionato}" id="theCheckbox"/>
+                            {!cd.disp.Name}
+                        </apex:column>
+                        <apex:column headerValue="Quantità">
+                            <apex:inputText value="{!cd.quantita}" id="theValue"/>
+                        </apex:column>
+                        <apex:column headerValue="Tipo Impianto">{!cd.disp.Z_Tipo_Impianto__c}</apex:column> 
+                    </apex:pageblockTable>
+                    
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel> 
+                         
+</apex:page>

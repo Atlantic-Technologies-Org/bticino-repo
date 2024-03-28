@@ -1,0 +1,54 @@
+<!--
+ - Created by MRicotta on 18/12/2020.
+ -->
+
+<aura:component description="CondizioniCommerciali" controller="CondizioniCommerciali" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable" access="global">
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="renderizeCard" type="Boolean" default="false"/>
+    <aura:attribute name="listOptyInfo" type="List" />
+    <aura:attribute name="infoViewAll" type="String" />
+    <aura:attribute name="completeVisualization" type="Boolean" default="false"/>
+    <aura:attribute access="private" name="tableHeader" type="List" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:if isTrue="{!v.renderizeCard}">
+        <div class="slds-box slds-color__background_gray-1" style=" padding:0px ">
+            <aura:iteration items="{!v.listOptyInfo}" var="item">
+                <div class="slds-page-header slds-page-header_joined slds-page-header_bleed slds-shrink-none test-headerRegion slds-is-relative " style="margin: -1px;">
+                    <lightning:layout >
+                        <lightning:layoutItem>
+                            <lightning:icon iconName="standard:opportunity" class="slds-m-right_x-small" size="small"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem >
+                                <div style="padding-top:-20px" >
+                                    <b>Opportunità cliente: </b> <a href="{!'/'+item.idOpty}" target="_blank">{!item.nameOpty}</a> ({!item.numProduct})<br/>
+                                    <b>Periodo di competenza: </b> {!item.periodoCompetenzaOpty}<br/>
+                                    <b>Lista dei GG Punto Vendita: </b> <aura:unescapedHtml value="{!item.nameGG}"/> <br/>
+
+                                </div>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem alignmentBump="left">
+                                <div style="{!if(or(!v.completeVisualization,!item.isFirst),'display: none','float: right;')}">
+                                    <!--<a href="{!'/'+v.recordId}">Torna all'opportunità</a>-->
+                                    <lightning:button onclick="{!c.goToOpty}" label="Torna all'opportunità" />
+                                </div>
+
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+
+                <div class="slds-color__background_gray-1">
+                    <lightning:datatable aura:id="tableComponent" hideCheckboxColumn="true" keyField="id" columns="{!v.tableHeader}" data="{!item.infoProdotti}" />
+                </div>
+            </aura:iteration>
+            <aura:if isTrue="{!!v.completeVisualization}">
+                <div class="slds-card__footer slds-color__background_gray-1">
+                    <lightning:button onclick="{!c.goToAllInfo}" label="View All"/>
+                </div>
+            </aura:if>
+
+        </div>
+    </aura:if>
+
+</aura:component>

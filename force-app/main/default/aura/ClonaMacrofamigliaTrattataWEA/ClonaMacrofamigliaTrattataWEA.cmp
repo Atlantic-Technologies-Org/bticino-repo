@@ -1,0 +1,99 @@
+<!--
+ - Created by ftrapani on 09/12/2019.
+ -->
+
+<aura:component description="ClonaMacrofamigliaTrattataWEA" controller="ClonaMacrofamigliaTrattataWEA" implements="force:hasRecordId,force:lightningQuickAction" access="global">
+
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 95% !important;
+        max-width : 95% !important;
+        height: 80% !important;
+        }
+
+<!--
+        .slds-modal__content {
+            height: 70% !important;
+            max-height: 70% !important;
+        }
+-->
+
+    </aura:html>
+
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="macrofamiglieList" type="Z_Macrofamiglia_Fatturata__c[]" />
+    <aura:attribute name="selectedRigheList" type="SObject[]" />
+    <aura:attribute name="messaggioErrore" type="String" default=""/>
+    <aura:attribute name="cloning" type="Boolean" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+    <aura:if isTrue="{!v.messaggioErrore == ''}">
+        <ui:message title="Selezionare le Macrofamiglie Trattate da clonare" severity="info" closable="false"></ui:message>
+
+        <table aria-label="responsiveTableMacrofamigliaT">
+            <thead>
+            <tr class="slds-p-vertical_small">
+                <th class="slds-row-select" scope="col" style="background-color:#E6ECF2; width: 40px;" label="Seleziona">
+                    <div aria-label="dynamicTruncate" title="Seleziona"></div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                    <div aria-label="dynamicTruncate" title="Operazione">Operazione</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                    <div aria-label="dynamicTruncate" title="Macrofamiglia">Macrofamiglia</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                    <div aria-label="dynamicTruncate" title="Cliente">Cliente</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                    <div aria-label="dynamicTruncate" title="Fatturazione Centralizzata">Fatturazione<br/>Centralizzata</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                    <div aria-label="dynamicTruncate" title="ID MT">ID MT</div>
+                </th>
+                <th class="slds-row-select" scope="col" style="background-color:#E6ECF2;width:6%" >
+                    <div aria-label="dynamicTruncate" title="Declassificata">Declassificata</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:6%">
+                    <div aria-label="dynamicTruncate" title="Processata">Processata</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                    <div aria-label="dynamicTruncate" title="FTC Assegnato">FTC<br/>Assegnato</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:6%">
+                    <div aria-label="dynamicTruncate" title="Codice FTC">Codice<br/>FTC</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:6%">
+                    <div aria-label="dynamicTruncate" title="FTC Principale">FTC<br/>Principale</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:6%">
+                    <div aria-label="dynamicTruncate" title="Condizioni di pagamento">Condizioni<br/>di pagamento</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:4%">
+                    <div aria-label="dynamicTruncate" title="Sconto Cassa">Sconto<br/>Cassa                    </div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:4%">
+                    <div aria-label="dynamicTruncate" title="Fido">Fido</div>
+                </th>
+                <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2;width:6%">
+                    <div aria-label="dynamicTruncate" title="Codice Listino">Codice<br/>Listino</div>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <aura:iteration items="{!v.macrofamiglieList}" var="riga">
+                <c:ClonaMacrofamigliaTrattataItemWEA riga="{!riga}" selectedRigheList="{!v.selectedRigheList}" />
+            </aura:iteration>
+            </tbody>
+        </table>
+
+        <div class="slds-align_absolute-center">
+            <lightning:buttonGroup>
+                <lightning:button variant="brand" label="Clona" onclick="{!c.clona}" disabled="{!or(v.cloning,v.selectedRigheList.length==0)}"/>
+            </lightning:buttonGroup>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!v.messaggioErrore != ''}">
+        <ui:message title="{!v.messaggioErrore}" severity="error" closable="false"></ui:message>
+    </aura:if>
+</aura:component>

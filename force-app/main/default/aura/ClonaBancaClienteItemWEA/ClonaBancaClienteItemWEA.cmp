@@ -1,0 +1,74 @@
+<!--
+ - Created by ftrapani on 10/12/2019.
+ -->
+<aura:component description="ClonaBancaClienteItemWEA" controller="ClonaBancaClienteWEA">
+    <aura:attribute name="selectedRigheList" type="SObject[]" />
+    <!--<aura:attribute name="bModifyProdWr" type="Boolean" default="false"/>-->
+    <aura:attribute name="riga" type="Z_Banca_Cliente_Fatturabile__c"/>
+
+
+    <tr>
+        <th data-label="Selezionato" scope="row">
+            <ui:inputCheckbox aura:id="checkbox"
+                              name="{!v.riga}"
+                              change="{!c.checkBoxEvent}"
+
+            />
+
+
+        </th>
+        <th data-label="Operazione" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Operazione__c}">{!v.riga.Z_Operazione__c}</div>
+        </th>
+        <th data-label="Cliente" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Account__r.Name}">{!v.riga.Z_Account__r.Name}</div>
+        </th>
+        <th data-label="ID BA" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_ID_BA__c}">{!v.riga.Z_ID_BA__c}</div>
+        </th>
+        <th data-label="Nome Banca" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Name}">{!v.riga.Name}
+            </div>
+        </th>
+        <th data-label="IBAN" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_IBAN__c}">{!v.riga.Z_IBAN__c}</div>
+        </th>
+        <th data-label="ABI" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_ABI__c}">
+                {!v.riga.Z_ABI__c}
+            </div>
+        </th>
+        <th data-label="Codice Paese" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Codice_Paese__c}">
+                {!v.riga.Z_Codice_Paese__c}
+            </div>
+        </th>
+        <th data-label="CAB" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_CAB__c}">{!v.riga.Z_CAB__c}</div>
+        </th>
+        <th data-label="CIN" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_CIN__c}">{!v.riga.Z_CIN__c}</div>
+        </th>
+        <th data-label="Numero C/C" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Numero_Conto__c}">
+                {!v.riga.Z_Numero_Conto__c}
+            </div>
+        </th>
+        <th data-label="Processata" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Stato_Banca__c}">
+                <ui:outputCheckbox aura:id="output" value="{!v.riga.Z_Stato_Banca__c}"/>
+            </div>
+        </th>
+        <th data-label="Codice Listino Estero" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Codice_Listino_Estero__c}">
+                {!v.riga.Z_Codice_Listino_Estero__c}
+            </div>
+        </th>
+        <th data-label="CDS" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_CDS__c}">
+                {!v.riga.Z_CDS__c}
+            </div>
+        </th>
+
+    </tr>
+</aura:component>

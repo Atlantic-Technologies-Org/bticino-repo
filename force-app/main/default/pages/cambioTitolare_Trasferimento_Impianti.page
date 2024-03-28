@@ -1,0 +1,107 @@
+<apex:page standardController="Z_MH_Trasferimenti_Impianti__c" extensions="TraferimentiImpiantiController" id="thisPage">
+    
+    <script type="text/javascript">
+        function selChkBoxInst() {
+            //var chkBoxTitInstId = document.getElementById("thisPage:theForm:block:pbsInfoInst:pbsiInst:chkBoxTitInst");
+            //var chkBoxTitClFinId = document.getElementById("thisPage:theForm:block:pbsInfoClFin:pbsiClFin:chkBoxTitClFin");
+            var chkBoxTitInstId = document.getElementById("thisPage:theForm:block:pbsAssetTitContr:pbsiInst:chkBoxTitInst");
+            var chkBoxTitClFinId = document.getElementById("thisPage:theForm:block:pbsAssetTitContr:pbsiClFin:chkBoxTitClFin");
+            if(chkBoxTitInstId.checked == true) {
+                chkBoxTitClFinId.checked = false; 
+            } else
+                chkBoxTitClFinId.checked = true;
+        }
+    </script>
+    <script type="text/javascript">
+        function selChkBoxClFin() {
+            //var chkBoxTitInstId = document.getElementById("thisPage:theForm:block:pbsInfoInst:pbsiInst:chkBoxTitInst");
+            //var chkBoxTitClFinId = document.getElementById("thisPage:theForm:block:pbsInfoClFin:pbsiClFin:chkBoxTitClFin");
+            var chkBoxTitInstId = document.getElementById("thisPage:theForm:block:pbsAssetTitContr:pbsiInst:chkBoxTitInst");
+            var chkBoxTitClFinId = document.getElementById("thisPage:theForm:block:pbsAssetTitContr:pbsiClFin:chkBoxTitClFin");
+            if(chkBoxTitClFinId.checked == true) {
+                chkBoxTitInstId.checked = false; 
+            } else
+                chkBoxTitInstId.checked = true;
+        }
+    </script>
+    
+    <apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+    <apex:sectionHeader title="Trasferimenti Impianti" subtitle="Cambio Installatore e Titolarità dei Contratti"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+    
+    <apex:form id="theForm">
+    <apex:pageBlock title="" mode="edit" id="block">
+    
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva" rendered="{!if(errorShow,false,true)}"/>
+            <!--apex:commandButton action="{!saveAndNew}" value="Salva e Nuovo" reRender="thisPage:theForm:block,thisPage:theMessage" status="myStatus" rendered="{!if(errorShow,false,true)}"/-->
+            <apex:commandButton action="{!cancel}" value="Annulla"/>
+        </apex:pageBlockButtons>
+        
+        <!--apex:pageBlockSection id="pbsAsset" title="Dettagli Impianto" columns="2" showHeader="true"--> 
+        <apex:pageBlockSection id="pbsAssetTitContr" title="Dettagli Impianto" columns="2" showHeader="true">  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Codice Impianto"/>
+                <apex:outputText value="{!codImpianto}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiInst">
+                <apex:outputLabel value="Titolare Contratti Installatore"/>
+                <apex:inputCheckBox onclick="selChkBoxInst()" value="{!newTrasfImp.Z_Titolare_Account__c}" id="chkBoxTitInst" required="false" disabled="{!errorShow}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nome Impianto"/>
+                <apex:outputField value="{!newTrasfImp.Z_Asset__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiClFin">
+                <apex:outputLabel value="Titolare Contratti Proprietario"/>
+                <apex:inputCheckBox onclick="selChkBoxClFin()" value="{!newTrasfImp.Z_Titolare_Cliente_Finale__c}" id="chkBoxTitClFin" required="false" disabled="{!errorShow}"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection id="pbsInfoInst" title="Cliente Installatore" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Installatore Attuale"/>
+                <apex:outputField value="{!newTrasfImp.Z_Account_From__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nuovo Installatore"/>
+                <apex:inputField value="{!newTrasfImp.Z_Account_To__c}" required="false" rendered="{!if(errorShow,false,true)}"/>
+            </apex:pageBlockSectionItem>
+            <!--apex:pageBlockSectionItem id="pbsiInst">
+                <apex:outputLabel value="Titolare Impianto"/>
+                <apex:inputCheckBox onclick="selChkBoxInst()" value="{!newTrasfImp.Z_Titolare_Account__c}" id="chkBoxTitInst" required="false" disabled="{!errorShow}"/>
+            </apex:pageBlockSectionItem-->            
+        </apex:pageBlockSection>
+        
+        <!--apex:pageBlockSection id="pbsInfoClFin" title="Cliente Finale" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Cliente Finale Attuale"/>
+                <apex:outputField value="{!newTrasfImp.Z_Cliente_Finale_From__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nuovo Cliente Finale"/>
+                <apex:inputField value="{!newTrasfImp.Z_Cliente_Finale_To__c}" required="false" rendered="{!if(errorShow,false,true)}"/>
+            </apex:pageBlockSectionItem>
+            
+        <apex:pageBlockSection id="pbsInfoTitContr" title="Titolarità Contratto" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem id="pbsiInst">
+                <apex:outputLabel value="Titolare Contratto Installatore"/>
+                <apex:inputCheckBox onclick="selChkBoxInst()" value="{!newTrasfImp.Z_Titolare_Account__c}" id="chkBoxTitInst" required="false" disabled="{!errorShow}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiClFin">
+                <apex:outputLabel value="Titolare Contratto Proprietario"/>
+                <apex:inputCheckBox onclick="selChkBoxClFin()" value="{!newTrasfImp.Z_Titolare_Cliente_Finale__c}" id="chkBoxTitClFin" required="false" disabled="{!errorShow}"/>
+            </apex:pageBlockSectionItem>                         
+        </apex:pageBlockSection-->
+        
+    </apex:pageBlock>
+    </apex:form> 
+</apex:page>

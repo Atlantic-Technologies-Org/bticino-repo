@@ -1,0 +1,185 @@
+<apex:page standardController="Opportunity" extensions="Opportunity_RichiestaQuadri" lightningStylesheets="true" id="thePage">
+    <style> 
+        .smallWidth120{
+          width: 120px;
+          padding: 0.18em;
+          word-wrap:break-word;
+          white-space:pre-wrap;
+        }
+
+        .smallWidth50{
+          width: 50px;
+          padding: 0.18em;
+          word-wrap:break-word;
+          white-space:pre-wrap;
+
+        }
+        .smallWidth60{
+          width: 60px;
+          padding: 0.18em;
+          word-wrap:break-word;
+          white-space:pre-wrap;
+
+        }
+
+        .smallWidth80{
+          width: 80px;
+          padding: 0.18em;
+        }
+
+        .smallWidth180{
+          width: 200px;
+          padding: 0.18em;
+          word-wrap:break-word;
+          white-space:pre-wrap;
+        }
+    </style>
+
+    <apex:sectionheader title="Riepilogo Tecnico" subtitle="Riepilogo Tecnico Quadri {!$ObjectType.Opportunity.Label & ' ' & Opportunity.Name}"/>
+
+    <apex:variable var="StatoInAppr" value="{!tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='In Approvazione'}" />
+    <apex:variable var="isApprover" value="{!offCs.Z_ApprRichiestaQuadri__c}" />
+    <apex:variable var="isUpdateable" value="{!(tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Da Inviare' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Rifiutata' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Richiesta in corso' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Approvata' )}" />
+    <apex:variable var="PrezzoMinimo" value="{!off.Z_Prezzo_Minimo__c}" />
+
+    <apex:variable var="fromEmailTemplate" value="{!$CurrentPage.parameters.fromEmail}" />
+
+    <apex:pageMessages />
+
+    <apex:form id="theForm" >
+        {!off.Name}
+        <apex:pageBlock id="thePb" >
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Indietro" action="{!back}" immediate="{!error}" rendered="{!fromEmailTemplate!='true'}"/> <!-- -->
+                <apex:commandButton value="Salva" action="{!quickSaveRichQuadriTecnica}" rendered="{!!error && isUpdateable && !offCs.Z_NoInvioRichiestaQuadri__c}"/> <!--  -->
+                <apex:commandButton value="Salva ed esci" action="{!saveRichQuadriTecnica}" rendered="{!!error && isUpdateable && !offCs.Z_NoInvioRichiestaQuadri__c}"/><!--  -->
+                <apex:commandButton value="Salva ed invia a Reparto QMC" action="{!callApprove}" rendered="{!!error && !offCs.Z_NoInvioRichiestaQuadri__c && isUpdateable}"/><!-- -->
+                <apex:commandButton value="Approva" action="{!approva}" rendered="{!approvalPermission && StatoInAppr}"/><!--  -->
+                <apex:commandButton value="Rifiuta" action="{!rifiuta}" rendered="{!approvalPermission && StatoInAppr}"/><!--   -->
+                <apex:commandButton value="Esci" action="{!cancel}" immediate="true"/> <!-- -->
+            </apex:pageBlockButtons>
+            <apex:pageBlockTable value="{!listGrpOff}" var="grp" id="table">
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_Descrizione__c.Label}">
+                    <apex:inputField value="{!grp.Z_Descrizione__c}" />
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_DaInviare__c.Label}">
+                    <apex:inputField value="{!grp.Z_DaInviare__c}" rendered="{!!StatoInAppr}" />
+                    <apex:outputField value="{!grp.Z_DaInviare__c}" rendered="{!StatoInAppr}" />
+                </apex:column>
+                <!-- BICSWT-865 MRicotta
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_Totale_GG_FTC__c.Label}"  id="TotaleGGftc" >
+                    <apex:outputField value="{!grp.Z_Totale_GG_FTC__c}" />
+                </apex:column>-->
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_TotaleGG__c.Label}"  id="TotaleGG" >
+                    <apex:outputField value="{!grp.Z_TotaleGG__c}" />
+                </apex:column>
+
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_TotaleGGFinale__c.Label}" styleClass="smallWidth180">
+                    <apex:inputField value="{!grp.Z_TotaleGGFinale__c}" styleClass="smallWidth80">
+                        <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                    </apex:inputField>
+                    <br/>
+                    (<apex:outputField value="{!grp.Z_Totale_GG_Commerciale__c}"/>)
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_Quantita__c.Label}"   >
+                    <apex:outputField value="{!grp.Z_Quantita__c}" />
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_NumPosizione__c.Label}" styleClass="smallWidth120"  >
+                    <apex:inputField value="{!grp.Z_NumPosizione__c}" styleClass="smallWidth80"/>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_QDR__c.Label}">
+                    <apex:inputField value="{!grp.Z_QDR__c}" id="qdr" rendered="{!!grp.Z_QDRDefPrezzi__c}">
+                        <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="TotaleGGftc, fornit,ricaricaQdr,oreExtra,costoACQExtra,CostoMat,costoTrasp,PrezzoAqcForn" />
+                    </apex:inputField>
+                    <apex:outputField value="{!grp.Z_QDR__c}" rendered="{!grp.Z_QDRDefPrezzi__c}"/>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_Fornitore__c.Label}" styleClass="smallWidth180" id="fornit" >
+                    <apex:outputPanel id="fornitOp" style="{!IF(!PrezzoMinimo && grp.Z_QDR__c && !grp.Z_QDRDefPrezzi__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_Fornitore__c}" id="fornit2">
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>
+                    </apex:outputPanel>
+                    <apex:outputPanel style="{!IF(PrezzoMinimo || !grp.Z_QDR__c || grp.Z_QDRDefPrezzi__c,'','display:none')}">
+                        <apex:outputField value="{!grp.Z_Fornitore__c}" />
+                    </apex:outputPanel>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_RicaricaQDR__c.Label}" styleClass="smallWidth50" id="ricaricaQdr">
+                    <apex:outputPanel style="{!IF(!PrezzoMinimo && grp.Z_QDR__c && !grp.Z_QDRDefPrezzi__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_RicaricaQDR__c}" styleClass="smallWidth50" >
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>
+                    </apex:outputPanel>
+                    <apex:outputPanel style="{!IF(PrezzoMinimo || !grp.Z_QDR__c  || grp.Z_QDRDefPrezzi__c,'','display:none')}">
+                        <apex:outputField value="{!grp.Z_RicaricaQDR__c}" styleClass="smallWidth50"/>
+                    </apex:outputPanel>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_OreMDOExtra__c.Label}"  width="1%" styleClass="smallWidth120" id="oreExtra">
+                    <apex:outputPanel style="{!IF(!PrezzoMinimo && grp.Z_QDR__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_OreMDOExtraQDR__c}" styleClass="smallWidth50">
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>
+                    </apex:outputPanel>
+                    <apex:outputPanel style="{!IF(PrezzoMinimo || !grp.Z_QDR__c,'','display:none')}" >
+                        <apex:outputField value="{!grp.Z_OreMDOExtraQDR__c}" styleClass="smallWidth50" /> &nbsp;
+                    </apex:outputPanel>
+                    <apex:outputText value="({0, number})" style="{!IF(!ISBLANK(grp.Z_OreMDOExtra__c),'','display:none')}">
+                        <apex:param value="{!grp.Z_OreMDOExtra__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_ValoreACQExtra__c.Label}" styleClass="smallWidth120" id="costoACQExtra">
+                    <apex:outputPanel style="{!IF(!PrezzoMinimo && grp.Z_QDR__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_CostoACQExtraQDR__c}"  styleClass="smallWidth50">
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>
+                    </apex:outputPanel>
+                    <apex:outputPanel style="{!IF(PrezzoMinimo || !grp.Z_QDR__c,'','display:none')}">
+                        <apex:outputField value="{!grp.Z_CostoACQExtraQDR__c}" styleClass="smallWidth50" /> &nbsp;
+                    </apex:outputPanel>
+                    <apex:outputText value="({0, number})" style="{!IF(!ISBLANK(grp.Z_ValoreACQExtra__c),'','display:none')}">
+                        <apex:param value="{!grp.Z_ValoreACQExtra__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_CostoMatConsumo__c.Label}"  styleClass="smallWidth120" id="CostoMat" >
+                    <apex:outputPanel style="{!IF(!PrezzoMinimo && grp.Z_QDR__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_CostoMatConsumoQDR__c}" styleClass="smallWidth50">
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>
+                    </apex:outputPanel>
+                    <apex:outputPanel style="{!IF(PrezzoMinimo || !grp.Z_QDR__c,'','display:none')}">
+                        <apex:outputField value="{!grp.Z_CostoMatConsumoQDR__c}" styleClass="smallWidth50" id="costMatCons" /> &nbsp;
+                    </apex:outputPanel>
+                    <apex:outputText value="({0, number})" style="{!IF(!ISBLANK(grp.Z_CostoMatConsumo__c),'','display:none')}">
+                        <apex:param value="{!grp.Z_CostoMatConsumo__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_CostoTrasporto__c.Label}"  styleClass="smallWidth120" id="costoTrasp">
+                    <apex:outputPanel style="{!IF(!PrezzoMinimo && grp.Z_QDR__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_CostoTrasportoQDR__c}" styleClass="smallWidth50">
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>
+                    </apex:outputPanel>
+                    <apex:outputPanel style="{!IF(PrezzoMinimo || !grp.Z_QDR__c,'','display:none')}">
+                        <apex:outputField value="{!grp.Z_CostoTrasportoQDR__c}" styleClass="smallWidth50" /> &nbsp;
+                    </apex:outputPanel>
+                    <apex:outputText value="({0, number})" style="{!IF(!ISBLANK(grp.Z_CostoTrasporto__c),'','display:none')}">
+                        <apex:param value="{!grp.Z_CostoTrasporto__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_PrezzoAcqForn__c.Label}" id="PrezzoAqcForn" styleClass="smallWidth180">
+                    <apex:outputPanel style="{!IF(!PrezzoMinimo && grp.Z_QDR__c,'','display:none')}">
+                        <apex:inputField value="{!grp.Z_PrezzoAcqFornitoreQDR__c}" styleClass="smallWidth60" html-placeholder="{!grp.Z_PrezzoAcqForn__c}">
+                            <apex:actionSupport event="onchange" action="{!updateAccFields}" rerender="PrezzoAqcForn,MargineQdr,TotaleGGftc" />
+                        </apex:inputField>&nbsp;
+                    </apex:outputPanel>
+                    <apex:outputText value="(max {0, number})" style="{!IF(!ISBLANK(grp.Z_PrezzoAcqForn__c) && grp.Z_QDR__c,'','display:none')}">
+                        <apex:param value="{!grp.Z_PrezzoAcqForn__c}" />
+                    </apex:outputText>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.fields.Z_Margine_QDR__c.Label}" rendered="{!approvalPermission}" id="MargineQdr" >
+                    <apex:outputField value="{!grp.Z_Margine_QDR__c}" />
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+
+</apex:page>

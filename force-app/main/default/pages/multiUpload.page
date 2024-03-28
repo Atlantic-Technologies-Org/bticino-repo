@@ -1,0 +1,43 @@
+<apex:page controller="MultiUploadController" tabStyle="Case">
+<apex:sectionHeader title="Gestione Contenuti" subtitle="Caricamento multiplo documenti" />
+<apex:pageBlock >
+<apex:form >
+	<apex:pageMessage strength="2" severity="info" summary="Selezionare un file dal proprio PC e premere il pulsante + per salvarlo subito nell'Area di lavoro {!wspace.Name}"/>
+	<apex:pageMessage strength="2" severity="warning" summary="ATTENZIONE: Il file selezionato è già stato inserito" rendered="{!dupError}" />
+	<apex:pageBlockSection id="contentSection" columns="2" title="TICKET NUMERO {!ticket.CaseNumber}" collapsible="false">
+		<apex:pageBlockSectionItem >
+			<apex:outputLabel for="fileUpload" value="Seleziona file:"/>
+			<apex:inputFile id="fileUpload" value="{!content.VersionData}" filename="{!content.PathOnClient}" style="font: 100% 'helvetica',helvetica,sans-serif;"/>
+		</apex:pageBlockSectionItem>
+		<apex:commandLink action="{!addContent}">
+			<apex:image value="{!$Resource.add}" height="25" title="Inserisci contenuto"/>
+		</apex:commandLink>
+		<apex:dataTable id="filesTable" value="{!files}" var="f" cellpadding="5" cellspacing="2">
+		<apex:column >
+				<apex:commandLink action="{!removeContent}">
+				<apex:image value="{!$Resource.del}" height="25" title="Rimuovi contenuto"/>
+				<apex:param name="docId" value="{!f}" assignTo="{!toRemove}"/>
+				</apex:commandLink>
+			</apex:column>
+		<apex:column >
+			<apex:image value="{!$Resource.content}" height="56"/>
+		</apex:column>
+		<apex:column >
+			<apex:outputText value="Nome file: [{!f}]" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none"/>
+		</apex:column>
+		<apex:column >
+			<apex:image value="{!$Resource.update}" height="20" title="Salvato con successo"/>
+		</apex:column>
+		</apex:dataTable>
+	</apex:pageBlockSection>
+	<center>
+	<apex:commandLink action="{!backTocase}">
+	<apex:image value="{!$Resource.caseSF}" height="40" title="Torna al ticket"/>
+	</apex:commandLink>
+	<apex:outputLink value="/sfc/#workspaces" style="text-decoration:none;">
+	<apex:image value="{!$Resource.wspaceSF}" height="40" title="Vai all'Area di lavoro"/>
+	</apex:outputLink>
+	</center>
+</apex:form>	
+</apex:pageBlock>
+</apex:page>

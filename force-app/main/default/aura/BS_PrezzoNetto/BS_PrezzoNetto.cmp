@@ -1,0 +1,157 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+				access="global"
+				controller="BS_PrezzoNettoController">
+	<aura:html tag="style">
+		.slds-modal__container {
+		width : 80% !important;
+		max-width : 80% !important;
+		}
+		.test{
+		height: 80%;
+		}
+	</aura:html>
+
+	<aura:attribute name="recordId" type="Id"/>
+	<aura:attribute name="offerta" type="Z_Offerta__c" />
+	<aura:attribute name="recordTypeOfferta" type="String" default="" />
+	<aura:attribute name="bValidRecordType" type="Boolean" default="true" />
+	<aura:attribute name="listProdWr" type="BS_PrezzoNettoController.ProductWr[]" default="[]"/>
+	<aura:attribute name="listProdIniWr" type="BS_PrezzoNettoController.ProductWr[]" default="[]"/>
+	<aura:attribute name="listProdDefaultWr" type="BS_PrezzoNettoController.ProductWr[]"  default="[]"/>
+
+	<aura:attribute name="editedList" type="BS_PrezzoNettoController.ProductWr[]"  default="[]"/>
+	<aura:attribute name="messaggioErrore" type="String" default=""/>
+
+	<aura:attribute name="listOpzioni" type="List" default="['','Intero Preventivo', 'Per Gruppo', 'Per Prodotto']" />
+	<aura:attribute name="firstOpzione" type="String" default="Per Prodotto"/>
+	<aura:attribute name="bSelect" type="Boolean" default="true"/>
+	<aura:attribute name="bChoice" type="Boolean" default="true"/>
+	<aura:attribute name="bChoiceProd" type="Boolean" default="false"/>
+	<aura:attribute name="bModifyProdWr" type="Boolean" default="false"/>
+	<aura:attribute name="listGruppi" type="String[]" />
+	<aura:attribute name="listSelectedGruppi" type ="String[]"/>
+	<aura:attribute name="countSelGruppi" type="Integer" default="0"/>
+	<aura:attribute name="selectedProduct" type="Product2" default="{}" description="Use,for store SELECTED sObject Record"/> <!--  -->
+	<aura:attribute name="selectedProductIdFromOfferta" type="String" default=""/>
+	<aura:attribute name="rigaList" type="Z_RigaOfferta__c[]" />
+
+	<aura:attribute name="pageSize" type="Integer" default="8" />
+	<aura:attribute name="totalRecords" type="Integer" />
+	<aura:attribute name="startPage" type="Integer" />
+	<aura:attribute name="endPage" type="Integer" />
+	<aura:attribute name="paginationList" type="BS_PrezzoNettoController.ProductWr[]"/>    
+
+	<aura:handler name="change" value="{!v.firstOpzione}" action="{!c.verifyFirstOption}"/>
+	<aura:handler name="change" value="{!v.selectedProduct}" action="{!c.verifyChangeProduct}"/>
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+	<aura:handler name="oSelectedEntityEvent" event="c:InputLookupEvt" action="{!c.handleComponentEvent}"/>
+
+	<!--<aura:handler name="change" value="{!v.editedList}" action="{!c.changeEditedList}"/>
+	<aura:handler name="change" value="{!v.paginationList}" action="{!c.paginationListChange}"/>-->
+
+
+	<!--<ui:message title="Selezionare la tipologia di Prezzo Netto da applicare" severity="Information" closable="false"></ui:message>-->
+
+	<aura:if isTrue="{!v.messaggioErrore != ''}">
+		<ui:message title="{!v.messaggioErrore}" severity="error" closable="false"></ui:message>
+	</aura:if>
+
+
+	<!-- <lightning:layout horizontalAlign="center" verticalAlign="center" >
+		<lightning:layoutItem flexibility="auto" padding="around-small" size="12">
+			<ui:inputSelect aura:id="optionId" value="{!v.firstOpzione}">
+				<aura:iteration items="{!v.listOpzioni}" var="item">
+					<ui:inputSelectOption text="{!item}" label="{!item}" value="{!v.firstOpzione == item}" />
+				</aura:iteration>
+			</ui:inputSelect>
+		</lightning:layoutItem>
+	</lightning:layout> -->
+
+
+	<aura:if isTrue="{!v.firstOpzione == 'Intero Preventivo'}">
+		<lightning:input type="checkbox" name="checkbox" checked="{!v.bChoice}" label="PREZZO NETTO"/>
+		<div class="slds-align_absolute-center">
+			<lightning:buttonGroup>
+				<lightning:button variant="neutral" label="Salva" onclick="{!c.salva}" disabled="{!v.bChoice==null}"/>
+			</lightning:buttonGroup>
+		</div>
+	</aura:if>
+
+	<aura:if isTrue="{!v.firstOpzione == 'Per Gruppo'}">
+		<ui:inputSelect label="Gruppo" multiple="true" class="multiple" aura:id="InputSelectMultiple" change="{!c.onMultiSelectChange}"  >
+			<aura:iteration items="{!v.listGruppi}" var="item">
+				<ui:inputSelectOption text="{!item}" />
+			</aura:iteration>
+		</ui:inputSelect>
+		<lightning:input type="checkbox" name="checkbox" checked="{!v.bChoice}" label="PREZZO NETTO" />
+		<div class="slds-align_absolute-center">
+			<!--<aura:if isTrue="{!v.countSelGruppi > 0}">-->
+				<lightning:buttonGroup>
+					<lightning:button variant="neutral" label="Salva" onclick="{!c.salva}" disabled="{!v.countSelGruppi le 0}"/>
+				</lightning:buttonGroup>
+			<!--</aura:if>-->
+		</div>
+	</aura:if>
+
+	<aura:if isTrue="{!v.firstOpzione == 'Per Prodotto'}">
+		<lightning:layout horizontalAlign="center" verticalAlign="center" >
+			<lightning:layoutItem flexibility="auto" padding="around-small" size="12">
+				<c:BS_InputLookupComponent labelString="Product" objectType="Product" selectedProduct="{!v.selectedProduct}" offerta="{!v.offerta}"/> <!--  simpleNewProject="{!v.prog}" -->
+			</lightning:layoutItem>
+		</lightning:layout>
+		<div class="slds-align_absolute-center">
+			<!--<aura:if isTrue="{!v.selectedProductIdFromOfferta != ''}">-->
+			<lightning:buttonGroup>
+				<lightning:button variant="neutral" label="Ricerca" onclick="{!c.search}" disabled="{!v.selectedProductIdFromOfferta==''}"/>
+			</lightning:buttonGroup>
+			<!--</aura:if>-->
+		</div>
+		<aura:if isTrue="{!v.listProdWr.length>0}">
+			<c:BS_PrezzoNettoPrevNext productList="{!v.listProdIniWr}" paginationList="{!v.paginationList}" startPage="{!v.startPage}" endPage="{!v.endPage}" 
+									  totalRecords="{!v.totalRecords}" pageSize="{!v.pageSize}"/>
+			
+			
+			
+			<table aria-label="responsiveTableBS">
+				<thead>
+					<tr class="slds-p-vertical_small">
+						<th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+							<div aria-label="dynamicTruncate" title="Codice Prodotto">Codice Prodotto</div>
+						</th>
+						<th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2" colspan="2">
+							<div aria-label="dynamicTruncate" title="Nome Prodotto">Nome Prodotto</div>
+						</th>
+						<th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+							<div aria-label="dynamicTruncate" title="Quantità Prodotto">Q.tà</div>
+						</th>
+						<th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+							<div aria-label="dynamicTruncate" title="Listino RR">Listino RR</div>
+						</th>
+						<th class="slds-row-select" scope="col" style="background-color:#E6ECF2" label="PREZZO NETTO">
+							<lightning:input type="checkbox" name="checkbox" checked="{!v.bChoiceProd}" label="PREZZO NETTO" /> <!-- required="true" -->
+						</th>
+						<th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+							<div aria-label="dynamicTruncate" title="Netto IQ Unit.">Netto IQ Unit.</div>
+						</th>
+						<th class="slds-text-title_caps alCenter" scope="col" style="background-color:#E6ECF2">
+							<div aria-label="dynamicTruncate" title="Differenzia">Differenzia</div>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<!--<aura:iteration items="{!v.listProdWr}" var="prodotto">-->
+					<aura:iteration items="{!v.paginationList}" var="prodotto">
+						<c:BS_PrezzoNettoItemWr prodotto="{!prodotto}" bChoiceProd="{!v.bChoiceProd}" bModifyProdWr="{!v.bModifyProdWr}"/><!--  editedList="{!v.editedList}"-->
+					</aura:iteration>
+				</tbody>
+			</table>
+			<div class="slds-align_absolute-center"> 
+				<lightning:buttonGroup>
+					<lightning:button variant="neutral" label="Salva" onclick="{!c.salvaProd}" disabled="{!!v.bModifyProdWr}"/>
+				</lightning:buttonGroup>
+			</div>
+		</aura:if>
+
+	</aura:if>
+</aura:component>

@@ -1,0 +1,177 @@
+<!--BICSWT294 <apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Opportunity" id="thePage"> -->
+<apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Trattativa__c" id="thePage" lightningStylesheets="true">
+    <style>
+		body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+			border-radius: .25rem;
+			background-color: {!coloreiconaTrattativa};
+			background-image: url({!iconaTrattativa});
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 2rem;
+			width: 2rem;
+			height: 2rem;
+			display: inline-block;
+		}
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+		#salesFroceSource_StatusBox {
+			z-index: 991;
+		}
+		#salesforceSource_blurybackground {
+			z-index: 990;
+		}
+        .inputSmall {
+            width: 60px;
+            padding: 0 .5rem;
+        }
+        .inputMedium {
+            width: 70px;
+            padding: 0 .5rem;
+        }
+        .inputLarge {
+            width: 100%;
+            padding: 0 .5rem;
+        }
+    </style>
+    <apex:includeScript value="{!$Resource.ScriptEditRigheMDN}"/>
+    <!--BICSWT294 <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Z_Tipo_MDN__c}" subtitle="Trattativa: {!trattativa.Name}"/> -->
+    <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Tipo_Trattativa__c}" subtitle="Trattativa: {!trattativa.Name}"/>
+    <apex:form id="theForm">
+        <apex:pageBlock title="Righe MDN" mode="edit" id="theBlock">
+            <!-- BICSWITCHON-->
+            <!--<apex:actionFunction name="ShowOneShotColumns" action="{!ShowOneShotColumns}"
+                             rerender="thePage:theForm:theBlock:tableArticoli" status="myStatus" />-->
+
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!saveOther}" value="Calcola" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!save}" value="Salva" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:outputPanel id="panelRisultati">
+            <br/>
+            <apex:outputLabel value="Trattativa One Shot" rendered="{!oneShotRendered}" style="font-weight:bold;" />
+            <!--NO ONE SHOT FLAG FOR THIS VF PAGE.
+                <apex:inputCheckBox value="{!trattativa.Z_Flag_OneShot__c}" onclick="ShowOneShotColumns()" id="Flag_OneShot" rendered="{!oneShotRendered}"/>-->
+            <br/><br/>
+            <apex:dataTable value="{!RigheMDN}" var="r" id="tableArticoli" rowClasses="Odd,Even" styleClass="list">
+                <apex:column >
+                    <apex:facet name="header">Famiglia/Articolo</apex:facet>
+                    <apex:outputField value="{!r.Z_Prodotto__c}" id="name"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Cod prodotto</apex:facet>
+                    <apex:outputField value="{!r.Z_Codice_prodotto__c}" id="codice"/>
+                </apex:column>
+                <!--NO GG PUNTO VENDITA
+                <apex:column rendered="{!NOT(trattativa.Z_Flag_OneShot__c)}">
+                    <apex:facet name="header">GG punto vendita</apex:facet>
+                    <apex:outputField value="{!r.Z_GG_Rif__c}" id="ggRif"/>
+                </apex:column>-->
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo)}">
+                    <apex:facet name="header">Qta conf</apex:facet>
+                    <apex:outputField value="{!r.Z_Qconfezione__c}" id="qtyConfezione1"/>
+                    <apex:inputHidden value="{!r.Z_Qconfezione__c}" id="qtyConfezione"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo)}">
+                    <apex:facet name="header">Qta target</apex:facet>
+                    <apex:inputField value="{!r.Z_Quantit_Target__c}" id="qtyTarget" styleClass="inputSmall" onchange="checkTargetQuantity(this);"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo)}">
+                    <apex:facet name="header">Prezzo RR</apex:facet>
+                    <apex:outputField value="{!r.Z_Prezzo_RR__c}" id="prezzoRR"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Famiglia)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Famiglia)}">
+                    <apex:facet name="header">Fatt target</apex:facet>
+                    <apex:inputField value="{!r.Z_Fatt_Target_Famiglia__c}" required="true" id="fattTarget" styleClass="inputLarge"/>
+                    <!-- BICSW294 <apex:facet name="footer"><apex:outputField value="{!trattativa.Z_Fatturato_Target__c}"/></apex:facet> -->
+                    <apex:facet name="footer"><apex:outputField value="{!trattativa.Fatturato_Target__c}"/></apex:facet>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!OR(UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo))}"> -->
+                <apex:column rendered="{!OR(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo))}">
+                    <apex:facet name="header"><apex:outputLabel value="{!$ObjectType.Z_Righe_MDN__c.fields.Z_Sconto1__c.Label}"/></apex:facet>
+                    <apex:outputField value="{!r.Z_Sconto1__c}" id="Sconto1"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!OR(UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo))}"> -->
+                <apex:column rendered="{!OR(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo))}">
+                    <apex:facet name="header"><apex:outputLabel value="{!$ObjectType.Z_Righe_MDN__c.fields.Z_Sconto2__c.Label}"/></apex:facet>
+                    <apex:outputField value="{!r.Z_Sconto2__c}" id="Sconto2"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!OR(UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo))}"> -->
+                <apex:column rendered="{!OR(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo))}">
+                    <apex:facet name="header"><apex:outputLabel value="{!$ObjectType.Z_Righe_MDN__c.fields.Z_Sconto3__c.Label}"/></apex:facet>
+                    <apex:outputField value="{!r.Z_Sconto3__c}" id="Sconto3"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Preventivo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Preventivo)}">
+                    <apex:facet name="header">Importo preventivo</apex:facet>
+                    <!--ftrapani comment4rollup -->
+                    <!--apex:outputField value="{!r.Z_SumNettoPrev__c}" id="importoPreventivo"/>
+                    <apex:facet name="footer"><apex:outputField value="{!trattativa.Z_SumNettoPrev__c}"/></apex:facet-->
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Preventivo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Preventivo)}">
+                    <apex:facet name="header">Sct finale prev.</apex:facet>
+                    <apex:outputField value="{!r.Z_ScnFinalePrev__c}" id="scnFinalePrev"/>
+                    <!-- BICSWT294 <apex:facet name="footer"><apex:outputField value="{!trattativa.Z_Fatturato_Target__c}"/></apex:facet> -->
+                    <apex:facet name="footer"><apex:outputField value="{!trattativa.Fatturato_Target__c}"/></apex:facet>
+                </apex:column>
+                <apex:column >
+                    <!--<apex:facet name="header">Sct base</apex:facet>     27/07/2016 - Rotatori Modificato campo "Sconto base" con il campo "Sct totale anagrafica2
+                    <apex:outputField value="{!r.Z_Sconto_Base__c}" id="scontoBase" style="width:35px;"/>-->
+                    <apex:facet name="header">Sct totale anagrafica</apex:facet>
+                    <apex:outputField value="{!r.Z_Sct_totale_anagrafica__c}" id="scontoBase" styleClass="inputSmall"/>
+                </apex:column>
+                 <apex:column >
+                    <apex:facet name="header">Sct finale</apex:facet>
+                    <apex:inputField value="{!r.Z_Sconto__c}" id="scontoFinale" styleClass="inputSmall"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Sct extra</apex:facet>
+                    <apex:outputField value="{!r.Z_Sconto_Extra__c}" id="scontoExtra"/>
+                </apex:column>
+                <!-- BICSWT294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo)}">
+                    <apex:facet name="header">Fatt target sct finale</apex:facet>
+                    <apex:outputField value="{!r.Z_Fatt_Sconto_Finale__c}" id="fattScontoFinale"/>
+                    <!-- BICSWT294 <apex:facet name="footer"><apex:outputField value="{!trattativa.Z_Fatturato_Target__c}"/></apex:facet> -->
+                    <apex:facet name="footer"><apex:outputField value="{!trattativa.Fatturato_Target__c}"/></apex:facet>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header"><apex:outputLabel value="{!$ObjectType.Z_Righe_MDN__c.fields.Z_Rec_Stim_out__c.Label}"/></apex:facet>
+                    <apex:outputField value="{!r.Z_Rec_Stim_out__c}" id="recCF"/>
+                    <!-- BICSWT294 <apex:facet name="footer"><apex:outputField value="{!trattativa.Z_RecuperoCF__c}"/></apex:facet> -->
+                    <apex:facet name="footer"><!--<apex:outputField value="{!trattativa.Recupero_Stimato__c}"  /> BICSWITCHON --><apex:outputText value="{!recuperoString}"/> </apex:facet>
+                </apex:column>
+                <!-- BICSWT294 <apex:column style="width:40px;height:10px;" rendered="{!OR(UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo))}"> -->
+                <apex:column style="width:40px;height:10px;" rendered="{!OR(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Famiglia),UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo))}">
+                    <apex:facet name="header"><apex:outputLabel value="{!$ObjectType.Z_Righe_MDN__c.fields.Z_PrdDisabilitatoImg__c.Label}" /></apex:facet>
+                    <apex:inputField value="{!r.Z_PrdDisabilitatoImg__c}" id="prdAbilitato"/>
+                </apex:column>
+                <apex:column ><!--BICSWITCHON POC4 Semaforo-->
+                    <apex:facet name="header">Semaforo</apex:facet>
+                    <apex:outputField value="{!r.Semaforo__c}" id="semaforo"/>
+                </apex:column>
+            </apex:dataTable>
+            </apex:outputPanel>
+            <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

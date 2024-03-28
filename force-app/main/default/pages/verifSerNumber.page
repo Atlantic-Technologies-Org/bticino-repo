@@ -1,0 +1,50 @@
+<apex:page standardController="Contract" extensions="verifSerNumberController" id="thisPage">
+
+    <apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+    <apex:sectionHeader title="Serial Number UM" subtitle="{!title}"/> 
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel>
+    
+    <apex:form id="theForm">
+    <apex:pageBlock title="" mode="edit" id="block">
+    
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!cancel}" value="Indietro"/>
+        </apex:pageBlockButtons>
+
+        <apex:pageBlockSection title="Dettagli" columns="2" showHeader="true">  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Serial Number UM"/>
+                <apex:outputText value="{!serNumb}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+                <apex:outputText value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Anno di produzione"/>
+                <apex:outputText value="{!annoSN}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Settimana di produzione"/>
+                <apex:outputText value="{!settSN}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Modello UPS"/>
+                <apex:outputText value="{!modUPS}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="N° progressivo"/>
+                <apex:outputText value="{!numProgr}"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+    </apex:pageBlock>
+    </apex:form>    
+</apex:page>

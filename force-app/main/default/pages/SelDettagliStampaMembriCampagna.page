@@ -1,0 +1,51 @@
+<apex:page standardController="Campaign" extensions="SelDettagliStampaMembriCampagna" tabStyle="Campaign" id="thePage">
+    <script>
+        function DisableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=true
+        }
+        
+        function EnableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=false;
+        }
+    </script>
+    <apex:sectionHeader title="Selezionare gli stati dei Membri che si desidera stampare" subtitle="{!'Stampa Membri del corso: '&Campaign.Name}"/>
+    <apex:form id="theForm">
+        <apex:pageBlock title="Elenco Selezioni" mode="edit" id="theBlock">
+
+            <apex:actionStatus id="statusSalvataggio" onstart="DisableButton()" onstop="EnableButton()">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+            
+            <apex:pageBlockButtons >
+                <apex:commandLink target="_blank" action="{!print}" value="Stampa" id="stampa" style="border-width:20px"><apex:image value="{!$Resource.Pdf}"/></apex:commandlink>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                              
+                <apex:commandButton action="{!cancel}" value="Torna al Corso"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:pageblockSection columns="2">
+                <apex:pageblockTable value="{!statiM}" var="sm">
+                    <apex:column headerValue="Seleziona">
+                        <apex:inputCheckbox value="{!sm.flag}" id="theCheckbox"/>
+                    </apex:column>
+                    <apex:column headerValue="Stato Membri">
+                        <apex:outputLabel value="{!sm.stato}"></apex:outputLabel>
+                    </apex:column>
+                </apex:pageblockTable>
+            </apex:pageblockSection>            
+
+            <apex:pageblockSection columns="1">
+                <apex:outputPanel >
+                    <apex:inputCheckbox value="{!pranzo}"  id="theCheckbox"/>
+                    <apex:outputLabel value="Presenza a pranzo"/>  
+                </apex:outputPanel>          
+            </apex:pageblockSection>
+        </apex:pageBlock>
+        
+        
+    </apex:form>
+</apex:page>

@@ -1,0 +1,283 @@
+<apex:page standardController="Trattativa__c" extensions="FatturatoManager" id="thePage" lightningStylesheets="true" action="{!controllaAbilitazioneProfiliPerConferma}" sidebar="false">
+    <apex:includeScript value="{!$Resource.ScriptEditRigheMDN}"/>
+    <apex:slds />
+    <apex:sectionHeader title="Gestione fatturati" subtitle="{!trat.Name}"/>
+     <apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:form id="theForm" >
+        <apex:pageBlock title="Fatturato mensile per famiglia/articolo" id="theBlock">
+            <apex:actionFunction action="{!bloccaInviaInAprovazione}" name="hideApprovazione" reRender="buttonsPage,theMessage"/>
+
+
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <!-- <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/> -->
+                </apex:facet>
+            </apex:actionStatus>
+            <script>
+                function disableOther() {
+                    var btn = document.querySelector("[id$='test']");
+                    btn.className = 'btn btnDisabled';
+                    btn.disabled = 'disabled';
+                    return false;
+                }
+            </script>
+                <apex:pageBlockButtons location="top" >
+                    <apex:outputPanel id="buttonsPage">
+                        <apex:commandButton action="{!quickSave}" value="Calcola" status="statusSalvataggio" reRender="thePage:theForm:theBlock, thePage:theForm:theBlock:theMessage"  rendered="{!AND(NOT(AND(isOneShot,isTrattCG)),showQuickSave,trat.Fase__c!='04',!blockButton)}" /><!--BICSWITCHON aggiunta condizione fase e blockButton-->
+                        <apex:commandButton action="{!Save}" value="Salva" status="statusSalvataggio" reRender="thePage:theForm:theBlock, thePage:theForm:theBlock:theMessage" rendered="{!AND(isVisible,NOT(AND(isOneShot,isTrattCG)),!blockButton)}" />
+                        <apex:commandButton action="{!approva}" id="test" onClick="disableOther()" value="Invia in approvazione" status="statusSalvataggio" reRender="thePage:theForm:theBlock, thePage:theForm:theBlock:theMessage" rendered="{!AND(showApprovazione,trat.Fase__c!='04',!blockButton)}"  /><!--BICSWITCHON e blockButton-->
+                        <apex:commandButton action="{!cancel}" value="Chiudi"/>
+                    </apex:outputPanel>
+                </apex:pageBlockButtons>
+
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            <apex:pageBlockTable value="{!rf}" var="r" id="theTable">
+
+               <!--  <apex:column headerValue="Famiglia/Articolo" footerValue="TOTALE">
+                    <apex:outputField value="{!r.riga.Name}"/>
+                </apex:column>  -->
+
+                <apex:column style="max-width: 150px !important;min-width: 150px !important;"><!--headerValue="Famiglia/Articolo" BICSWITCHON-->
+                    <apex:facet name="header"><!--BICSWITCHON-->
+                        <apex:outputPanel >Famiglia/<br/>Articolo</apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputField value="{!r.riga.Name}"/>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >TOTALE<br/><br/>RECUPERO</apex:outputPanel>
+                    </apex:facet>
+                </apex:column>
+
+                 <apex:column id="codProd"><!--headerValue="Cod prodotto" BICSWITCHON-->
+                     <apex:facet name="header"><!--BICSWITCHON-->
+                         <apex:outputPanel >Cod<br/>prodotto</apex:outputPanel>
+                     </apex:facet>
+                    <apex:outputField value="{!r.riga.Z_Codice_prodotto__c}"/>
+                </apex:column>
+
+                <apex:column ><!--headerValue="Fatt. target" BICSWITCHON-->
+                    <apex:facet name="header"><!--BICSWITCHON-->
+                        <apex:outputPanel >Fatt. target<br/>approvato</apex:outputPanel>
+                    </apex:facet>
+                    <!-- <apex:facet name="header"><apex:outputPanel style="vertical-align:middle;"><apex:image id="targetImg" value="{!$Resource.Target}" width="32" height="32"/> Fatt. target</apex:outputPanel></apex:facet> -->
+                    <apex:facet name="footer"><apex:outputPanel style="color:#E42217">{!trat.Fatturato_Target__c} € <br/><br/><br/></apex:outputPanel></apex:facet>
+                    <apex:outputText value="{!r.riga.Z_Fatt_Target_Famiglia__c} €" rendered="{!r.riga.Z_Fatt_Target_Famiglia__c!=0}"/>
+                    <!--<apex:outputText value="{!r.riga.Z_Fatt_Sconto_Finale__c} €" rendered="{!r.riga.Z_Fatt_Sconto_Finale__c!=0}"/> BICSWITCHON-->
+                </apex:column>
+
+               <apex:column rendered="{!NOT(ISNULL(periodo1))}">
+                    <apex:facet name="header">
+                        {!periodo1}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <!--apex:outputPanel >
+                            <apex:outputText value="{!tot1} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf}"/><apex:inputCheckbox value="{!conf1}" rendered="{!!disabilitaConf}" disabled="{!OR(conf1,AND(soglia1Superata,NOT(isScostAppr),hasFattPot))}"/>
+                            <br/><apex:outputText value="{!rec1} €"/>
+                        </apex:outputPanel-->
+                        
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot1} €"/><br/>
+                            <apex:outputLabel value="Conferma"/>
+                            <apex:inputCheckbox value="{!conf1}" disabled="{!OR(disabilitaConf,OR(conf1,AND(soglia1Superata,NOT(isScostAppr),hasFattPot)),blocConferma1)}"/><!--BICSWITCHON aggiunto blocConferma1-->
+                            <br/><apex:outputText value="{!rec1} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <!-- <apex:outputText value="{!r.riga.Z_Rec_Pot__c} €"/>  -->
+                     <apex:outputText value="{!r.fatt1}" rendered="{!OR(isTrattCG,conf1,AND(isScostAppr,1<=periodBlock))}"/>
+                   <apex:inputText value="{!r.fatt1}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf1,IF(periodBlock>0,AND(isScostAppr,1<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()" /><!-- AND(isScostAppr,1>periodBlock) --><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+
+                </apex:column>
+
+                <apex:column rendered="{!NOT(ISNULL(periodo2))}">
+                    <apex:facet name="header">
+                        {!periodo2}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot2} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf2}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf1),conf2,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma2)}"/><!--BICSWITCHON aggiunto blocConferma2-->
+                            <br/><apex:outputText value="{!rec2} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <!-- isScostAppr={!isScostAppr} - "2<=periodBlock"={!2<=periodBlock}  -->
+                    <apex:outputText value="{!r.fatt2}" rendered="{!OR(isTrattCG,conf2,AND(isScostAppr,2<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt2}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf2,IF(periodBlock>0,AND(isScostAppr,2<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()" /><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column rendered="{!NOT(ISNULL(periodo3))}">
+                    <apex:facet name="header">
+                        {!periodo3}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot3} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf3}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf2),conf3,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma3)}"/><!--BICSWITCHON aggiunto blocConferma3-->
+                            <br/><apex:outputText value="{!rec3} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt3}" rendered="{!OR(isTrattCG,conf3,AND(isScostAppr,3<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt3}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf3,IF(periodBlock>0,AND(isScostAppr,3<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo4}" rendered="{!NOT(ISNULL(periodo4))}">
+                    <apex:facet name="header">
+                        {!periodo4}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot4} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf4}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf3),conf4,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma4)}"/><!--BICSWITCHON aggiunto blocConferma4-->
+                            <br/><apex:outputText value="{!rec4} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt4}" rendered="{!OR(isTrattCG,conf4,AND(isScostAppr,4<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt4}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf4,IF(periodBlock>0,AND(isScostAppr,4<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo5}" rendered="{!NOT(ISNULL(periodo5))}">
+                    <apex:facet name="header">
+                        {!periodo5}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot5} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf5}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf4),conf5,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma5)}"/><!--BICSWITCHON aggiunto blocConferma5-->
+                            <br/><apex:outputText value="{!rec5} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt5}" rendered="{!OR(isTrattCG,conf5,AND(isScostAppr,5<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt5}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf5,IF(periodBlock>0,AND(isScostAppr,5<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo6}" rendered="{!NOT(ISNULL(periodo6))}">
+                    <apex:facet name="header">
+                        {!periodo6}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot6} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf6}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf5),conf6,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma6)}"/><!--BICSWITCHON aggiunto blocConferma6-->
+                            <br/><apex:outputText value="{!rec6} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt6}" rendered="{!OR(isTrattCG,conf6,AND(isScostAppr,6<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt6}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf6,IF(periodBlock>0,AND(isScostAppr,6<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo7}" rendered="{!NOT(ISNULL(periodo7))}">
+                    <apex:facet name="header">
+                        {!periodo7}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot7} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf7}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf6),conf7,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma7)}"/><!--BICSWITCHON aggiunto blocConferma7-->
+                            <br/><apex:outputText value="{!rec7} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt7}" rendered="{!OR(isTrattCG,conf7,AND(isScostAppr,7<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt7}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf7,IF(periodBlock>0,AND(isScostAppr,7<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo8}" rendered="{!NOT(ISNULL(periodo8))}">
+                    <apex:facet name="header">
+                        {!periodo8}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot8} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf8}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf7),conf8,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma8)}"/><!--BICSWITCHON aggiunto blocConferma8-->
+                            <br/><apex:outputText value="{!rec8} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt8}" rendered="{!OR(isTrattCG,conf8,AND(isScostAppr,8<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt8}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf8,IF(periodBlock>0,AND(isScostAppr,8<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo9}" rendered="{!NOT(ISNULL(periodo9))}">
+                    <apex:facet name="header">
+                        {!periodo9}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot9} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf9}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"  disabled="{!OR(NOT(conf8),conf9,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma9)}"/><!--BICSWITCHON aggiunto blocConferma9-->
+                            <br/><apex:outputText value="{!rec9} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt9}" rendered="{!OR(isTrattCG,conf9,AND(isScostAppr,9<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt9}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf9,IF(periodBlock>0,AND(isScostAppr,9<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo10}" rendered="{!NOT(ISNULL(periodo10))}">
+                    <apex:facet name="header">
+                        {!periodo10}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot10} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf10}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf9),conf10,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma10)}"/><!--BICSWITCHON aggiunto blocConferma10-->
+                            <br/><apex:outputText value="{!rec10} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt10}" rendered="{!OR(isTrattCG,conf10,AND(isScostAppr,10<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt10}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf10,IF(periodBlock>0,AND(isScostAppr,10<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo11}" rendered="{!NOT(ISNULL(periodo11))}">
+                    <apex:facet name="header">
+                        {!periodo11}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot11} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf11}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"  disabled="{!OR(NOT(conf10),conf11,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma11)}"/><!--BICSWITCHON aggiunto blocConferma11-->
+                            <br/><apex:outputText value="{!rec11} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt11}" rendered="{!OR(isTrattCG,conf11,AND(isScostAppr,11<=periodBlock))}"/>
+                    <apex:inputText value="{!r.fatt11}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf11,IF(periodBlock>0,AND(isScostAppr,11<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+                <apex:column headerValue="{!periodo12}" rendered="{!NOT(ISNULL(periodo12))}">
+                    <apex:facet name="header">
+                        {!periodo12}
+                    </apex:facet>
+                    <apex:facet name="footer">
+                        <apex:outputPanel >
+                            <apex:outputText value="{!tot12} €"/><br/>
+                            <apex:outputLabel value="Conferma" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}"/><apex:inputCheckbox value="{!conf12}" rendered="{!!disabilitaConf || $Profile.Name = 'Z_DCI_COMMERCIALE'}" disabled="{!OR(NOT(conf11),conf12,AND(soglia1Superata,NOT(isScostAppr),hasFattPot),blocConferma12)}"/><!--BICSWITCHON aggiunto blocConferma12-->
+                            <br/><apex:outputText value="{!rec12} €"/>
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:outputText value="{!r.fatt12}" rendered="{!OR(isTrattCG,conf12,AND(isScostAppr,12<=periodBlock))}" />
+                    <apex:inputText value="{!r.fatt12}" style="width:100px;font-size: 12px;{!IF(OR(isTrattCG,conf12,IF(periodBlock>0,AND(isScostAppr,12<=periodBlock),false)),'VISIBILITY: hidden;','')};" onClick="hideApprovazione()"/><!--BICSWITCHON aumentata langhezza da 60 a 100 e aggiunto font-size-->
+                </apex:column>
+
+
+                <apex:column styleClass="totalRow"><!--headerValue="TOTALE" BICSWITCHON-->
+                    <apex:facet name="header"><!--BICSWITCHON-->
+                        <apex:outputPanel >Tot. proiezione<br/>fatturato</apex:outputPanel>
+                    </apex:facet>
+                    <!-- <apex:facet name="header"><apex:outputPanel ><apex:image id="revenueImg" value="{!$Resource.Revenue}" width="32" height="32"/> TOT riga</apex:outputPanel></apex:facet> -->
+                    <apex:facet name="footer"><apex:outputPanel style="color:#E42217">{!fatturatoTotale} €<br/><br/><br/> <apex:outputText value="{!recTot} €"/></apex:outputPanel></apex:facet>
+                    <apex:outputText value="{!r.fatturatoTotale} €"/>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+
+        <apex:actionStatus id="myStatus">
+            <apex:facet name="start">
+                <!-- <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white" message="Controllo fatturati in corso..."/> -->
+            </apex:facet>
+         </apex:actionStatus>
+         <apex:actionFunction name="checkFatturato" action="{!CheckAndShowFatturati}"
+               rerender="thePage:theForm:theBlock,thePage:theForm:theBlock:theMessage" status="myStatus" />
+
+    </apex:form>
+
+    <script>
+        window.setTimeout(checkFatturato,10);
+    </script>
+
+</apex:page>

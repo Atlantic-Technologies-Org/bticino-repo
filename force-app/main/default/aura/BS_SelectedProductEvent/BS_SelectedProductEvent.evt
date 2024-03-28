@@ -1,0 +1,4 @@
+<aura:event type="COMPONENT" description="Evento che cattura il prodotto selezionato e la lista di prodotti già selezionati">
+    <aura:attribute name="productByEvent" type="Product2"/>
+    <aura:attribute name="listOfProductByEvent" type="Product2[]"/>
+</aura:event>

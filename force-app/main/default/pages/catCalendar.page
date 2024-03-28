@@ -1,0 +1,186 @@
+<apex:page controller="GoogleCalendarController" language="it">
+<apex:form id="theForm">
+    
+    <apex:actionStatus id="status">
+    <apex:facet name="start">
+         <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" 
+        						ImageUrl="{!$Resource.Loading}" />
+        
+    </apex:facet>
+    </apex:actionStatus>
+    
+    <!-- <apex:actionFunction name="login" action="{!loginCal}"/>  -->
+    
+    <apex:pageBlock title="CALENDARIO">
+        <apex:pageBlockButtons >
+            <!-- <apex:commandbutton action="{!createNewGoogleEvent}" value="Crea Evento" rendered="{!IF(hasToken && isCAT, true,false)}" reRender="theForm" status="status"/>  -->
+            <apex:commandbutton action="{!createEvent}" value="Crea Evento" rendered="{!isCAT}" reRender="theForm" status="status"/>
+        </apex:pageBlockButtons>
+        
+       <!--  <apex:pageBlockSection title="Impostazioni accesso" collapsible="false">
+        <apex:pageBlockSectionItem rendered="{!hasToken}">
+        <apex:outputLabel value="Accesso effettuato" for="valid"/>
+        <apex:image value="{!$Resource.icon_valid}" width="30" />
+        </apex:pageBlockSectionItem>
+        <apex:pageBlockSectionItem rendered="{!!hasToken}">
+        <apex:outputLabel value="Accesso non effettuato" for="valid"/>
+        <apex:image value="{!$Resource.icon_invalid}" width="30"/>
+        </apex:pageBlockSectionItem>
+        <apex:commandbutton action="{!loginCal}" value="Accedi" rendered="{!RequestToken}"/>
+        <apex:commandbutton action="{!exchangeRequestToken}" value="Conferma accesso" rendered="{!IF(!RequestToken && !hasToken,true,false)}"/>
+        </apex:pageBlockSection>  -->
+        
+        <!-- <apex:pageBlockSection title="Dettagli Evento" rendered="{!IF(hasToken && isCAT, true,false)}" collapsible="false">  -->
+        <apex:pageMessages />
+        <apex:pageBlockSection title="Dettagli Evento" rendered="{!isCAT}" collapsible="false">
+            <apex:outputField value="{!calEvent.Subject}"/>
+            <apex:outputField value="{!calEvent.Description}"/>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel >Data inizio</apex:outputLabel>
+                <apex:inputField value="{!calEvent.ActivityDate}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel >Data fine</apex:outputLabel>
+                <apex:inputField value="{!calEventEnd.ActivityDate}"/>
+            </apex:pageBlockSectionItem>    
+        </apex:pageBlockSection>
+        
+        <!--<apex:pageBlockSection title="Calendario globale" columns="1" collapsible="false" rendered="{!!isCAT}">
+            <iframe src="https://www.google.com/calendar/embed?title=CALENDARIO%20CAT&amp;height=500&amp;wkst=2&amp;bgcolor=%23ffffff&amp;src=btcinocat%40gmail.com&amp;color=%23BE6D00&amp;src=ae55vh3r59lqckj2mcj4d16rfg%40group.calendar.google.com&amp;color=%230D7813&amp;src=f3a1i0uku5pek00sndhn6fjjb0%40group.calendar.google.com&amp;color=%232952A3&amp;ctz=Europe%2FRome" width="100%" height="500" frameborder="0" scrolling="no"></iframe>
+            
+        </apex:pageBlockSection>-->
+        
+        <apex:pageBlockSection title="{!IF(isCAT,'Elenco richieste chiusura','Richieste in attesa di approvazione')}" columns="1" collapsible="false">
+        
+        	<apex:panelGrid columns="3" rendered="{!isCAT}">
+        		<apex:panelGroup >
+					<apex:outputLabel style="margin-right:5px;" >DAL</apex:outputLabel>
+                	<apex:inputField value="{!evtCATDa.ActivityDate}"/>
+		        </apex:panelGroup>
+		        <apex:panelGroup >
+					<apex:outputLabel style="margin-left:10px;margin-right:5px;" >AL</apex:outputLabel>
+                	<apex:inputField value="{!evtCATA.ActivityDate}"/>
+		        </apex:panelGroup>
+		        <apex:panelGroup style="margin-left:10px;">
+					<apex:commandButton value="Ricerca Richieste" action="{!CATEvents}" reRender="theForm" status="status" /> 
+		        </apex:panelGroup>
+    		</apex:panelGrid>
+         
+            <apex:pageBlockTable value="{!feeds}" var="e">
+                <apex:column rendered="{!!isCAT}">
+	                <apex:facet name="header">
+		                <apex:outputPanel >
+		                
+			                <apex:commandLink action="{!approveEvents}" status="status" reRender="theForm,theCalendar,theSction,theSction:theCalendar">
+			                    <apex:image value="{!$Resource.icon_valid}" width="20" title="APPROVA"/>
+			                </apex:commandLink>
+			                
+			                <apex:commandLink action="{!rejectEvents}" status="status" reRender="theForm,theCalendar,theSction,theSction:theCalendar">
+			                    <apex:image value="{!$Resource.icon_invalid}" width="20" title="ANNULLA"/>
+			                </apex:commandLink>
+			                
+		                </apex:outputPanel>
+	                </apex:facet>
+	                
+                    <apex:inputCheckBox value="{!e.selected}" rendered="{!!isCAT}"/>
+                </apex:column>
+                <apex:column headerValue="CAT" >
+                    <apex:outputText value="{!e.gcal.Subject}" style="font-size:14px;font-weight:bold;color:{!e.colorCal}"/>
+                </apex:column>
+                <apex:column headerValue="Oggetto" rendered="{!!isCAT}">
+                    <apex:outputText value="{!e.gcal.Description}" rendered="{!!isCAT}" style="color:{!e.colorCal}"/>
+                </apex:column>
+                
+                <apex:column headerValue="Data Inizio" >
+                    <apex:outputText value="{!e.inizio}" style="font-weight:bold;"/>
+                </apex:column>
+                <apex:column headerValue="Data Fine" >
+                    <apex:outputText value="{!e.fine}" style="font-weight:bold;"/>
+                </apex:column>
+                <apex:column headerValue="Stato" >
+                    <apex:image value="{!$Resource.icon_valid}" width="30" rendered="{!e.approved}" title="APPROVATA"/>
+                    <apex:image value="{!$Resource.icon_invalid}" width="30" rendered="{!e.rejected}" title="ANNULLATA"/>
+                    <apex:image value="{!$Resource.icon_clock}" width="30" rendered="{!e.pending}" title="IN ATTESA"/>
+                </apex:column>
+            </apex:pageBlockTable>
+            <!--<apex:outputPanel >
+                <apex:commandbutton action="{!approveEvents}" value="Approva" rendered="{!!isCAT}"/>
+                <apex:commandbutton action="{!rejectEvents}" value="Annulla" rendered="{!!isCAT}"/>
+            </apex:outputPanel>-->
+        </apex:pageBlockSection>
+       
+        <apex:pageBlockSection title="INDISPONIBILITA' CAT APPROVATE" columns="1" collapsible="false" id="theSction" rendered="{!!isCAT}">
+        
+        <apex:selectList value="{!regSelected}" multiselect="false" size="1" >
+        	<apex:actionSupport event="onchange" action="{!RepeatCon}"
+								rerender="theCalendar" status="status" />
+            <apex:selectOptions value="{!lstRegion}"/>
+        </apex:selectList>
+        
+	     <apex:outputPanel id="theCalendar" rendered="{!!isCAT}">
+	        	<apex:actionStatus id="calendarStatus">
+			       <apex:facet name="start">
+			           <c:CustomStatus BackColor="#FFFFFF" borderColor="#FFFFFF" borderSize="0" height="25px" width="115px" ImageUrl="{!$Resource.Loading}" messageStyle="color:white;font: bold 120% 'trebuchet ms',helvetica,sans-serif;"/>
+			       </apex:facet>
+			   </apex:actionStatus>
+	            <div class="bCalendar">
+	            	
+	                <table class="calendarMonthView" width="100%">
+	                    <caption>
+	                        <div class="calHeader">
+	                            <apex:commandLink action="{!prev}" rerender="theCalendar" status="status">
+	                                <img title="Previous Week" class="prevCalArrow" alt="Previous Week" src="/s.gif" />
+	                            </apex:commandLink>
+	                            &nbsp;&nbsp;{!month.monthname}&nbsp;&nbsp;{!month.yearname}&nbsp;&nbsp;
+	                            <apex:commandLink action="{!next}" rerender="theCalendar" status="status">
+	                                <img title="Next Week" class="nextCalArrow" alt="Next Week" src="/s.gif" />
+	                            </apex:commandLink>
+	                        </div>
+	                   </caption>
+	                    <tbody>
+	                        <tr class="headerRow">
+	                            <th scope="col" class="calDays">Lunedì</th>
+	                            <th scope="col" class="calDays">Martedì</th>
+	                            <th scope="col" class="calDays">Mercoledì</th>
+	                            <th scope="col" class="calDays">Giovedì</th>
+	                            <th scope="col" class="calDays">Venerdì</th>
+	                            <th scope="col" class="calDays">Sabato</th>
+	                            <th scope="col" class="calDays">Domenica</th>
+	                        </tr>
+	                        
+	                        <apex:repeat value="{!weeks}" var="wk" id="foreachWeek">
+	                            <tr>
+	                                <apex:repeat value="{!wk.days}" var="day" id="foreachday">
+	                                    <td class="{!day.cssname}" height="90" valign="top">
+	                                        <div class="date">{!day.dayofmonth}</div>
+	                                        <div>
+	                                            <apex:repeat value="{!day.eventstoday}" var="v" id="foreachevent">
+	                                                <!-- <span class="event">{!v.formateddate}</span>  -->
+	                                                <a href="/{!v.ev.Id}" target="_blank">{!v.ev.subject}</a><!-- &nbsp;-&nbsp;<apex:outputField value="{!v.ev.WhatId}"/>  -->
+	                                                <br />
+	                                            </apex:repeat>
+	                                        </div>
+	                                    </td>
+	                                </apex:repeat>
+	                            </tr>
+	                        </apex:repeat>
+	
+	                    </tbody>
+	                </table>
+	            </div>
+	        </apex:outputPanel>
+	        </apex:pageBlockSection>
+       
+        
+    </apex:pageBlock>
+    
+    
+        
+    </apex:form>
+    
+    <!-- <apex:outputPanel rendered="{!!isCAT}">
+    <iframe src="https://www.google.com/calendar/embed?title=CAT%20CALENDAR&amp;height=600&amp;wkst=2&amp;bgcolor=%23FFFFFF&amp;src=btcinocat%40gmail.com&amp;color=%23BE6D00&amp;src=ae55vh3r59lqckj2mcj4d16rfg%40group.calendar.google.com&amp;color=%230D7813&amp;src=f3a1i0uku5pek00sndhn6fjjb0%40group.calendar.google.com&amp;color=%232952A3&amp;ctz=Europe%2FRome" 
+    		style=" border-width:0 " width="100%" height="500" frameborder="0" scrolling="no" />
+    </apex:outputPanel>
+    -->
+</apex:page>

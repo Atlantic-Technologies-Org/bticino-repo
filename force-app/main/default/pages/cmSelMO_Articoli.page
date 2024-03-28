@@ -1,0 +1,201 @@
+<apex:page controller="CodiceMaster_Mod2b" tabStyle="Trattativa__c" id="thePage" lightningStylesheets="true">
+    <style>
+        body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+            border-radius: .25rem;
+            background-color: {!coloreiconaTrattativa};
+            background-image: url({!iconaTrattativa});
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 2rem;
+            width: 2rem;
+            height: 2rem;
+            display: inline-block;
+        }
+        .TitoloImporti {
+            font: bold 115% 'trebuchet ms',helvetica,sans-serif;
+        }
+        .backgroundTratt {
+            background-color: {!coloreTrattativaChiaro} !important; 
+        }
+        div[id$='pbsMoTratt'] {
+            padding-bottom: .75rem;
+        }
+        div[id$='pbsMoTratt'] .pbSubheader, div[id$='pbsMoOnly'] .pbSubheader {
+            background-color: {!coloreTrattativaScuro};
+            color: white;
+            font-weight: bold;
+        }
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+        #salesFroceSource_StatusBox {
+            z-index: 991;
+        }
+        #salesforceSource_blurybackground {
+            z-index: 990;
+        }
+    </style>
+    <script>
+        function DisableButton(){
+            document.getElementById({!$Component.eroga}).disabled=true;
+            document.getElementById({!$Component.calcola}).disabled=true;
+            document.getElementById({!$Component.annulla}).disabled=true;
+        }
+        
+        function EnableButton(){
+            document.getElementById({!$Component.eroga}).disable=false;
+            document.getElementById({!$Component.calcola}).disabled=false;
+            document.getElementById({!$Component.annulla}).disabled=false;
+        }
+        
+        //Seleziona/deseleziona tutte le righe per gli articoli omaggio in trattativa
+        function selectAllTrattOmaggio(checked){
+        
+            var prefix = 'thePage:theForm:theBlock:pbsMoTratt:pbtMoTratt:';
+            var postFix = ':theCheckbox';
+            selectAll(checked, prefix, postFix);
+        }
+        
+        //Seleziona/deseleziona tutte le righe per gli articoli solo in omaggio
+        function selectAllOmaggio(checked){
+
+            var prefix = 'thePage:theForm:theBlock:pbsMoOnly:pbtMoOnly:';
+            var postFix = ':theCheckbox';
+            selectAll(checked, prefix, postFix);
+        }
+        
+        //Seleziona/deseleziona tutte le caselle di controllo all'interno della tabella
+        function selectAll(checked, prefix, postFix){
+        
+            var i = 0;
+            var objCbx = document.getElementById(prefix+i+postFix);
+            
+            while(objCbx!=null){
+                
+                if(!objCbx.disabled)
+                    objCbx.checked = checked;
+                
+                i++;
+                objCbx = document.getElementById(prefix+i+postFix);
+            }
+        }
+    </script>
+
+    <apex:sectionHeader title="Erogazione materiale omaggio" subtitle="Selezione materiale omaggio"/>
+
+    <apex:form id="theForm">
+        <apex:pageBlock title="Elenco articoli" mode="detail" id="theBlock">
+            <apex:actionStatus id="statusElaborazione" onstart="DisableButton()" onstop="EnableButton()">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" 
+                                            Message="Elaborazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;z-index: 991" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!calcola}" id="calcola" value="Calcola importo" 
+                                    reRender="importi, pbsMoTratt, pbsMoOnly, theMessage" 
+                                    status="statusElaborazione"/>
+                                    
+                <apex:commandButton action="{!save}" id="eroga" value="{!btnLabel}" reRender="theMessage" status="statusElaborazione" />
+                <apex:commandButton action="{!cancel}" id="annulla" value="Annulla" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            
+            <apex:panelGrid id="importi" width="100%" columns="2" bgcolor="#FFF380" border="0" styleClass="backgroundTratt">
+                <apex:panelGrid width="400px" columns="2" border="0" cellpadding="3" cellspacing="3" styleClass="backgroundTratt">
+                    <apex:image value="{!$Resource.Gift}" width="45" height="45"/><apex:outputText value="Importo omaggio disponibile: € {!trat.Imp_MO_disp__c}" styleClass="TitoloImporti"/>
+                </apex:panelGrid>
+                <apex:panelGrid width="400px" columns="2" border="0" cellpadding="3" cellspacing="3" styleClass="backgroundTratt">
+                    <apex:image value="{!$Resource.Euro}" width="45" height="45"/><apex:outputText value="Importo omaggio corrente: € {!totImportoMO}" styleClass="TitoloImporti"/>
+                </apex:panelGrid>
+            </apex:panelGrid>
+
+            <apex:outputPanel >
+                <br/>               
+                <apex:outputPanel >
+                    <span><!-- class="helpButton"-->
+                        <apex:outputLabel value="Sconto Base" style="font-weight:bold;margin-right: 0;" />
+                        <img class="helpOrb" title="Valore da applicare alle righe selezionate" alt="" src="/s.gif" style="vertical-align: baseline;"/>
+                    </span>
+                </apex:outputPanel>
+                
+                <apex:inputText value="{!selScontoBase}" style="margin-left: .5rem;"/> 
+                <apex:commandButton value="Applica" action="{!applyScontoBase}" />
+                <br/><br/>
+            </apex:outputPanel>
+
+            <apex:pageBlockSection columns="1" id="pbsMoTratt" title="Articoli omaggio in trattativa">
+                <apex:pageblockTable value="{!articoliMO1}" var="art1" id="pbtMoTratt">
+                    <apex:column >
+                        <apex:facet name="header">
+                            <apex:outputPanel >
+                                <apex:inputCheckbox onclick="selectAllTrattOmaggio(this.checked)" />
+                                <apex:outputLabel value="Articolo" style="font-weight:bold;" />
+                            </apex:outputPanel>
+                        </apex:facet>
+                        <apex:inputCheckbox value="{!art1.inOmaggio}" id="theCheckbox"/>
+                        <apex:outputText value="{!art1.prodotto}"/>
+                    </apex:column>
+                    <apex:column headerValue="Quantità">
+                        <apex:inputText value="{!art1.quantita}" style="width:45px;" />
+                    </apex:column>
+                    <apex:column headerValue="Prezzo RR">
+                        <apex:outputText escape="false" value="&euro; {!art1.prezzoRR}"/>
+                    </apex:column>
+                     <apex:column headerValue="Sconto base">
+                        <apex:outputText escape="false" value="{!art1.scontoBase}%"/>
+                    </apex:column>
+                    <!-- <apex:column headerValue="Sconto MO" rendered="{!UPPER(trat.Tipo_Trattativa__c)==UPPER(MDN08)}">
+                        <apex:outputText escape="false" value="{!art1.scontoMO}%"/>
+                    </apex:column> -->
+                    <!--BICSWITCHON 24/07/2020-->
+                    <!--<apex:column headerValue="Importo MO CF" rendered="{!UPPER(trat.Tipo_Trattativa__c)==UPPER(MDN07)}">
+                        <apex:outputText escape="false" value="&euro; {!art1.importoMO_CF}"/>
+                    </apex:column>-->
+                    
+                    <apex:column headerValue="Importo MO">
+                        <apex:outputText escape="false" value="&euro; {!art1.importoMO}"/>
+                    </apex:column>
+               </apex:pageblockTable>
+           </apex:pageBlockSection>
+           
+           <apex:pageBlockSection columns="1" id="pbsMoOnly" title="Articoli solo in omaggio">           
+                <apex:pageblockTable value="{!articoliMO2}" var="art2" id="pbtMoOnly">
+                    <apex:column >
+                        <apex:facet name="header">
+                            <apex:outputPanel >
+                                <apex:inputCheckbox onclick="selectAllOmaggio(this.checked)" />
+                                <apex:outputLabel value="Articolo" style="font-weight:bold;" />
+                            </apex:outputPanel>
+                        </apex:facet>
+                        <apex:inputCheckbox value="{!art2.inOmaggio}" id="theCheckbox" />
+                        <apex:outputText value="{!art2.prodotto}"/>
+                    </apex:column>
+                     <apex:column headerValue="Quantità">
+                        <apex:inputText value="{!art2.quantita}" style="width:45px;"/>
+                    </apex:column>
+                    <apex:column headerValue="Prezzo RR">
+                        <apex:outputText escape="false" value="&euro; {!art2.prezzoRR}"/>
+                    </apex:column>
+                     <apex:column headerValue="Sconto base">
+                        <apex:inputText value="{!art2.scontoBase}" style="width:45px;" />
+                    </apex:column>
+                    <!-- <apex:column headerValue="Sconto MO" rendered="{!UPPER(trat.Tipo_Trattativa__c)==UPPER(MDN08)}">
+                        <apex:outputText escape="false" value="{!art2.scontoMO}%"/>
+                    </apex:column> -->
+                    <!--BICSWITCHON 24/07/2020-->
+                   <!-- <apex:column headerValue="Importo MO CF" rendered="{!UPPER(trat.Tipo_Trattativa__c)==UPPER(MDN07)}">
+                        <apex:outputText escape="false" value="&euro; {!art2.importoMO_CF}"/>
+                    </apex:column>-->
+                    
+                    <apex:column headerValue="Importo MO" footerValue="{!totImportoMO}">
+                        <apex:outputText escape="false" value="&euro; {!art2.importoMO}"/>
+                    </apex:column>
+               </apex:pageblockTable>
+           </apex:pageBlockSection>
+           
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

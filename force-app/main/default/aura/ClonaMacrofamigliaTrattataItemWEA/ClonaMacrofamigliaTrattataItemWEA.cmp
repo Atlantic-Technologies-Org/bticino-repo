@@ -1,0 +1,76 @@
+<!--
+ - Created by ftrapani on 10/12/2019.
+ -->
+
+<aura:component description="ClonaMacrofamigliaTrattataItemWEA" controller="ClonaMacrofamigliaTrattataWEA">
+    <aura:attribute name="selectedRigheList" type="SObject[]" />
+    <!--<aura:attribute name="bModifyProdWr" type="Boolean" default="false"/>-->
+    <aura:attribute name="riga" type="Z_Macrofamiglia_Fatturata__c"/>
+
+
+    <tr>
+        <th data-label="Selezionato" scope="row">
+            <ui:inputCheckbox aura:id="checkbox"
+                              name="{!v.riga}"
+                              change="{!c.checkBoxEvent}"
+
+            />
+
+
+        </th>
+        <th data-label="Operazione" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Operazione__c}">{!v.riga.Z_Operazione__c}</div>
+        </th>
+        <th data-label="Macrofamiglia" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Macrofamiglia__c}">{!v.riga.Z_Macrofamiglia__c}</div>
+        </th>
+        <th data-label="Cliente" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Account__r.Name}">{!v.riga.Z_Account__r.Name}</div>
+        </th>
+        <th data-label="Fatturazione Centralizzata" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Fatturazione_Centralizzata__c}">
+                <ui:outputCheckbox aura:id="output" value="{!v.riga.Z_Fatturazione_Centralizzata__c}"/>
+            </div>
+        </th>
+        <th data-label="ID MT" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Name}">{!v.riga.Name}</div>
+        </th>
+        <th data-label="Declassificata" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Declassificata__c}">
+                <ui:outputCheckbox aura:id="output" value="{!v.riga.Z_Declassificata__c}"/>
+            </div>
+        </th>
+        <th data-label="Processata" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Stato_MacroFam__c}">
+                <ui:outputCheckbox aura:id="output" value="{!v.riga.Z_Stato_MacroFam__c}"/>
+            </div>
+        </th>
+        <th data-label="FTC Assegnato" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_FTC_Completo__c}">{!v.riga.Z_FTC_Completo__c}</div>
+        </th>
+        <th data-label="Codice FTC" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Codice_FTC__c}">{!v.riga.Z_Codice_FTC__c}</div>
+        </th>
+        <th data-label="FTC Principale" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_FTC_Principale__c}">
+                <ui:outputCheckbox aura:id="output" value="{!v.riga.Z_FTC_Principale__c}"/>
+            </div>
+        </th>
+        <th data-label="Condizioni di pagamento" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Condizioni_Pagamento__c}">{!v.riga.Z_Condizioni_Pagamento__c}</div>
+        </th>
+        <th data-label="Sconto Cassa" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Sconto_Cassa__c}">
+                <lightning:formattedNumber value="{!v.riga.Z_Sconto_Cassa__c/100}" style="percent" maximumFractionDigits="3"/>
+            </div>
+        </th>
+        <th data-label="Fido" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Fido__c}">
+                <lightning:formattedNumber value="{!v.riga.Z_Fido__c}" maximumFractionDigits="2" minimumFractionDigits="2" style="currency" currencyCode="EUR"/>
+            </div>
+        </th>
+        <th data-label="Codice Listino" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Codice_Listino__c}">{!v.riga.Z_Codice_Listino__c}</div>
+        </th>
+    </tr>
+</aura:component>

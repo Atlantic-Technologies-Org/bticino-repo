@@ -1,0 +1,158 @@
+<apex:page standardController="Z_FatturaMensileCAT__c" extensions="FatturaCATController" renderAs="pdf">
+<html>
+<head>
+	
+	<style type="text/css">
+		@page {
+			/* Put page numbers in the top right corner of each
+			   page in the pdf document. */
+			@bottom-right {
+			 content: "Pagina " counter(page) " di " counter(pages);
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<apex:messages />
+	<table width="100%" cellpadding="0" cellspacing="0">
+	
+		<thead>
+			<tr>
+				 <th width="25%" style="padding-left: 10px;" />
+				 <th width="25%" style="padding-left: 50px;padding-right: 50px;" />
+				 <th width="35%" style="padding-right: 80px;text-align:right;" />
+				 <!-- 21/02/2017:ABorsani:aggiunto -->
+				 <th width="15%" style="padding-left: 80px;text-align:right;"/>
+			</tr>
+		</thead>
+		<tbody>
+			<apex:repeat value="{!listCustomRowPage}" var="rowPage">
+			
+				<!-- Inizio intestazione tabella -->
+				<tr style="{!IF(rowPage.showGlobalHeader,IF(rowPage.breakPage,'page-break-before:always;',''),'display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4" style="text-align:center;font-weight:bolder;">Prefatturazione</td>
+				</tr>
+				<tr style="{!IF(rowPage.showGlobalHeader,'','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4">&nbsp;</td>
+				</tr>
+				<tr style="{!IF(rowPage.showGlobalHeader,'','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4" style="text-align:center;">{!Z_FatturaMensileCAT__c.Name}</td>
+				</tr>
+				<tr style="{!IF(rowPage.showGlobalHeader,'','display: none')}">
+					<td colspan="2" style="text-align:left;padding-bottom:10px;font-weight:bolder;width:50%;">{!preFatt.Z_Cat__r.Name}</td>
+					<!-- 21/02/2017:ABorsani:aggiunto colspan="2"-->
+					<td colspan="2" style="text-align:right;padding-bottom:10px;font-weight:bolder;width:50%;">{!'Data del documento: ' & dtToday}</td>
+				</tr>
+				<!-- Fine intestazione tabella -->	
+				<!-- rowPage.showTableHeader -{!rowPage.showTableHeader} -->
+				<tr style="{!IF(rowPage.showTableHeader, '','display: none')}">
+					<!-- 21/02/2017:ABorsani:aggiunta colonna con ampiezza 25% mentre ampiezza tre colonne precenti erano 33, 34 e 33% -->
+				 <td width="25%" style="padding-left: 10px;">Data</td>
+				 <td width="25%" style="padding-left: 50px;padding-right: 50px;">Numero Intervento</td>
+				 <td width="35%" style="padding-right: 80px;text-align:right;">Importo (€)</td>
+				 <!-- 21/02/2017:ABorsani: aggiunta colonna -->
+				 <td width="15%" style="text-align:center;">Numero<br/> Ordine</td>
+				</tr>
+			
+				<!-- Inizio break intestazione conto admin -->
+				
+				<tr style="{!IF(rowPage.showTableContoAdminHeader, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4">&nbsp;</td>
+				</tr>
+				<tr style="{!IF(rowPage.showTableContoAdminHeader, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td style="border: 2px solid;" colspan="4">{!'Conto '& rowPage.contoAdmin.numConto}</td><!-- {!'Conto '&custRigaPreFatt.numConto} -->
+				</tr>
+				<tr style="{!IF(rowPage.showTableContoAdminHeader, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4">&nbsp;</td>
+				</tr>
+				<!-- Fine break intestazione conto admin -->
+				
+				<!-- Inizio break riga prefattura CAT -->
+				<tr style="{!IF(rowPage.showPrefatturaRow, 'margin:10px 0px 10px 0px;','display: none')}" colspan="4">
+					<td style="padding-left: 10px;border:1px solid;"> {!rowPage.rigaFatt.sDataIntervento}</td> <!--  {!RigaPreFatt.sDataIntervento} -->
+					<td style="padding-left: 80px;padding-right: 80px;text-align:right;border:1px solid;">{!IF(rowPage.rigaFatt.isAdminModulo, rowPage.rigaFatt.rigaFattCat.Z_ModuloIntervento__r.Name,
+																											rowPage.rigaFatt.rigaFattCat.Z_ModuloIntervento__r.Z_Num_Intervento_Man__c)} 
+					</td><!--  {!RigaPreFatt.rigaFattCAT.Z_ModuloIntervento__r.Name} -->
+					<td style="padding-right: 80px;text-align:right;border:1px solid;">{!rowPage.rigaFatt.sImporto}</td><!--  {!RigaPreFatt.sImporto} -->
+					<!-- 21/02/2017:ABorsani:aggiunta colonna-->
+					<td style="padding-right: 25px;text-align:right;border:1px solid;">{!rowPage.rigaFatt.sNumOrd}</td>
+				</tr>
+				<!-- Fine break riga prefattura CAT -->
+				
+				<!-- Inizio break totale singolo conto admin -->
+				
+				<tr style="{!IF(rowPage.showFooterSingleContoAdmin, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4">&nbsp;</td>
+				</tr>
+				<tr style="{!IF(rowPage.showFooterSingleContoAdmin, '','display: none')}">
+					<td style="border-top: 1px #000000 solid;padding-top: 5px;padding-left: 10px;">&nbsp;</td>
+					<td style="border-top: 1px #000000 solid;padding-top: 5px;padding-left: 80px;padding-right: 80px;text-align:right;">{!rowPage.contoAdmin.sTotInterv}</td><!-- {!custRigaPreFatt.sTotInterv} -->
+					<td style="border-top: 1px #000000 solid;padding-top: 5px;padding-right: 80px;text-align:right;">{!rowPage.contoAdmin.sTotImporto}</td><!-- {!custRigaPreFatt.sTotImporto} -->
+					<!-- 21/02/2017:ABorsani:aggiunta colonna-->
+					<td style="border-top: 1px #000000 solid;padding-top: 5px;padding-right: 80px;text-align:right;" />
+				</tr>
+				<tr style="{!IF(rowPage.showFooterSingleContoAdmin, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td colspan="4">&nbsp;</td>
+				</tr>
+				<!-- Fine break totale singolo conto admin -->
+				
+				<!-- Inizio break totale testata prefattura mensile -->
+				
+				<tr style="{!IF(rowPage.showFooterAllContiAdmin, '','display: none')}"><!-- style="page-break-before:always;" -->
+					<td style="border-top: 2px #000000 solid;padding-top: 5px;padding-left: 10px;font-weight:bolder;">Totale</td>
+					<td style="border-top: 2px #000000 solid;padding-top: 5px;padding-left: 80px;padding-right: 80px;text-align:right;">{!TEXT(Z_FatturaMensileCAT__c.Z_ModuliNum__c)}</td>
+					<td style="border-top: 2px #000000 solid;padding-top: 5px;padding-right: 80px;text-align:right;">{!sImportoTotale}</td>
+					<!-- 21/02/2017:ABorsani:aggiunta colonna-->
+					<td style="border-top: 2px #000000 solid;padding-top: 5px;padding-right: 80px;text-align:right;" />
+				</tr>
+				<tr style="{!IF(rowPage.showFooterAllContiAdmin, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td style="border-bottom: 2px #000000 solid;" colspan="4">&nbsp;</td>
+				</tr>
+				<!-- Fine break totale testata prefattura mensile -->
+				
+				<!-- Inizio break riepilogo conto admin -->
+				
+				<tr style="{!IF(rowPage.showFooterTotalSingleContoAdmin, '','display: none')}">
+					<td style="padding-top: 5px;padding-left: 10px;font-weight:bolder;">{!'Importo totale conto '& rowPage.contoAdmin.numConto & ':'}</td><!-- {!'Importo totale conto '& custRigaPreFatt.numConto &':'} -->
+					<td style="padding-top: 5px;padding-left: 80px;padding-right: 80px;text-align:right;">&nbsp;</td>
+					<td style="padding-top: 5px;padding-right: 80px;text-align:right;">{!rowPage.contoAdmin.sTotImporto}</td><!-- {!custRigaPreFatt.sTotImporto} -->
+					<!-- 21/02/2017:ABorsani:aggiunta colonna-->
+					<td style="padding-top: 5px;padding-right: 80px;text-align:right;" />
+				</tr>
+				<tr style="{!IF(rowPage.showFooterTotalSingleContoAdmin, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td style="border-bottom: 1px #000000 solid;" colspan="4">&nbsp;</td>
+				</tr>
+				<!-- Fine break riepilogo conto admin -->
+				
+				<!-- Inizio break riepilogo prefattura mensile -->
+				
+				<tr style="{!IF(rowPage.showPageFooter, '','display: none')}">
+					<td style="padding-top: 5px;padding-left: 10px;font-weight:bolder;">{!'Intervento totale'}</td>
+					<td style="padding-top: 5px;padding-left: 80px;padding-right: 80px;text-align:right;">&nbsp;</td>
+					<td style="padding-top: 5px;padding-right: 80px;text-align:right;">{!sImportoTotale}</td>
+					<!-- 21/02/2017:ABorsani:aggiunta colonna-->
+					<td style="padding-top: 5px;padding-right: 80px;text-align:right;" />
+				</tr>
+				<tr style="{!IF(rowPage.showPageFooter, '','display: none')}">
+					<!-- 21/02/2017:ABorsani: impostato colspan="4" -->
+					<td style="border-bottom: 1px #000000 solid;" colspan="4">&nbsp;</td>
+				</tr>
+				<!-- Fine break riepilogo prefattura mensile -->
+			</apex:repeat>
+		
+		</tbody>
+	</table>
+</body>
+</html>	
+</apex:page>

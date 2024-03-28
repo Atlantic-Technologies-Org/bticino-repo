@@ -1,0 +1,170 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+                access="global"
+                controller="SF1_Trattativa">
+
+    <aura:attribute name="recordId" access="global" type="Id" default="0068E000008Mp1eQAC"/>
+    <aura:attribute name="memberId" access="global" type="Id" default="00v8E000005qWSIQA2" />
+    <aura:attribute name="idCampaign" access="global" type="Id"  />
+    <aura:attribute name="idContatto" access="global" type="Id"  />
+    <aura:attribute name="idAccount" access="global" type="Id"  />
+    <aura:attribute name="quantitaKIT" type="Double" />
+    <aura:attribute name="isFamiglia" type="Boolean" default="false" />
+    <aura:attribute name="isArticolo" type="Boolean" default="false" />
+    <aura:attribute name="isMobile" type="Boolean" default="false" />
+    <!--//LATRAP BICSWT-478 oggetto in disuso, eliminata logica
+    aura:attribute name="hasGrossista" type="Boolean" default="false" /-->
+    <aura:attribute name="trattativa" access="global" type="Trattativa__c" />
+    <aura:attribute name="RigheMDN" access="global" type="Z_Righe_MDN__c[]" />
+    <aura:attribute name="lookup" type="Boolean" default="false"/>
+    <aura:attribute name="account" type="Account" />
+    <aura:attribute name="errorMessage" type="String" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="lookupSelect" event="c:LookupSelect" action="{!c.handleLookupSelect}" />
+
+    <div>
+        <aura:if isTrue="{!v.lookup}" >
+            <c:Lookup />
+        </aura:if>
+        <div aura:id="container" class="slds-page-header--vertical " role="banner">
+	 	    <lightning:spinner class="slds-hide" variant="brand" aura:id="spinner" />
+            <div class="slds-media slds-no-space slds-has-divider--bottom-space slds-media--center">
+                <div class="slds-media__figure">
+                    <c:svgIcon svgPath="/resource/slds213/assets/icons/standard-sprite/svg/symbols.svg#campaign" size="large"   category="standard"  name="campaign" assistiveText="Trattativa" />
+                </div>
+                <div class="slds-media__body">
+                    <p class="slds-text-title--caps slds-line-height--reset">Gestione accordi commerciali: {!v.trattativa.Tipo_Trattativa__c}</p>
+                    <p class="slds-page-header__title slds-align-middle">Opportunità: {!v.trattativa.Descrizione__c}</p>
+                </div> <!-- /slds-media__body -->
+            </div> <!-- /slds media -->
+            <div class="slds-has-divider--bottom-space">
+                <lightning:buttonGroup class="slds-button-group slds-m-left--none slds-m-top--x-small">
+                    <lightning:button label="Crea Opportunità" iconName="utility:save" iconPosition="right" onclick="{!c.doSave}"/><!--BICSWITCHON POC4 TO veloce cambiato il nome del bottone-->
+                    <aura:if isTrue="{!v.isMobile}">
+                        <lightning:button label="Cancella" iconName="utility:close" onclick="{!c.doDelete}" iconPosition="left"/>
+                    </aura:if>
+
+                </lightning:buttonGroup>
+            </div>
+            <aura:if isTrue="{!v.errorMessage!=''}">
+                <ui:message title="Error" severity="error" closable="true" class="">
+                    {!v.errorMessage}
+                </ui:message>
+            </aura:if>
+            <!--h3 class="slds-section-title_divider">Righe MDN</h3-->
+            <div class="c-container slds-box slds-box--x-small" >
+                <lightning:layout verticalAlign="stretch" horizontalAlign="space" multipleRows="true" >
+                    <lightning:layoutItem flexibility="auto" padding="around-small" size="12" smallDeviceSize="12">
+                        <!--//LATRAP BICSWT-478 oggetto in disuso, eliminata logica, lasciato solo else
+                       <aura:if isTrue="{!v.hasGrossista}" >
+                           <lightning:select name="GGPV" label="GG Punto Vendita:" aura:id="GGPV" required="true" >
+                               <option value="0">Options are loading...</option>
+                           </lightning:select>
+                           <aura:set attribute="else" -->
+                               <div class="slds-form-element">
+                                   <label class="slds-form-element__label" for="text-input-01">
+                                       <abbr class="slds-required" title="required">*</abbr> GG Punto Vendita
+                                   </label>
+                                   <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" onclick="{!c.showLookup}" >
+                                       <c:svgIcon class="slds-input__icon" svgPath="/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#search" />
+                                       <ui:inputText aura:id="accountName"  class="ggInput"  disabled="false" value="{!v.account.Name}" required="true"/>
+                                   </div>
+                               </div>
+                        <!--//LATRAP BICSWT-478 oggetto in disuso, eliminata logica, lasciato solo else
+                           </aura:set>
+                       </aura:if-->
+                   </lightning:layoutItem>
+                   <lightning:layoutItem flexibility="auto" padding="around-small" size="12" smallDeviceSize="12" >
+                       <ui:inputTextArea required="false" aura:id="notePromo" label="Note Promo" labelClass="slds-form-element__label" value="{!v.trattativa.NotePromo__c}" rows="5"/>
+                   </lightning:layoutItem>
+               </lightning:layout>
+           </div>
+            <!--BICSWITCHON TO veloce-->
+           <h3 class="slds-section-title--divider slds-hidden">Righe </h3>
+           <div aura:id="panelList" class="slds-hidden">
+               <div  aura:id="scrollableArea"  >
+                   <ul class="slds-list--vertical slds-has-dividers--around-space slds-p-around--xx-small">
+                          <aura:iteration items="{!v.RigheMDN}" var="item" indexVar="i" >
+                              <aura:if isTrue="false">
+                                  <li class="slds-item slds-theme--default slds-p-horizontal--x-small" >
+                                      <div class="slds-tile slds-tile--board ">
+                                          <div>
+                                              <p class="slds-text-heading--x-small slds-has-flexi-truncate">{!item.Name} </p>
+                                          </div>
+                                          <div class="slds-tile__detail slds-text-body--regular">
+                                              <h3 class="slds-truncate slds-m-top--medium" title="{!item.Z_Codice_prodotto__c}">{!item.Z_Codice_prodotto__c}</h3>
+                                              <div class="slds-text-title slds-m-bottom--medium">Cod. Prodotto</div>
+                                          </div>
+                                          <div>
+
+                                              <div class="slds-no-flex slds-p-right--large">
+                                                  <lightning:input aura:id="ZKIT"  type="number" min="1" name="QtaKIT"
+                                                                   class="{!(!v.trattativa.PromozioneKIT__c)?'slds-hide':''}"
+                                                                   label="Quantità KIT" value="{!v.quantitaKIT}"  step="1"
+                                                                   messageWhenStepMismatch="inserire solo valori interi"
+                                                                   required="true"/>
+                                                  <lightning:input aura:id="famiglia" type="number" min="0" class="{!(v.isArticolo || v.trattativa.PromozioneKIT__c)?'slds-hide':''}"
+                                                                   name="{!'fattTarget-'+i}"  label="Fatt. Target"
+                                                                   value="{!item.Z_Fatt_Target_Famiglia__c}"  step="1"
+                                                                   messageWhenStepMismatch="inserire solo valori interi"
+                                                                   required="true"/>
+
+                                                  <h3 class="{!'slds-truncate slds-m-top--medium ' + ((v.isFamiglia || v.trattativa.PromozioneKIT__c)?'slds-hide':'')}" title="{!item.Z_Codice_prodotto__c}">{!item.Z_Qconfezione__c}</h3>
+                                                  <div class="{!'slds-text-title slds-m-bottom--medium ' + ((v.isFamiglia || v.trattativa.PromozioneKIT__c)?'slds-hide':'')}">Qta conf</div>
+
+                                                  <lightning:input type="number" class="{!(v.isFamiglia || v.trattativa.PromozioneKIT__c)?'slds-hide':''}" name="qtyTarget"
+                                                                   label="Qta" value="{!item.Z_Quantit_Target__c}"
+                                                                   step="1" messageWhenStepMismatch="inserire solo valori interi"
+                                                                   required="true" aura:id="articolo"
+                                                                   min="0"
+                                                  />
+                                              </div>
+                                          </div>
+
+                                      </div>
+                                  </li>
+                              </aura:if>
+                              <aura:if isTrue="true">
+                                  <li class="slds-item slds-theme--default slds-p-horizontal--x-small" >
+                                      <div class="slds-tile slds-tile--board ">
+                                          <div class="slds-grid">
+                                              <p class="slds-text-heading--x-small slds-has-flexi-truncate">{!item.Name} </p>
+                                              <div class="slds-no-flex slds-p-right--large">
+                                                  <lightning:input aura:id="ZKIT"  type="number" min="1" name="QtaKIT"
+                                                                   class="{!(!v.trattativa.PromozioneKIT__c)?'slds-hide':''}"
+                                                                   label="Quantità KIT 1" value="{!v.quantitaKIT}"  step="1"
+                                                                   messageWhenStepMismatch="inserire solo valori interi"
+                                                                   required="true"/>
+                                                  <lightning:input aura:id="famiglia" type="number" min="0" class="{!(v.isArticolo || v.trattativa.PromozioneKIT__c)?'slds-hide':''}"
+                                                                   name="{!'fattTarget-'+i}"  label="Fatt. Target"
+                                                                   value="{!item.Z_Fatt_Target_Famiglia__c}"  step="1"
+                                                                   messageWhenStepMismatch="inserire solo valori interi"
+
+                                                                   required="true"/>
+
+                                                  <h3 class="{!'slds-truncate slds-m-top--medium ' + ((v.isFamiglia || v.trattativa.PromozioneKIT__c)?'slds-hide':'')}" title="{!item.Z_Codice_prodotto__c}">{!item.Z_Qconfezione__c}</h3>
+                                                  <div class="{!'slds-text-title slds-m-bottom--medium ' + ((v.isFamiglia || v.trattativa.PromozioneKIT__c)?'slds-hide':'')}">Qta conf</div>
+
+                                                  <lightning:input type="number" class="{!(v.isFamiglia || v.trattativa.PromozioneKIT__c)?'slds-hide':''}" name="qtyTarget"
+                                                                   label="Qta" value="{!item.Z_Quantit_Target__c}"
+                                                                   step="1" messageWhenStepMismatch="inserire solo valori interi"
+                                                                   required="true" aura:id="articolo"
+                                                                   min="0"
+                                                  />
+                                              </div>
+                                          </div>
+                                          <div class="slds-tile__detail slds-text-body--regular">
+                                              <h3 class="slds-truncate slds-m-top--medium" title="{!item.Z_Codice_prodotto__c}">{!item.Z_Codice_prodotto__c}</h3>
+                                              <div class="slds-text-title slds-m-bottom--medium">Cod. Prodotto</div>
+                                          </div>
+                                      </div>
+                                  </li>
+                              </aura:if>
+
+
+                       </aura:iteration>
+                   </ul>
+               </div> <!-- scrollableArea -->
+            </div> <!-- panelList -->
+ 		 </div>
+    </div>
+</aura:component>

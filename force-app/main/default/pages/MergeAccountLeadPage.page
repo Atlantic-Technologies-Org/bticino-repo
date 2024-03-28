@@ -1,0 +1,175 @@
+<apex:page controller="MergeAccountLead" tabstyle="Account" >
+	<style>
+		table {width: 100%;}
+		div.MergeDimensione table tr td{width: 200px;border: 0px !important ;}
+	</style>
+    <style>
+        table {width: 100%;}
+        div.MergeIntestazione table tr th{width: 200px;border: 0px !important ;}
+    </style>
+
+	<apex:form rendered="{!!bSalvaSuccess && !bInoltrato}">
+		<apex:actionFunction name="ChangeOption" action="{!ChangeOption}" />
+		<apex:sectionHeader title="{!$Label.Merge_Select_Fields}" />
+	
+	
+		<apex:pageBlock >
+			<apex:pageblockbuttons rendered="{!!isErrorPage}">
+				<apex:commandButton action="{!SalvaAccount}" value="Salva" id="SaveButton" onclick="return confirm('Sei sicuro di voler salvare il merge?')"/>
+				<apex:commandButton action="{!InoltraBO}" value="Inoltra BO" id="InoltraBOButton"/>
+				<apex:commandButton action="{!NonDoppio}" value="Non Doppio" id="NonDoppioButton"/>
+			</apex:pageblockbuttons>
+            
+            
+            
+			<apex:pagemessages />
+            <table style="background-color: #ffffff; ">
+                 <tr>
+                    <th style="width:25.6%">
+                    </th>
+                    <th style=" width: 35.5%; height: 30px; padding-left: 30px">{!Intestazione1} <br/> {!Intestazione1Agg}</th>
+                    <th style="padding-left: 30px">{!Intestazione2} <br/>{!Intestazione2Agg}</th>         
+                </tr>
+            </table>
+			<table style="background-color: #ffffff; " cellpadding= "10">
+				<apex:repeat value="{!listaCampi}" var="lc" >
+					<tr style="{!IF(lc.selectable,'background-color: #def4fb; font-weight:bold; color: white !important','') }">
+						<td style=" border: 1px solid white; width: 25.6%"> 
+							<apex:outputText value="{!lc.sNomeLabel}"  />
+						</td>
+						<td style=" border: 1px solid white;">
+							<div class = "MergeDimensione">
+                                <apex:selectRadio value="{!lc.sScelta}" disabled="{!!lc.selectable}"
+                                    rendered="{!lc.options.size>1 && lc.sType = 'FORMULA' && lc.sCampoPrincipale = '' && lc.sCampoVincente != 'SUM'}">
+                                    <apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" itemlabel="{!SUBSTITUTE(lc.options[0].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}" />
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}" itemlabel="{!SUBSTITUTE(lc.options[1].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}"/>
+								</apex:selectRadio>
+								
+								<apex:selectRadio onclick="ChangeOption()" value="{!lc.sScelta}" disabled="{!!lc.selectable}" rendered="{!lc.options.size>1 && lc.sType != 'BOOLEAN' && lc.sCampoPrincipale != ''}">
+                                    <apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" itemlabel="{!SUBSTITUTE(lc.options[0].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}" />
+                                    <apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}" itemlabel="{!SUBSTITUTE(lc.options[1].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}"/>
+								</apex:selectRadio>
+								
+								<apex:selectRadio value="{!lc.sScelta}" disabled="{!!lc.selectable}" rendered="{!lc.options.size>1 && lc.sType != 'BOOLEAN' && lc.sType != 'FORMULA' && lc.sCampoPrincipale = '' && lc.sCampoVincente != 'SUM'}">
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" itemlabel="{!SUBSTITUTE(lc.options[0].Label,'<br>',', ')}" />
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}" itemlabel="{!SUBSTITUTE(lc.options[1].Label,'<br>',', ')}"/>
+								</apex:selectRadio>   
+								
+                                <apex:selectRadio onclick="ChangeOption()" value="{!lc.sScelta}" disabled="{!!lc.selectable}" rendered="{!AND(lc.options.size>1,lc.sType = 'BOOLEAN')}">
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" >
+                                    	<apex:inputcheckbox value="{!lc.val1}" disabled="true" />
+                                    </apex:selectOption>
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}">
+                                        <apex:inputcheckbox value="{!lc.val2}" disabled="true" style="width: 95.2%"/>
+                                    </apex:selectOption>
+								</apex:selectRadio> 
+	
+								<apex:outputPanel rendered="{!lc.options.size<2 && lc.sType != 'BOOLEAN' && lc.sCampoVincente != 'SUM'}">
+									<apex:outputText escape="false" value="{!lc.val1}" />
+								</apex:outputPanel>
+                               
+                                <apex:outputPanel rendered="{!lc.options.size<2 && lc.sType == 'BOOLEAN'}">
+									<apex:inputcheckbox value="{!lc.sScelta}" disabled="{!!lc.selectable}" />
+								</apex:outputPanel>
+								
+                                <apex:outputPanel rendered="{!lc.sCampoVincente == 'SUM'}">
+									<apex:outputtext value="{!lc.val1}" style="padding-right: 47.5%"/>
+                                    <apex:outputtext value="{!lc.val2}"/>
+								</apex:outputPanel>
+							</div>
+						</td>
+                        
+					</tr>
+				</apex:repeat>
+	
+			</table>
+			</apex:pageBlock>
+	</apex:form>
+    
+    <apex:form >
+    <apex:pageBlock title="Selezionare i contatti duplicati" rendered="{! leadIdPar=null && accIdPar2!= null && accIdPar1!=null && bSalvaSuccess && !Duplicated}" tabStyle="contact">
+       <apex:pageMessages />
+        <apex:pageblockbuttons >
+            <apex:commandButton action="{!DeduplicaContatti}" value="Segnala Duplicati"/>
+        </apex:pageblockbuttons>
+        <apex:pageBlockSection title="Contatti del cliente Principale" collapsible="true" columns="1" >
+            
+        	<apex:PageBlockTable value="{!MainContacts}" var="con" style="row-height: 50px">
+	            
+                <apex:column width="15%" />
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.FirstName.Label}" value="{!con.FirstName}" width="10%"/>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.LastName.Label}" width="10%">
+                    <apex:outputLink value="{!URLFOR($Action.Contact.View, con.Id)}" target="_blank">{!con.LastName}</apex:outputLink>     
+                </apex:column>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.MobilePhone.Label}" value="{!con.Z_Cellulare__c}" width="10%"/>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.Phone.Label}" value="{!con.Z_Telefono__c}" width="10%"/>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.Email.Label}" value="{!con.Z_Email__c}" width="15%"/>
+                
+                <apex:column headerValue="Indirizzo" value="{!con.MailingStreet}" width="15%"/>
+	                    
+                <apex:column headerValue="Località" value="{!con.MailingCity}" width="10%"/>
+                
+                <apex:column headerValue="Provincia" value="{!con.MailingState}" width="5%"/>
+                
+            </apex:PageBlockTable>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="Contatti del cliente Secondario" collapsible="true" columns="1" >
+        	<apex:PageBlockTable value="{!SecondaryContacts}" var="con">
+	            
+                <apex:column headerValue="Duplicato di" width="15%">
+                    <apex:selectList value="{!con.Z_ReferenteOriginale__c}" size="1" multiselect="false" >
+                        <apex:selectOptions value="{!ListContacts}" />
+                    </apex:selectList>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.FirstName.Label}" value="{!con.FirstName}" width="10%"/>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.LastName.Label}" width="10%">
+                    <apex:outputLink value="{!URLFOR($Action.Contact.View, con.Id)}" target="_blank" >{!con.LastName}</apex:outputLink>     
+                </apex:column>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.MobilePhone.Label}" value="{!con.Z_Cellulare__c}" width="10%"/>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.Phone.Label}" value="{!con.Z_Telefono__c}" width="10%"/>
+                
+                <apex:column headerValue="{!$ObjectType.Contact.Fields.Email.Label}" value="{!con.Z_Email__c}" width="15%"/>
+                
+                <apex:column headerValue="Indirizzo" value="{!con.MailingStreet}" width="15%"/>
+	                    
+                <apex:column headerValue="Località" value="{!con.MailingCity}" width="10%"/>
+                
+                <apex:column headerValue="Provincia" value="{!con.MailingState}" width="5%"/>
+                
+            </apex:PageBlockTable>
+        </apex:pageBlockSection>
+        	<br/>
+    	</apex:pageBlock>
+	</apex:form>
+    
+	<apex:form rendered="{!bSalvaSuccess && !bInoltrato && Duplicated}">
+		<apex:sectionHeader title="" />
+		<apex:pageBlock > 
+			<apex:pageMessage summary="Operazione conclusa con successo." severity="confirm" strength="3" />
+			<apex:pageMessages />
+			<apex:pageblockbuttons >
+				<apex:commandButton action="{!GoToAccount}" value="Vai al Cliente" id="GoToAccount"/>
+			</apex:pageblockbuttons>
+		</apex:pageBlock>   
+		
+	</apex:form>
+	<apex:form rendered="{!!bSalvaSuccess && bInoltrato }">
+		<apex:sectionHeader title="Inserire Note" />
+		<apex:pageBlock > 
+		<apex:inputField value="{!a5.Note_Inoltro__c}" id="Notes"/>
+			<apex:pageblockbuttons >
+				<apex:commandButton action="{!SalvaNote}" value="Salva Note" id="SalvaNote"/>
+			</apex:pageblockbuttons>
+		</apex:pageBlock>
+	</apex:form>
+
+</apex:page>

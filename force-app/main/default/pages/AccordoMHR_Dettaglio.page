@@ -1,0 +1,256 @@
+<apex:page standardController="Z_AccordoMHR__c" extensions="AccordoMHR_Dettaglio">
+
+    <apex:sectionHeader title="Gestione {!$ObjectType.Z_AccordoMHR__c.LabelPlural}" subTitle="{!$ObjectType.Z_AccordoMHR__c.Label} {!Z_AccordoMHR__c.Name}" />
+
+    <script type="text/javascript">
+
+        function enableButtons(isEnabled){
+
+            var input = document.getElementsByTagName('input');
+            var obj;
+            for (var y = 0; y < input.length; y++) {
+
+                obj = input[y];
+                if ( obj.type== 'submit' || obj.type=='button'){
+                    obj.disabled = !isEnabled;
+                    //console.log('$$$ obj.Id '+obj.Id+' -  disabled - '+obj.disabled);
+                }
+            }
+        }
+
+        function saveAll(){
+
+            enableButtons(false);
+            saveAllJS();
+            return false;
+        }
+
+        function getElement(value) {
+
+            return document.getElementById(value);
+        }
+
+        function unCheckTrat(elmId) {
+            var objTrat=getElement(elmId);
+            if (objTrat != null)
+                objTrat.checked = false;
+
+            // console.log("objTrat.checked " + objTrat.checked);
+        }
+
+        function unCheckFirma(elmId) {
+            var objFirma=getElement(elmId);
+            if (objFirma != null)
+                objFirma.checked = false;
+
+            // console.log("objfirma.checked " + objFirma.checked);
+        }
+
+    </script>
+
+    <apex:pageMessages id="pgMsgs" />
+
+    <apex:form id="theForm">
+
+        <apex:actionFunction name="saveAllJS" action="{!salva}" oncomplete="enableButtons(true)"
+                          status="statusSave" reRender="pgMsgs, pgMsgsBottom, pb" />
+
+        <apex:actionStatus id="statusSave">
+            <apex:facet name="start">
+                <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+                                        Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+            </apex:facet>
+        </apex:actionStatus>
+
+        <apex:pageBlock mode="edit" id="pb">
+
+            <apex:pageBlockButtons >
+                <!--
+                    <apex:commandButton onclick="return saveAll()" value="Salva" rendered="{!isValid && isEditable}" />
+                -->
+                <apex:commandButton onclick="return saveAll()" value="Salva" rendered="{!isValid }" />
+                <apex:commandButton id="cancelBtn" action="{!cancel}" value="Esci"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection title="Dettaglio {!$ObjectType.Z_AccordoMHR__c.Label}">
+
+                <apex:outputField value="{!accMHR.Z_Codice__c}" />
+                <!-- <apex:pageBlockSectionItem />
+
+                <apex:outputField value="{!accMHR.Name}" /> -->
+                <apex:outputField value="{!accMHR.Z_Stato__c}" rendered="{!!isEditable}"/>
+
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$ObjectType.Z_AccordoMHR__c.Fields.Z_Account__c.Label}" />
+                    <apex:outputLink value="/{!accMHR.Z_Account__c}" target="_blank">{!accMHR.Z_Account__r.Name}</apex:outputLink>
+                </apex:pageBlockSectionItem>
+
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$ObjectType.Z_AccordoMHR__c.Fields.Z_Progetto__c.Label}" />
+                    <apex:outputLink value="/{!accMHR.Z_Progetto__c}" target="_blank">{!accMHR.Z_Progetto__r.Name}</apex:outputLink>
+                </apex:pageBlockSectionItem>
+
+                <apex:inputField value="{!accMHR.Z_Descrizione__c}" rendered="{!isEditable}" />
+                <apex:inputField value="{!accMHR.Z_Tipo_Accordo__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_Tipo_Accordo__c}" rendered="{!!isEditable}" />
+
+                <apex:inputField value="{!accMHR.Z_DataCreazione__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_DataCreazione__c}" rendered="{!!isEditable}" />
+
+                <apex:inputField value="{!accMHR.Z_DataConsegnaAbitaz__c}" rendered="{!isEditable}"/>
+                <apex:outputField value="{!accMHR.Z_DataConsegnaAbitaz__c}" rendered="{!!isEditable}" />
+
+                <!-- <apex:inputField value="{!accMHR.TrimPrevPrimoOrdine__c}" rendered="{!isEditable}"/> -->
+                <!-- <apex:outputField value="{!accMHR.TrimPrevPrimoOrdine__c}" rendered="{!!isEditable}" /> -->
+
+
+                <!--  <apex:outputField label="{!$ObjectType.Z_AccordoMHR__c.Fields.Z_Progetto__c.Label & ' - ' & $ObjectType.Z_Progetto__c.Fields.Z_Numero_Unit__c.Label}"
+                                  value="{!accMHR.Z_Progetto__r.Z_Numero_Unit__c}" />
+                -->
+
+
+                <!-- Roberto 16/01/2019 - Eliminato come da richeista VIlla BICSWT-220
+                <apex:inputField value="{!accMHR.Z_DataEffOrdMat__c}"/>
+                <apex:inputField value="{!accMHR.Z_DataStimOrdMat__c}" required="true"/> -->
+
+                <!--  <apex:outputField value="{!accMHR.Z_DataEffOrdMat__c}" rendered="{!!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_DataStimOrdMat__c}" rendered="{!!isEditable}" />
+                -->
+
+                <apex:inputField value="{!accMHR.Z_SerieCivile__c}" rendered="{!isEditable}" required="true"/>
+                <apex:outputField value="{!accMHR.Z_SerieCivile__c}" rendered="{!!isEditable}" />
+
+                <apex:inputField value="{!accMHR.Z_Numero_Unit__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_Numero_Unit__c}" rendered="true" />
+                <apex:inputField value="{!accMHR.Z_FirmaAccordo__c}" rendered="{!isEditable}" id="cbxFirma" onClick="unCheckTrat('{!$Component.cbxTrat}')"/>
+                <apex:outputField value="{!accMHR.Z_FirmaAccordo__c}" rendered="{!!isEditable}" />
+
+                <apex:inputField value="{!accMHR.Z_In_Trattativa__c}" rendered="{!isEditable}" id="cbxTrat"  onClick="unCheckFirma('{!$Component.cbxFirma}')"/>
+                <apex:outputField value="{!accMHR.Z_In_Trattativa__c}" rendered="{!!isEditable}" />
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Immobiliare Titolare Accordo - Compilare i seguenti campi solo se l’intestatario dell’accordo MyHOME_Ready deve essere diverso dal campo Cliente">
+                <!--
+                    28/11/2018 Roberto Aggiunto rendered="{!isEditable}"
+                -->
+                <apex:inputField value="{!accMHR.Z_srl_RagSoc__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_srl_RagSoc__c}" rendered="{!!isEditable}" />
+                <apex:inputField value="{!accMHR.Z_srl_Indirizzo__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_srl_Indirizzo__c}" rendered="{!!isEditable}"  />
+                <apex:inputField value="{!accMHR.Z_srl_NumCiv__c}" rendered="{!isEditable}"/>
+                <apex:outputField value="{!accMHR.Z_srl_NumCiv__c}" rendered="{!!isEditable}"/>
+                <apex:inputField value="{!accMHR.Z_srl_CAP__c}" rendered="{!isEditable}"/>
+                <apex:outputField value="{!accMHR.Z_srl_CAP__c}" rendered="{!!isEditable}"/>
+                <apex:inputField value="{!accMHR.Z_srl_Loc__c}" rendered="{!isEditable}"/>
+                <apex:outputField value="{!accMHR.Z_srl_Loc__c}" rendered="{!!isEditable}" />
+                <apex:inputField value="{!accMHR.Z_srl_Prov__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_srl_Prov__c}" rendered="{!!isEditable}"/>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Obblighi di Bticino" columns="1">
+                <apex:inputField value="{!accMHR.Z_ObblighiBT__c}" rendered="{!isEditable}" />
+                <apex:outputField value="{!accMHR.Z_ObblighiBT__c}" rendered="{!!isEditable}" />
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Elenco {!$ObjectType.Z_DotazAccordoMHR__c.LabelPlural}" columns="1" rendered="{!!listDotaz.Empty}">
+
+                <apex:pageBlockTable value="{!listDotaz}" var="dotCust" >
+
+                    <apex:column headerValue="Selezionato">
+                        <apex:inputCheckbox value="{!dotCust.selected}" rendered="{!isEditable }" />
+                        <!-- <apex:inputCheckbox value="{!dotCust.selected}" rendered="{!!dotCust.isDefault && isEditable }" /> -->
+                        <apex:image value="{!'/img/checkbox_' & IF(dotCust.selected, '', 'un')& 'checked.gif'}" rendered="{!!isEditable}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Funzione__c.Label}">
+                        <apex:outputField value="{!dotCust.dotaz.Z_Funzione__c}" />
+                        <apex:inputField value="{!dotCust.dotaz.Z_Funzione__c}" style="display:none;" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Capitolato__c.Label}">
+                        <apex:inputField value="{!dotCust.dotaz.Z_Capitolato__c}" rendered="{!isEditable}" />
+                        <!--  <apex:inputField value="{!dotCust.dotaz.Z_Capitolato__c}" rendered="{!!dotCust.isDefault && isEditable}" /> -->
+                        <!--  <apex:outputField value="{!dotCust.dotaz.Z_Capitolato__c}" rendered="{!dotCust.isDefault || !isEditable}" />  -->
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Predisp__c.Label}">
+                        <apex:inputField value="{!dotCust.dotaz.Z_Predisp__c}" rendered="{!isEditable}" />
+                        <apex:outputField value="{!dotCust.dotaz.Z_Predisp__c}" rendered="{!!isEditable}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_OpzioneFunz__c.Label}">
+                        <apex:inputField value="{!dotCust.dotaz.Z_OpzioneFunz__c}" rendered="{!isEditable}" />
+                        <apex:outputField value="{!dotCust.dotaz.Z_OpzioneFunz__c}" rendered="{!!isEditable}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Note__c.Label}">
+                        <apex:inputField value="{!dotCust.dotaz.Z_Note__c}" rendered="{!isEditable}" style="width:200px;" />
+                        <apex:outputField value="{!dotCust.dotaz.Z_Note__c}" rendered="{!!isEditable}" />
+                    </apex:column>
+
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Elenco {!$ObjectType.Z_ContributoMHR__c.LabelPlural}" columns="1" rendered="{!!listContrib.Empty}">
+                <apex:pageBlockTable value="{!listContrib}" var="contribCust">
+
+                    <apex:column headerValue="Selezionato">
+                        <apex:inputCheckbox value="{!contribCust.selected}" rendered="{!isEditable}"  disabled="{!contribCust.isLogo}"/>
+                        <apex:image value="{!'/img/checkbox_' & IF(contribCust.selected , '', 'un')& 'checked.gif'}" rendered="{!!isEditable}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Tipo__c.Label}">
+                        <apex:outputField value="{!contribCust.contrib.Z_Tipo__c}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Importo__c.Label}">
+                        <apex:inputField value="{!contribCust.contrib.Z_Importo__c}" rendered="{!isEditable && contribCust.isCoMkt}" />
+                        <apex:outputField value="{!contribCust.contrib.Z_Importo__c}" rendered="{!!isEditable && contribCust.isCoMkt}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Data__c.Label}">
+                        <apex:inputField value="{!contribCust.contrib.Z_Data__c}" rendered="{!isEditable && contribCust.isCoMkt}" />
+                        <apex:outputField value="{!contribCust.contrib.Z_Data__c}" rendered="{!!isEditable && contribCust.isCoMkt}" />
+                    </apex:column>
+
+                    <apex:column headerValue="{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Note__c.Label}">
+                        <apex:inputField value="{!contribCust.contrib.Z_Note__c}" rendered="{!isEditable}" style="width:200px;" />
+                        <apex:outputField value="{!contribCust.contrib.Z_Note__c}" rendered="{!!isEditable}" />
+                    </apex:column>
+
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+
+        <apex:pageMessages id="pgMsgsBottom" />
+
+    </apex:form>
+
+    <script>
+        function setFocusOnLoad(){
+
+            try{
+                //Si impedisce che il focus finisca all'interno del calendario, impostando il focus su un elemento inesistente
+                document.getElementById('').focus();
+            }catch(e){
+            }
+        }
+        setFocusOnLoad();
+
+        function enableButtons(isEnabled){
+
+            var input = document.getElementsByTagName('input');
+            var obj;
+            for (var y = 0; y < input.length; y++) {
+
+                obj = input[y];
+                if ( obj.type== 'submit' || obj.type=='button'){
+                    obj.disabled = !isEnabled;
+                    console.log('$$$ obj.Id '+obj.Id+' -  disabled - '+obj.disabled);
+                }
+            }
+        }
+    </script>
+
+</apex:page>

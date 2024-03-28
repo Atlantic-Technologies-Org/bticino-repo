@@ -1,0 +1,13 @@
+.THIS.bgColorRow {
+    background-color: aliceblue
+}
+
+.THIS input[type='number'] {
+   -moz-appearance:textfield;
+}
+/* For webkit browsers like Chrome and Safari */
+.THIS input[type=number]::-webkit-inner-spin-button,
+.THIS input[type=number]::-webkit-outer-spin-button {
+   -webkit-appearance: none;
+   margin: 0;
+}

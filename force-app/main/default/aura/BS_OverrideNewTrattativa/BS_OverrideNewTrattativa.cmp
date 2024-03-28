@@ -1,0 +1,225 @@
+<aura:component
+        implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,lightning:actionOverride"
+        access="global" controller="BS_OverrideNewTrattativa">
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+    </aura:html>
+    <aura:attribute name="originAttribute" type="String" default="newButton"/>
+    <aura:attribute name="step" type="Integer"/>
+    <aura:attribute name="recordTypeBozza" type="RecordType"/>
+    <aura:attribute name="ttAndMrList" type="List"/>
+    <aura:attribute name="ttList" type="List"/>
+    <aura:attribute name="mrList" type="List"/>
+    <aura:attribute name="tipoTrattativa" type="String" default="noVal"/>
+    <aura:attribute name="tipiTrattativaMap" type="List"/>
+    <aura:attribute name="modalitaRecupero" type="String"/>
+    <aura:attribute name="modalitaRecuperoMap" type="List"/>
+    <aura:attribute name="motivoSpesa" type="String"/>
+    <aura:attribute name="motivoSpesaMap" type="List"/>
+    <aura:attribute name="canale" type="String" default="noVal"/>
+    <aura:attribute name="canaleMap" type="List"/>
+    <aura:attribute name="famiglia" type="String" default="noVal"/>
+    <aura:attribute name="ggObbligatorio" type="Boolean" default="false"/>
+
+    <aura:attribute name="famigliaMap" type="List"/>
+    <aura:attribute name="trattativa" type="Trattativa__c" default="{'sobjectType':'Trattativa__c'}"/>
+    <aura:attribute name="trattativa4Opty" type="Trattativa__c"/>
+    <aura:attribute name="stringErrorMessage" type="String"/>
+    <aura:attribute name="isContinuativa" type="Boolean"/>
+    <aura:attribute name="isEnable" type="Boolean" default="true"/><!--BICSWTCHON-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="loaded" type="Boolean" default="false"/>
+
+    <aura:attribute name="sedeInvioName" type="String" default=""/>
+    <aura:attribute name="ragSocName" type="String" default=""/>
+    <aura:attribute name="ggName" type="String" default=""/>
+    <aura:attribute name="campagnaName" type="String" default=""/>
+
+    <aura:handler name="change" value="{!v.ragSocName}" action="{!c.clearRagSoc}"/>
+    <aura:handler name="change" value="{!v.campagnaName}" action="{!c.clearCampagna}"/>
+    <aura:handler name="change" value="{!v.ggName}" action="{!c.clearGg}"/>
+    <aura:handler name="change" value="{!v.sedeInvioName}" action="{!c.clearSedeInvio}"/>
+    <aura:handler name="change" value="{!v.tipoTrattativa}" action="{!c.setRequiredFields}"/>
+    <aura:handler name="change" value="{!v.trattativa.GG_Punto_Vendita__c}" action="{!c.setInvioMO}"/>
+    <aura:handler name="change" value="{!v.trattativa.Cliente__c}" action="{!c.retriveObbligatorietaGG}"/>
+    <aura:handler name="change" value="{!v.modalitaRecupero}" action="{!c.goToSedeInvio}"/>
+
+    <!--aura:attribute name="fields"
+                  type="String[]"
+                  default="['Descrizione__c', 'Fase__c', 'Area_Competenza__c', 'GG_Punto_Vendita__c', 'Fase__c', 'Sconto_Merce__c', 'Cliente__c','Opportunita__c', 'Periodo_Dal__c', 'Periodo_Al__c', 'Famiglia_Articolo__c', 'Sede_Invio_MO_NC__c']"/-->
+    <aura:if isTrue="{!!v.isEnable }"><!--BICSWITCHON-->
+		<ui:message title="{!$Label.c.Funzione_Non_Disponibile}" severity="error"
+					closable="false">{!$Label.c.Profilo_non_abilitato}</ui:message>
+
+	</aura:if>
+	<!--<aura:if isTrue="{!v.isEnable}">&lt;!&ndash;BICSWITCHON&ndash;&gt;-->
+		<lightning:card variant="Narrow"
+						title="{!if(v.originAttribute=='newButton','Crea Trattativa','Prenota Trattativa')}"
+						iconName="custom:custom53" class="{!!v.isEnable?'slds-hidden slds-p-around_large': 'slds-p-around_large'}" >
+
+			<aura:if isTrue="{!! v.loaded }">
+				<center>
+					<lightning:spinner alternativeText="Loading" size="large"/>
+				</center>
+			</aura:if>
+			<aura:if isTrue="{!v.stringErrorMessage}">
+				<ui:message title="Ricontrollare i seguenti campi" severity="error"
+							closable="false">{!v.stringErrorMessage} </ui:message>
+			</aura:if>
+			<aura:if isTrue="{!v.canale}">
+				<lightning:recordEditForm onload="{!c.showRequiredFields}" onsubmit="{!c.handleSubmit}"
+										  onsuccess="{!c.handleSuccess}" objectApiName="Trattativa__c"
+										  onerror="{!c.handleError}" aura:id="myRecordForm">
+					<div class="slds-grid slds-grid_pull-padded slds-wrap">
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<lightning:select name="selectTipoTrattativa" aura:id="selectTipoTrattativa"
+											  label="Tipo Trattativa" value="{!v.tipoTrattativa}"
+											  onchange="{!c.ricaricaDependent}" required="true">
+								<aura:iteration items="{!v.tipiTrattativaMap}" var="item" indexVar="key">
+									<option text="{!item.key}" value="{!item.value}" selected="{!item.selected}"/>
+								</aura:iteration>
+							</lightning:select>
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<lightning:select name="selectModalitaRecupero" aura:id="selectModalitaRecupero"
+											  label="Modalità di Recupero" value="{!v.modalitaRecupero}" required="true">
+								<aura:iteration items="{!v.modalitaRecuperoMap}" var="item" indexVar="key">
+									<option text="{!item.key}" value="{!item.value}"
+											selected="{!item.key==v.modalitaRecupero}"/>
+								</aura:iteration>
+							</lightning:select>
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+							<lightning:inputField fieldName="Fase__c" value="03" disabled="true" class="" aura:id="fase"/>
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<lightning:select name="selectCanale" aura:id="selectCanale" label="Sell in / Sell out"
+											  value="{!v.canale}" required="true"
+											  disabled="{!v.originAttribute=='newButton'}">
+								<aura:iteration items="{!v.canaleMap}" var="item" indexVar="key">
+									<option text="{!item.key}" value="{!item.value}" selected="{!item.key==v.canale}"/>
+								</aura:iteration>
+							</lightning:select>
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<lightning:select name="selectFamiglia" aura:id="selectFamiglia" label="Famiglia / Articolo"
+											  value="{!v.famiglia}" required="true"
+											  disabled="{!v.originAttribute=='globalButton'}">
+								<aura:iteration items="{!v.famigliaMap}" var="item" indexVar="key">
+									<option text="{!item.key}" value="{!item.value}" selected="{!item.key==v.famiglia}"/>
+								</aura:iteration>
+							</lightning:select>
+						</div>
+
+
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+							<lightning:inputField fieldName="Descrizione__c" class="" aura:id="descrizione"/>
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<div class="slds-text-body_small customRequired">Ragione Sociale</div>
+							<force:inputField value="{!v.trattativa.Cliente__c}" aura:id="clienteForm"/>
+							<!-- BICSWITCHON 21/07/2020-->
+							<!--c:BS_InputLookupComponent recordId="{!v.trattativa.Cliente__c}" labelString="" objectType="Account" accountMacrocatFilters="GG"/-->
+
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<lightning:select name="selectMotivoSpesa" aura:id="selectMotivoSpesa" label="Motivo spesa"
+											  value="{!v.motivoSpesa}" required="true">
+								<aura:iteration items="{!v.motivoSpesaMap}" var="item" indexVar="key">
+									<option text="{!item.key}" value="{!item.value}" selected="{!item.selected}"/>
+								</aura:iteration>
+							</lightning:select>
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+							<div class="slds-text-body_small customRequired">Periodo dal</div>
+							<ui:inputDate aura:id="periodoDal" value="{!v.trattativa.Periodo_Dal__c}"
+										  displayDatePicker="true" format="dd-MM-yyyy"/>
+							<!--lightning:input type="date" class=""  aura:id="periodoDal" value="{!v.trattativa.Periodo_Dal__c}"/-->
+							<!--lightning:inputField fieldName="Periodo_Dal__c" class="customRequired"  aura:id="periodoDal" value="{!v.trattativa.Periodo_Dal__c}" /-->
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+							<div class="slds-text-body_small customRequired">Periodo al</div>
+							<ui:inputDate aura:id="periodoAl" value="{!v.trattativa.Periodo_Al__c}" displayDatePicker="true"
+										  format="dd-MM-yyyy"/>
+							<!--lightning:input type="date" class=""  aura:id="periodoAl" value="{!v.trattativa.Periodo_Al__c}"/-->
+							<!--lightning:inputField fieldName="Periodo_Al__c"  class="customRequired"  aura:id="periodoAl" value="{!v.trattativa.Periodo_Al__c}" /-->
+						</div>
+						<!--aura:if isTrue="{!and(v.canale!='Sell in',v.canale!='noVal')}"-->
+						<aura:if isTrue="{!v.originAttribute!='newButton'}"><!--BICSWITCHON-->
+							<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+								<div class="{!if(v.ggObbligatorio, 'slds-text-body_small customRequired','slds-text-body_small')}">
+									GG Punto Vendita
+								</div><!-- BICSWITCHON 21/07/2020-->
+								<force:inputField value="{!v.trattativa.GG_Punto_Vendita__c}" aura:id="gg"/>
+								<!--lightning:inputField fieldName="GG_Punto_Vendita__c"  disabled="{!or(v.canale=='Sell in',v.canale=='noVal')}" class=""  aura:id="gg" /-->
+							</div>
+						</aura:if>
+						<!--/aura:if-->
+
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+							<div class="slds-text-body_small">Sede Invio MO/NC/EX</div>
+							<force:inputField value="{!v.trattativa.Sede_Invio_MO_NC__c}" aura:id="sedeInvioMONC"/>
+							<lightning:input disabled="true" type="search" value="{!v.sedeInvioName}"
+											 placeholder="Search Accounts..." variant="label-hidden"
+											 aura:id="sedeInvioMONCfake" class="hiddenLookup "
+											 style="padding-top:4px !important;padding-bottom:4px  !important; background-color: #fff !important"/>
+
+						</div>
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+							<div class="slds-text-body_small">Campagna</div>
+							<force:inputField value="{!v.trattativa.CampaignId__c}" aura:id="campagnaform"/>
+
+							<!--lightning:inputField fieldName="CampaignId__c"  /-->
+						</div>
+
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+							<!--<lightning:inputField fieldName="Sconto_Merce__c" aura:id="SM"
+												  disabled="{!v.tipoTrattativa=='01'}"/>
+							<br/>-->
+							<lightning:inputField fieldName="Valida_Sedi__c" aura:id="VS"
+												  disabled="{!v.tipoTrattativa=='01'}"/>
+							<br/>
+							<lightning:inputField fieldName="Applica_a_PrezzoNetto__c" aura:id="APN"
+												  disabled="{!v.tipoTrattativa=='01'}"/>
+							<div class="{!if(or(or(v.tipoTrattativa == '06',v.tipoTrattativa == '01'),and(or(v.tipoTrattativa == '05',v.tipoTrattativa == '02'), v.modalitaRecupero =='MR01')),'','slds-hide')}">
+								<!--BICSWITCHON-->
+								<lightning:inputField fieldName="Da_cumulare__c" aura:id="cumulare"  disabled="{!or(v.tipoTrattativa=='02' || v.tipoTrattativa== '05')}"/>
+							</div>
+						</div>
+						<!--  BICSWITCHON 23/07/2020--> 
+
+
+						<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+						</div>
+
+						<div class="slds-col_padded slds-size_1-of-1 slds-align_absolute-center slds-m-top_medium">
+
+							<lightning:button variant="brand" label="Chiudi" onclick="{!c.closeAction}"/>
+							<lightning:button variant="brand"
+											  label="{!if(v.originAttribute=='newButton','Salva','Crea opportunità')}"
+											  type="submit"/>
+						</div>
+					</div>
+
+				</lightning:recordEditForm>
+				<lightning:navigation aura:id="navService"/>
+			</aura:if>
+			<aura:if isTrue="{!v.stringErrorMessage}">
+				<ui:message title="Ricontrollare i seguenti campi" severity="error"
+							closable="false">{!v.stringErrorMessage}</ui:message>
+			</aura:if>
+		</lightning:card>
+	<!--</aura:if>-->
+</aura:component>

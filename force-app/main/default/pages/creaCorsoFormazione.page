@@ -1,0 +1,85 @@
+<apex:page standardController="Campaign" extensions="selTipoCampagna" id="thisPage">
+
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:sectionHeader title="Inserimento Corso di Fromazione" subtitle="Nuovo Corso di Formazione"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <!--apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" /-->
+    </apex:outputPanel>   
+    
+    <apex:form id="theForm">
+
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva"/>
+            <apex:commandButton action="{!saveAndNew}" value="Salva e Nuovo" status="myStatus"/>
+            <apex:commandButton action="{!cancel}" value="Annulla" immediate="true" />
+        </apex:pageBlockButtons>
+    
+        <apex:pageBlockSection title="Informazioni Corso" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Titolare Corso"/>
+                    <apex:outputField value="{!newCam.OwnerId}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Tipo"/>
+                    <apex:outputField value="{!newCam.Type}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Nome"/>
+                    <apex:inputField value="{!newCam.Name}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Stato"/>
+                    <apex:inputField value="{!newCam.Status}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Attivo"/>
+                    <apex:inputField value="{!newCam.IsActive}"/>
+                </apex:pageBlockSectionItem>                
+        </apex:pageBlockSection>
+
+        <apex:pageBlockSection title="Dettagli Corso" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Sigla Corso"/>
+                    <apex:inputField value="{!newCam.Z_CF_Sigla_Corso__c}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Località"/>
+                    <apex:inputField value="{!newCam.Z_CF_Localita__c}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value=""/>
+                    <apex:outputLabel value=""/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="N.Max Partecipanti"/>
+                    <apex:inputField value="{!newCam.Z_CF_MaxPart__c}" required="true"/>
+                </apex:pageBlockSectionItem> 
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Data Iniziale"/>
+                    <apex:inputField value="{!newCam.StartDate}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Data Inizio Iscrizione"/>
+                    <apex:inputField value="{!newCam.Z_CF_DataInizioIscri__c}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Data Finale"/>
+                    <apex:inputField value="{!newCam.EndDate}" required="true"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Data Fine Iscrizione"/>
+                    <apex:inputField value="{!newCam.Z_CF_DataFineIscr__c}" required="true"/>
+                </apex:pageBlockSectionItem>         
+        </apex:pageBlockSection> 
+              
+    </apex:pageBlock>    
+    </apex:form>
+</apex:page>

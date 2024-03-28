@@ -1,0 +1,8 @@
+<!--
+ - Created by MRicotta on 26/04/2021.
+ Segnalazione 159B
+ -->
+
+<aura:event type="COMPONENT" description="recalculateRecupero">
+    <aura:attribute name="changeTipoTrattativa" type="Boolean" />
+</aura:event>

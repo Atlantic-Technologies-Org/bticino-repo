@@ -1,0 +1,69 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"  access="global" controller="SF1_AccountCampaignPromozioni">
+
+    <aura:attribute name="recordId" type="Id" default="001D000001QX7ag"/>
+    <aura:attribute name="promozioni" type="Object"/>
+    <aura:attribute name="size" type="String" default="autoHeight" />
+    <aura:attribute name="warningMessage" type="String" />
+    <aura:attribute name="errorMessage" type="String" default=""/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+    <div class="{!'slds-page-header--vertical '+v.size}" role="banner">
+        <lightning:spinner class="slds-hide" variant="brand" aura:id="spinner" />
+        <div class="slds-grid">
+            <div class="slds-col slds-has-flexi-truncate">
+                <div class="slds-media slds-no-space slds-has-divider--bottom-space slds-media--center">
+                    <div class="slds-media__figure">
+                        <c:svgIcon svgPath="/resource/slds213/assets/icons/standard-sprite/svg/symbols.svg#campaign" size="large" containerClass="slds-media__figure"  category="standard"  name="campaign" assistiveText="Trattativa" />
+                    </div> <!-- /media-figure -->
+                    <div class="slds-media__body">
+                        <p class="slds-page-header__title slds-align-middle">Promozioni</p>
+                    </div> <!-- /slds-media__body -->
+                </div> <!-- /slds media -->
+            </div> <!-- col1 -->
+            <!--div class="slds-col slds-no-flex slds-grid slds-align-top">
+                <lightning:buttonIcon iconName="utility:close" variant="bare" onclick="{!c.doCancel}" alternativeText="Close window." />
+            </div--> <!-- col2 -->
+        </div> <!-- grid -->
+        <!--     <div class="slds-has-divider-bottom-space">-->
+        <!--                <lightning:buttonGroup class="slds-button-group slds-m-left-none slds-m-top-x-small">   -->
+        <!--                <lightning:buttonIcon iconName="utility:close" variant="bare" onclick="{! c.handleClick}" alternativeText="Close window." />-->
+        <!--                    <lightning:button label="Annulla" iconName="utility:close" iconPosition="left" onclick="{!c.doCancel}"/>-->
+        <!--                </lightning:buttonGroup>-->
+        <!-- </div>      -->
+        <aura:if isTrue="{!v.warningMessage==''}">
+            <ui:message title="Warning" severity="warning" closable="true" class="slds-hide">{!v.warningMessage}</ui:message>
+        </aura:if>
+        <aura:if isTrue="{!v.errorMessage!=''}">
+            <ui:message title="Error" severity="error" closable="true" class="">{!v.errorMessage}</ui:message>
+        </aura:if>
+        <div aura:id="main">
+            <div aura:id="panelList" class="{!v.size}">
+                <!--
+                <header>
+                <h2 class="slds-text-heading-medium slds-m-bottom-medium">Promozioni</h2>
+                </header>
+                -->
+                <div aura:id="scrollableArea" >
+                    <ul class="slds-list--vertical slds-has-dividers--bottom-space slds-theme--default">
+                        <aura:iteration items="{!v.promozioni}" var="item" indexVar="i" >
+                            <li class="slds-item allAreaClick" onclick="{!c.goTo}" data-id ="{!i}" data-record="{!item.objCamp.Id}">
+                                <div class="slds-tile slds-media">
+                                    <c:svgIcon svgPath="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#'+((item.hasMember)?'check':'close')}" size="small" containerClass="slds-icon_container--circle slds-media__figure"  category="standard"  name="campaign" assistiveText="{!item.objCamp.Name}" />
+                                    <div class="slds-media__body">
+                                        <h3 class="slds-truncate slds-text-title_bold" title="{!item.objCamp.Name}">{!item.objCamp.Name}</h3>
+                                        <div class="slds-tile__detail slds-text-body--small">
+                                            <h4 class="slds-item">{!item.objCamp.Description}</h4>
+                                        </div> <!-- tile detail -->
+                                    </div> <!--media body -->
+                                </div> <!-- tile -->
+                            </li>
+                        </aura:iteration>
+                    </ul>
+                </div> <!-- scrollable Area-->
+            </div> <!-- /panelList -->
+        </div><!-- /main box-->
+    </div><!-- /banner -->
+</aura:component>

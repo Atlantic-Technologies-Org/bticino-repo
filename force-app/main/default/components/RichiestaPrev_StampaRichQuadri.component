@@ -1,0 +1,291 @@
+<apex:component controller="RichiestaPrev_StampaRichQuadri" access="global">
+
+    <apex:attribute name="rpId" assignTo="{!richPrevId}" type="Id" description="Id Opportunity"/>
+    <apex:attribute name="idPreventivo" assignTo="{!prevId}" type="String" description="Id Preventivo"/>
+
+     <!-- 25/02/2014:ABorsani: aggiunto attributo -->
+
+    <apex:attribute name="manageTemplate" default="false" type="boolean" description="Utilizzato per mostrare un template differente in base allo stato" />
+    
+    <!-- <apex:variable var="isStampaUfficiale" value="{!IF(!manageTemplate || offerta.Z_StatoRichiestaQuadri__c='Approvata',true,false)}" />  -->
+    <!-- 28/03/2014:ABorsani: annullata gestione per stato -->
+    <apex:variable var="isStampaUfficiale" value="{!IF(true,true,false)}" />
+    
+        <!-- Inizio DIV Header Pagina -->
+        <div class="header" width="100%">
+            <table cellpadding="10" cellspacing="0" width="100%">
+                <tr>
+                    <td valign="middle" width="300px">
+                        <img src="{!$Resource.Logo_BT_stampa}" height="25px" style="{!IF(isStampaUfficiale,'','display:none;')}" />
+                        <apex:outputText value="{!$Label.Draft & ' MODULO UNIFICATO RICHIESTA QUADRI (QMC,QDR) ' & Offerta.Z_Richiesta_Preventivo__r.Name}" 
+                                         style="font-size:10pt;background-color:#FFFFFF;{!IF(isStampaUfficiale,'display:none;','')}"/>
+                    </td>
+                    <td>&nbsp;</td>
+                    <td style="font-size:8pt;font-family:arial;text-align:right;padding-right:5px;">
+                        <span style="{!IF(isStampaUfficiale,'','display:none;')}">{!Offerta.Z_Richiesta_Preventivo__r.Name}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <!-- Fine DIV Header Pagina -->
+
+        <!-- Inizio DIV Footer Pagina -->
+        <div class="footer" width="100%">
+            <hr />
+            <table width="100%" border="0" padding="0" spacing="0">
+                <tr width="100%">       
+                    <td style="width:50%;text-align:left;font-size:8pt;font-family:arial;"><span style="{!IF(isStampaUfficiale,'','display:none;')}">Mod. 659</span></td>
+                    <td style="width:50%;text-align:right;font-size:8pt;font-family:arial;">Pag. <span class="pagenumber"/> di <span class="pagecount"/></td> 
+                </tr>
+            </table>
+        </div>
+        <!-- Fine DIV Footer Pagina -->
+        
+        <!-- Inizio DIV Content Pagina-->
+        <div class="content" >
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="page-break-after:avoid;">
+                <tr> 
+                    <td style="border-color:#FF6600;text-align:center;">
+                        <span style="font-family: Arial,Helvetica,sans-serif;">
+                            <h3 style="padding-left:5px;font-size:12pt;font-family:arial;">MODULO UNIFICATO RICHIESTA QUADRI (QMC,QDR)
+                            </h3>
+                            </span>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <div style="background-color: #FCA577;display:block;padding:2px 0 2px 5px;font-size:8pt;font-family:arial;"><h4 style="margin:2px;">Informazioni Principali</h4></div>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="page-break-after:avoid;">
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Offerta N°</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!Offerta.Name}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Codice Preventivo</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_NomeUnivoco__c}
+
+                    </td>
+
+
+                </tr>
+
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Nome FTC Titolare</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!usFTC.Name}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Cod. FTC</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!usFTC.Z_CodiceFTCeSic__c}</td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_FTCQuadri__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!usFTCQuadri.Name}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Cod. FTC</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!usFTCQuadri.Z_CodiceFTCeSic__c}</td>
+                </tr>
+                <tr>
+
+
+
+                    <td class="dettaglio"  style="{!IF(fornitoreName!='','text-align:left;width:20%;','display:none;')}">Fornitore</td>
+                    <td class="dettaglio" style="{!IF(fornitoreName!='','text-align:left;width:20%;','display:none;')}">{!fornitoreName}</td>
+                    <td class="dettaglio"  style="{!IF(fornitoreName!='','text-align:left;width:20%;','display:none;')}">Esecutore</td>
+                    <td class="dettaglio" style="{!IF(fornitoreName!='','text-align:left;width:20%;','display:none;')}">{!fornitoreIdC}</td>
+
+                    <td class="dettaglio"  style="{!IF(fornitoreName=='','text-align:left;width:20%;','display:none;')}">{!$ObjectType.Z_Offerta__c.Fields.Z_Esecutore__c.Label}</td>
+                    <td class="dettaglio" style="{!IF(fornitoreName=='','text-align:left;width:20%;','display:none;')}">{!offerta.Z_Esecutore__c}</td>
+                    <td colspan="2"  class="dettaglio" style="{!IF(fornitoreName=='','','display:none;')}"></td>
+
+
+
+                    <!--td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_Esecutore__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_Esecutore__c}</td-->
+
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_NumCommessa__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!Offerta.Z_NumCommessa__c}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Cod.</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!Offerta.Z_Codice__c} </td>
+                </tr>
+
+                <tr>
+
+                    <td colspan="4"  class="dettaglio" style="font-size:8pt;font-family:arial;text-align:right">
+                        <apex:outputLink value="{!'https://login.salesforce.com/' & Offerta.Id}">Apri in Salesforce</apex:outputLink>
+                    </td>
+                </tr>
+
+            </table>
+            <br/>
+            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tbody>
+                    <tr>
+                        <td class="dettaglio">Descrizione Lavoro</td>
+                        <td class="dettaglio" style="text-align:left;width:100%"><pre><apex:outputText value="{!offerta.Z_DescrLavoro__c}" escape="false" /></pre></td>
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            
+            <div style="background-color: #FCA577;display:block;padding:2px 0 2px 5px;font-size:8pt;font-family:arial;"><h4 style="margin:2px;">{!$ObjectType.Z_Offerta__c.Fields.Z_IntestCliente__c.Label}</h4></div>
+            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Ragione Sociale</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_IntestCliente__r.Name}</td>
+                    <td colspan="2" />
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Via</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_IntestCliente__r.BillingStreet}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Via</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_IntestCliente__r.BillingPostalCode}</td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;" >Città</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_IntestCliente__r.BillingCity}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Provincia</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_IntestCliente__r.BillingState}</td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="width:25%;text-align:left;width:20%;">Riferimento per chiarimenti tecnici, sig./ing.</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_RiferimentoTecnico__c}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Tel.</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_TelefonoRifTec__c}</td>
+                </tr>
+            </table>
+            <br/>
+            <div style="background-color: #FCA577;display:block;padding:2px 0 2px 5px;font-size:8pt;font-family:arial;"><h4 style="margin:2px;">Intestatario della dichiarazione di conformità</h4></div>
+            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Ragione Sociale</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_NomeIntest__c}<!-- {!offerta.Z_IntestDichConf__r.Name} --></td>
+                    <td colspan="2" />
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Indirizzo</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_IndirizzoIntest__c}<!-- {!offerta.Z_IntestDichConf__r.BillingStreet} --></td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">CAP</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_CAPIntest__c}<!-- {!offerta.Z_IntestDichConf__r.BillingPostalCode} --></td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Città</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_CittaIntest__c}<!-- {!offerta.Z_IntestDichConf__r.BillingCity} --></td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Provincia</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_ProvIntest__c}<!-- {!offerta.Z_IntestDichConf__r.BillingState} --></td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="width:25%;">{!$ObjectType.Z_Offerta__c.Fields.Z_EmailCertSchemi__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;">{!offerta.Z_EmailCertSchemi__c}</td>
+                    <td colspan="2" />
+                </tr>
+            </table>
+            <br/>
+            <div style="background-color: #FCA577;display:block;padding:2px 0 2px 5px;font-size:8pt;font-family:arial;"><h4 style="margin:2px;">Dati Cliente GG o VD</h4></div>
+            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Ragione Sociale</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_Cliente_GGVD__r.Name}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Città</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_Cliente_GGVD__r.BillingCity}</td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Codice GG/VD</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!codiceCliente}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Destinazione GG/VD</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!codiceSede}</td>
+                </tr>
+                <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_Fax_GGVD__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_Fax_GGVD__c}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_Email_GGVD__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_Email_GGVD__c}</td>
+                </tr>
+                 <tr>
+                    <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_NumOrdine_GGVD__c.Label}</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_NumOrdine_GGVD__c}</td>
+                    <td class="dettaglio" style="text-align:left;width:20%;">Data ordine</td>
+                    <td class="dettaglio" style="text-align:left;width:30%;">{!dtOrd}</td>
+                </tr>
+            </table>
+            <br/>
+            <div style="background-color: #FCA577;display:block;padding:2px 0 2px 5px;font-size:8pt;font-family:arial;"><h4 style="margin:2px;">Dati consegna</h4></div>
+            <table cellspacing="0" cellpadding="0" border="0" width="100%" style="page-break-inside:avoid;">
+             <tr style="page-break-inside:avoid;">
+                <td class="dettaglio" style="text-align:left;width:20%;">Data richiesta di consegna</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!dtConsegna}</td>
+                <td colspan="2" />
+             </tr>
+             <tr style="page-break-inside:avoid;">
+                <td class="dettaglio" style="text-align:left;width:20%;">Trasporto a cura di</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_TrasportoDa__c}</td>
+                <td class="dettaglio" style="text-align:left;width:20%;">Tipo Trasporto</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_TrasportoTipo__c}</td>
+             </tr>
+             <tr style="page-break-inside:avoid;">
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_ConsegnaPresso__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_ConsegnaPresso__c}</td>
+                <td colspan="2"> &nbsp;</td>
+             </tr>
+             <tr style="page-break-inside:avoid;">
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_TrasportoIndirizzo__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;">{!offerta.Z_TrasportoIndirizzo__c}</td>
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_TrasportoCAP__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;">{!offerta.Z_TrasportoCAP__c}</td>
+             </tr>
+             <tr style="page-break-inside:avoid;">
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_TrasportoCitta__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_TrasportoCitta__c}</td>
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_TrasportoProvincia__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_TrasportoProvincia__c}</td>
+             </tr>      
+             <tr style="page-break-inside:avoid;">
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_PersonaContatto__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_PersonaContatto__c}</td>
+                <td class="dettaglio" style="text-align:left;width:20%;">{!$ObjectType.Z_Offerta__c.Fields.Z_TrasportoTelefono__c.Label}</td>
+                <td class="dettaglio" style="text-align:left;width:30%;">{!offerta.Z_TrasportoTelefono__c}</td>
+             </tr>
+             </table>    
+             <br/>
+             <table cellspacing="0" cellpadding="0" border="0" width="100%" style="page-break-before:avoid;">
+                 <tr>
+                     <td class="dettaglio" style="text-align:left;vertical-align:text-top;">{!$ObjectType.Z_Offerta__c.Fields.Z_NoteFTC__c.Label}</td>
+                     <td class="dettaglio" style="text-align:left;width:100%;vertical-align:text-top;"><pre><apex:outputText value="{!offerta.Z_NoteFTC__c}" escape="false" /></pre></td>
+                 </tr>
+             </table>
+             <div style="page-break-after:always;" />
+             <!--  Inizio tabella dei Quadri -->
+             <table class="myTable" style="border:0px;width:100%;" cellpadding="0" cellspacing="0" >
+             <thead>
+                 <tr style="page-break-inside:avoid;">
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Descrizione__c.Label}</th>
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_DataInvio__c.Label}</th>
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Quantita__c.Label}</th>
+                     <!-- 25/09/2017:ABorsani:commentate per aggiornamento stampa quadri
+                     <th class="intestazione" align="left">Accessibilità posteriore</th>
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_FormaSegreg__c.Label}</th>
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_ArrivoCavi__c.Label}</th>  
+                     <th class="intestazione" align="left">Posizione Morsettiera</th>
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_GradoProtezioneIP__c.Label}</th>  -->
+                     <th class="intestazione" align="left">{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_NumPosizione__c.Label}</th>                         
+                 </tr>
+             </thead>
+
+             <apex:repeat value="{!listCustGrpOff}" var="cGrp">
+                 <tr style="page-break-inside:avoid;">
+                     <td class="dettaglio" >{!cGrp.grpOff.Z_Descrizione__c}</td>
+                     <td class="dettaglio" align="left">{!cGrp.sDataInvio}</td>
+                     <td class="dettaglio" align="left">{!cGrp.grpOff.Z_Quantita__c}</td>
+                     <!-- 25/09/2017:ABorsani:commentate per aggiornamento stampa quadri
+                     <td class="dettaglio" align="left">{!cGrp.grpOff.Z_AccessoPost__c}</td>
+                     <td class="dettaglio" align="left">{!cGrp.grpOff.Z_FormaSegreg__c}</td>
+                     <td class="dettaglio" align="left">{!cGrp.grpOff.Z_ArrivoCavi__c}</td>
+                     <td class="dettaglio" align="left">{!cGrp.grpOff.Z_PosizMorset__c}</td>
+                     <td class="dettaglio" align="left">{!cGrp.grpOff.Z_GradoProtezioneIP__c}</td> -->
+                     <td class="dettaglio" align="left">{!TEXT(cGrp.grpOff.Z_NumPosizione__c)}</td>
+                 </tr>
+             </apex:repeat>
+             </table>
+             
+             <!--  Fine tabella dei Quadri -->
+             
+        </div>
+        <!-- Fine DIV Content Pagina-->
+    
+</apex:component>

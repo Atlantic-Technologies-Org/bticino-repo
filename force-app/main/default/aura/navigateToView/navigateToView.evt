@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION" description="Event template" >
+	<aura:attribute name="view" type="String" required="true"/>
+    <aura:attribute name="params" type="Object" required="true" /> <!-- tipically recordId -->
+</aura:event>

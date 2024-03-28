@@ -1,0 +1,61 @@
+<apex:page controller="FatturaCATController">
+	
+	<apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:form id="theForm">
+	<apex:pageBlock title="Elenco Pre-Fatture">
+		<apex:pageBlockSection title="Impostazione filtri" columns="3" collapsible="false">
+			<apex:pageBlockSectionItem >
+			<apex:selectList value="{!meseDa}" multiselect="false" size="1">
+          		 <apex:selectOptions value="{!Month}"/>
+          	</apex:selectList>
+          	<apex:selectList value="{!annoDa}" multiselect="false" size="1">
+          		 <apex:selectOptions value="{!Year}"/>
+          	</apex:selectList>
+          	</apex:pageBlockSectionItem>
+          	<apex:pageBlockSectionItem >
+			<apex:selectList value="{!meseA}" multiselect="false" size="1">
+          		 <apex:selectOptions value="{!Month}"/>
+          	</apex:selectList>
+          	<apex:selectList value="{!annoA}" multiselect="false" size="1">
+          		 <apex:selectOptions value="{!Year}"/>
+          	</apex:selectList>
+          	</apex:pageBlockSectionItem>
+          	<apex:commandLink action="{!filterFatt}" status="status" reRender="theForm">
+            	<apex:image value="{!$Resource.Search}" height="30" title="CERCA"/>
+            </apex:commandLink>
+		</apex:pageBlockSection>
+		
+		<apex:pageBlockSection title="Pre-Fatture" columns="1" collapsible="false">
+			<apex:pageBlockTable value="{!myfatture}" var="f">
+			<apex:column width="30">
+				<apex:outputLink value="{!'/apex/fatturaDetail?fatId='& f.Id}" target="_blank">
+				<!--<apex:outputLink value="{!'/'& f.Id}" target="_blank">-->
+					<apex:image value="{!$Resource.icon_view}" height="25" title="VEDI DETTAGLIO"/>
+				</apex:outputLink>
+			</apex:column>
+			<apex:column value="{!f.Name}"/>
+			<apex:column value="{!f.Z_CAT__c}"/>
+			<apex:column value="{!f.Z_Importo_Inter_Spese__c}" />
+			<apex:column value="{!f.Z_ImportoTotale__c}"/>
+			<apex:column value="{!f.Z_Mod_Amministrativi__c}" />
+			<apex:column value="{!f.Z_Spesa__c}"/>
+			<apex:column value="{!f.Z_ModuliNum__c}"/>
+			<apex:column value="{!f.Z_Stato__c}"/>
+			<apex:column width="30">
+				<apex:outputLink value="{!'/apex/StampaFatture?id='& f.Id}" target="_blank">
+					<apex:image value="{!$Resource.icon_print}" height="25" title="STAMPA"/>
+				</apex:outputLink>
+			</apex:column>
+			
+			</apex:pageBlockTable>
+		</apex:pageBlockSection>
+		
+	</apex:pageBlock>
+	</apex:form>
+	
+</apex:page>

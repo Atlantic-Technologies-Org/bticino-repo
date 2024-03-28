@@ -1,0 +1,741 @@
+<apex:page standardController="Z_Offerta__c"
+	extensions="Offerta_ManagePrice_CEB" lightningStylesheets="true">
+
+	<apex:includeScript value="{!$Resource.jQuery_Tools}" /> 
+	<apex:stylesheet value="{!$Resource.CSS_Tab}" />
+
+	<style>
+		.noUnderline {
+			text-decoration: none;
+		}
+		
+		.prodTable {
+			width: 100%;
+			font-size: 0.9em;
+		}
+		
+		.prodTable input {
+			font-size: 0.9em;
+		}
+		
+		.prodTable, .prodTable tbody tr td, .prodTable tHead tr th {
+			padding: 0.18em;
+		}
+		
+		.prodTable tHead {
+			text-decoration: none;
+		}
+		
+		.smallWidth30 {
+            min-width: 40px;
+            word-wrap: break-word;
+            white-space: normal;
+            padding: 0 .3rem !important;
+            width: 100%;
+		}
+		
+		.smallWidth50 {
+			width: 50px;
+			padding: 0.18em;
+		}
+		
+		.smallWidthPrice {
+            min-width: 40px;
+            word-wrap: break-word;
+            white-space: normal;
+            padding: 0 .3rem !important;
+            width: 100%;
+		}
+		
+		.smallWidthDiscount {
+			width: 40px;
+			padding: 0.18em;
+		}
+		
+		.edited {
+			background-color: #E0F8E0;
+			border: 1px solid red;
+		}
+		
+		.rich-table {
+			border-top: solid 1px #C0C0C0;
+			border-left: solid 1px #C0C0C0;
+			background-color: #FFF;
+			empty-cells: show;
+			border-collapse: collapse;
+		}
+		
+		.rich-table-cell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			font-size: 11px;
+			color: #000;
+			font-family: Arial, Verdana, sans-serif;
+		}
+		
+		.rich-subtable-cell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			font-size: 11px;
+			color: #000;
+			font-family: Arial, Verdana, sans-serif;
+		}
+		
+		.rich-table-header {
+			background-color: #005000;
+			background-image:
+				url(/faces/a4j/g/3_3_3.Finalorg.richfaces.renderkit.html.GradientA/DATB/eAEr2FXAEMDABAAKlQHt);
+			background-position: top left;
+			background-repeat: repeat-x;
+		}
+		
+		.rich-table-header-continue {
+			background-color: #005000;
+		}
+		
+		.rich-table-headercell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			color: #FFF;
+			text-align: center;
+			font-weight: bold;
+			font-size: 11px;
+			font-family: Arial, Verdana, sans-serif;
+		}
+		
+		.rich-table-subheader {
+			background-color: #E2F6E2;
+		}
+		
+		.rich-table-thead {
+			border-bottom: solid 1px #C0C0C0;
+		}
+		
+		.rich-table-subheadercell {
+			border-right: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			text-align: center;
+			font-size: 11px;
+			color: #000;
+			font-family: Arial, Verdana, sans-serif;
+			white-space: nowrap;
+		}
+		
+		.rich-table-sortable-header {
+			background-position: right center;
+			background-repeat: no-repeat;
+			white-space: nowrap;
+		}
+		
+		.rich-table-cursor-pointer {
+			cursor: pointer;
+		}
+		
+		.rich-inplace-edit, .rich-inplace-view {
+			cursor: default;
+		}
+		
+		.rich-sort-icon {
+			vertical-align: middle;
+		}
+		
+		.rich-table-footer {
+			background-color: #ccc;
+		}
+		
+		.rich-table-footer-continue {
+			background-color: #ccc;
+		}
+		
+		.rich-table-footercell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			color: #000;
+			text-align: left;
+			font-weight: bold;
+			font-size: 11px;
+			font-family: Arial, Verdana, sans-serif;
+		}
+		
+		.rich-table-subfooter {
+			background-color: #f1f1f1;
+		}
+		
+		.rich-table-subfootercell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			text-align: left;
+			font-size: 11px;
+			color: #000;
+			font-family: Arial, Verdana, sans-serif;
+		}
+		
+		.rich-subtable-header {
+			background-color: #E2F6E2;
+		}
+		
+		.rich-subtable-headercell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			text-align: center;
+			font-size: 11px;
+			color: #000;
+			font-family: Arial, Verdana, sans-serif;
+		}
+		
+		.rich-subtable-footer {
+			background-color: #f1f1f1;
+		}
+		
+		.rich-subtable-footercell {
+			border-right: solid 1px #C0C0C0;
+			border-bottom: solid 1px #C0C0C0;
+			padding: 4px 4px 4px 4px;
+			text-align: left;
+		}
+		
+		.rich-sort-asc {
+			background-image:
+				url(/faces/a4j/g/3_3_3.Finalorg.richfaces.renderkit.html.iconimages.DataTableIconSortAsc/DATB/eAFjYGD4-PEjAAWsAtQ_);
+		}
+		
+		.rich-sort-desc {
+			background-image:
+				url(/faces/a4j/g/3_3_3.Finalorg.richfaces.renderkit.html.iconimages.DataTableIconSortDesc/DATB/eAFjYGD4-PEjAAWsAtQ_);
+		}
+	</style>
+
+	<script type="text/javascript">
+    
+        var idTabSel = 'thePage:theForm:theBlock:repeatTab:0:idTab';
+    
+        function setIdTab(idTab){
+        idTabSel = idTab;
+        //alert(idTabSel);
+        }
+        
+        function focusTab(){
+        
+            //alert(idTabSel);
+            if(document.getElementById(idTabSel)!=null){
+                //alert('focusTab');
+                document.getElementById(idTabSel).click();
+            }
+        }
+        
+        function arrotonda(n){
+            return round(n,4);
+        }
+    
+        function round(n,dec) {
+            n = parseFloat(n);
+            if(!isNaN(n)){
+                if(!dec) var dec= 0;
+                var factor= Math.pow(10,dec);
+                return Math.floor(n*factor+((n*factor*10)%10>=5?1:0))/factor;
+            }else{
+                return n;
+            }
+        }
+        
+        //****** NOTA BENE *****
+        //elemId = valore dell'attributo ID dell'elemento all'interno del documento (corrisponde a quello generato dal browser)
+        //devId  = valore dell'attributo ID specificato dallo sviluppatore
+        //**********************
+        
+        //Restituisce il numero di riga all'interno di una tabella
+        function returnIndiceTab(elemId, devId){
+            var indiceTmp = elemId.replace(prefix1,'');
+            var indice = indiceTmp.split(':')[0];
+            return indice;
+        }
+    
+        //Restituisce l'id della tabella che contiene l'elemento da aggiornare
+        function returnPrefix(elemId,devId){
+            var indiceTab = returnIndiceTab(elemId,devId);
+            var prefisso = prefix1+indiceTab+prefix2;
+            return prefisso;
+        }
+    
+        //Restituisce il valore all'interno di una casella di testo
+        function getValueInput(objId){
+        
+            var objDoc = document.getElementById(objId);
+            var retVal;
+            if(objDoc!=null){
+            
+                retVal = objDoc.value;
+                if(retVal!=null){
+                
+                    retVal= retVal.trim();
+                    //alert('retVal input '+retVal);
+                    //retVal= retVal.replace(",",".");//.replace(currency,"");
+                    objDoc.value = retVal;
+                    //retVal= retVal.replace(",",".");
+                    
+                    //Verifico l'ultimo separatore a dx
+                    var posPoint = retVal.lastIndexOf('.');
+                    var posComma = retVal.lastIndexOf(',');
+                    
+                    if(posPoint>posComma){  //Considero il punto
+                    
+                        if(posPoint>-1)
+                            retVal= retVal.substring(0,posPoint).replace(/,/g,"").replace(/\./g,"")
+                                    +retVal.substring(posPoint);
+                    }else
+                        if(posPoint<posComma){ //Considero la virgola
+                        
+                            if(posComma>-1){
+                                retVal= retVal.substring(0,posComma).replace(/,/g,"").replace(/\./g,"")
+                                        +retVal.substring(posComma);
+                                 
+                                //alert(retVal);
+                                retVal= retVal.replace(",",".");
+                            }
+                        }
+                    
+                    
+                    /*
+                    if(lastPointPos>-1)
+                         retVal= retVal.substring(0,lastPointPos).replace(/,/g,"")+retVal.substring(lastPointPos);
+                         
+                    alert('retVal '+retVal+' - lastPointPos '+lastPointPos);
+                    */
+                }
+                
+                if(retVal==null || retVal==undefined || isNaN(retVal) ||
+                    (retVal!=null && retVal=='')){
+                
+                        retVal = 0;
+                        objDoc.value = '0';
+                }
+            }else
+                retVal = 0;
+        
+            return parseFloat(retVal);
+        }
+        
+        //Restituisce il valore all'interno di un tag span/div
+        function getValueOutput(objId){
+        
+            var objDoc = document.getElementById(objId);
+            var retVal;
+            if(objDoc!=null){
+            
+                retVal = objDoc.innerHTML;
+                if(retVal!=null){
+                
+                    retVal= retVal.trim();
+                    //alert('objId '+ objId+' - retVal output '+retVal);
+                    //.replace(currency,"");
+                    objDoc.innerHTML = retVal;
+                    retVal= retVal.replace(",",".");
+                    
+                    //Verifico la presenza di un solo punto
+                    var lastPointPos = retVal.lastIndexOf('.');
+                    //alert('lastPointPos '+lastPointPos);
+                    if(lastPointPos>-1)
+                         retVal= retVal.substring(0,lastPointPos).replace(".","")+retVal.substring(lastPointPos);
+                         
+                    //alert('objId '+ objId+' - retVal output fine '+retVal);
+                }
+                
+                if(retVal==null || retVal==undefined || isNaN(retVal) ||
+                    (retVal!=null && retVal=='')){
+                
+                        retVal = 0;
+                        objDoc.innerHTML = '0';
+                }
+            }else
+                retVal = 0;
+        
+            return parseFloat(retVal);
+        }
+        
+        function formatValue(val){
+        
+            var value = ''+val;
+            //alert('formatValue '+value.replace(".",","));
+            return value.replace(".",",");
+        }
+                
+    </script>
+
+	<apex:sectionHeader title="{!$Label.Title_PriceDefinition & ' ' & offerta.off.Name}" />
+
+	<!--Dario Buitta 2023-09-11 Pulizia
+	<apex:variable var="isVendDiretta"
+		value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c}" />-->
+
+	<apex:variable var="CostoOffField"
+		value="{!$ObjectType.Z_Offerta__c.Fields.Z_Costo__c}" />
+	<apex:variable var="CostoGrpOffField"
+		value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_TotaleCosto__c}" />
+
+	<apex:form id="theForm">
+
+		<apex:pageMessages id="theMessage" />
+
+		<!-- <apex:actionFunction name="enableSection" action="{!EnableSection}" oncomplete="focusTab()" rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom" status="statusSalvataggio" />  -->
+
+		<apex:pageBlock id="theBlock">
+
+			<apex:pageBlockButtons >
+				<apex:commandButton value="{!$Label.Btn_Save}" action="{!salva}"
+					rendered="{!isValidOff}" oncomplete="focusTab()"
+					rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom"
+					status="statusSalvataggio" />
+				<apex:commandButton value="{!$Label.Btn_Exit}" action="{!esci}"
+					immediate="true" />
+			</apex:pageBlockButtons>
+
+			<apex:actionStatus id="statusSalvataggio">
+				<apex:facet name="start">
+					<c:enhancedActionStatus BackColor="#efefef" borderColor="#336699"
+						borderSize="1" height="50px" width="120px"
+						ImageUrl="{!$Resource.Loading}"
+						messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+				</apex:facet>
+			</apex:actionStatus>
+
+			<apex:panelGrid columns="3" rendered="{!!ISBLANK(offerta.off.Id)}"
+				cellspacing="0" cellpadding="10px">
+				<apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_Listino__c.Label}"
+					styleClass="labelCol" />
+				<apex:outputLink value="{!URLFOR($Action.Z_Listino__c.View, offerta.off.Z_Listino__c)}"
+					rendered="{!!ISBLANK(offerta.off.Z_Listino__c)}" target="_blank">
+                        {!offerta.off.Z_Listino__r.Name}
+                    </apex:outputLink>
+				<apex:outputField value="{!offerta.off.Z_Listino__r.Z_Validita_Listino__c}"
+					style="width:40px;height:40px" />
+				<!--Dario Buitta 2023-09-11 Pulizia
+								<apex:outputLabel value="{!$ObjectType.Z_RichiestaPreventivo__c.Fields.Z_VenditaDiretta__c.Label}"
+									styleClass="labelCol" />
+								<apex:outputField value="{!offerta.off.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c}" />-->
+			</apex:panelGrid>
+
+			<!-- Inizio FieldSet "Condizioni di Trasporto"/"Sistemi Terziari" title="{!IF(UPPER(offerta.off.Z_Tipo__c)='SISTEMI TERZIARI',offerta.off.Z_Tipo__c,$Label.TransportCondition)}" -->
+			<apex:pageBlockSection rendered="{!!ISBLANK(offerta.listFields)}">
+				<apex:repeat value="{!offerta.listFields}" var="field">
+
+					<apex:pageBlockSectionItem rendered="{!!$ObjectType.Z_Offerta__c.fields[field].Updateable && $ObjectType.Z_Offerta__c.fields[field].Accessible}">
+						<apex:outputPanel >
+							<span class="helpButton"> <apex:outputLabel value="{!field.Label}" /> <img class="helpOrb"
+								title="{!$ObjectType.Z_Offerta__c.Fields[field].InlineHelpText}"
+								alt="" src="/s.gif"
+								style="IF (!ISBLANK($ObjectType.Z_Offerta__c.Fields[field].InlineHelpText),'','display: none')" />
+							</span>
+						</apex:outputPanel>
+						<apex:outputPanel >
+							<apex:outputField value="{!offerta.off[field.fieldPath]}" />
+							<apex:image value="/img/msg_icons/warning16.png"
+								rendered="{!CostoOffField==$ObjectType.Z_Offerta__c.Fields[field] && offerta.MissingCost && fieldVisible.Z_Margine__c}"
+								title="Valore parziale per presenza di prodotti senza costo : margine non applicabile"
+								style="margin-left:10px;" />
+						</apex:outputPanel>
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem rendered="{!$ObjectType.Z_Offerta__c.fields[field].Updateable && $ObjectType.Z_Offerta__c.fields[field].Accessible}">
+						<apex:outputPanel >
+							<span class="helpButton"> <apex:outputLabel value="{!field.Label}" /> <img class="helpOrb"
+								title="{!$ObjectType.Z_Offerta__c.Fields[field].InlineHelpText}"
+								alt="" src="/s.gif"
+								style="IF (!ISBLANK($ObjectType.Z_Offerta__c.Fields[field].InlineHelpText),'','display: none')" />
+							</span>
+						</apex:outputPanel>
+						<apex:inputField value="{!offerta.off[field.fieldPath]}"
+							required="{!OR(field.Required,CONTAINS(offerta.off.Z_Sistemi__c, 'Testaletto'))}"
+							rendered="{!$ObjectType.Z_Offerta__c.fields[field]!=$ObjectType.Z_Offerta__c.fields.Z_MargMedGGFTC__c}" />
+					</apex:pageBlockSectionItem>
+
+				</apex:repeat>
+
+				<apex:pageBlockSectionItem rendered="{!offerta.MissingCost}">
+
+				</apex:pageBlockSectionItem>
+			</apex:pageBlockSection>
+			<br />
+			<!-- Fine FieldSet "Condizioni di Trasporto"/"Sistemi Terziari" -->
+
+			<!-- Inizio tabella riassuntiva dei gruppi -->
+			<apex:pageBlockSection id="pbsGruppi"
+				title="{!$ObjectType.Z_Gruppo_offerta__c.LabelPlural}"
+				rendered="{!!ISBLANK(gruppi) && gruppi.size>0 && !ISBLANK(fsGrp)}"
+				columns="1">
+
+				<apex:pageBlockTable value="{!gruppi}" var="gruppo">
+					<apex:column value="{!gruppo.grpOff.Name}" />
+					<apex:repeat value="{!fsGrp.Fields}" var="field">
+						<apex:column value="{!gruppo.grpOff[field.fieldPath]}" />
+					</apex:repeat>
+				</apex:pageBlockTable>
+			</apex:pageBlockSection>
+			<br style="" />
+			<!-- Fine tabella riassuntiva dei gruppi -->
+
+			<!-- Schede dei gruppi -->
+			<ul class="tabs">
+				<apex:repeat id="repeatTab" value="{!gruppi}" var="gruppo">
+					<li>
+						<!-- <a href="#" id="idTab">{!gruppo.grpOff.name}</a>--> <apex:outputLink value="#" id="idTab" onclick="setIdTab(this.id)">{!gruppo.grpOff.name}</apex:outputLink>
+					</li>
+				</apex:repeat>
+			</ul>
+
+			<apex:actionFunction name="enableColumn" action="{!enableColumn}"
+				oncomplete="focusTab()" rerender="theForm"
+				status="statusSalvataggio">
+				<!-- <apex:param name="grpId" value="{!gruppo.grpOff.Id}" assignTo="{!selGrpId}" />  -->
+				<apex:param name="grpId" value="" assignTo="{!selGrpId}" />
+			</apex:actionFunction>
+
+			<!-- Contenuto delle schede -->
+			<div class="panes" id="thePanes">
+				<apex:repeat id="theRepeat" value="{!gruppi}" var="gruppo">
+					<div>
+
+						<apex:pageblock id="thePanelTotal">
+
+							<apex:pageBlockSection showHeader="false"
+								rendered="{!!ISBLANK(gruppo.fsGrpFields)}" columns="1">
+								<apex:repeat value="{!gruppo.fsGrpFields}" var="field">
+									<apex:pageMessage severity="warning" strength="2"
+										title="Attenzione:" summary="{!$Label.GrpOffFlagQMC}"
+										rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible && 
+                                                        $ObjectType.Z_Gruppo_offerta__c.fields[field]== $ObjectType.Z_Gruppo_offerta__c.Fields.Z_QuadroMontatoCablato__c}" />
+								</apex:repeat>
+							</apex:pageBlockSection>
+
+							<!-- Inizio FieldSet Gruppo -->
+							<apex:pageBlockSection showHeader="false"
+								rendered="{!!ISBLANK(gruppo.fsGrpFields)}">
+								<apex:repeat value="{!gruppo.fsGrpFields}" var="field">
+
+									<apex:pageBlockSectionItem rendered="{!!($ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible)}">
+										<apex:outputPanel >
+											<span class="helpButton"> <apex:outputLabel value="{!field.Label}" /> <img class="helpOrb"
+												title="{!$ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText}"
+												alt="" src="/s.gif"
+												style="IF (!ISBLANK($ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText),'','display: none')" />
+											</span>
+										</apex:outputPanel>
+										<apex:outputPanel >
+											<apex:outputField value="{!gruppo.grpOff[field.fieldPath]}" />
+										</apex:outputPanel>
+									</apex:pageBlockSectionItem>
+
+									<apex:pageBlockSectionItem rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible}">
+										<apex:outputPanel >
+											<span class="helpButton"> <apex:outputLabel value="{!field.Label}" /> <img class="helpOrb"
+												title="{!$ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText}"
+												alt="" src="/s.gif"
+												style="IF (!ISBLANK($ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText),'','display: none')" />
+											</span>
+										</apex:outputPanel>
+										<apex:outputPanel >
+											<apex:inputField value="{!gruppo.grpOff[field.fieldPath]}"
+												required="{!field.Required}"
+												rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible &&
+                                                                !($ObjectType.Z_Gruppo_offerta__c.fields[field].HtmlFormatted && $ObjectType.Z_Gruppo_offerta__c.fields[field].Type='textarea')}" />
+
+											<apex:inputTextArea value="{!gruppo.grpOff[field.fieldPath]}"
+												required="{!field.Required}" cols="100" rows="10"
+												rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible &&
+                                                                ($ObjectType.Z_Gruppo_offerta__c.fields[field].HtmlFormatted && $ObjectType.Z_Gruppo_offerta__c.fields[field].Type='textarea')}"
+												richtext="false" />
+										</apex:outputPanel>
+									</apex:pageBlockSectionItem>
+								</apex:repeat>
+
+								<!-- Applica Marginalità Media GG -->
+								<!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+								<apex:panelGrid rendered="{!Z_Offerta__c.Z_Tipo__c=='Ceb quadri speciali' && $ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Accessible}"
+									columns="3">
+									<apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Label}"
+										styleClass="labelCol" />
+									<apex:inputField value="{!gruppo.fakeObjMargGG.Z_Num3Int2Dec__c}" />
+									<apex:commandButton value="Applica valore"
+										action="{!applicaMargGG}" rendered="{!isValidOff}"
+										rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom"
+										oncomplete="focusTab()" status="statusSalvataggio">
+										<apex:param name="grpId" value="{!gruppo.grpOff.Id}"
+											assignTo="{!selGrpId}" />
+									</apex:commandButton>
+								</apex:panelGrid>
+								<br />
+
+							</apex:pageBlockSection>
+							<br />
+							<!-- Fine FieldSet Gruppo -->
+
+						</apex:pageblock>
+
+						<apex:pageblock id="thePanel">
+
+							<apex:outputPanel >
+								<center>
+
+									<apex:outputLabel value="{!$Label.Lbl_ChangeLevel}"
+										styleClass="labelCol" />
+
+									<apex:selectRadio value="{!gruppo.selProp}"
+										onclick="enableColumn('{!gruppo.grpOff.Id}')">
+										<apex:selectOptions value="{!gruppo.listProp}" />
+									</apex:selectRadio>
+								</center>
+							</apex:outputPanel>
+
+							<table class="list " cellspacing="0" cellpadding="0" border="0">
+								<thead class="rich-table-thead">
+									<tr class="headerRow ">
+										<th class="headerRow " style="">{!$Label.ProductCode}</th>
+										<th class="headerRow " style="">{!$Label.Quantity}</th>
+										<th class="headerRow "></th>
+										<th class="headerRow ">{!$Label.ListPriceGeneric}</th>
+										<th class="headerRow " style="">{!$Label.SalesPrice}</th>
+										<th class="headerRow "
+											style="IF ($ObjectType.Z_RigaOfferta__c.Fields.Z_MargineMedioGG__c.Accessible,'','display: none;')}">{!$ObjectType.Z_RigaOfferta__c.Fields.Z_MargineMedioGG__c.Label}</th>
+										<th class="headerRow " style="">{!$ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoGG__c.Label}</th>
+										<th class="headerRow " style="">{!$Label.FixedCost}</th>
+										<!-- 12/03/2018:ABorsani: aggiunta per CRM-941:Inserire la data di variazione del costo sulla riga preventivo di sistema -->
+										<th class="headerRow " style="">{!$ObjectType.Z_RigaOfferta__c.Fields.Z_DataRifCostoPri__c.Label}</th>
+										<!--  -->
+										<th class="headerRow " style="">{!$Label.Margin}</th>
+										<th class="headerRow " style="">{!$ObjectType.Z_RigaOfferta__c.Fields.Z_Maggiorazione__c.Label}</th>
+									</tr>
+								</thead>
+								<apex:repeat id="theTable" value="{!gruppo.listRigaOff}"
+									var="prod">
+									<tr class="dataRow  ">
+										<td style=""><apex:outputLink value="{!URLFOR($Action.Product2.View,prod.rigaOff.Z_Prodotto__c)}"
+												target="_blank">
+												<apex:outputField value="{!prod.rigaOff.Z_CodiceProdotto__c}"
+													rendered="{!prod.numLotto=1 || prod.numLotto=0}" />
+											</apex:outputLink></td>
+										<td style=""><apex:inputField id="idQuant"
+												styleClass="smallWidth30"
+												value="{!prod.rigaOff.Z_Quantity__c}" /> <!-- 
+                                            <apex:inputField id="idQuant" styleClass="smallWidth30" value="{!prod.rigaOff.Z_Quantity__c}" rendered="{!prod.numLotto=1 || prod.numLotto=0}" />
+                                            <apex:inputField id="idQuantLotto2" styleClass="smallWidth30" value="{!prod.rigaOff.Z_QuantityLotto2__c}" rendered="{!prod.numLotto=2}" />
+                                            <apex:inputField id="idQuantLotto3" styleClass="smallWidth30" value="{!prod.rigaOff.Z_QuantityLotto3__c}" rendered="{!prod.numLotto=3}" />
+                                             --></td>
+										<td><span
+											style="IF (prod.numLotto&lt;&gt;0,'','display: none;')}">{!prod.TestoLotto}</span>
+											<span style="IF (prod.numLotto==0,'','display: none;')}">{!$Setup.Offerta__c.Z_ValoreListino__c}</span>
+										</td>
+										<td><apex:inputField styleClass="smallWidthPrice"
+												value="{!prod.rigaOff.Z_PrezzoListinoFisso__c}"
+												rendered="{!(prod.numLotto=0 && (prod.prodFamEdit || prod.rigaOff.Z_NoPrezzoListino__c))&& gruppo.isActivePrezzo}" />
+											<apex:outputField id="idPrList" styleClass="smallWidthPrice"
+												value="{!prod.rigaOff.Z_PrezzoListino__c}"
+												rendered="{!(prod.numLotto==0 && !(prod.prodFamEdit || prod.rigaOff.Z_NoPrezzoListino__c)) || !gruppo.isActivePrezzo}" />
+										</td>
+										<td style=""><apex:inputField styleClass="smallWidthPrice"
+												value="{!prod.rigaOff.Z_PrezzoVendita__c}"
+												rendered="{!gruppo.isActivePrezzo}" /> <apex:outputField styleClass="smallWidthPrice"
+												value="{!prod.rigaOff.Z_PrezzoVendita__c}"
+												rendered="{!!gruppo.isActivePrezzo}" /> <!-- 
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoLotto1__c}" rendered="{!prod.numLotto=1}" />
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoLotto2__c}" rendered="{!prod.numLotto=2}" />
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoLotto3__c}" rendered="{!prod.numLotto=3}" />
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoListinoFisso__c}" rendered="{!prod.numLotto=0}" />
+                                             --></td>
+										<td
+											style="IF ($ObjectType.Z_RigaOfferta__c.Fields.Z_MargineMedioGG__c.Accessible,'','display: none;')}">
+											<apex:outputField styleClass="smallWidthDiscount"
+												value="{!prod.rigaOff.Z_MargineMedioGG__c}" />
+										</td>
+										<td style=""><apex:outputField styleClass="smallWidthPrice"
+												value="{!prod.fakeObjPrezzoGG.Z_Num14Int4Dec__c}" /> <!-- 
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoGGLotto1__c}" rendered="{!prod.numLotto=1}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoGGLotto2__c}" rendered="{!prod.numLotto=2}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoGGLotto3__c}" rendered="{!prod.numLotto=3}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_PrezzoGG__c}" rendered="{!prod.numLotto=0}" />
+                                            --></td>
+										<td style=""><apex:inputField styleClass="smallWidthPrice"
+												value="{!prod.rigaOff.Z_Costo__c}"
+												rendered="{!((prod.numLotto=0 && prod.prodFamEdit) || prod.numLotto>0) && gruppo.isActivePrezzo}" />
+											<apex:outputField styleClass="smallWidthPrice"
+												value="{!prod.rigaOff.Z_Costo__c}"
+												rendered="{!(prod.numLotto=0 && !prod.prodFamEdit) || !gruppo.isActivePrezzo}" />
+
+											<!-- 
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_CostoLotto1__c}" rendered="{!prod.numLotto=1}" />
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_CostoLotto2__c}" rendered="{!prod.numLotto=2}" />
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_CostoLotto3__c}" rendered="{!prod.numLotto=3}" />
+                                            <apex:inputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_Costo__c}" rendered="{!prod.numLotto=0 && prod.prodFamEdit}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_Costo__c}" rendered="{!prod.numLotto=0 && !prod.prodFamEdit}" />
+                                             --></td>
+                                        <!-- 12/03/2018:ABorsani: aggiunta per CRM-941:Inserire la data di variazione del costo sulla riga preventivo di sistema -->
+										<td style="">
+											<apex:outputField value="{!prod.rigaOff.Z_DataRifCostoPri__c}" rendered="{!prod.numLotto=0}" />
+											<apex:outputField value="{!prod.rigaOff.Z_DataRifCostoPriLotto1__c}" rendered="{!prod.numLotto=1}" />
+											<apex:outputField value="{!prod.rigaOff.Z_DataRifCostoPriLotto2__c}" rendered="{!prod.numLotto=2}" />
+											<apex:outputField value="{!prod.rigaOff.Z_DataRifCostoPriLotto3__c}" rendered="{!prod.numLotto=3}" />
+										</td>
+										<!--  -->
+										<td style=""><apex:inputField id="idMargineInput"
+												styleClass="smallWidthDiscount"
+												value="{!prod.fakeObjMargine.Z_Num3Int2Dec__c}"
+												rendered="{!fieldVisible.Z_MargineModifica__c && gruppo.isActiveMargine}" />
+											<!-- && (isVendDiretta || (!prod.missingTotPriceGG && !isVendDiretta)) -->
+
+											<apex:outputField id="idMargineOutput"
+												styleClass="smallWidthDiscount"
+												value="{!prod.fakeObjMargine.Z_Num3Int2Dec__c}"
+												rendered="{!!fieldVisible.Z_MargineModifica__c || !gruppo.isActiveMargine}" />
+
+											<!-- 
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_MargineLotto1__c}" rendered="{!prod.numLotto=1}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_MargineLotto2__c}" rendered="{!prod.numLotto=2}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_MargineLotto3__c}" rendered="{!prod.numLotto=3}" />
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_Margine__c}" rendered="{!prod.numLotto=0}" />
+                                             --></td>
+										<td style=""><apex:inputField value="{!prod.rigaOff.Z_Maggiorazione__c}" /></td>
+									</tr>
+
+								</apex:repeat>
+
+							</table>
+
+						</apex:pageblock>
+					</div>
+				</apex:repeat>
+
+			</div>
+
+			<script>
+                        $(function() {
+                        $("ul.tabs").tabs("div.panes > div");
+                        }); 
+                        
+                        //Compressione di tutte le pageBlockSection di default
+                         $(document).ready(function ()
+                         {
+                               collapse();
+                         });
+                                    
+                         function collapse()
+                         {
+                               elements = $('.hideListButton');
+                                    
+                                elements.each(function()
+                                 {
+                                          twistSection(this);
+                                  });
+                        }
+                        
+             </script>
+
+			<apex:pageMessages id="theMessageBottom" />
+
+		</apex:pageBlock>
+	</apex:form>
+
+</apex:page>

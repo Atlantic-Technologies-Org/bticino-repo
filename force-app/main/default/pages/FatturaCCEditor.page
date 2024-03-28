@@ -1,0 +1,61 @@
+<apex:page standardController="Z_FatturaCC__c" extensions="FatturaCCEditor" lightningStylesheets="true">
+
+	<apex:form >
+    
+	    <apex:actionStatus id="statusWait">
+	        <apex:facet name="start">
+	            <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+	        </apex:facet>
+	    </apex:actionStatus>
+	    
+	    <apex:sectionHeader title="Compilazione Fattura CC" subtitle="{!Z_FatturaCC__c.Name}"/>
+
+
+		<apex:pageMessages />
+			    
+	    <apex:pageBlock id="theBlock">
+	    
+	    	<apex:pageBlockButtons >
+	    	
+	    		<apex:commandButton action="{!save}" value="Salva" rendered="{!!isLocked}" status="statusWait" />
+	    		<apex:commandButton action="{!quickSave}" value="Salvataggio Rapido" rendered="{!!isLocked}" status="statusWait" />
+	    		<apex:commandButton action="{!cancel}" value="Annulla" />
+	    	</apex:pageBlockButtons>
+	    	
+	    	<apex:pageBlockSection title="Fattura CC" collapsible="false">
+            	<apex:outputField value="{!Z_FatturaCC__c.Name}"  />
+	         	<apex:outputField value="{!fattCC.Z_Totale__c}"  />
+	         	
+	         	<!-- 08/01/2018:ABorsani:commentato per CRM-935:Modifiche fatturazione 
+	         		<apex:inputField value="{!fattCC.Z_Penale__c}"  /> -->
+	         	<apex:pageBlockSectionItem />
+	         	<apex:outputField value="{!fattCC.Z_TotaleFattura__c}" />
+	         	
+	         	<apex:inputField value="{!fattCC.Z_ImportoPenale__c}" />
+	         	<apex:inputField value="{!fattCC.Z_NotaPenale__c}" style="width:100%;" />
+	         	
+	         	<apex:inputField value="{!fattCC.Z_ImportoBonus__c}" />
+	         	<apex:inputField value="{!fattCC.Z_NotaBonus__c}" style="width:100%;" />
+	         	
+	    	</apex:pageBlockSection>
+            <br/>
+	    	<apex:pageBlockTable value="{!listCustRigaFatt}" var="rigaDtl" rendered="{!!error}">
+            	<apex:column value="{!rigaDtl.rigaFatt.Name}" style="font-weight:bolder;{!IF(!ISBLANK(rigaDtl.rigaFatt),'background-color:#FCAA6C;','')}" />
+            	<apex:column value="{!rigaDtl.rigaFattDtl.Name}" style="{!IF(!ISBLANK(rigaDtl.rigaFatt),'background-color:#FCAA6C;','')}" />
+            	<apex:column headerValue="{!$ObjectType.Z_Riga_FatturaCC_DTL__c.Fields.Z_Qta__c.Label}" style="{!IF(!ISBLANK(rigaDtl.rigaFatt),'background-color:#FCAA6C;','')}">
+            		<apex:outputText value="{!rigaDtl.rigaFattDtl.Z_Qta__c}" rendered="{!!rigaDtl.editQta && !rigaDtl.isEmpty}"  />
+            		<apex:inputField value="{!rigaDtl.rigaFattDtl.Z_Qta__c}" rendered="{!rigaDtl.editQta && !rigaDtl.isEmpty}" />
+            	</apex:column>
+            	<apex:column value="{!rigaDtl.rigaFattDtl.Z_Tariffa__c}" style="{!IF(!ISBLANK(rigaDtl.rigaFatt),'background-color:#FCAA6C;','')}" />
+            	<apex:column headerValue="{!$ObjectType.Z_Riga_FatturaCC_DTL__c.Fields.Z_Totale__c.Label}" style="{!IF(!ISBLANK(rigaDtl.rigaFatt),'background-color:#FCAA6C;','')}" >
+            		<apex:outputText value="{!rigaDtl.rigaFattDtl.Z_Totale__c}" rendered="{!!rigaDtl.editTot && !rigaDtl.isEmpty}"  />
+            		<apex:inputField value="{!rigaDtl.rigaFattDtl.Z_Totale__c}" rendered="{!rigaDtl.editTot && !rigaDtl.isEmpty}"  />
+            	</apex:column>
+            	<apex:column value="{!rigaDtl.rigaFatt.Z_Totale__c}" style="font-weight:bolder;{!IF(!ISBLANK(rigaDtl.rigaFatt),'background-color:#FCAA6C;','')}" /> 
+            </apex:pageBlockTable>
+	    	
+	   </apex:pageBlock>
+	   
+   </apex:form>
+
+</apex:page>

@@ -1,0 +1,83 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" controller="BS_ViewFile_PrevSistema" >
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+
+	<aura:attribute name="docList" type="ContentDocumentLink[]" />
+	<aura:attribute name="countDoc" type="Integer" default="0"/>
+	<aura:attribute name="recordId" type="String" />
+
+	<aura:html tag="style">
+			.slds-modal__container {
+			width : 80% !important;
+			max-width : 80% !important;
+			}
+			.test{
+			height: 80%;
+			}
+	</aura:html>
+
+	<lightning:card>
+        <aura:set attribute="title">
+            <div style="font-weight: bold">
+                <img src="/resource/1549899775000/File_da_Preventivi?"/>
+                {!' File da Preventivi ('+v.countDoc+')'}
+            </div>
+        </aura:set>
+		<table aria-label="responsiveTableBS">
+			<thead>
+				<tr class="slds-p-vertical_small">
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Nome Offerta">Nome Preventivo</div>
+					</th>
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Nome File">Nome File</div>
+					</th>
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Data Caricamento">Data Caricamento</div>
+					</th>
+					<!--th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Flag Vers.">Flag Vers.</div>
+					</th-->
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Autore">Autore</div>
+					</th>
+					<!--th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Tipo File">Tipo File</div>
+					</th-->
+				</tr>
+			</thead>
+			<tbody>
+				<aura:iteration items="{!v.docList }" var="objectItem">
+					<tr class="slds-p-vertical_large">
+					<th data-label="File" scope="row" >
+							<div aria-label="dynamicTruncate" title="Nome Offerta">{!objectItem.LinkedEntity.Name}</div>
+						</th>
+						<th data-label="Nome File" scope="row" >
+							<div aria-label="dynamicTruncate" title="Nome File">
+								<a href="{!'/'+objectItem.ContentDocumentId}" tabindex="-1" target="_blank">{!objectItem.ContentDocument.Title}. {!objectItem.ContentDocument.FileExtension}</a>
+							</div>
+
+						</th>
+						<th data-label="Data Caricamento" scope="row" >
+							<div aria-label="dynamicTruncate"  title="Data Caricamento"><lightning:formattedDateTime value="{!objectItem.ContentDocument.CreatedDate}"/></div>
+						</th>
+						<!--th data-label="Flag Vers" scope="row" >
+							<div aria-label="dynamicTruncate"  title="Flag Vers.">A</div>
+						</th-->
+						<th data-label="Autore" scope="row" >
+							<div aria-label="dynamicTruncate"  title="Autore">{!objectItem.ContentDocument.Owner.Name}</div>
+						</th>
+						<!--th data-label="Tipo File" scope="row" >
+							<div aria-label="dynamicTruncate"  title="Tipo File">{!objectItem.ContentDocument.FileExtension}</div>
+						</th-->
+					</tr>
+			</aura:iteration>
+			</tbody>
+		</table>
+	</lightning:card>
+
+
+
+
+</aura:component>

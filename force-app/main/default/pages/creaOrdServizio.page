@@ -1,0 +1,276 @@
+<apex:page id="thePage" docType="html-5.0" standardController="Z_OrdineServizio__c" extensions="OrdServController" lightningStylesheets="true">
+    
+    <apex:sectionHeader title="Inserimento Ordine di Servizio" subtitle="Nuovo Ordine di Servizio"/>
+    
+    <script>
+        // 20150615:SAnastasi:OdS per contratti UM
+        function checkAll(cb) {
+            var inputElem = document.getElementsByTagName("input");
+            for (var i = 0; i < inputElem.length; i++) {
+                if (inputElem[i].id.indexOf("checkedone") != -1) {
+                    inputElem[i].checked = cb.checked;
+                }   
+            }
+            
+            for (var i = 0; i < inputElem.length; i++) {
+                if (inputElem[i].id.indexOf("salesprice") != -1) {
+                    inputElem[i].disabled = !cb.checked;
+                }   
+            }
+            
+            calcSelectedProductJS();
+        }
+        
+        function clearCB() {
+            var inputElem = document.getElementsByTagName("input");
+            for (var i = 0; i < inputElem.length; i++) {
+                if (inputElem[i].id.indexOf("checkedall") != -1) {
+                    console.log(inputElem[i].id);
+                    inputElem[i].checked = false;
+                    
+                }   
+            }
+        } 
+        
+        function disableSalesPrice(salespriceID, serviceID) {
+            //console.log('*** salespriceID: ' + salespriceID);
+            //console.log('*** serviceID: ' + serviceID);
+            var value = document.getElementById(serviceID).checked;
+            document.getElementById(salespriceID).disabled = !value;
+        }
+        
+        function selectProd(salespriceID, serviceID) {
+            //console.log('*** salespriceID: ' + salespriceID);
+            //console.log('*** serviceID: ' + serviceID);
+            var value = document.getElementById(serviceID).checked;
+            document.getElementById(salespriceID).disabled = !value;
+            
+            calcSelectedProductJS();
+        }
+        
+        function disableButton(serviceID, buttonID) {
+            console.log('serviceID: ' + serviceID);
+            console.log('buttonID: ' + buttonID);
+            var value = document.getElementById(serviceID).value;
+            if (value == 'UM - Contratti') {
+                document.getElementById(buttonID).style.visibility = 'visible';
+            } else {
+                document.getElementById(buttonID).style.visibility = 'hidden';
+            }
+        } 
+
+        //   
+    </script>
+    
+    <apex:form id="theForm">
+        
+        <apex:actionFunction name="calcSelectedProductJS" action="{!calcSelectedProduct}" rerender="relatedProducts"/> 
+        
+        <apex:pageBlock id="theBlock" title="" mode="edit">
+            <apex:outputpanel id="theErrorPanel">
+                <apex:pageMessages id="theMessage" rendered="{!errorStdShow}" />
+                <apex:pageMessage id="errorPanel" strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+            </apex:outputpanel>
+            
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Salva" rerender="pbsDettCli,pbsNote,pbsCondPag,theErrorPanel"/>
+                <apex:commandButton action="{!cancel}" value="Annulla" />            
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection id="pbsInfo" title="Informazioni Servizio" columns="2" showHeader="true">
+            
+                <apex:pageBlockSectionItem id="theSectionItem1">
+                    <apex:outputLabel value="(*) campi sempre obbligatori" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem2">
+                    <apex:outputLabel value="" />
+                    
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem3">
+                    <apex:outputLabel value="Tipo Servizio (*)" />
+                    <apex:inputField id="serviceType" value="{!newOrdServizio.Z_TipoServizio__c}" required="false" onchange="disableButton('{!$Component.theBlock.pbsInfo.theSectionItem3.serviceType}', '{!$Component.theBlock.pbsDett.theSectionItem8.btnCheckSN}')" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem4">
+                    <apex:outputLabel value="Cliente (*)" />
+                    <apex:inputField value="{!newOrdServizio.Z_Cliente__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem id="theSectionItem5">
+                    <apex:outputLabel value="Selezione Articolo Servizio" />
+                    <apex:inputField value="{!newOrdServizio.Z_Selezione_Articolo_Servizio__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <!-- 16/01/2018:ABorsani: sostituito per 22013 - ODS gestiti da Primetec-->
+                <!-- <apex:pageBlockSectionItem /> -->
+                <apex:pageBlockSectionItem id="theSectionItem51">
+                    <apex:outputLabel value="{!$ObjectType.Z_OrdineServizio__c.Fields.Z_Contatto__c.Label}" />
+                    <apex:inputField value="{!newOrdServizio.Z_Contatto__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <!--  -->
+
+                <!-- 24/09/2019:SLantini: aggiunto per 25144 - ODS Terziario -->
+                <apex:pageBlockSectionItem id="theSectionItem52">
+                    <apex:outputLabel value="Selezione Modulo" />
+                    <apex:inputField value="{!newOrdServizio.Selezione_Modulo__c}" required="true" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem />
+
+                <apex:pageBlockSectionItem id="theSectionItem6">
+                    <apex:outputLabel value="Cliente Proprietario" />
+                    <apex:inputField value="{!newOrdServizio.Z_Cliente_Proprietario__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem7">
+                    <apex:outputLabel value="{!$ObjectType.Z_OrdineServizio__c.Fields.Z_ClienteInstallatore__c.Label}" />
+                    <apex:inputField value="{!newOrdServizio.Z_ClienteInstallatore__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                
+                <apex:inputField value="{!newOrdServizio.Z_ContrattoPush__c}" label="{!$ObjectType.Z_OrdineServizio__c.Fields.Z_ContrattoPush__c.Label}" />
+                <apex:pageBlockSectionItem id="theSectionItemNew">
+                    <apex:outputLabel value="{!$ObjectType.Z_OrdineServizio__c.Fields.Z_Combo__c.Label}" />
+                    <apex:inputField id="test" value="{!newOrdServizio.Z_Combo__c}" required="false" onchange="disableSalesPrice('{!$Component.theBlock.pbsInfo.theSectionItemNew2.test2}','{!$Component.theBlock.pbsInfo.theSectionItemNew.test}')" /> 
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItemNew2">
+                    <apex:outputLabel value="{!$ObjectType.Z_OrdineServizio__c.Fields.Z_Tipo_Contratto__c.Label}" />
+                    <apex:inputField id="test2" value="{!newOrdServizio.Z_Tipo_Contratto__c}"  />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        
+            <apex:pageBlockSection id="pbsDett" title="Dettagli Articolo" columns="2" showHeader="true">
+                <!--
+                <apex:pageBlockSectionItem id="theSectionItem7">
+                    <apex:outputLabel value="Data Acquisto Ods" />
+                    <apex:inputField value="{!newOrdServizio.Z_Data_Acquisto__c}" required="false"/>
+                </apex:pageBlockSectionItem>
+                -->
+                <apex:pageBlockSectionItem id="theSectionItem8">
+                    <apex:outputLabel value="Serial Number UM" />
+                    <!-- 20150615:SAnastasi:OdS per Contratti UM:add verifica SN -->
+                    <apex:outputpanel >
+                        <apex:inputField value="{!newOrdServizio.Z_Serial_Number__c}" />
+                        <apex:commandButton id="btnCheckSN" action="{!productsFromSerialNumber}" rerender="relatedProducts" value="Verifica Serial Number" />
+                    </apex:outputpanel>
+                    <!--  -->
+                </apex:pageBlockSectionItem>
+                <!--
+                <apex:pageBlockSectionItem id="theSectionItem9">
+                    <apex:outputLabel value="GG Acquisto" />
+                    <apex:inputField value="{!newOrdServizio.Z_GG_Acquisto__c}" required="false"/>
+                </apex:pageBlockSectionItem>
+                -->
+                <apex:pageBlockSectionItem id="theSectionItem10">
+                    <apex:outputLabel value="Difetto" />
+                    <apex:inputField value="{!newOrdServizio.Z_Difetto__c}" required="false" />
+                </apex:pageBlockSectionItem> 
+                <script>
+                    disableButton('{!$Component.theBlock.pbsInfo.theSectionItem3.serviceType}', '{!$Component.theBlock.pbsDett.theSectionItem8.btnCheckSN}');
+                </script>
+            </apex:pageBlockSection>
+
+            <!-- 20150615:SAnastasi:OdS per Contratti UM:add verifica SN -->
+            <apex:outputPanel id="relatedProducts">
+                <div style="margin-top:10px;margin-bottom:5px;margin-left:25px;margin-right:25px;font-size:91%;font-weight:bold;color:#4a4a56;"> 
+                    <apex:outputLabel value="Servizi Disponibili" rendered="{!IF(productList.size > 0, true, false)}" />
+                </div>
+                <div style="margin-top:5px;margin-bottom:10px;margin-left:25px;margin-right:25px;"> 
+                    <apex:pageBlockTable id="rp_table" value="{!productList}" var="p" rendered="{!IF(productList.size > 0, true, false)}"> 
+                        <apex:column id="cb_column"> 
+                            <apex:facet name="header"> 
+                                <apex:inputCheckbox id="checkedall" onclick="checkAll(this)" />
+                            </apex:facet>
+                            <apex:inputCheckbox id="checkedone" value="{!p.selected}" onclick="selectProd('{!$Component.theBlock.rp_table.salesprice}', '{!$Component.theBlock.rp_table.checkedone}')"/>
+                        </apex:column>
+                        <apex:column >
+                            <apex:facet name="header">Servizio</apex:facet>
+                            <apex:outputText value="{!p.product.Name}" /> 
+                        </apex:column>
+                        <apex:column >
+                            <apex:facet name="header">Codice Servizio</apex:facet>
+                            <apex:outputText value="{!p.product.ProductCode}" />
+                        </apex:column>
+                        <apex:column >
+                            <apex:facet name="header">Prezzo di Listino</apex:facet>
+                            <apex:outputText value="{!p.UnitPrice}" />
+                        </apex:column>
+                        <apex:column >
+                            <apex:facet name="header">Prezzo di Vendita</apex:facet>
+                            <apex:input id="salesprice" type="number" value="{!p.SalesPrice}"> 
+                                <script> 
+                                    disableSalesPrice('{!$Component.theBlock.rp_table.salesprice}', '{!$Component.theBlock.rp_table.checkedone}');
+                                </script>
+                            </apex:input>
+                        </apex:column>
+                    </apex:pageBlockTable>
+                </div>
+            </apex:outputPanel>     
+            <!-- apex:actionFunction name="calcSelectedProductJS" action="{!calcSelectedProduct}" rerender="relatedProducts" / -->
+            <!--  -->
+            <apex:pageBlockSection id="pbsProdPermuta" title="Prodotto in Permuta" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem id="theSectionItem24">
+                    <apex:outputLabel value="Prodotto in Permuta"/>
+                    <apex:inputField value="{!newOrdServizio.Prodotto_in_Permuta__c}" required="false"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <apex:pageBlockSection id="pbsDettCli" title="Soggetto presso cui intervenire" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem id="theSectionItem11">
+                    <apex:outputLabel value="Stesso Indirizzo Richiedente"/>
+                    <apex:inputField value="{!newOrdServizio.Z_Stesso_Indirizzo_Richiedente__c}" required="false"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem12">
+                    <apex:outputLabel value="" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem13">
+                    <apex:outputLabel value="Società" />
+                    <apex:inputField value="{!newOrdServizio.Z_Societa_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem14">
+                    <apex:outputLabel value="Contatto" />
+                    <apex:inputField value="{!newOrdServizio.Z_Contatto_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem15">
+                    <apex:outputLabel value="Località" />
+                    <apex:inputField value="{!newOrdServizio.Z_Localita_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem16">
+                    <apex:outputLabel value="Provincia" />
+                    <apex:inputField value="{!newOrdServizio.Z_Provincia_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem17">
+                    <apex:outputLabel value="Indirizzo" />
+                    <apex:inputField value="{!newOrdServizio.Z_Indirizzo_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem18">
+                    <apex:outputLabel value="Cap" />
+                    <apex:inputField value="{!newOrdServizio.Z_Cap_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem> 
+                <apex:pageBlockSectionItem id="theSectionItem19">
+                    <apex:outputLabel value="Telefono" />
+                    <apex:inputField value="{!newOrdServizio.Z_Telefono_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem20"> 
+                    <apex:outputLabel value="Fax" />
+                    <apex:inputField value="{!newOrdServizio.Z_Fax_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem21">
+                    <apex:outputLabel value="Posta Elettronica" />
+                    <apex:inputField value="{!newOrdServizio.Z_Posta_Elettronica_Intervento__c}" required="false" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        
+            <apex:pageBlockSection id="pbsNote" title="Segnalazioni" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem id="theSectionItem22">
+                    <apex:outputLabel value="Note" />
+                    <apex:inputField value="{!newOrdServizio.Z_Note__c}" required="false" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem id="theSectionItem23">
+                    <apex:outputLabel value="Articoli da sostituire" />
+                    <apex:inputField value="{!newOrdServizio.Z_Articoli_da_Sostituire__c}" required="false" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        
+            <apex:pageBlockSection id="pbsCondPag" title="Condizioni di Pagamento" columns="2" showHeader="true">
+                <apex:inputField value="{!newOrdServizio.Z_Condizioni_di_Pagamento__c}" required="false" />
+            </apex:pageBlockSection>
+        
+        </apex:pageBlock>
+    </apex:form>  
+    
+</apex:page>

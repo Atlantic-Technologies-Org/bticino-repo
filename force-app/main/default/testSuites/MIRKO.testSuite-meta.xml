@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>Metodi_Test_MDN</testClassName>
+    <testClassName>Test_Account_New</testClassName>
+    <testClassName>Test_AccountOnCampaignPromozioni</testClassName>
+    <testClassName>Test_Batch_MoveChildsMerged</testClassName>
+    <testClassName>Test_CodiciOmaggio_Master</testClassName>
+    <testClassName>Test_ConsoleProdotti</testClassName>
+    <testClassName>Test_Fatturato</testClassName>
+    <testClassName>Test_Gestione_Parco_New</testClassName>
+    <testClassName>Test_IscrizionePromo</testClassName>
+    <testClassName>Test_MergeAccountLead</testClassName>
+    <testClassName>Test_RigheMDN</testClassName>
+    <testClassName>Test_SelezioneProduct2</testClassName>
+    <testClassName>Test_SelezionePromo</testClassName>
+    <testClassName>Test_SelezionePromoLead</testClassName>
+    <testClassName>TEST_SF1_AccountCampaignPromozioni</testClassName>
+    <testClassName>TEST_SF1_Trattativa</testClassName>
+    <testClassName>Test_WS_Eventi_ListaCampMember</testClassName>
+    <testClassName>Test_WS_MyBT_Campagne</testClassName>
+    <testClassName>Test_WS_MyBT_SetPromozioni</testClassName>
+    <testClassName>Test_WS_New_MyBT</testClassName>
+</ApexTestSuite>

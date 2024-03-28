@@ -1,0 +1,48 @@
+<!--
+ - Created by MRicotta on 16/12/2020.
+ - BICSWITCHON POC3
+ -->
+
+<aura:component description="PuntiVenditaOpportunity" controller="PuntiVenditaOpportunity" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable" access="global">
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="renderizeCard" type="Boolean" default="false"/>
+    <aura:attribute name="listWrGGandTratt" type="List" />
+    <aura:attribute name="numberOfGG" type="String" />
+    <aura:attribute name="completeVisualization" type="Boolean" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:if isTrue="{!v.renderizeCard}">
+        <div class="slds-box slds-color__background_gray-1" style=" padding:0px ">
+                <div class="slds-page-header slds-page-header_joined slds-page-header_bleed slds-shrink-none test-headerRegion slds-is-relative" style="margin: -1px;">
+                    <lightning:icon  iconName="custom:custom53" class="slds-m-right_small" size="small"/><b>Punti vendita dell'opportunità ({!v.numberOfGG})</b>
+                </div>
+
+                <div class="slds-color__background_gray-1">
+                    <lightning:layout multipleRows="true" >
+                        <aura:iteration items="{!v.listWrGGandTratt}" var="item">
+                            <lightning:layoutItem class="{!if(v.completeVisualization,'slds-p-left_medium slds-p-top_small slds-p-bottom_medium slds-p-right_medium','slds-p-left_medium slds-p-top_small')}" size="{!if(v.completeVisualization,'','12')}">
+                                <a href="{!'/'+item.idGG}">{!item.nameGG}</a>
+                                <br/>
+                                <div class="slds-p-top_xx-small slds-p-left_large">
+                                    <aura:iteration items="{!item.infoTrattative}" var="item1">
+                                        {!item1}<br/>
+                                    </aura:iteration>
+                                </div>
+                            </lightning:layoutItem>
+
+
+                        </aura:iteration>
+                    </lightning:layout>
+                </div>
+                <aura:if isTrue="{!!v.completeVisualization}">
+                    <div class="slds-card__footer slds-color__background_gray-1">
+                        <a onclick="{!c.goToTrattativeITA}">View All</a>
+                    </div>
+                    <aura:set attribute="else">
+                        <div class="slds-card__footer slds-color__background_gray-1">
+                            <a href="{!'/'+v.recordId}">Torna all'opportunità</a>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </div>
+    </aura:if>
+</aura:component>

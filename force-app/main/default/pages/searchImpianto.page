@@ -1,0 +1,257 @@
+<apex:page standardController="Asset" extensions="SearchAssetController" tabStyle="Search_Create__tab" title="Impianto: nuovo impianto" lightningStylesheets="true">
+    <apex:sectionHeader title="{!$Label.sfTitle}" subtitle="Ricerca Impianti esistenti" description="Inserisci i criteri di ricerca per trovare eventuali impianti già esistenti o per inserirne uno nuovo"/>
+    
+    <apex:actionStatus id="statusWait">
+        <apex:facet name="start">
+            <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Caricamento..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+        </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel>
+    <apex:outputPanel id="searchPanel" styleClass="searchFilterFields">
+    <apex:form id="searchForm">
+
+        <div class="searchFilterFieldsHolder">
+        <table class="searchFilterFields" width="100%">
+        <tr>
+        <!--td width="250px"-->
+        <td width="83px">
+        <table width="100%">
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.codice_impianto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Codice Impianto" for="searchImpianto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchImpianto}" id="searchImpianto" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.nome_impianto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Nome Impianto" for="searchTipoImpianto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchNomeImpianto}" id="searchNomeImpianto" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.indirizzo_impianto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Località Impianto" for="searchLocaImpianto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchLocaImpianto}" id="searchLocaImpianto" required="false"/>
+                </td>
+            </tr>
+            <!-- INIZIO - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.tipo_impianto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Tipo Impianto" for="searchTipoImpianto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputField value="{!lockedAsset.Z_Tipo_Impianto_Sel__c}" required="false"/>
+                </td>
+            </tr>
+            FINE - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto -->
+        </table>
+        </td>
+        
+        <!--td width="83px">
+        <table width="100%">
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.tipo_impianto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Tipo Impianto" for="searchTipoImpianto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputField value="{!lockedAsset.Z_Tipo_Impianto_Sel__c}" required="false" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.tipo_contratto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Tipo Contratto" for="searchTipoContratto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputField value="{!lockedAsset.Z_Tipo_Contratto_Sel__c}" required="false"/>
+                </td>
+            </tr>
+        </table>
+        </td-->
+
+        <td width="83px">
+        <table width="100%">
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.installatore}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Installatore" for="searchNameAccount"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchNameAccount}" id="searchNameAccount" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.contatto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Proprietario" for="searchCliFinale"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchCliFinale}" id="searchCliFinale" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.partitaIVA}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Partita Iva" for="searchPIva"/>
+                </td>
+                <td width="100%">
+                    <apex:inputText value="{!searchPIva}" id="searchPIva" required="false"/>
+                </td>
+            </tr>
+            <!-- INIZIO - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto  
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.tipo_contratto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Tipo Contratto" for="searchTipoContratto"/>
+                </td>
+                <td width="100%">
+                    <apex:inputField value="{!lockedAsset.Z_Tipo_Contratto_Sel__c}" required="false"/>
+                </td>
+            </tr>
+            FINE - R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto -->
+        </table>
+        </td>
+
+        <td width="83px">
+        <table width="100%" style="border:1px solid;background-color:#AEC7CE;"> 
+            <tr>
+                <td>
+                    <apex:image value="{!$Resource.codice_contratto}" width="30"/>
+                    </td><td>
+                    <apex:outputLabel value="Codice Contratto" for="searchTipoImpianto">
+                    <span id="project_help" class="helpButton">
+                        <img class="helpOrb" style="margin-right:5px" title="Campo dei Contratti per ricercare Impianti di appartenenza e utilizzabile solo con il campo di ricerca SERIAL NUMBER." src="/s.gif"/> <!-- R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto (tolta dicitura UM)-->
+                    </span>
+                    </apex:outputLabel>
+                </td>
+                <td width="100%">
+                    <!--apex:inputField value="{!lockedAsset.Z_Tipo_Impianto_Sel__c}" required="false"/-->
+                    <apex:inputText value="{!searchCodContratto}" id="searchCodContratto" required="false"/>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                
+                    <apex:commandLink action="{!verifSerNumb}" rerender="searchPanel,resultPanel,errorPanel" status="processingStatus">
+                        <apex:image value="{!$Resource.serial_number}" width="30"/>
+                    </apex:commandLink>                
+                    <!-->apex:image value="{!$Resource.serial_number}" width="30"/-->
+                    </td><td>
+                    <apex:outputLabel value="Serial Number" for="searchTipoContratto"> <!-- R.S. - 20160128 Eliminazione Tipologia Impianto e Contratto (tolta dicitura UM)-->
+                    <span id="project_help" class="helpButton">
+                        <img class="helpOrb" style="margin-right:5px" title="Campo dei Contratti per ricercare Impianti di appartenenza e utilizzabile solo con il campo di ricerca CODICE CONTRATTO." src="/s.gif"/>
+                    </span>
+                    </apex:outputLabel>
+                </td>
+                <td width="100%">
+                    <!--apex:inputField value="{!lockedAsset.Z_Tipo_Contratto_Sel__c}" required="false"/-->
+                    <apex:inputText value="{!searchSerNumber}" id="searchSerNumber" required="false"/>
+                </td>
+            </tr>
+        </table>
+        </td>
+
+        </tr>
+        </table>
+        </div>
+
+    <center><apex:actionStatus id="processingStatus" startText="{!$Label.sfProcessRequest}"/></center>
+    
+        <div class="searchFilterFieldsHolder">
+        <table class="searchFilterFields" width="100%">
+        <tr>
+        <td width="250px">
+        <table width="100%">
+            <tr>
+                <td>
+                    &nbsp;
+                </td>
+                <td width="100%" colspan="1">
+                    <apex:commandLink id="searchBtn" action="{!search}" rerender="resultPanel,errorPanel" status="processingStatus">
+                        <apex:image value="{!$Resource.Search}" height="30"/>
+                    </apex:commandLink>
+                    <apex:commandLink action="{!reset}" rerender="searchPanel,resultPanel,errorPanel" >
+                        <apex:image value="{!$Resource.Reset}" height="30" style="margin-left:5px;"/>
+                    </apex:commandLink>
+                </td>
+            </tr>
+        </table>
+        </td>
+        </tr>
+        </table>
+        </div>
+    </apex:form>
+    </apex:outputPanel>
+
+    
+    <br/>
+
+    <apex:outputPanel id="resultPanel">
+        <apex:form id="resultForm">
+        
+        <apex:pageBlock id="accountresultPanel" title="Impianti{!If((numImpianti > 0 && numImpianti < 400),' [' & text(numImpianti) & ']', (If(numImpianti = 0,' [0]',' [' & text(numImpianti) & '] - è stato raggiunto il n° max di impianti estraibili, aggiungere dei filtri per affinare la ricerca')))}" tabStyle="Asset" >
+            <apex:pageBlockButtons >
+                <apex:commandButton id="createNewAsset" value="{!$Label.btnNew}" action="{!createNewAsset}" styleClass="btnSharing" rendered="{!showResult}"/>
+            </apex:pageBlockButtons>
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            <apex:pageMessage strength="2" severity="warning" summary="Non esistono Impianti che rispettano i criteri di ricerca inseriti" rendered="{!noAssetResult}" />
+
+            <apex:pageBlockSection title="Impianti corrispondenti" collapsible="true" columns="1" rendered="{!NOT(noAssetResult)}" >
+                <apex:pageBlockTable value="{!resultListAsset}" var="result" rendered="{!showResult}">
+                    <apex:column >
+                        <apex:facet name="header">Codice Impianto</apex:facet>
+                        <apex:outputLink value="{!URLfor($Action.Asset.View,result.Id)}" target="_blank"> 
+                            {!result.Z_Cod_Impianto__c}
+                        </apex:outputLink>
+                    </apex:column> 
+                    <apex:column value="{!result.Name}"/>
+                    <apex:column value="{!result.Z_Formula_Status__c}"/> 
+                    <apex:column value="{!result.Z_Localita_Impianto__c}"/>
+                    <!-- INIZIO - R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto
+                    <apex:column value="{!result.Z_Tipo_Impianto_Descr__c}"/>
+                    <apex:column value="{!result.Z_Tipo_Contratto__c}"/>
+                    FINE - R.S. - 20151222 Eliminazione Tipologia Impianto e Contratto -->
+                    <apex:column value="{!result.Account.Name}">
+                        <apex:facet name="header">Installatore</apex:facet>
+                    </apex:column> 
+                    <apex:column value="{!result.Z_Partita_Iva_Installatore__c}">
+                        <apex:facet name="header">P.Iva Installatore</apex:facet> 
+                    </apex:column>  
+                    <!--apex:column value="{!result.Z_Cliente_Finale__r.Name}"-->
+                    <apex:column value="{!result.Z_Formula_Proprietario__c}">
+                        <apex:facet name="header">Proprietario</apex:facet>
+                    </apex:column> 
+                    <apex:column value="{!result.Z_Partita_Iva_Cli_Finale__c}">
+                        <apex:facet name="header">P.Iva Proprietario</apex:facet> 
+                    </apex:column>   
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

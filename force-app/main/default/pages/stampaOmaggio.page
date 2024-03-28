@@ -1,0 +1,38 @@
+<apex:page controller="StampaOmaggioManager" renderAs="{!if($CurrentPage.parameters.p == null, null, 'pdf')}" id="thePage">
+  <apex:sectionHeader title="Codice materiale omaggio" subtitle="{!codiceOmaggio.Name}"/>
+  <apex:pageBlock title="Informazioni materiale omaggio">
+      <apex:pageBlockSection columns="1">
+          <apex:pageBlockSectionItem ><apex:outputLabel value="Codice"/><apex:outputField value="{!codiceOmaggio.Name}"/></apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem ><apex:outputLabel value="Ragione sociale"/><apex:outputField value="{!codiceOmaggio.Z_Sede_Invio_MO__c}"/></apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem ><apex:outputLabel value="Importo totale"/><apex:outputField value="{!codiceOmaggio.Z_Importo_MO_impegnato__c}"/></apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem ><apex:outputLabel value="Trattativa"/><apex:outputField value="{!infoTrat.Z_Trattativa__r.Z_IDtrattativa__c}"/></apex:pageBlockSectionItem>
+          <apex:pageBlockSectionItem ><apex:outputLabel value="FTC di riferimento"/><apex:outputField value="{!infoTrat.Z_Trattativa__r.OwnerId}"/></apex:pageBlockSectionItem>
+      </apex:pageBlockSection>
+      <apex:pageBlockSection columns="1" title="Sede di invio materiale: {!codiceOmaggio.Z_Sede_Invio_MO__r.Name}">
+          <apex:outputField value="{!codiceOmaggio.Z_Sede_Invio_MO__r.BillingStreet}"/>
+          <apex:outputField value="{!codiceOmaggio.Z_Sede_Invio_MO__r.BillingPostalCode}"/>
+          <apex:outputField value="{!codiceOmaggio.Z_Sede_Invio_MO__r.BillingCity}"/>
+          <apex:outputField value="{!codiceOmaggio.Z_Sede_Invio_MO__r.BillingState}"/>
+          <apex:outputField value="{!codiceOmaggio.Z_Sede_Invio_MO__r.BillingCountry}"/>
+      </apex:pageBlockSection>
+      <apex:pageBlockSection columns="1" title="Dettaglio articoli in omaggio">
+          <apex:pageBlockTable value="{!articoliOmaggio}" var="artOmaggio">
+              <apex:column headerValue="Codice prodotto" >
+                  <apex:outputField value="{!artOmaggio.Name}" />
+              </apex:column>
+              <apex:column headerValue="Descrizione" >
+                  <apex:outputField value="{!artOmaggio.Z_Prodotto__c}" />
+              </apex:column>
+              <apex:column headerValue="Quantità" >
+                  <apex:outputField value="{!artOmaggio.Z_Quantita_Omaggio__c}" />
+              </apex:column>
+              <apex:column headerValue="Importo" >
+                  <apex:outputField value="{!artOmaggio.Z_MO_impegnato__c}" />
+              </apex:column>
+          </apex:pageBlockTable>
+      </apex:pageBlockSection>
+  </apex:pageBlock>
+  
+  <apex:outputLink rendered="{!$CurrentPage.parameters.p == null}" value="/apex/stampaOmaggio?p=true&idCodiceOmaggio={!codiceOmaggio.Id}" target="_blank"><apex:image value="{!$Resource.Pdf}"/>Stampa</apex:outputLink>
+
+</apex:page>

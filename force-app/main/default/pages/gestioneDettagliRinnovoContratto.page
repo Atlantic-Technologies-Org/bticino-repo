@@ -1,0 +1,42 @@
+<apex:page standardController="Contract" extensions="gestioneDettagliRinnovoContratto" id="thisPage">
+    
+    <apex:sectionHeader title="Dettagli di Rinnovo Contratto" subtitle="Gestione Dettagli di Rinnovo Contratto"/>
+    
+    <apex:pageMessages id="theMessage" />
+    
+    <apex:actionStatus id="myStatus">
+	    <apex:facet name="start">
+	        <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+	    </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+  
+    <apex:form id="theForm">
+        <apex:pageBlock title="" mode="edit" id="block">
+    
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Salva" rendered="{!allowSave}" />
+                <apex:commandButton action="{!cancel}" value="Annulla" />
+            </apex:pageBlockButtons>  
+
+            <apex:pageBlockSection id="pbsDett" title="Dettagli di Rinnovo Contratto" columns="2" showHeader="true">  
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Fax inviato"/>
+                    <apex:inputField value="{!contrOrig.Z_Fax_Inviato__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Rinnovo pagato"/>
+                    <apex:inputField value="{!contrOrig.Z_Flag_Pagamento_Effettuato__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Trattativa Chiusa"/>
+                    <apex:inputField value="{!contrOrig.Z_Trattativa_Rinnovo_Chiusa__c}"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+    </apex:form>  
+</apex:page>

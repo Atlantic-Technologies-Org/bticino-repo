@@ -1,0 +1,231 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                controller="BS_PotenzialeEditAll">
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="potenzialeItem" type="Potenziale__c"/>
+    <aura:attribute name="permission" type="BS_PotenzialeEditAll.PermissionFieldWr[]" />
+    <aura:attribute name="capList" type="List" />
+    <aura:attribute name="venList" type="String[]" />
+    <aura:attribute name="statoList" type="List" />
+    <aura:attribute name="concorList" type="List" />
+    <aura:attribute name="inVendorFirst" type="String" default="{!v.potenzialeItem.InVendorList__c}"/>
+    <aura:attribute name="inCapitolatoFirst" type="String" default="{!v.potenzialeItem.InCapitolato__c}"/>
+    <aura:attribute name="statoFirst" type="String" default="{!v.potenzialeItem.Stato__c}"/>
+    <aura:attribute name="concorrentiFirst" type="String" default="{!v.potenzialeItem.Concorrenti__c}"/>
+    <aura:attribute name="concorrentiObblString" type="String" default="{!$Label.c.BSpotenzialiAlertSave}"/>
+    <aura:attribute name="concorrentiObblBool" type="String" default="false"/>
+    <aura:attribute name="bSaveError" type="Boolean" default="false"/>
+    <aura:attribute name="inVendorError" type="Boolean" default="false"/>
+
+    <aura:registerEvent name="editRowEvent" type="c:editRowEvent"/>
+    <aura:handler name="init" value="{!this}" action="{!c.setup}" />
+
+    <tr >
+        <th data-label="Famiglia" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Famiglia__c}">{!v.potenzialeItem.Famiglia__c}</div>
+        </th>
+
+        <aura:if isTrue="{!v.permission[2].bAccesso}">
+            <th data-label="PotenzialeFTC" scope="row">
+                <aura:if isTrue="{!v.permission[2].bScrittura}">
+                    <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.PotenzialeFTC__c}">
+                        <ui:inputNumber aura:id="potFTC" value="{!v.potenzialeItem.PotenzialeFTC__c}"  blur="{!c.changeCurrencyValue}"/><!-- keyup="{!c.verificaDecimali}" class="field" label="Amount"-->
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.PotenzialeFTC__c}">
+                            <ui:outputNumber value="{!v.potenzialeItem.PotenzialeFTC__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[3].bAccesso}">
+            <th data-label="PrescrittoRR" scope="row">
+                <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.PrescrittoRR__c}">
+                    <ui:outputNumber value="{!v.potenzialeItem.PrescrittoRR__c}"/>
+                </div>
+                <!--aura:if isTrue="{!v.permission[3].bScrittura}">
+                    <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.PrescrittoRR__c}">
+                        <ui:inputNumber aura:id="presc" value="{!v.potenzialeItem.PrescrittoRR__c}" blur="{!c.changeCurrencyValue}"/>
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.PrescrittoRR__c}">
+                            <ui:outputNumber value="{!v.potenzialeItem.PrescrittoRR__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if-->
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[4].bAccesso}">
+            <th data-label="BaseNegoziata" scope="row">
+                <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.BaseNegoziata__c}">
+                    <ui:outputNumber value="{!v.potenzialeItem.BaseNegoziata__c}"/>
+                </div>
+                <!--aura:if isTrue="{!v.permission[4].bScrittura}">
+                    <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.BaseNegoziata__c}">
+                        <ui:inputNumber aura:id="base" value="{!v.potenzialeItem.BaseNegoziata__c}" blur="{!c.changeCurrencyValue}"/>
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.BaseNegoziata__c}">
+                            <ui:outputNumber value="{!v.potenzialeItem.BaseNegoziata__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if-->
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[5].bAccesso}">
+            <th data-label="Venduto" scope="row">
+                <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Venduto__c}">
+                    <ui:outputNumber value="{!v.potenzialeItem.Venduto__c}"/>
+                </div>
+                <!--aura:if isTrue="{!v.permission[5].bScrittura}">
+                    <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Venduto__c}">
+                        <ui:inputNumber aura:id="venduto"  value="{!v.potenzialeItem.Venduto__c}" blur="{!c.changeCurrencyValue}"/>
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Venduto__c}">
+                            <ui:outputNumber value="{!v.potenzialeItem.Venduto__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if-->
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[11].bAccesso}">
+            <th data-label="Venduto" scope="row">
+                <aura:if isTrue="{!v.permission[11].bScrittura}">
+                    <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Venduto_Manuale__c}">
+                        <ui:inputNumber aura:id="vendutoMan"  value="{!v.potenzialeItem.Venduto_Manuale__c}" blur="{!c.changeCurrencyValue}"/>
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Venduto_Manuale__c}">
+                            <ui:outputNumber value="{!v.potenzialeItem.Venduto_Manuale__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </th>
+        </aura:if>
+        <!--<aura:if isTrue="{!v.permission[12].bAccesso}">
+            <th data-label="Venduto" scope="row">
+                <aura:if isTrue="{!v.permission[12].bScrittura}">
+                    <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Totale_Venduto__c}">
+                        <ui:inputNumber value="{!v.potenzialeItem.Totale_Venduto__c}" blur="{!c.changeCurrencyValue}"/>
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Totale_Venduto__c}">
+                            <ui:outputNumber aura:id="vendutoTot" value="{!v.potenzialeItem.Totale_Venduto__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </th>
+        </aura:if>-->
+        <aura:if isTrue="{!v.permission[6].bAccesso}">
+            <th data-label="InVendorList" scope="row">
+                <aura:if isTrue="{!v.permission[6].bScrittura}">
+                    <div title="{!v.potenzialeItem.InVendorList__c}">
+                        <ui:inputSelect aura:id="inVendorId" value="{!v.potenzialeItem.InVendorList__c}">
+                            <!--<ui:inputSelectOption text="" label=""/>-->
+                            <aura:iteration items="{!v.venList}" var="vens">
+                                <ui:inputSelectOption text="{!vens}" label="{!vens}" value="{!v.inVendorFirst == vens}"/>
+                            </aura:iteration>
+                        </ui:inputSelect>
+                        <!--<lightning:combobox name="ven" placeholder="" variant="label-hidden" value="{!v.potenzialeItem.InVendorList__c}" options="{! v.venList }" required="false"/>-->
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.InVendorList__c}">
+                            <ui:outputText value="{!v.potenzialeItem.InVendorList__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[7].bAccesso}">
+            <th data-label="InCapitolato" scope="row">
+                <aura:if isTrue="{!v.permission[7].bScrittura}">
+                    <div title="{!v.potenzialeItem.InCapitolato__c}">
+                        <ui:inputSelect aura:id="inCapitolatoId" value="{!v.potenzialeItem.InCapitolato__c}">
+                            <!--<ui:inputSelectOption text="" label=""/>-->
+                            <aura:iteration items="{!v.capList}" var="caps">
+                                <ui:inputSelectOption text="{!caps}" label="{!caps}" value="{!v.inCapitolatoFirst == caps}"/>
+                            </aura:iteration>
+                        </ui:inputSelect>
+                        <!--<lightning:combobox name="cap" placeholder="" variant="label-hidden" value="{!v.potenzialeItem.InCapitolato__c}" options="{! v.capList }" required="false"/>-->
+                    </div>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.InCapitolato__c}">
+                            <ui:outputText value="{!v.potenzialeItem.InCapitolato__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[8].bAccesso}">
+            <th data-label="Stato" scope="row">
+                <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Stato__c}">
+                    <ui:outputText aura:id="statoId" value="{!v.potenzialeItem.Stato__c}"/>
+                </div>
+                <!--<aura:if isTrue="{!v.permission[8].bScrittura}">
+                    <div title="{!v.potenzialeItem.Stato__c}">
+                        <ui:inputSelect aura:id="statoId" value="{!v.potenzialeItem.Stato__c}" change="{!c.changeLine}">
+                            &lt;!&ndash;<ui:inputSelectOption text="" label=""/>&ndash;&gt;
+                            <aura:iteration items="{!v.statoList}" var="stas">
+                                <ui:inputSelectOption text="{!stas}" label="{!stas}" value="{!v.statoFirst == stas}" />
+                            </aura:iteration>
+                        </ui:inputSelect>
+                        &lt;!&ndash;<lightning:combobox aura:id="statoId" name="stat" placeholder="" variant="label-hidden" value="{!v.potenzialeItem.Stato__c}"
+                                             options="{! v.statoList }" required="false" onchange="{!c.changeLine}"/> &ndash;&gt;
+                    </div>
+                    <aura:set attribute ="else">
+
+                    </aura:set>
+                </aura:if>-->
+            </th>
+        </aura:if>
+        <aura:if isTrue="{!v.permission[9].bAccesso}">
+            <th data-label="Concorrenti" scope="row">
+                <aura:if isTrue="{!v.permission[9].bScrittura}">
+                    <div  title="{!v.potenzialeItem.Concorrenti__c}">
+                        <ui:inputSelect aura:id="concorId" value="{!v.potenzialeItem.Concorrenti__c}" change="{!c.changeLine}">
+                            <!--<ui:inputSelectOption text="" label=""/>-->
+                            <aura:iteration items="{!v.concorList}" var="cons">
+                                <ui:inputSelectOption text="{!cons}" label="{!cons}" value="{!v.concorrentiFirst == cons}"/>
+                            </aura:iteration>
+                        </ui:inputSelect>
+                        <!--<lightning:combobox aura:id="concorId" name="concor" placeholder="" variant="label-hidden" value="{!v.potenzialeItem.Concorrenti__c}" 
+                                            options="{! v.concorList }" required = "{!v.potenzialeItem.Stato__c == 'KO'}" onchange="{!c.changeLine}"/>-->
+                    </div>
+                    <aura:if isTrue="{!v.concorrentiObblBool}">
+                        <div style="color: red;">
+                            <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Concorrenti__c}">
+                                <ui:outputText value="{!v.concorrentiObblString}"/>
+                            </div>
+                        </div>
+                    </aura:if>
+                    <aura:set attribute ="else">
+                        <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.Concorrenti__c}">
+                            <ui:outputText value="{!v.potenzialeItem.Concorrenti__c}"/>
+                        </div>
+                    </aura:set>
+                </aura:if>
+            </th>
+        </aura:if>
+        <!--
+                <aura:if isTrue="{!v.permission[10].bAccesso}">
+                    <th data-label="DataPrimoOrdine" scope="row">
+                        <aura:if isTrue="{!v.permission[10].bScrittura}">
+                            <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.DataPrimoOrdine__c}">
+                                <ui:inputDate aura:id="dataOrd" label="" class="field" value="{!v.potenzialeItem.DataPrimoOrdine__c}" displayDatePicker="true" />
+                            </div>
+                            <aura:set attribute ="else">
+                                <div aria-label="dynamicTruncate" title="{!v.potenzialeItem.DataPrimoOrdine__c}">
+                                    <ui:outputDate value="{!v.potenzialeItem.DataPrimoOrdine__c}"/>
+                                </div>
+                            </aura:set>
+                        </aura:if>
+                    </th>
+                </aura:if>
+        -->
+
+    </tr>
+
+
+</aura:component>

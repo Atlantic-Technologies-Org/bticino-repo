@@ -1,0 +1,158 @@
+<aura:component controller="InvitoCampagneServerController" 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickAction">
+    <style>
+        .slds-modal__container{
+            max-width: 80rem !important;
+            width:100% !important;
+        
+		}
+    </style>
+    <!-- Costruttore -->
+    <aura:handler name="init" action="{!c.init}" value="{!this}" />
+    
+    <!-- Campagna -->
+    <aura:attribute name="items" type="Object[]" />
+    <aura:attribute name="allCampaignTypes" type="String[]" />
+    <aura:attribute name="campaignsForInvite" type="Object[]" />
+    
+    <!-- Nominativi -->
+    <aura:attribute name="contactName" type="String" />
+    <aura:attribute name="contactEmail" type="String" />
+    <aura:attribute name="contactCell" type="String" />
+    
+    <!-- Account -->
+    <aura:attribute name="accountName" type="String" />
+    
+    <!-- Altre Variabili -->
+    <aura:attribute name="themeName" type="String" />
+    <aura:attribute name="UserContext" type="String" />
+    <aura:attribute name="showPage" type="Boolean" default="true" />
+    <aura:attribute name="searchValue" type="String" />
+    <aura:attribute name="TypeToFilter" type="String" />
+    <aura:attribute name="write" type="Boolean" default="false" />
+    <aura:attribute name="isSentDisabled" type="Boolean" default="false" />
+    <aura:attribute name="checked" type="Boolean" default="false" />
+    <aura:attribute name="checkedAll" type="Boolean" default="false" />
+    
+    <!-- Eventi -->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}" />
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}" />
+    
+    <!-- Spinner Caricamento dati -->
+    <lightning:spinner class="slds-hide" variant="brand" aura:id="spinner" alternativeText="Caricammento campagne..." />
+    
+    <!-- Toast -->
+    <c:LC_CustomToast />
+    
+        <div class="{!v.themeName == 'Theme4d' ? 'slds-modal__container' : '' }">   <!--only for lightning desktop -->
+            <!-- Informazioni del nominativo -->
+            <lightning:card title="Nominativo" iconName="action:add_contact">
+                <div class="slds-card__header slds-grid">
+                    <div class="slds-media__body">
+                        <h1 class="slds-page-header__title slds-m-right--small slds-align-middle slds-truncate">{!v.contactName}</h1>
+                        <p class="slds-text-title--caps slds-line-height--reset">{!v.accountName}</p>
+                    </div>
+                </div>
+                <div class="slds-wrap slds-grid">
+                    <div class="{!v.UserContext==null ? 'slds-col slds-size_1-of-1 slds-large-size_1-of-2': 'slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12'}">
+                        <div class="slds-p-horizontal_medium">
+                            <aura:if isTrue="{!v.showPage}" >
+                                <lightning:input aura:id="emailField" type="email" value="{! v.contactEmail }" label="Email Nominativo" 
+                                                 title="Email Utilizzata per l'invio delle campagne" onchange="{!c.disableSend}" required="true" />
+                                <lightning:input aura:id="cellField" type="text" value="{! v.contactCell }" label="Cellulare Nominativo" 
+                                                 title="Cellulare"/>                                
+                                <aura:set attribute="else">
+                                    <lightning:button variant="brand" label="Indietro" 
+                                                      iconName="utility:back" iconPosition="left" onclick="{!c.handleCancel }" />
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+            </lightning:card>
+            
+            <!-- Ricerca della campagna -->
+            <aura:if isTrue="{!v.showPage}" >
+                <lightning:card title="Cerca Campagna" iconName="action:new_campaign">
+                    <div class="slds-grid slds-wrap">
+                        <div class="{!v.UserContext==null ? 'slds-col slds-size_1-of-1 slds-large-size_1-of-2': 'slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12'}">
+                            <div class="slds-p-horizontal_medium">
+                                <!-- Nome Campagna -->
+                                <lightning:input type="text" value="{!v.searchValue}" label="Nome Campagna" placeholder="Inserisci nome" />
+                            </div>
+                        </div>
+                        <div class="{!v.UserContext==null ? 'slds-col slds-size_1-of-1 slds-large-size_1-of-2': 'slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12'}">
+                            <div class="slds-p-horizontal_medium">
+                                <!-- Elenco Tipi Campagna -->
+                                <lightning:select aura:id="serviceTeamPicklist" value="{!v.TypeToFilter}" name="selectItem" 
+                                                  label="Tipo Campagna" onchange="{!c.logCampaignType}">
+                                    <option value="" selected="true">Tutti</option>
+                                    <aura:iteration items="{!v.allCampaignTypes}" var="tipo">
+                                        <option value="{!tipo.key}" text="{!tipo.value}" />
+                                    </aura:iteration>
+                                </lightning:select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="slds-p-top_x-small">
+                        <div class="slds-card__header slds-grid">
+                            <lightning:button variant="brand" label="Indietro" 
+                                              iconName="utility:back" iconPosition="left" onclick="{! c.handleCancel }" />
+                            <lightning:button variant="brand" label="Cerca" iconName="utility:search" iconPosition="left" 
+                                              onclick="{!c.searchCourse}"/>
+                            <lightning:button variant="brand" label="Invia" iconName="utility:email" iconPosition="left" 
+                                              onclick="{!c.inviaInviti}" disabled="{!v.isSentDisabled}"/>                    
+                        </div>
+                    </div>
+                </lightning:card>
+                
+                <!-- Elenco Risultati Ricerca -->
+                <lightning:card title="Elenco Campagne" iconName="action:record">
+                    <div style="margin: 0 auto;">
+                        <table class="slds-table slds-table--cell-buffer slds-table_bordered slds-max-medium-table--stacked-horizontal slds-table_striped">
+                            <!-- Intestazioni Colonne -->
+                            <thead>
+                                <tr class="slds-text-title_caps">
+                                    <th class="slds-cell-shrink" scope="col">
+                                        <lightning:input type="checkbox-button" name="checkProduct" checked="{!v.checkedAll}" 
+                                                         onchange="{!c.selectAll}" />
+                                    </th>
+                                    <th scope="col" class="slds-truncate"><!--slds-truncate-->
+                                        <div>Nome Campagna</div>
+                                    </th>
+                               <!--     <th scope="col" class="slds-truncate">
+                                        <div>Data Apertura iscrizioni</div>
+                                    </th>-->
+                                    <th scope="col" class="slds-truncate"><!--slds-truncate-->
+                                        <div>Data Chiusura iscrizioni</div>
+                                    </th>
+                                    <th scope="col" class="slds-cell-shrink" ><!--slds-truncate-->
+                                        <div>Location</div>
+                                    </th>
+                                    <th scope="col" class="slds-truncate"><!--slds-truncate-->
+                                        <div>Invitato</div>
+                                    </th> 
+                                    <th scope="col" class="slds-truncate"><!--slds-truncate-->
+                                        <div>Invitato Da</div>
+                                    </th> 
+                                    <th scope="col" class="slds-truncate"><!--slds-truncate-->
+                                        <div>N° Inviti</div>
+                                    </th> 
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Lista Campagne -->
+                                <aura:iteration items="{!v.items}" var="campaign">
+                                    <c:RigaInvitoCampagne item="{!campaign}" recordId="{!v.recordId}" 
+                                                          campaignsForInvite="{!v.campaignsForInvite}" checkedAll="{!v.checkedAll}" />
+                                </aura:iteration>
+                            </tbody>
+                        </table>
+                    </div>
+                </lightning:card>
+            </aura:if>
+        </div>
+    
+</aura:component>

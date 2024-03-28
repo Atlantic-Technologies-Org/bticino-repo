@@ -1,0 +1,15 @@
+<!--
+ - Created by mmarinelli on 11/09/2020.
+ -->
+
+<design:component>
+    <design:attribute name="sObjectName" label="sObject Name" description="API Name of the Salesforce Object" />
+    <design:attribute name="listFieldString" label="List of Field API Name separate by ;" description="API Name of the Picklist Field" />
+    <design:attribute name="listLabelString" label="List of Field Label Name separate by ;" description="Label Name of the Picklist Field" />
+    <design:attribute name="listExcludedString" label="List of Values API Name to exclude separate by ;" description="Valori da escludere"/>
+    <design:attribute name="value0" label="Default value for first picklist ;" description="Default value"/>
+    <design:attribute name="value1" label="Default value for second picklist ;" description="Default value"/>
+    <design:attribute name="value2" label="Default value for third picklist ;" description="Default value"/>
+    <design:attribute name="isMulti" label="Multipicklist per ultima pick?" description="Decide se l'ultima pick è multi"/>
+    <!--<design:attribute name="listExcludedString" label="List of Field Label Name separate by ;"  />-->
+</design:component>

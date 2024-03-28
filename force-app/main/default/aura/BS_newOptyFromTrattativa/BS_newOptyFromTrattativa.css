@@ -1,0 +1,14 @@
+.THIS .customRequired{
+ font-weight: 400;
+}
+ .THIS .customRequired:before{
+ content: "*";
+ margin: 0 0.135rem 0 0.135em;
+ color: rgb(194, 57, 52);
+ float: left;
+
+}
+
+.THIS .slds-spinner_container{
+    position: inherit !important;
+}

@@ -1,0 +1,35 @@
+<!--
+ - Created by Mattia on 04/01/2021.
+ -->
+
+<aura:component controller="ModificaDaCumulare" description="ModificaDaCumulare" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable" access="global" >
+    <aura:attribute name="trattativaName" type="String" />
+    <aura:attribute name="trattativa" type="Trattativa__c" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="renderizeCard" type="Boolean" default="false"/>
+    <aura:attribute name="titleCard" type="String" default="Modifica da cumulare"/>
+    <aura:attribute name="errorMessage" type="String" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:if isTrue="{!v.renderizeCard}">
+        <lightning:card title="{!v.titleCard}" class="slds-m-bottom_small slds-p-around_x-small" iconName="custom:custom53" >
+<!--
+            <lightning:formattedText value="{!v.pageReference.state.c__trattativaName}" class="slds-m-around_small slds-p-around_x-small"></lightning:formattedText>
+--><div class="slds-box slds-box_x-small slds-m-left_small">
+            <ui:inputCheckbox  label="Da cumulare" labelClass=" slds-p-horizontal--small slds-float--left" value="{!v.trattativa.Da_cumulare__c}"></ui:inputCheckbox>
+
+            </div>
+            <br/>
+            <lightning:button class="slds-m-left_small" label="Salva" variant="brand" onclick="{!c.goToSaveCumulare}"/>
+        </lightning:card>
+
+    </aura:if>
+    <aura:if isTrue="{!v.errorMessage != '' }">
+
+        <lightning:card >
+            <ui:message title="{!$Label.c.ModificaDaCumulareNonDisponibiile}" severity="warning" closable="false">
+            </ui:message>
+        </lightning:card>
+
+    </aura:if>
+</aura:component>

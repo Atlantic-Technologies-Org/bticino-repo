@@ -1,0 +1,24 @@
+<!--
+ - Created by mmarinelli on 10/12/2020.
+ -->
+
+<aura:component description="ContractCreation" implements="force:hasRecordId,force:lightningQuickAction" access="global">
+
+    <!--<aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+
+        }
+
+        .slds-modal__content {
+        height: 80% !important;
+        max-height: 80% !important;
+        }
+
+    </aura:html>-->
+
+    <iframe src="{! '/apex/creaContratto?idImpianto=' + v.recordId }" frameBorder="0" id="idIframe" style="position: fixed;height: 80%; width: 98%;"/><!--height: 65%; width: 95%;-->
+
+
+</aura:component>

@@ -1,0 +1,194 @@
+<apex:page standardController="Z_Segnalazioni_Mercato__c" extensions="SegnMercatoEmail" action="{!postController}" id="thePage">
+
+    <apex:sectionHeader title="Invio Email" subtitle="Composizione email per {!Z_Segnalazioni_Mercato__c.Name}" />
+
+    <apex:pageMessages id="theMessage" />
+    <apex:form id="theForm">
+
+        <apex:pageBlock id="theBlock">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Invia Email" action="{!sendEmail}" rendered="{!!error}" />
+                <apex:commandButton value="Esci" action="{!cancel}"/>
+            </apex:pageBlockButtons>
+
+        <apex:pageBlockSection id="theSection" columns="1" title="Impostazioni Email" collapsible="false">
+            <!--INIZIO SEZIONE GESTIONE DESTINATARIO -->
+            <apex:pageBlockSectionItem >
+                <apex:outputPanel style="margin-right:10px;">
+                   <span class="helpButton" >
+                       <apex:outputLabel for="to" value="A indirizzo" />
+                       <img class="helpOrb" title="Separare gli indirizzi con punto e virgola" alt="" src="/s.gif" />
+                   </span>
+               </apex:outputPanel>
+
+                <apex:outputPanel >
+                    <div class="requiredInput">
+                        <div class="requiredBlock"></div>
+                        <apex:inputField id="to" value="{!email.ToAddress}" style="width:100%;" />
+                    </div>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <!--FINE SEZIONE GESTIONE DESTINATARIO -->
+
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Segnalazioni_Mercato__c.Label}" />
+                <apex:outputField value="{!Z_Segnalazioni_Mercato__c.Name}" />
+            </apex:pageBlockSectionItem>
+
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.EmailMessage.Fields.Subject.Label}" />
+                <apex:outputPanel >
+                    <div class="requiredInput">
+                        <div class="requiredBlock"></div>
+                        <apex:inputField value="{!email.Subject}" style="width:100%;" />
+                    </div>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="body" value="Corpo" />
+                <apex:outputPanel >
+                    <div class="requiredInput">
+                        <div class="requiredBlock"></div>
+                        <apex:inputTextArea id="body" value="{!email.TextBody}" cols="150" rows="15" style="width:100%;" richText="{!IF(isHtmlEmail,true,false)}"/>
+                    </div>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+
+        <apex:pageBlockSection id="attachSection" columns="2" title="Gestione allegati" collapsible="true">
+
+            <apex:repeat value="{!newAttachments}" var="newAtt">
+                   <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="Seleziona allegato:"/>
+                        <apex:inputFile value="{!newAtt.body}" filename="{!newAtt.name}" contentType="{!newAtt.ContentType}" style="font: 100% 'helvetica',helvetica,sans-serif;"/>
+                    </apex:pageBlockSectionItem>
+            </apex:repeat>
+
+            <apex:pageBlockSectionItem />
+
+            <center>
+                <apex:commandButton value="Aggiungi allegati" action="{!addAttachment}" rendered="{!!error}"/>
+            </center>
+        </apex:pageBlockSection>
+
+        <apex:pageBlockSection id="pbsAtt" title="Allegati e Note da includere nella email" columns="1" collapsible="true">
+
+            <!-- ELENCO ALLEGATI -->
+            <apex:pageBlock id="pbAtt" rendered="{!!listCustAtt.Empty}" title="{!$ObjectType.Attachment.LabelPlural}">
+                <!-- 13/12/2016:ABorsani:commentato per CRM-596
+                <apex:pageblockButtons location="top">
+                    <apex:commandButton value="Rimuovi selezionati" action="{!removeAttachment}" />
+                </apex:pageblockButtons> -->
+
+                <apex:pageBlockTable id="pbtAtt" value="{!listCustAtt}" var="f"
+                                     cellpadding="5" cellspacing="2" width="400px" rendered="{!!listCustAtt.Empty}">
+                    <apex:column >
+                        <apex:facet name="header">
+                            <apex:inputCheckbox onclick="selectAllAttach(this.checked)" />
+                        </apex:facet>
+                        <apex:inputCheckBox value="{!f.sel}" id="cbxSelAtt" />
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Attachment.Fields.Name.Label}">
+                       <apex:outputText value="{!f.att.Name}" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none" />
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+
+            <!-- ELENCO NOTE -->
+            <apex:pageBlock id="pbNotes" rendered="{!!listCustNote.Empty}" title="{!$ObjectType.Note.LabelPlural}">
+                <apex:pageBlockTable id="pbtNotes" value="{!listCustNote}" var="f"
+                                     cellpadding="5" cellspacing="2" width="400px" rendered="{!!listCustNote.Empty}">
+                    <apex:column >
+                        <apex:facet name="header">
+                            <apex:inputCheckbox onclick="selectAllNotes(this.checked)" />
+                        </apex:facet>
+                        <apex:inputCheckBox value="{!f.sel}" id="cbxSelNote" />
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Note.Fields.Title.Label}">
+                       <apex:outputText value="{!f.noteObj.Title}" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none" />
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+
+            <!-- ELENCO FILES -->
+            <apex:pageBlock id="pbFiles" rendered="{!!listCustFile.Empty}" title="{!$ObjectType.ContentVersion.LabelPlural}">
+                <apex:pageBlockTable id="pbtFiles" value="{!listCustFile}" var="f"
+                                     cellpadding="5" cellspacing="2" width="400px" rendered="{!!listCustFile.Empty}">
+                    <apex:column >
+                        <apex:facet name="header">
+                            <apex:inputCheckbox onclick="selectAllFiles(this.checked)" />
+                        </apex:facet>
+                        <apex:inputCheckBox value="{!f.sel}" id="cbxSelFile" />
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.ContentVersion.Fields.Title.Label}">
+                       <apex:outputText value="{!f.file.Title}" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none" />
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+
+        </apex:pageBlockSection>
+
+    </apex:pageBlock>
+
+    </apex:form>
+
+    <script type="text/javascript">
+
+        //Used to select/deselect all rows for notes
+        function selectAllNotes(checked){
+
+            var prefix = 'thePage:theForm:theBlock:pbsAtt:pbNotes:pbtNotes:';
+            var postFix = ':cbxSelNote';
+            selectAll(checked, prefix, postFix);
+        }
+
+        //Used to select/deselect all rows for attachments
+        function selectAllAttach(checked){
+
+            var prefix = 'thePage:theForm:theBlock:pbsAtt:pbAtt:pbtAtt:';
+            var postFix = ':cbxSelAtt';
+            selectAll(checked, prefix, postFix);
+        }
+
+        //Used to select/deselect all rows for Files
+        function selectAllFiles(checked){
+
+            var prefix = 'thePage:theForm:theBlock:pbsAtt:pbFiles:pbtFiles:';
+            var postFix = ':cbxSelFile';
+            selectAll(checked, prefix, postFix);
+        }
+
+        //Select or deselect all checboxes within table
+        function selectAll(checked, prefix, postFix){
+
+            var i = 0;
+            var objCbx = document.getElementById(prefix+i+postFix);
+            while(objCbx!=null){
+
+                if(!objCbx.disabled)
+                    objCbx.checked = checked;
+
+                i++;
+                objCbx = document.getElementById(prefix+i+postFix);
+            }
+
+        }
+
+        //Prevent focus losses when pressing enter on textboxes, checboxes, radio buttons
+        function stopEnterKey(evt) {
+
+           var evt = (evt) ? evt : ((event) ? event : null);
+           var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);
+
+           if ((evt.keyCode == 13) && (node.type=="text" || node.type=="checkbox" || node.type=="radio")) {
+
+                //alert('prevent enter key');
+                return false;
+           }
+        }
+
+        document.onkeypress = stopEnterKey;
+
+    </script>
+
+</apex:page>

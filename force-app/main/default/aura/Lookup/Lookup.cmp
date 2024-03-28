@@ -1,0 +1,59 @@
+<aura:component controller="BT_Lookup">        
+    
+    
+    <aura:attribute name="coda" type="Boolean" default="false"/>
+    <aura:attribute name="write" type="Boolean" default="false"/>
+    <aura:attribute name="accountList" type="Account[]" default="[{sobjectType:'Account',Name:'pipppo'}]"/>
+    <aura:attribute name="searchValue" type="String" default=""/>
+    <aura:registerEvent name="lookupSelect" type="c:LookupSelect"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+  	<aura:handler event="aura:waiting" action="{!c.showSpinner}"/> 	
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+    <aura:handler name="change" value="{!v.searchValue}" action="{!c.searchKeyChange}" />
+    <div>
+        <lightning:spinner class="slds-hide" variant="brand" aura:id="spinner" />
+	<div class="slds-page-header slds-theme--default" role="banner">
+  <div class="slds-media slds-media--center">    
+        <c:svgIcon svgPath="/resource/slds213/assets/icons/standard-sprite/svg/symbols.svg#account" containerClass="slds-media__figure" class="slds-icon-standard-account" />      
+    <div class="slds-media__body">
+      <p class="slds-page-header__title slds-truncate" title="Account">Account</p>
+    </div>
+    <div class="slds-media__figure slds-media__figure--reverse">
+        <lightning:button label="back" onclick="{!c.cancel}"/>
+    </div>
+  </div>
+</div>
+    <ul class="slds-has-dividers--bottom-space">
+  		<li class="slds-item">
+           <div class="slds-p-around--small" >
+            <div class="slds-input-has-icon slds-input-has-icon--right">
+              <!--  <c:svg ariaHidden="true" class="slds-input__icon " xlinkHref="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#search'}" /> --><!--+((v.searchValue=='')?'search':'close')}"/>-->
+	             <!--  <input aura:id="searchKey" id="searchKey"  type="text" aria-autocomplete="list" role="combobox" aria-expanded="true" aria-activedescendant=""  
+                       onkeyup="{!c.searchKeyChange}" class="slds-input slds-p-vertical-small" placeholder="Cerca..."
+					/> -->
+                <div  class="slds-input__icon" onclick="{!c.clear}">
+                <!--<lightning:buttonIcon class="slds-input__icon" iconName="utility:search" size="large" onclick="{!c.clear}"/>-->
+                    <aura:if isTrue="{!(!v.write)}">
+                   		 <c:svg ariaHidden="true" class="slds-input__icon slds-icon-text-default" xlinkHref="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#search'}"/> <!--+((v.searchValue=='')?'search':'close')}"/>-->
+                    <aura:set attribute="else" >
+                        <c:svg ariaHidden="true" class="slds-input__icon slds-icon-text-default" xlinkHref="{!'/resource/slds213/assets/icons/utility-sprite/svg/symbols.svg#close'}"/> <!--+((v.searchValue=='')?'search':'close')}"/>-->
+                    </aura:set>
+                    </aura:if>
+                </div>
+                <ui:inputText value="{!v.searchValue}" keyup="{!c.keyup}" placeholder="Cerca..." />
+                
+            </div>
+        </div>                          
+        </li>
+        <aura:iteration items="{!v.accountList}" var="account" indexVar="i" >
+            <li class="slds-item">
+                <div onclick="{!c.gotoRecord}" data-id="{!i}">
+               	 <force:recordView recordId="{!account.Id}" type="MINI" />
+                </div>
+            </li>
+        </aura:iteration>
+    </ul>
+    </div>
+</aura:component>

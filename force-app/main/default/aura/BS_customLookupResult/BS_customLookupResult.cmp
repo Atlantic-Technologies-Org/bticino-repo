@@ -1,0 +1,55 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="oSingleRec" type="Object" />
+    <aura:attribute name="oPromo" type="Campaign" />
+    <aura:attribute name="objectType" type="String" />
+    <aura:attribute name="accountMacrocatFilters" type="String"/>
+
+  <!--Register the component level event-->
+    <aura:registerEvent name="oSelectedEntityEvent" type="c:InputLookupEvt"/>
+    <!--aura:registerEvent name="oSelectedPromoEvent" type="c:selectedPromoEvent"/-->
+    <aura:if isTrue="{!and(v.objectType!=null,and(v.objectType!=undefined,v.objectType=='Account'))}">
+        <li role="presentation">
+          <span class="slds-lookup__item-action slds-media slds-media--center" id="lookup-option-350" role="option">
+           <div class="slds-media__body">
+            <div class="slds-input-has-icon slds-input-has-icon--right">
+              <div class="slds-lookup__result-text" title="{!v.oSingleRec.Name+', '+v.oSingleRec.Owner.FirstName+ ' '+v.oSingleRec.Owner.LastName + ' ' + v.oSingleRec.BillingCity+' - '+v.oSingleRec.BillingStreet}"><a onclick="{!c.selectRecord}">{!v.oSingleRec.Name}, {!v.oSingleRec.Owner.FirstName+ ' '+v.oSingleRec.Owner.LastName} <br/> {!v.oSingleRec.BillingCity} -  {!v.oSingleRec.BillingStreet}</a></div>
+            </div>
+          </div>
+          </span>
+      </li>
+    </aura:if>
+
+        <aura:if isTrue="{!and(v.objectType!=null,and(v.objectType!=undefined,v.objectType=='User'))}">
+            <li role="presentation">
+              <span class="slds-lookup__item-action slds-media slds-media--center" id="lookup-option-350" role="option">
+               <div class="slds-media__body">
+                <div class="slds-input-has-icon slds-input-has-icon--right">
+                  <div class="slds-lookup__result-text" title="{!v.oSingleRec.FirstName+ ' '+v.oSingleRec.LastName}"><a onclick="{!c.selectRecord}">{!v.oSingleRec.FirstName+ ' '+v.oSingleRec.LastName}</a></div>
+                </div>
+              </div>
+              </span>
+          </li>
+        </aura:if>
+        <aura:if isTrue="{!and(v.objectType!=null,and(v.objectType!=undefined,or(v.objectType=='Progetto',v.objectType=='Campaign')))}">
+            <li role="presentation">
+              <span class="slds-lookup__item-action slds-media slds-media--center" id="lookup-option-350" role="option">
+               <div class="slds-media__body">
+                <div class="slds-input-has-icon slds-input-has-icon--right">
+                  <div class="slds-lookup__result-text" title="{!v.oSingleRec.Name}"><a onclick="{!c.selectRecord}">{!v.oSingleRec.Name}</a></div>
+                </div>
+              </div>
+              </span>
+          </li>
+        </aura:if>
+        <aura:if isTrue="{!and(v.objectType!=null,and(v.objectType!=undefined,v.objectType=='Product'))}">
+            <li role="presentation">
+              <span class="slds-lookup__item-action slds-media slds-media--center" id="lookup-option-350" role="option">
+               <div class="slds-media__body">
+                <div class="slds-input-has-icon slds-input-has-icon--right">
+                  <div class="slds-lookup__result-text" title="{!'('+v.oSingleRec.RecordType.Name+') '+v.oSingleRec.Name }"><a onclick="{!c.selectRecord}">({!v.oSingleRec.RecordType.Name}) {!v.oSingleRec.Name}</a></div>
+                </div>
+              </div>
+              </span>
+          </li>
+        </aura:if>
+</aura:component>

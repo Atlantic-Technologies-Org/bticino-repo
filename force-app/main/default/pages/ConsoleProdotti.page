@@ -1,0 +1,273 @@
+<apex:page controller="ConsoleProdotti_Controller" sidebar="false">
+
+    <apex:includeScript value="{!URLFOR($Resource.twinBoxMultiSelectList, 'jquery.min.js')}" />
+	<apex:includeScript value="{!URLFOR($Resource.twinBoxMultiSelectList, 'ulPickList.js')}"/>
+    <apex:stylesheet value="{!URLFOR($Resource.twinBoxMultiSelectList, 'ulPickList.css')}"/>
+
+    <style>
+        .boldLabel {
+            font-weight : bold;
+            font-size : 90%; 
+            font-family: Arial,Helvetica,sans-serif;
+            color: #4A4A56;
+        }
+        .label {
+        	
+    		font-family: Arial,Helvetica,sans-serif;
+    		
+
+        }
+    </style>
+    
+    <script type="text/javascript">
+         
+           $j = jQuery.noConflict();
+           
+            $j(document).ready(
+               function() {
+                    $j('select[id$=prodottiPickList]').twinBoxMultiSelectList({
+                            availableList : 'span[id$=availableProdContainer]',
+                            selectedList : 'span[id$=selectedProdContainer]',
+                            searchBox : '#searchProd',
+                            styles: {
+                                width: '250px'
+                            }
+                        });
+           });
+    
+        </script>
+     
+	<apex:outputPanel id="out">
+    	<apex:actionStatus id="processingStatus">
+       		<apex:facet name="start">
+				<c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" 
+										Message="Creazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+			</apex:facet>
+		</apex:actionStatus>
+    </apex:outputPanel>
+    
+    <apex:sectionheader title="MKO Prodotti" subtitle="Configurazione MKO e Soglie approvazione"/>
+    <apex:outputPanel id="errorPanel">
+		<apex:pageMessages rendered="{!errorShow}"/>
+    </apex:outputPanel>
+    
+    <apex:form id="theForm"> 
+   
+		<apex:pageBlock title="" mode="edit">
+		
+			<center>  
+	            <apex:pageBlockButtons >
+	                <apex:commandButton action="{!Salva}" value="salva" status="processingStatus" />
+	                <apex:commandButton action="{!Annulla}" value="annulla" status="processingStatus" />
+	            	<apex:commandButton action="{!visualizzaProdotti}" value="{!$Label.VisualizzaProdottiMKO}" status="processingStatus" />
+	            	<apex:commandButton action="{!visualizzaProdottiSel}" value="{!$Label.Visualizza_prodotti_selezionati}" status="processingStatus" />
+	            </apex:pageBlockButtons>
+			</center>
+            
+			<apex:pageBlockSection title="{!$Label.SezioneMKO_Soglia}" columns="1">
+             	<apex:pageBlockSection showHeader="false" columns="1">
+             	<apex:pageBlockSectionItem >
+	            	<apex:outputLabel value="{!$ObjectType.Product2.fields.Z_MKO_Dedicato__c.Label}"/>  
+	            	<apex:inputField id="lookup" value="{!prodotto.Z_MKO_Dedicato__c}" styleClass="boldLabel" />
+	            </apex:pageBlockSectionItem>
+	            <apex:pageBlockSectionItem >
+	            </apex:pageBlockSectionItem>
+	            </apex:pageBlockSection>
+	            <apex:pageBlockSection showHeader="false" columns="2">
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.Z_SOG_EXTRA__c.Label}"/>
+						<apex:inputField value="{!prodotto.Z_SOG_EXTRA__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.Z_ScontoBase__c.Label}"/>
+						<apex:inputField id="lookup" value="{!prodotto.Z_ScontoBase__c}" styleClass="boldLabel" />
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem >
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem >
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.Z_SOG_RECUP__c.Label}"/>
+						<apex:inputField value="{!prodotto.Z_SOG_RECUP__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.Z_SOG_MARGINE__c.Label}" />
+						<apex:inputField value="{!prodotto.Z_SOG_MARGINE__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem >
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem >
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.Z_ScostamentoMax__c.Label}" for="scostMax"/>
+						<apex:inputField id="scostMax" value="{!prodotto.Z_ScostamentoMax__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem >
+						 <apex:outputLabel value="{!$ObjectType.Product2.fields.Z_ScontoGGMedio__c.Label}" for="margGG"/>
+						 <apex:inputField id="margGG" value="{!prodotto.Z_ScontoGGMedio__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+					<!-- poc2 extrasconto -->
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.ValoreMassimoExtrasconto__c.Label}" for="extraMax"/>
+						<apex:inputField id="extraMax" value="{!prodotto.ValoreMassimoExtrasconto__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+					<!--<apex:pageBlockSectionItem >
+					</apex:pageBlockSectionItem>-->
+					<!-- poc2 extrasconto -->
+					<!--MRicotta 11/02/2021 -->
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.SogliaProgetto__c.Label}" for="compSq"/>
+						<apex:inputField id="compSq" value="{!prodotto.SogliaProgetto__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+
+
+					<!--//20201019 BICSWITCHON POC2 Modalità di recupero, MrAbilitate__c-->
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.MrAbilitate__c.Label}" for="mrAb"/>
+						<apex:inputField id="mrAb" value="{!prodotto.MrAbilitate__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Product2.fields.CompatibilitaSquadre__c.Label}" for="compSq"/>
+						<apex:inputField id="compSq" value="{!prodotto.CompatibilitaSquadre__c}" styleClass="boldLabel"/>
+					</apex:pageBlockSectionItem>
+
+
+				</apex:pageBlockSection>
+
+
+
+			</apex:pageBlockSection>
+               
+          <!--  
+            <apex:pageBlockSection title="Selezione prodotti">
+				<apex:selectList id="FiltroSelezione" value="{!filtroSelezionato}" size="1" title="Livello" >
+                    <apex:outputLabel for="FiltroSelezione">
+						Livello
+					</apex:outputLabel>
+                    <apex:selectOptions value="{!listRT}" />
+                    <apex:actionSupport event="onchange" action="{!changeProd}" />
+                </apex:selectList>
+           
+                <br/>
+                <apex:outputtext value="{!descrizione}"/>
+                <br/>--> 
+             
+               
+			<apex:pageBlockSection title="{!$Label.Selezione_prodotti}">
+			
+				<apex:selectList id="FiltroSelezione" value="{!filtroSelezionato}" size="1" title="Livello" >
+					<apex:outputLabel for="FiltroSelezione" styleClass="boldLabel" style="margin-right:10px;">{!$Label.Livello}</apex:outputLabel>
+		            <apex:selectOptions value="{!listRT}" />
+		            	<apex:actionSupport event="onchange" action="{!changeProd}" /> 
+				</apex:selectList>
+				
+				
+				<br/> 
+	            <br/>
+				<apex:panelGroup >
+		            <apex:outputLabel value="{!$Label.Cerca}" styleClass="boldLabel"/>
+		            <input type="text" value="" id="searchProd" style="margin-left:10px;"/>  
+		        </apex:panelGroup>
+		        <br/>
+		        <br/>
+		        
+	   		</apex:pageBlockSection>
+	   		
+       	
+	        <apex:selectList id="prodottiPickList" value="{!listProdsel}" multiselect="true" style="margin-left:20px;" styleClass="boldLabel">
+			  <apex:selectOptions value="{!listAllprod}"/>
+			  <apex:actionSupport event="onchange" action="{!changeProd}" />
+			</apex:selectList>
+		
+			<apex:panelGrid columns="2" style="margin-left:20px;">
+	                      
+				<apex:outputLabel value="Valori disponibili"  styleClass="boldLabel"/>
+				<apex:outputLabel value="Valori selezionati" styleClass="boldLabel"/>
+	    
+				<apex:outputPanel id="availableProdContainer" />
+				<apex:outputPanel id="selectedProdContainer" />
+			</apex:panelGrid>
+
+			 
+	        <apex:panelGroup style="margin-left:20px;" >
+	            <apex:inputCheckbox value="{!livelliSucc}" />  
+	            <apex:outputLabel value="{!$Label.CheckLivelliSuccessivi}" styleClass="boldLabel"/>
+	        </apex:panelGroup>     
+		</apex:pageBlock>
+		
+        <apex:pageBlock id="blockProd"  title="{!$Label.ProdMKOSelez}"  rendered="{!viewPB}" > 
+        
+	        <apex:pageBlockTable value="{!prodMKO}" var="p" width="100%"> 
+	        	<apex:column headerValue="{!NomeP}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Name}"/> 
+	            </apex:column>
+	            
+	            <apex:column headerValue="{!Codice}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.ProductCode}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="Tipo" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.RecordType.Name}"/>
+	            </apex:column>
+	            <apex:column headerValue="{!$ObjectType.Product2.Fields.Z_MKO_Dedicato__c.Label}" width="20%" styleClass="boldLabel" rendered="{!visualizzaProdottiSel}" >
+	               <apex:outputField value="{!p.Z_MKO_Dedicato__c}"/>
+	            </apex:column>
+	            <apex:column headerValue="{!Sconto}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Z_SOG_EXTRA__c}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="{!$ObjectType.Product2.Fields.Z_ScontoBase__c.Label}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Z_ScontoBase__c}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="{!Valore}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Z_SOG_RECUP__c}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="{!Margine}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Z_SOG_MARGINE__c}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="{!Scostamento}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Z_ScostamentoMax__c}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="{!MarginMedia}" width="20%" styleClass="boldLabel">
+	               <apex:outputField value="{!p.Z_ScontoGGMedio__c}"/>
+	            </apex:column>
+
+				<!--//20201019 BICSWITCHON POC2 Modalità di recupero, MrAbilitate__c-->
+				<!-- poc2 extrasconto -->
+				<apex:column headerValue="{!ValoreMassimoExtrasconto}" width="20%" styleClass="boldLabel">
+					<apex:outputField value="{!p.ValoreMassimoExtrasconto__c}"/>
+				</apex:column>
+				<!-- poc2 extrasconto -->
+
+				<apex:column headerValue="{!MrAbilitate}" width="20%" styleClass="boldLabel">
+					<apex:outputField value="{!p.MrAbilitate__c}"/>
+				</apex:column>
+
+				<apex:column headerValue="{!CompatibilitaSquadre}" width="20%" styleClass="boldLabel">
+					<apex:outputField value="{!p.CompatibilitaSquadre__c}"/>
+				</apex:column>
+
+				<apex:column headerValue="{!SogliaProgetto}" width="20%" styleClass="boldLabel">
+					<apex:outputField value="{!p.SogliaProgetto__c}"/>
+				</apex:column>
+
+
+
+	            
+	        </apex:pageBlockTable> 
+        </apex:pageBlock> 
+       
+    </apex:form>
+
+</apex:page>

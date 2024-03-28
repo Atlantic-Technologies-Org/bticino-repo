@@ -1,0 +1,197 @@
+<apex:page standardController="Z_Progetto__c" extensions="SearchPRGController" id="thisPage">
+
+	<!-- 22/04/2013:ABorsani: creata variabile per associazione lavoro da richiesta preventivo -->
+	<apex:variable var="isAssociaLavoro" value="{!!ISBLANK(idPrev)}" />
+
+	<apex:variable var="lblLavoro" value="{!$ObjectType.Z_Progetto__c.Label}" />
+    <!--Dario Buitta 2023-09-11 Pulizia
+	<apex:variable var="lblRichPrev" value="{!$ObjectType.Z_RichiestaPreventivo__c.Label}" />
+-->
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    <!--Dario Buitta 2023-09-11 Pulizia
+    <apex:sectionHeader title="{!'Inserimento ' & lblLavoro}" subtitle="{!'Nuovo ' & lblLavoro & IF(isAssociaLavoro,' su ' & lblRichPrev ,'')}"/>-->
+    <apex:sectionHeader title="{!'Inserimento ' & lblLavoro}" subtitle="{!'Nuovo ' & lblLavoro}"/>
+
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel>   
+    
+    <apex:form id="theForm">
+
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva"/>
+            <apex:commandButton action="{!saveAndNew}" value="Salva e Nuovo" rendered="{!!isAssociaLavoro}" reRender="thisPage:theForm:block,thisPage:theMessage" status="myStatus"/>
+            <apex:commandButton action="{!cancel}" value="Annulla" immediate="true" />
+            <!--Dario Buitta 2023-09-11 Pulizia
+            <apex:commandButton action="{!goRichPrev}" value="Torna a {!$ObjectType.Z_RichiestaPreventivo__c.Label}" rendered="{!isAssociaLavoro}" immediate="true" />
+            -->
+        </apex:pageBlockButtons>
+    
+        <apex:pageBlockSection title="Informazioni" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Mercato"/>
+                <apex:inputField value="{!newPRG.Z_Mercato__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nome Opportunità"/>
+                <apex:inputField value="{!newPRG.Name}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Progetto__c.Fields.Z_Settore_di_Mercato__c.Label}"/>
+                <apex:inputField value="{!newPRG.Z_Settore_di_Mercato__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Progetto__c.Fields.Z_Tipo_di_Opportunita__c.Label}"/>
+                <apex:outputPanel >
+                	<apex:inputField value="{!newPRG.Z_Tipo_di_Opportunita__c}" required="true" rendered="{!!isCantiere}" />
+                	<apex:outputField value="{!newPRG.Z_Tipo_di_Opportunita__c}" rendered="{!isCantiere}" />
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Progetto__c.Fields.Z_Categoria_Lavoro__c.Label}"/>
+                <apex:inputField value="{!newPRG.Z_Categoria_Lavoro__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!SUBSTITUTE($ObjectType.Z_Progetto__c.Fields.Z_Stato_dell_Opportunit__c.Label,'(*)','')}"/>
+                <apex:outputPanel >
+                	<apex:inputField value="{!newPRG.Z_Stato_dell_Opportunit__c}" required="true" rendered="{!!isCantiere}" />
+                	<apex:outputField value="{!newPRG.Z_Stato_dell_Opportunit__c}" rendered="{!isCantiere}" />
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Cliente di Riferimento" />
+                <apex:inputField value="{!newPRG.Z_Account__c}"  required="{!!isCantiere}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Progetto__c.Fields.Z_Fonte_Opportunita__c.Label}"/>
+                <apex:outputPanel >
+                	<apex:inputField value="{!newPRG.Z_Fonte_Opportunita__c}" required="true" rendered="{!!isCantiere}" />
+                	<apex:outputField value="{!newPRG.Z_Fonte_Opportunita__c}" rendered="{!isCantiere}"  />
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="ID Bando" rendered="{!!isCantiere}" />
+                <apex:inputField value="{!newPRG.Z_Nome_Bando__c}" rendered="{!!isCantiere}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Progetto__c.Fields.Z_Segnalato_da__c.Label}">
+                    <span id="project_help" class="helpButton">
+                        <img class="helpOrb" title="Utente permette di selezionare tra tutti gli utenti Bticino, Utente partner gli utenti esterni non Bticino" src="/s.gif"/>
+                    </span>
+                </apex:outputLabel>               
+                <apex:inputField value="{!newPRG.Z_Segnalato_da__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_Progetto__c.Fields.Z_Stadio_Bando__c.Label}" rendered="{!IF(tipoBando = false,false,true)}"/>
+                <apex:inputField value="{!newPRG.Z_Stadio_Bando__c}"  required="false" rendered="{!IF(tipoBando = false,false,true)}"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        <apex:pageBlockSection title="Informazioni Lavoro" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Tipo Lavoro"/>
+                <apex:inputField value="{!newPRG.Z_Tipo_Lavoro__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Indirizzo"/>
+                <apex:inputField value="{!newPRG.Z_Indirizzo__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Città"/>
+                <apex:inputField value="{!newPRG.Z_citta__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Apertura Effettiva del Progetto" rendered="{!IF(tipoBando = true,false,true)}"/>
+                <apex:inputField value="{!newPRG.Z_Apertura_Effettiva_del_Progetto__c}"  required="false" rendered="{!IF(tipoBando = true,false,true)}"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!newPRG.Z_CAP__c}"  required="true"/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Provincia"/>
+                <apex:inputField value="{!newPRG.Z_Provincia__c}"  required="true"/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Potenziale IE (€)" rendered="{!!(tipoBando || isCantiere)}" />
+                <apex:inputField value="{!newPRG.Z_Potenziale_IE__c}" rendered="{!!(tipoBando || isCantiere)}" />
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nazione"/>
+                <apex:inputField value="{!newPRG.Z_Nazione__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+
+        </apex:pageBlockSection>
+            <!--
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Ragione Sociale"/>
+                <apex:inputField value="{!acc.Name}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Via"/>
+                <apex:inputField value="{!acc.BillingStreet}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Area di competenza"/>
+                <apex:inputField value="{!acc.Z_Canale_Territori__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Città"/>
+                <apex:inputField value="{!acc.BillingCity}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Partita IVA"/>
+                <apex:inputField value="{!acc.Z_Partita_IVA__c}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Sigla Provincia"/>
+                <apex:inputField value="{!acc.BillingState}"  required="true"/>
+            </apex:pageBlockSectionItem>    
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Telefono"/>
+                <apex:inputField value="{!acc.Phone}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!acc.BillingPostalCode}"  required="true"/>   
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Fax"/>
+                <apex:inputField value="{!acc.Fax}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Nazione"/>
+                <apex:outputField value="{!acc.BillingCountry}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Posta elettronica"/>
+                <apex:inputField value="{!acc.Z_Posta_Elettronica__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Nazione per Cliente Estero"/>
+                <apex:inputField value="{!acc.Z_Descrizione_Nazione__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Riferimento Codifica"/>
+                <apex:inputField value="{!acc.Z_Riferimento_Codifica__c}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Sede Principale"/>
+                <apex:inputField value="{!acc.Z_Sede_Principale__c}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+        -->        
+                
+     </apex:pageBlock>     
+    
+    </apex:form>
+</apex:page>

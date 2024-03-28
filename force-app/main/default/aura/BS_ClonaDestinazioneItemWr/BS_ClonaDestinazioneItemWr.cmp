@@ -1,0 +1,39 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global"
+                controller="BS_ClonaDestinazioneController">
+    
+    <aura:attribute name="noRecord" type="Boolean" default="true"/>
+    <!--<aura:attribute name="bModifyProdWr" type="Boolean" default="false"/>-->
+    <aura:attribute name="riga" type="BS_ClonaDestinazioneController.DestWr"/>
+    <aura:attribute name="destinazioneListWR" type="BS_ClonaDestinazioneController.DestWr[]" />
+	
+    <aura:handler name="change" value="{!v.riga.bSelezionato}" action="{!c.verifyCheck}"/>
+    <!--<aura:handler name="change" value="{!v.bChoiceProd}" action="{!c.verifyCheck}"/>-->
+
+    <tr >
+        <th data-label="Selezionato" scope="row">
+            
+            <ui:inputCheckbox aura:id="chkPN"
+                              name="Selezionato"
+                              value="{!v.riga.bSelezionato}"
+                              />
+            <!-- change="{!c.verifyCheckSingleRow}" value="{!v.riga.bPrezzoNetto}"-->
+            
+        </th>
+        <th data-label="ID DM" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.nameDest}">{!v.riga.nameDest}</div>
+        </th>
+        <th data-label="Ragione Sociale" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.ragioneSociale}">{!v.riga.ragioneSociale}</div>
+        </th>
+        <th data-label="eSic Diretto" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.eSICcodeDir}">{!v.riga.eSICcodeDir}</div>
+        </th>
+        <th data-label="eSic Centr" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.eSICcodeCentr}">{!v.riga.eSICcodeCentr}</div>
+        </th>
+        <th data-label="Codice NAD" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.nadCode}">{!v.riga.nadCode}</div>
+        </th>
+    </tr>	
+</aura:component>

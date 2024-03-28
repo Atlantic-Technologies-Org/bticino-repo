@@ -1,0 +1,10 @@
+.THIS {
+ 	position: relative;
+    overflow: hidden;
+}
+
+.THIS .ggInput {
+    cursor:pointer !important;
+    background-color: #fff !important;
+
+}

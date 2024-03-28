@@ -1,0 +1,127 @@
+<apex:page renderas="Pdf" standardController="Account" extensions="ScontiGGPrint" applyhtmltag="false" showHeader="false">
+<HTML>
+<HEAD>
+	<TITLE>Stampa Richiesta Sconto</TITLE>
+	<STYLE TYPE="text/css" media="all">
+	    html { margin:5mm; }
+	    body {font-family:Arial,sans-serif;font-size:0.6em; }
+	    h3 { text-align: center }
+	    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+	    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+	    table.standard { font-size: 1em; width: 100%; }
+	    .box { border:1px solid #999999; text-align:center; }
+	    .boxLeft { border:1px solid #999999; text-align:left; }
+	    .boxRight { border:1px solid #999999; text-align:right; }   
+	    tr.bold td, td.bold { font-weight: bold; }
+	    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+	    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+	    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+	    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+	    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+	    @page {size: a4; margin: 10mm;}
+	</STYLE>
+	<STYLE TYPE="text/css">
+	    .printButton {
+	        position: absolute;
+	        right: 20px;
+	        top: 20px;
+	        display: none;
+	        }
+	    .checkbox {
+	        width: 50px;
+	        height: 50px;
+	        background-image: $Resource.Accepted};
+	</STYLE>
+</HEAD>
+<body>
+	
+	
+	<table cellpadding="10" cellspacing="0" width="100%" >
+	    <tr class="lineDown spaceAfter50" >
+	        <td valign="baseline" width="100px">
+	            <img id="myimg" src = "{!$Resource.Logo_BT_stampa}" width="100px" />
+	        </td>
+	    </tr>
+	    <tr class="lineDown spaceAfter50"  style="{!if(!lRs.Empty,'','display:none')}">
+	        <td align="center" style="text-align: left; font-size:1.2em;" valign="left">
+	            <b>Richiesta Sconti cliente: {!acc.Name}</b>
+	        </td>
+	        <td width="100px" align="right">
+	            <b>Codice Cliente: {!acc.Z_IDCliente__c}</b>
+	        </td>   
+	     </tr>
+	</table>
+ 
+	<table cellspacing="0" cellpadding="0" class="standard" border="0" style="{!if(!lRs.Empty,'','display:none')}">
+	    <tr class="lineDown" valign="buttom">
+	        <td class="bold" style="font-size:1.2em;" align="left">Richiesta Sconti</td>
+	    </tr>
+	</table>
+	<table cellspacing="2" cellpadding="0" class="standard" border="0" style="{!if(!lRs.Empty,'','display:none')}">
+	    <tr class="lineDown" valign="buttom">
+	        <td width="20%" align="left" class="Left bold">ID RS</td>
+	        <td width="15%" align="left" class="Left bold">Codice Esic</td>
+	        <td width="15%" align="left" class="Left bold">Ereditati Da Cod.Esic</td>
+	        <td width="15%" align="left" class="Left bold">Eredita Da Dest.Esic</td>
+	        <td width="15%" align="left" class="Left bold">Canale Vendita</td>
+	        <td width="10%" align="left" class="Left bold">Data Creazione</td>
+	        <td width="10%" align="left" class="Left bold">Data Ultima Mod</td>
+	    </tr>
+	</table>
+	<table cellspacing="2" cellpadding="0" class="standard" border="0" >
+	    <apex:repeat value="{!lRs}" var="rs">
+	        <tr>
+	            <td width="20%" class="boxLeft">{!rs.Rs}</td>
+	            <td width="15%" class="boxLeft">{!rs.CodEsic}</td>
+	            <td width="15%" class="boxLeft">{!rs.ErDaCEsic}</td>
+	            <td width="15%" class="boxLeft">{!rs.ErDaDEsic}</td>
+	            <td width="15%" class="boxLeft">{!rs.CanVen}</td>
+	            <td width="10%" class="boxLeft">{!rs.DtCrea}</td>
+	            <td width="10%" class="boxLeft">{!rs.dtUmod}</td>
+	        </tr>
+	    </apex:repeat>
+	    <tr class="spaceAfter10">
+	        <td></td>
+	    </tr>
+	</table>
+
+	<table cellspacing="0" cellpadding="0" class="standard" border="0" style="{!if(!lRs.Empty,'','display:none')}">
+	    <tr class="lineDown" valign="buttom">
+	        <td class="bold" style="font-size:1.2em;" align="left">Famiglie di sconto</td>
+	    </tr>   
+	</table>
+
+
+	<table cellspacing="2" cellpadding="0" class="standard" border="0" style="{!if(!lRs.Empty,'','display:none')}">
+	    <tr class="lineDown" valign="buttom">
+	        <td width="40%" align="left" class="Left bold">Macro Famiglia</td>
+	        <td width="10%" align="left" class="Left bold">Famiglia di Sconto</td>
+	        <td width="10%" align="right" class="Left bold">Sconto 1</td>
+	        <td width="10%" align="right" class="Left bold">Sconto 2</td>
+	        <td width="10%" align="right" class="Left bold">Sconto 3</td>
+	        <td width="10%" align="right" class="Left bold">Sconto 4</td>
+	        <td width="10%" align="right" class="Left bold">Sconto AM25</td>
+	    </tr>
+	</table>
+	<table cellspacing="2" cellpadding="0" class="standard" border="0">
+	    <apex:repeat value="{!lFamSco}" var="fs">
+	        <tr>
+	            <td width="40%" class="boxLeft">{!fs.MacroFam}</td>
+	            <td width="10%" class="boxLeft">{!fs.FamSco}</td>           
+	            <td width="10%" class="boxRight">{!fs.Sc1}</td>
+	            <td width="10%" class="boxRight">{!fs.Sc2}</td>
+	            <td width="10%" class="boxRight">{!fs.Sc3}</td>
+	            <td width="10%" class="boxRight">{!fs.Sc4}</td>
+	            <td width="10%" class="boxRight">{!fs.ScAm25}</td>
+	        </tr>
+	    </apex:repeat>
+	    <tr class="spaceAfter10">
+	        <td></td>
+	    </tr>
+	</table>
+	
+	<apex:outputtext rendered="{!lRs.Empty}" style="font-size:1.6em;" value="Nessuna richiesta sconto" />
+	
+</body>
+</HTML>
+</apex:page>

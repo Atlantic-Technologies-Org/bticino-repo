@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/png</contentType>
+    <description>Icone usata per la sezione File custom all&apos;onterno delle opportunità dove vengono riportati tutti i file presenti nelle offerte dell&apos;opportunità in questione</description>
+</StaticResource>

@@ -1,0 +1,59 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                controller="BS_Sezione_ACD_KAP">
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+        .test{
+        height: 80%;
+        }
+    </aura:html>
+
+	<aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="annoFirst" type="String" default=""/>
+    <aura:attribute name="userId" type="String" default=""/>
+    <aura:attribute name="pageNumber" type="Integer" default="0"/>
+    <aura:attribute name="messaggioErrore" type="String" default=""/>
+    <aura:attribute name="listAnno" type="String[]" />
+    <aura:attribute name="prog" type="Z_Progetto__c" />
+    <aura:attribute name="isLightning" type="Boolean" default="true"/>
+    <aura:attribute name="mode" type="String" default=""/>
+    <aura:attribute name="selectedUser" type="User" default="{}" description="Use,for store SELECTED sObject Record"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.setup}" />
+    <aura:handler name="oSelectedEntityEvent" event="c:InputLookupEvt" action="{!c.handleComponentEvent}"/>
+
+    <aura:if isTrue="{!v.messaggioErrore != ''}">
+        <ui:message title="{!v.messaggioErrore}" severity="error" closable="false"></ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.pageNumber == -1}">
+        <ui:message title="{!$Label.c.BSpotenzialiEditAllNoPermission}" severity="error" closable="false"></ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.pageNumber == 0}">
+        <aura:if isTrue="{!v.prog}">
+
+            <div class="slds-col slds-size_1-of-1 mt5 slds-clearfix">
+                <div class="slds-float_right">
+                    <lightning:button variant="brand" label="{!$Label.c.BSpotenzialiEditAllSave}" onclick="{!c.save}" />
+                </div>
+            </div>
+            <lightning:layout horizontalAlign="space" verticalAlign="start" >
+                <lightning:layoutItem flexibility="auto" padding="around-small" size="12">
+                    <ui:inputSelect aura:id="annoId" label="Anno di Competenza" value="{!v.annoFirst}"> <!-- value="{!v.prog.Z_Anno_di_compentenza__c}"-->
+                        <aura:iteration items="{!v.listAnno}" var="item">
+                            <ui:inputSelectOption text="{!item}" label="{!item}" value="{!v.annoFirst == item}" />
+                        </aura:iteration>
+                    </ui:inputSelect>
+                </lightning:layoutItem>
+            </lightning:layout>
+            <lightning:layout horizontalAlign="space" verticalAlign="start" >
+                <lightning:layoutItem flexibility="auto" padding="around-small" size="12">
+                    <c:BS_InputLookupComponent labelString="ACD KAP" objectType="User" selectedUser="{!v.selectedUser}" simpleNewProject="{!v.prog}" />
+                </lightning:layoutItem>
+            </lightning:layout>
+        </aura:if>
+        </aura:if>
+
+</aura:component>

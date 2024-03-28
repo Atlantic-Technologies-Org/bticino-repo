@@ -1,0 +1,39 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" >
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL02}" style="width:100%;">Ricerca Clienti e Lead</a>
+    </li>
+    <!--
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL09}" style="width:100%;">BTicino (BTleg)</a>
+    </li>
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL10}" style="width:100%;">Sul Campo</a>
+    </li>
+	
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL00}" style="width:100%;">Google</a>
+    </li>
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL01}" style="width:100%;">Google Maps</a>
+    </li>
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL03}" style="width:100%;">Monitoraggio Bandi</a>
+    </li>
+	-->    
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL04}" style="width:100%;">Anagrafiche WEA</a>
+    </li>
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL05}" style="width:100%;">Progetti Coinvolto</a>
+    </li>
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL06}" style="width:100%;">Aggiorna Costi KM</a>
+    </li>
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL07}" style="width:100%;">Contratti in Scadenza</a>
+    </li>    
+    <li class="minli"> 
+        <a onclick="{!c.navigateToURL08}" style="width:100%;">Contratti in Manutenzione</a>
+    </li>
+</aura:component>

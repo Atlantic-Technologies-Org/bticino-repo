@@ -1,0 +1,67 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global" 
+                controller="BS_ImportaPreventivo">
+    
+    <aura:attribute name="riga" type="BS_ImportaPreventivo.PrevWr"/>
+    <aura:attribute name="listWr" type="BS_ImportaPreventivo.PrevWr[]"/>
+    <aura:attribute name="paginationList" type="BS_ImportaPreventivo.PrevWr[]"/> 
+    <aura:attribute name="bImportaBtn" type="Boolean" default="true"/>
+    <aura:attribute name="prev2ImportId" type="String" default=""/>
+    <aura:attribute name="messaggioWarning" type="String" default=""/>
+    <aura:attribute name="bCountRighe" type="Boolean" default="false"/>
+    
+    <tr >
+        <th data-label="Selezionato" scope="row">
+            <ui:inputRadio label="" value="{!v.riga.bSelezionato}" change="{!c.onRadio}" disabled="{!!v.riga.bSelezionabile}"/>
+        </th>
+        <th data-label="codicePreventivo" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.codicePreventivo}">{!v.riga.codicePreventivo}</div>
+        </th>
+        <th data-label="tipoPrev" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.tipoPrev}">{!v.riga.tipoPrev}</div>
+        </th>
+        <th data-label="statoPreventivo" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.statoPreventivo}">{!v.riga.statoPreventivo}</div>
+        </th>
+        <th data-label="nomeOpp" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.nomeOpp}">{!v.riga.nomeOpp}</div>
+        </th>
+        <th data-label="note" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.note}">{!v.riga.note}</div>
+        </th>
+<!--
+            recRet.idPreventivo = myOfferta.Id;
+			recRet.bSelezionato = false;
+			recRet.bSelezionabile = true;
+			recRet.note = '';
+			if(myOfferta.Z_Listino_ID__c == null){recRet.bSelezionabile = false;recRet.note = 'Il listino NON è valido.';}
+			recRet.codicePreventivo = myOfferta.Z_Codice__c;
+			recRet.tipoPrev = myOfferta.Z_Tipo__c;
+			recRet.statoPreventivo = myOfferta.Z_Stato__c;
+            recRet.nomeOpp = myOfferta.Opportunity__r.Name;
+            listRet.add(recRet);
+
+
+                        <th class="slds-row-select" scope="col" style="background-color:#E6ECF2">
+                            <div aria-label="dynamicTruncate" title=""/>
+                        </th>
+                        <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                            <div aria-label="dynamicTruncate" title="Cod Prev">Cod Prev</div>
+                        </th>
+                        <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                            <div aria-label="dynamicTruncate" title="Tipo Prev">Tipo Prev</div>
+                        </th>
+                        <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                            <div aria-label="dynamicTruncate" title="Fase">Fase</div>
+                        </th>
+                        <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                            <div aria-label="dynamicTruncate" title="Opportunity">Opportunità</div>
+                        </th>
+                        <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                            <div aria-label="dynamicTruncate" title="Note">Note</div>
+                        </th>                        
+                        
+-->
+
+    </tr>
+</aura:component>

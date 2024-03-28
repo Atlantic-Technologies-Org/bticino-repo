@@ -1,0 +1,43 @@
+<apex:page standardController="Z_Intervento__c" extensions="CreaModulo" tabstyle="Z_Intervento__c" 
+			id="thePage">
+
+	<apex:form id="theForm">
+        <apex:pageBlock title="Seleziona tipo di intervento" mode="edit" id="theBlock">
+        
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Crea" reRender="thePage:theForm:theBlock:theMessage" status="myStatus" rendered="{!!error}"/>
+                <apex:commandButton action="{!cancel}" value="Indietro" rendered="{!error}" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:panelGrid columns="2" cellspacing="5" id="theGrid">
+            
+					<apex:outputLabel value="Visita/Attività" styleClass="labelCol" rendered="{!!ISBLANK(evt.Id)}"/>
+					<apex:outputLink value="{!'/'& evt.Id}" rendered="{!!ISBLANK(evt.Id)}">{!evt.Subject}</apex:outputLink>
+					
+					<apex:outputLabel value="Installatore" styleClass="labelCol" rendered="{!!ISBLANK(con.accountId)}"/>
+					<apex:outputField value="{!con.AccountId}" rendered="{!!ISBLANK(con.accountId)}" />
+					
+					<apex:outputLabel value="Tipo di intervento" styleClass="labelCol" for="mdn"/>
+					<apex:selectList value="{!modIntSelected}" multiselect="false" size="1" styleClass="requiredBlock" id="mdn" disabled="{!!ISBLANK(evt.Id)}">
+						<apex:selectOptions value="{!listSOTipi}"/>
+                    </apex:selectList>
+                    
+			</apex:panelGrid>
+			
+        </apex:pageBlock>
+        
+    </apex:form>
+	
+	<apex:actionStatus id="myStatus">
+	
+        <apex:facet name="start">
+        
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+            						message="Creazione in corso..."	messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+        
+    </apex:actionStatus>
+    
+</apex:page>

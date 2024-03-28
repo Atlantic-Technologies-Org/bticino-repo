@@ -1,0 +1,144 @@
+<apex:page controller="creaMicroSegn" tabStyle="Z_Segnalazioni_Mercato__c" id="thePage">
+    <apex:sectionHeader title="Microsegnalazione" subtitle="Nuova Microsegnalazione"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+
+    <apex:form id="theForm">     
+        <apex:pageBlock title="" mode="edit" id="block">
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!saveMS}" value="Salva"/>
+                <apex:commandButton action="{!cancel}" value="Annulla"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:pageBlockSection title="Informazioni" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Segnalazione Associata"/>
+                <apex:outputField value="{!sm.Z_MM_SM__c}"/>
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Microsegnalazione" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Tipo Segnalazione"/>
+                <apex:inputField value="{!sm.Z_SM_TipoSegn__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Stato"/>
+                <apex:outputField value="{!sm.Z_SM_Stato__c}"/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Descrizione Problema"/>
+                <apex:inputField value="{!sm.Z_SM_DescrProb__c}"/>
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Prodotto" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Descrizione Prodotto"/>
+                <apex:outputField value="{!sm.Z_SM_Desc_Prodotto__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Lotto Prodotto"/>
+                <apex:inputField value="{!sm.Z_MM_LottoProd__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Quantità Pezzi"/>
+                <apex:inputField value="{!sm.Z_MM_QtaPezzi__c}"/>
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Installatore Codificato" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Installatore"/>
+                <apex:inputField value="{!sm.Z_MM_RagSoc__c}"/>
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Installatore" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Ragione Sociale"/>
+                <apex:inputField value="{!sm.Z_MM_RagSoc_UteFin__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Telefono"/>
+                <apex:inputField value="{!sm.Z_MM_Tel_UteFin__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Indirizzo"/>
+                <apex:inputField value="{!sm.Z_MM_Indirizzo_UteFin__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Posta Elettronica"/>
+                <apex:inputField value="{!sm.Z_MM_Email_UteFin__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!sm.Z_MM_Cap_UteFin__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Località"/>
+                <apex:inputField value="{!sm.Z_MM_Loc_UteFin__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Provincia"/>
+                <apex:inputField value="{!sm.Z_MM_PROVUTEFIN__c}"/>
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Proprietario" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nome Proprietario"/>
+                <apex:inputField value="{!sm.Z_MM_Prop__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Telefono"/>
+                <apex:inputField value="{!sm.Z_MM_Tel_Prop__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Indirizzo"/>
+                <apex:inputField value="{!sm.Z_MM_Indirizzo_Prop__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Posta Elettronica"/>
+                <apex:inputField value="{!sm.Z_MM_Email_Prop__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!sm.Z_MM_Cap_Prop__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Località"/>
+                <apex:inputField value="{!sm.Z_MM_Localita_Prop__c}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Provincia"/>
+                <apex:inputField value="{!sm.Z_MM_ProvProp__c}"/>
+            </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

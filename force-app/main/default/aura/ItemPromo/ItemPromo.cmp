@@ -1,0 +1,52 @@
+<aura:component controller="IscrizionePromo"
+	implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+	access="global">
+	<!--<aura:handler name="init" action="{!c.init}" value="{!this}" />-->
+	<aura:attribute name="item" type="Object" />
+	<aura:attribute name="recordId" type="String" />
+	<aura:attribute name="contactEmail" type="String" />
+    <aura:attribute name="contactCell" type="String" />
+	<aura:attribute name="objType" type="String" />
+
+	<div class="slds-tile slds-media ">
+		<div class="slds-media__figure" onclick="{!c.sendInv}">
+			<!--<c:svgIcon svgPath="/resource/slds213/assets/icons/standard-sprite/svg/symbols.svg#campaign" size="medium" category="standard" name="campaign" assistiveText="Corso" />-->
+			<aura:if isTrue="{!v.item.invitato}">
+				<lightning:icon iconName="action:approval" size="medium"
+					alternativeText="Invited" />
+				<!--<c:svgIcon svgPath="/resource/slds213/assets/icons/action-sprite/svg/symbols.svg#approval" size="medium" category="action" name="approval" assistiveText="Selezionato" />-->
+				<aura:set attribute="else">
+					<lightning:icon iconName="action:email" size="medium"
+						alternativeText="Send Invitation" />
+					<!--<c:svgIcon svgPath="/resource/slds213/assets/icons/action-sprite/svg/symbols.svg#email" size="medium" category="action" name="email" assistiveText="Corso" />-->
+				</aura:set>
+			</aura:if>
+		</div>
+		<div class="slds-media__body">
+			<h3 class="slds-truncate" title="Salesforce UX">
+				<a href="javascript:void(0);"><ui:outputText value="{!v.item.promo.Name}" /></a>
+			</h3>
+			<div class="slds-list--horizontal slds-wrap">
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Località">Tipo Promo:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.promo.Z_Tipo_Promozione__c}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Dal">Dal:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.promo.StartDate}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Al">Al:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.promo.EndDate}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="invitato">Invitato:</div>
+				<div class="slds-item--detail slds-truncate">{!
+					((v.item.invitato==true) ? 'Si' : 'No')}</div>
+				<aura:if isTrue="{!v.item.promo.Description!=null}">
+					<div class="slds-item--label slds-text-color--weak slds-truncate"
+						title="Provincia">Description:</div>
+					<div class="slds-item--detail">{!v.item.promo.Description}</div>
+				</aura:if>
+			</div>
+		</div>
+	</div>
+
+</aura:component>

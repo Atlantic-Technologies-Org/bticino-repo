@@ -1,0 +1,355 @@
+<apex:page >
+	<!--
+<apex:page standardController="Z_RichiestaPreventivo__c" extensions="Offerta_RichiestaQuadri" id="thePage">
+
+	<apex:sectionheader title="Richiesta Quadri" 
+                        subtitle="Richiesta Quadri {!$ObjectType.Z_RichiestaPreventivo__c.Label & ' ' & Z_RichiestaPreventivo__c.Name}"/>
+	
+	<apex:pageMessages id="pgMsgs" />
+	 
+	
+	<apex:outputPanel id="opBtn">
+    	<script>
+    		
+    		function getElement(value){
+    		
+    			return document.getElementById(value);
+    		}
+    		
+    		var obj = getElement(('thePage:theForm:block:pbb:btnGo');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    			
+    		obj = getElement(('thePage:theForm:block:pbb:bottom:btnGo');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    		
+    		obj = getElement(('thePage:theForm:block:pbb:btnSave');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    			
+    		obj = getElement(('thePage:theForm:block:pbb:bottom:btnSave');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';		
+    	
+    		obj = getElement(('thePage:theForm:block:pbb:btnSaveExit');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    			
+    		obj = getElement(('thePage:theForm:block:pbb:bottom:btnSaveExit');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    		
+    		obj = getElement(('thePage:theForm:block:pbb:btnApprove');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    			
+    		obj = getElement(('thePage:theForm:block:pbb:bottom:btnApprove');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    	
+    		obj = getElement(('thePage:theForm:block:pbb:btnRej');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    			
+    		obj = getElement(('thePage:theForm:block:pbb:bottom:btnRej');
+    		if(obj!=null)
+    			obj.style.display = {!error}? 'none':'';
+    		
+    	</script>
+    </apex:outputPanel>
+	
+	<apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:CustomStatus BackColor="#FFF" ImageWidth="55" ImageHeight="55" borderColor="#FFFFFF" 
+            				borderSize="0" height="0px" width="0px" ImageUrl="{!$Resource.Loading}"/>
+        </apex:facet>
+    </apex:actionStatus>
+	
+	<apex:variable var="isVendDiretta" value="{!Z_RichiestaPreventivo__c.Z_VenditaDiretta__c}" />
+	<apex:variable var="StatoInAppr" value="{!tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='In Approvazione'}" />
+	<apex:variable var="isUpdateable" value="{!(tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Da Inviare' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Rifiutata' || 
+												tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Richiesta in corso' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Approvata' )}" />
+	<apex:variable var="isApprover" value="{!offCs.Z_ApprRichiestaQuadri__c}" />
+	<apex:variable var="isApproverAndStatoInAppr" value="{!isApprover && StatoInAppr}" />
+	
+	<apex:form id="theForm" >
+
+		<apex:pageBlock id="block">
+			<apex:pageBlockButtons id="pbb">
+				<apex:commandButton id="btnGo" value="Avanti" rendered="{!selOffId!=noSel}" action="{!next}" immediate="{!error}" />
+				<apex:commandButton id="btnSave" value="Salva" action="{!quickSave}" rendered="{!!error && isUpdateable}" />
+				<apex:commandButton id="btnSaveExit" value="Salva ed esci" action="{!save}" rendered="{!!error && isUpdateable}" />
+				<apex:commandButton id="btnApprove" value="Approva" action="{!approva}" rendered="{!isApproverAndStatoInAppr}" />
+				<apex:commandButton id="btnRej" value="Rifiuta" action="{!rifiuta}" rendered="{!isApproverAndStatoInAppr}" />
+				<apex:commandButton value="Esci" action="{!cancel}" immediate="true" />
+			</apex:pageBlockButtons>
+
+
+			<apex:pageBlockSection title="Informazioni Principali" columns="1">
+			
+
+				<apex:pageBlockSection columns="2" id="pbsHeader">
+					<apex:pageBlockSectionItem labelStyle="width:5%" >
+						<apex:outputLabel value="Offerta N°" />
+						<apex:outputField value="{!off.Name}" />
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem />
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Nome FTC Titolare" />
+						<apex:outputField value="{!Z_RichiestaPreventivo__c.Owner.Name}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:outputField value="{!usFTC.Z_CodiceFTCEsic__c}" />
+
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_FTCQuadri__c.Label}" />
+						<apex:actionRegion >
+							<apex:inputField value="{!off.Z_FTCQuadri__c}" required="{!isApproverAndStatoInAppr}"> 
+								<apex:actionSupport event="onchange" action="{!reloadFTCQuadri}" rerender="pgMsgs,pbsHeader" />
+							</apex:inputField>
+						</apex:actionRegion>
+					</apex:pageBlockSectionItem>
+					<apex:outputField value="{!usFTCQuadri.Z_CodiceFTCEsic__c}" />
+					
+					<apex:outputField value="{!off.Z_Esecutore__c}" style="width:100%" />
+                    
+					<apex:inputField value="{!off.Z_Codice__c}" rendered="{!isUpdateable || isApproverAndStatoInAppr}" />
+					<apex:outputField value="{!off.Z_Codice__c}" rendered="{!!isUpdateable && !isApprover}" />
+
+                    <apex:inputField value="{!off.Z_Progettista__c}" style="width:100%" />
+                    
+					<apex:inputField value="{!off.Z_NumCommessa__c}" required="true" rendered="{!isApproverAndStatoInAppr}" />
+					<apex:outputField value="{!off.Z_NumCommessa__c}" rendered="{!!isUpdateable && !StatoInAppr}" />
+
+				</apex:pageBlockSection>
+
+				<apex:pageBlockSection columns="1">
+					<apex:pageBlockSectionItem labelStyle="width:5%" dataStyle="width:90%" rendered="{!isUpdateable || isApprover}">
+						<apex:outputLabel value="Descrizione lavoro" />
+						<apex:inputField value="{!off.Z_DescrLavoro__c}" style="width:100%"  />
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem labelStyle="width:5%" dataStyle="width:90%" rendered="{!!isUpdateable && !isApprover}">
+						<apex:outputLabel value="Descrizione lavoro" />
+						<apex:outputField value="{!off.Z_DescrLavoro__c}" style="width:100%"  />
+					</apex:pageBlockSectionItem>
+					
+				</apex:pageBlockSection>
+
+			</apex:pageBlockSection>
+
+				<apex:pageBlockSection title="Cliente" id="pbsCliente" >
+					
+					<apex:pageBlockSectionItem rendered="{!((tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Da Inviare' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Rifiutata' || 
+																									tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Richiesta in corso' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Approvata' )
+																									||	offCs.Z_ApprRichiestaQuadri__c
+																									)}" >
+						<apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_IntestCliente__c.Label}" />
+						<apex:actionRegion >
+							<apex:inputField value="{!off.Z_IntestCliente__c}" required="true" style="width:100%" >
+								<apex:actionSupport event="onchange" action="{!reloadIntestatarioCliente}" rerender="pgMsgs,pbsCliente" />
+							</apex:inputField>
+						</apex:actionRegion>
+					</apex:pageBlockSectionItem>
+					
+					<apex:outputField value="{!off.Z_IntestCliente__c}" rendered="{!!isUpdateable && !isApprover}" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:outputField value="{!tmpIntestCli.Name}" />
+					
+					<apex:pageBlockSectionItem />
+					
+					<apex:outputField value="{!tmpIntestCli.BillingStreet}" />
+					
+					<apex:outputField value="{!tmpIntestCli.BillingPostalCode}" />
+					
+					<apex:outputField value="{!tmpIntestCli.BillingCity}" />
+					
+					<apex:outputField value="{!tmpIntestCli.BillingState}" />
+
+					<apex:pageBlockSectionItem rendered="{!isUpdateable || isApprover}" >
+						<apex:outputLabel value="Riferimento per chiarimenti tecnici, sig./ing." />
+						<apex:inputField value="{!off.Z_RiferimentoTecnico__c}" style="width:100%" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem rendered="{!isUpdateable || isApprover}" >
+						<apex:outputLabel value="Telefono" />
+						<apex:inputField value="{!off.Z_TelefonoRifTec__c}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem rendered="{!!isUpdateable && !isApprover}" >
+						<apex:outputLabel value="Riferimento per chiarimenti tecnici, sig./ing." />
+						<apex:outputField value="{!off.Z_RiferimentoTecnico__c}" style="width:100%" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem rendered="{!!isUpdateable && !isApprover}" >
+						<apex:outputLabel value="Telefono" />
+						<apex:outputField value="{!off.Z_TelefonoRifTec__c}" />
+					</apex:pageBlockSectionItem>
+					
+				</apex:pageBlockSection>
+				
+
+				<apex:pageBlockSection title="Intestatario della dichiarazione di conformità" id="pbsIntest" rendered="{!((tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Da Inviare' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Rifiutata' || 
+																									tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Richiesta in corso' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Approvata' )
+																									||	offCs.Z_ApprRichiestaQuadri__c
+																									)}"> 
+					<apex:facet name="header">
+						<apex:outputPanel >
+						<h3>Intestatario della dichiarazione di conformità</h3><span style="margin-right:20px"/>
+							<apex:actionRegion >
+								<apex:commandLink value="Copia Dati Cliente" action="{!copiaIntestCliente}" rerender="pbsIntest" />
+							</apex:actionRegion>
+						</apex:outputPanel>
+					</apex:facet>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_IntestDichConf__c.Label}" />
+						<apex:actionRegion >
+							<apex:inputField value="{!off.Z_IntestDichConf__c}" style="width:100%">
+								<apex:actionSupport event="onchange" action="{!reloadIntestatario}" rerender="pbsIntest" />
+							</apex:inputField>
+						</apex:actionRegion>
+					</apex:pageBlockSectionItem>
+
+					<apex:pageBlockSectionItem />
+					
+					<apex:inputField value="{!off.Z_NomeIntest__c}" style="width:100%" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:inputField value="{!off.Z_IndirizzoIntest__c}" style="width:100%" />
+					
+					<apex:inputField value="{!off.Z_CAPIntest__c}" />
+					
+					<apex:inputField value="{!off.Z_CittaIntest__c}" style="width:100%" />
+					
+					<apex:inputField value="{!off.Z_ProvIntest__c}" />
+					
+					<apex:inputField value="{!off.Z_EmailCertSchemi__c}" style="width:100%" rendered="{!isUpdateable || isApprover}" />
+
+				</apex:pageBlockSection>
+			
+
+				<apex:pageBlockSection title="Intestatario della dichiarazione di conformità" rendered="{!!isUpdateable && !isApprover}">
+				
+					<apex:outputField value="{!off.Z_IntestDichConf__c}" rendered="{!!isUpdateable && !isApprover}" />
+					<apex:pageBlockSectionItem />
+					<apex:outputField value="{!off.Z_NomeIntest__c}" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:outputField value="{!off.Z_IndirizzoIntest__c}" />
+					
+					<apex:outputField value="{!off.Z_CAPIntest__c}" />
+					
+					<apex:outputField value="{!off.Z_CittaIntest__c}" />
+					
+					<apex:outputField value="{!off.Z_ProvIntest__c}" />
+					
+					<apex:outputField value="{!off.Z_EmailCertSchemi__c}" style="width:100%" />
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection title="Dati Cliente GG o VD" id="pbsGGVD">
+				
+					<apex:outputField value="{!off.Z_Cliente_GGVD__c}" style="width:100%" rendered="{!!isUpdateable && !isApprover}" />
+					<apex:pageBlockSectionItem rendered="{!((tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Da Inviare' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Rifiutata' || 
+																									tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Richiesta in corso' || tmpOffStatoQuadri.Z_StatoRichiestaQuadri__c='Approvata' )
+																									||	offCs.Z_ApprRichiestaQuadri__c
+																									)}">
+						<apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_Cliente_GGVD__c.Label}" />
+						<apex:actionRegion >
+							<apex:inputField value="{!off.Z_Cliente_GGVD__c}" required="true" style="width:100%"> 
+								<apex:actionSupport event="onchange" action="{!reloadClienteGGVD}" rerender="pbsGGVD" />
+							</apex:inputField>
+						</apex:actionRegion>
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem />
+
+					<apex:outputField value="{!tmpAccGGVD.BillingCity}" />
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Codice GG/VD" />
+						<apex:outputText value="{!codiceCliente}"  />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Destinazione GG/VD" />
+						<apex:outputText value="{!codiceSede}"  />
+					</apex:pageBlockSectionItem>
+
+					<apex:inputField value="{!off.Z_Fax_GGVD__c}" rendered="{!isUpdateable || isApprover}" />
+					<apex:inputField value="{!off.Z_Email_GGVD__c}" style="width:100%" rendered="{!isUpdateable || isApprover}" />
+					
+					<apex:inputField value="{!off.Z_NumOrdine_GGVD__c}" rendered="{!isUpdateable || isApprover}" />
+					<apex:inputField value="{!off.Z_DataOrdine__c}" rendered="{!isUpdateable || isApprover}" />
+					
+					<apex:outputField value="{!off.Z_Fax_GGVD__c}" rendered="{!!isUpdateable && !isApprover}" />
+					<apex:outputField value="{!off.Z_Email_GGVD__c}" style="width:100%" rendered="{!!isUpdateable && !isApprover}" />
+					
+					<apex:outputField value="{!off.Z_NumOrdine_GGVD__c}" rendered="{!!isUpdateable && !isApprover}" />
+					<apex:outputField value="{!off.Z_DataOrdine__c}" rendered="{!!isUpdateable && !isApprover}" />
+					
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection title="Dati consegna" rendered="{!isUpdateable || isApprover}">
+				
+					<apex:inputField value="{!off.Z_DataConsegna__c}" required="true" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:inputField value="{!off.Z_TrasportoDa__c}" style="width:100%" />
+					<apex:inputField value="{!off.Z_TrasportoTipo__c}" style="width:100%" />
+					
+					<apex:inputField value="{!off.Z_ConsegnaPresso__c}" style="width:100%" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:inputField value="{!off.Z_TrasportoIndirizzo__c}" style="width:100%" />
+					<apex:inputField value="{!off.Z_TrasportoCAP__c}" />
+					
+					<apex:inputField value="{!off.Z_TrasportoCitta__c}" style="width:100%" />
+					<apex:inputField value="{!off.Z_TrasportoProvincia__c}" />
+					
+					<apex:inputField value="{!off.Z_PersonaContatto__c}" style="width:100%" />
+					<apex:inputField value="{!off.Z_TrasportoTelefono__c}" style="width:100%" />
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection title="Dati consegna"  rendered="{!!isUpdateable && !isApprover}">
+				
+
+
+					<apex:outputField value="{!off.Z_DataConsegna__c}" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:outputField value="{!off.Z_TrasportoDa__c}" />
+					<apex:outputField value="{!off.Z_TrasportoTipo__c}" />
+					
+					<apex:outputField value="{!off.Z_ConsegnaPresso__c}" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:outputField value="{!off.Z_TrasportoIndirizzo__c}" />
+					<apex:outputField value="{!off.Z_TrasportoCAP__c}" />
+					
+					<apex:outputField value="{!off.Z_TrasportoCitta__c}" />
+					<apex:outputField value="{!off.Z_TrasportoProvincia__c}" />
+					
+					<apex:outputField value="{!off.Z_PersonaContatto__c}" style="width:100%" />
+					<apex:outputField value="{!off.Z_TrasportoTelefono__c}" />
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection columns="1" rendered="{!isUpdateable || isApprover}">
+					<apex:pageBlockSectionItem labelStyle="width:5%" >
+						<apex:outputLabel value="NOTE FTC" />
+						<apex:inputField value="{!off.Z_NoteFTC__c}" style="width:100%" />
+					</apex:pageBlockSectionItem>
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection columns="1" rendered="{!!isUpdateable && !isApprover}">
+					<apex:pageBlockSectionItem labelStyle="width:5%" >
+						<apex:outputLabel value="NOTE FTC" />
+						<apex:outputField value="{!off.Z_NoteFTC__c}" style="width:100%" />
+					</apex:pageBlockSectionItem>
+				</apex:pageBlockSection>
+		</apex:pageBlock>
+	
+	</apex:form>
+
+-->
+</apex:page>

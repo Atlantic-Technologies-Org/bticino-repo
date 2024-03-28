@@ -1,0 +1,47 @@
+<apex:page controller="SelezioneMicroSegn" tabStyle="Z_Segnalazioni_Mercato__c" id="thePage">
+    <apex:sectionHeader title="Microsegnalazioni" subtitle="Elenco delle Microsegnalazioni ASSEGNATE o IN GESTIONE STC disponibili"/>
+    
+    <apex:form id="theForm">
+        <apex:pageBlock title="Ricerca Microsegnalazioni" mode="edit" id="theBlock">
+            
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!findMicro}" value="Cerca" reRender="thePage:panelRisultati" status="statusRicerca" disabled="{!existSM}"/>
+                <apex:commandButton action="{!cancel}" value="Indietro"/>
+            </apex:pageBlockButtons>
+             <apex:panelGrid columns="2" id="theGrid">
+                <apex:outputLabel value="Prodotto" styleClass="labelCol" for="campoRicercaPrd"/>
+                <apex:inputField value="{!sm.Z_SM_Desc_Prodotto__c}" id="campoRicercaPrd"/>
+            </apex:panelGrid>
+        </apex:pageBlock>
+    </apex:form>
+
+    <apex:outputPanel id="panelRisultati">  
+        <apex:form id="theForm2">
+            <apex:pageBlock title="Risultati della Ricerca" mode="edit" id="theBlock2">
+                    <apex:actionStatus id="statusRicerca" startText="Ricerca in corso..."/>
+                    <apex:actionStatus id="statusSalvataggio">
+                    <apex:facet name="start">
+                        <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                        </apex:facet>
+                    </apex:actionStatus>
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!saveMS}" value="Salva" reRender="thePage:panelRisultati" status="statusSalvataggio" disabled="{!existSM}"/>
+                    </apex:pageBlockButtons>
+                    
+                    <apex:pageMessages rendered="true" id="theMessage"/>
+
+                    <apex:pageblockTable value="{!lMicro}" var="m">                                             
+                        <apex:column headerValue="Microsegnalazione"><apex:inputCheckbox value="{!m.Z_MM_AssSM__c}" id="theCheckbox" disabled="false"/>
+                            <apex:outputLink value="{!UrlFor($Action.Z_Segnalazioni_Mercato__c.View,m.Id)}" target="_blank">
+                                {!m.Name}
+                        </apex:outputLink>
+                        </apex:column> 
+                        <apex:column headerValue="Descrizione problema">{!m.Z_SM_DescrProb__c}</apex:column>
+                        <apex:column headerValue="Descr Prod">{!m.Z_SM_Desc_Prodotto__r.Name}</apex:column>
+                        <apex:column headerValue="Codice Prod">{!m.Z_SM_Desc_Prodotto__r.ProductCode}</apex:column>                                                                
+                    </apex:pageblockTable>                   
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel> 
+       
+</apex:page>

@@ -1,0 +1,22 @@
+<!--
+ - Created by lsenesi on 2/25/2019.
+ -->
+
+<apex:page id="DilazioneScadutiPage" standardController="Account">
+
+    <apex:includeLightning />
+
+    <body>
+        <div id="myDivId"/>
+        <script>
+            var accountId = '{!Account.Id}';
+            $Lightning.use("c:DilazioneScadutiApp", function() {
+            $Lightning.createComponent(
+                "c:DilazioneScaduti",
+                { recordId : accountId },
+                "myDivId"
+                );
+            });
+         </script>
+    </body>
+</apex:page>

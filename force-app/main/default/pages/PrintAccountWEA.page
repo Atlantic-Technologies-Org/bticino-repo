@@ -1,0 +1,626 @@
+<apex:page renderas="Pdf" standardController="Account" extensions="PrintAccountWEA">
+<HTML>
+<HEAD>
+<TITLE>Stampa del Cliente {!acc.Name}</TITLE>
+<STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:0.6em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }   
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page {size: a4; margin: 10mm;}
+</STYLE>
+<STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+
+
+</HEAD>
+<body>
+<table cellpadding="10" cellspacing="0" width="100%">
+    <tr class="lineDown spaceAfter5">
+        <td valign="baseline" width="100px">
+            <!--apex:image id="theImage" value="{!$Resource.Logo_BT_stampa}" width="100px"/-->
+            <!--img id="myimg" src = "{!logoBTPath}" width="100px" /--> 
+            <img id="myimg" src = "{!$Resource.Logo_BT_stampa}" width="100px" />
+        </td>
+        <td align="center" style="text-align: center; font-size:1.2em;" valign="center">
+            <b>Stampa Cliente: {!acc.Name}</b>
+        </td>
+        <td width="100px" align="right">
+            <b>Stato Cliente: {!acc.Z_Stato_Cliente__c}</b>
+        </td>   
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Informazioni Cliente</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Ragione Sociale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Name}</td>
+        <td class="bold" width="15%" align="right">Codice Cliente</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_IDCliente__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Area di competenza</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Canale_Territori__c}</td>
+        <td class="bold" width="15%" align="right">Area</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_MacroArea__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Partita IVA</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Partita_IVA__c}</td>
+        <td class="bold" width="15%" align="right">Codice Fiscale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Codice_Fiscale__c}</td>
+    </tr>   
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Il cliente è un gruppo</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Flag_Gruppo__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Appartiene al Gruppo</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!accAppGruppo.Name}</td>          
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Il cliente è un consorzio</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Flag_Consorzio__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Appartiene al Consorzio</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!accAppCons.Name}</td>            
+    </tr>
+    <tr valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Non fatturabile</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Stato_Fatt__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Sede principale</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Sede_Principale__c}"/>
+        </td>
+    </tr> 
+    <tr valign="middle"> 
+        <td colspan="2" class="bold" width="15%" align="right">Rifiuta dati di Sell Out</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Rifiuta_Dati_Sell_Out__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Cliente Seguito</td>
+        <td width="2%"></td>
+         <!--  Roberto 14/10/2016
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Cliente_Seguito__c}"/>
+        </td>
+        -->
+    </tr>        
+    <tr class="spaceAfter5"> 
+        <td colspan="2" class="bold" width="15%" align="right">Pubblica Amministrazione</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_PA__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right">Data Avvio SFE</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.Z_Data_Avvio_SFE__c}"/>
+        </td>
+    </tr> 
+    <tr class="lineDown spaceAfter5" valign="middle"> 
+        <td colspan="2" class="bold" width="15%" align="right">Fatturato Potenziale Annuo</td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            <apex:outputField value="{!acc.KYC_FatturatoPotenziale__c}"/>
+        </td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td valign="middle" width="15%" align="left">
+            
+        </td>
+    </tr>                                  
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Informazione Indirizzo</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Indirizzo</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.BillingStreet}</td>
+        <td class="bold" width="15%" align="right">Descrizione Nazione</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!descNaz.Name}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!indLoca}</td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left"></td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.BillingCountry}</td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left"></td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bold" width="15%" align="right">Civico</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.ADSF__HouseNumber__c}</td>
+        <td class="bold" width="15%" align="right">Validazione</td>
+        <td width="2%"></td>        
+        <td valign="baseline" width="20px" align="left">
+            <img id="myimg" src = "{!IF( ADSF_Validated && ADSF_Status=='Validated', $Resource.AD_ValidateAccount,
+                                     IF( NOT ADSF_Validated || ADSF_Status=='Not Validated', $Resource.AD_NotValidateAccount,
+                                     IF( ADSF_Validated && ADSF_Status=='Partially Validated',  $Resource.AD_PartialValidated,
+                                     IF( ADSF_Validated && ADSF_Status=='Manually Validated', $Resource.AD_ManuallyValidated, ' '))))}" 
+                                     width="20px" />                     
+        </td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Telefono</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Phone}</td>
+        <td class="bold" width="15%" align="right">Sito Web</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!IF(acc.Website<>null,'http://'+acc.Website,'')}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Telefono 2</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Telefono_2__c}</td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left"></td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Fax</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Fax}</td>
+        <td class="bold" width="15%" align="right">Macrocategoria</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria__c}</td>    
+    </tr>
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Posta elettronica</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Posta_Elettronica__c}</td>
+        <td class="bold" width="15%" align="right"></td>
+        <td width="2%"></td>
+        <td width="20%" align="left"></td>
+    </tr>
+</table>
+<!--table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter10" valign="top">
+        <td class="bold">Marchi Cliente</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria BT</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_BT__c}</td>
+        <td class="bold" width="15%" align="right">Categoria BT</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_BT__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria LG</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_LG__c}</td>
+        <td class="bold" width="15%" align="right">Categoria LG</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_LG__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria CM</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_CM__c}</td>
+        <td class="bold" width="15%" align="right">Categoria CM</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_CM__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria ZUC</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_ZUC__c}</td>
+        <td class="bold" width="15%" align="right">Categoria ZUC</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_ZUC__c}</td>
+    </tr>
+    <tr class="lineDown spaceAfter10" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Macrocategoria MSE</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Macrocategoria_MSE__c}</td>
+        <td class="bold" width="15%" align="right">Categoria MSE</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Categoria_MSE__c}</td>
+    </tr>
+</table-->
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Indirizzo Fatturazione</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Ragione Sociale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Ragione_Sociale_Fatturazione__c }</td>
+        <td class="bold" width="15%" align="right">Partita IVA</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Partita_IVA_Fatturazione__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Indirizzo</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Indirizzo_Fatturazione__c}</td>
+        <td class="bold" width="15%" align="right">CAP</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_CAP_Fatturazione__c}</td>
+    </tr>
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Località</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Localita_Fatturazione__c}</td>
+        <td class="bold" width="15%" align="right">Provincia</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Provincia_Fatturazione__c}</td>
+    </tr>    
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Indirizzo Sede Legale</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Ragione Sociale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Ragione_Sociale_sede_legale__c }</td>
+        <td class="bold" width="15%" align="right">Partita IVA</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Partita_IVA_sede_legale__c}</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Indirizzo</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Indirizzo_sede_legale__c}</td>
+        <td class="bold" width="15%" align="right">CAP</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_CAP_Sede_Legale__c}</td>
+    </tr>
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Località</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Localita_sede_legale__c}</td>
+        <td class="bold" width="15%" align="right">Provincia</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Provincia_sede_legale__c}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Informazioni Estero</td>
+    </tr>
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">CdS</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_CdS__c}</td>
+        <td class="bold" width="15%" align="right">Codice listino estero</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_Codice_listino_estero__c}</td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <!--  Roberto 29/08/2019 per adegamento Corruption Check
+        <td class="bold">Know Your Customer</td> -->
+        <td class="bold">Controlli Compliance</td>
+    </tr>
+    <tr class="spaceAfter5">
+        <td colspan="2" class="bold" width="15%" align="right">Embargo Totale/Parziale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_KYC_Embargo__c}</td>
+        <!-- 29/07/2022:ABorsani replaced for BICSWT-1354 WEA - NUOVA DUE DILIGENCE
+        <td class="bold" width="15%" align="right">Appartenenza Lista KYC</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.Z_KYC_Appartenenza__c}</td>
+        -->
+        <td colspan="3" />
+        <!-- -->
+    </tr>
+    <!--  Roberto 29/08/2019 per adeguamento Corruption Check -->
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Corruption Check</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.KYC_CorruptionCheck__c}</td>
+        <!-- 29/07/2022:ABorsani replaced for BICSWT-1354 WEA - NUOVA DUE DILIGENCE
+        <td class="bold" width="15%" align="right">Feedback Ufficio Legale</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.FeedbackUfficioLegale__c}</td>
+        -->
+        <td colspan="3" />
+        <!-- -->
+    </tr>
+</table>
+<!-- Modifica Roberto 29/8/2019 per inserimento campi Fatturazione Elettronica -->
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Fatturazione Elettronica</td>
+    </tr>
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td colspan="2" class="bold" width="15%" align="right">Email PEC SDI</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.EmailPecSdi__c}</td>
+        <td class="bold" width="15%" align="right">Codice SDI</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!acc.CodiceSDI__c}</td>
+    </tr>  
+</table>
+<!-- Modifica Roberto 7/3/2011 per inserimento campo INFORMAZIONI AGGIUNTIVE -->
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Informazioni Aggiuntive</td>
+    </tr>
+    <tr class="lineDown spaceAfter5" valign="middle">
+        <td><TextArea cols="200" rows="5" style="width:100%">
+                        {!acc.Description} </TextArea></td>
+    </tr>    
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="spaceAfter5" valign="top">
+        <td class="bold">Informazioni sul sistema</td>
+    </tr>
+    <tr class="spaceAfter10">
+        <td colspan="2" class="bold" width="15%" align="right" valign="top">Creato da</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!uCreatedBy.Name}</td>
+        <td class="bold" width="15%" align="right">Autore ultima modifica</td>
+        <td width="2%"></td>
+        <td width="20%" align="left">{!uLastModify.Name}</td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Codici Cliente Bic Esic</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="22%" align="left" class="Left bold">Codice Cliente Bic</td>
+        <td width="22%" align="left" class="Left bold">Codice Cliente Esic</td>
+        <td width="16%" align="left" class="Left bold">Flag Obsoleto Esic</td>
+        <td width="20%" align="left" class="Left bold">Data ultima modifica</td>
+        <td width="20%" align="left" class="Left bold">Data creazione</td>
+    </tr>
+</table>    
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!cliBE}" var="ccBE">
+        <tr>
+            <td width="22%" class="boxLeft">{!ccBE.ccBIC}</td>
+            <td width="22%" class="boxLeft">{!ccBE.ccESIC}</td>
+            <td width="16%" class="boxLeft">{!IF(ccBE.flagObsoleto=true,'si','no')}</td>
+            <td width="20%" class="boxLeft">{!ccBE.DtUltimaMod}</td>
+            <td width="20%" class="boxLeft">{!ccBE.DtCreazione}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter10">
+        <td></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Destinazioni Merce eSIC</td>
+    </tr>
+</table>            
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="9%" align="left" class="Left bold">ID DM</td>
+        <td width="8%" align="left" class="Left bold">Dt Creaz</td>
+        <td width="10%" align="left" class="Left bold">Operazione</td>
+        <td width="9%" align="left" class="Left bold">Tipo Cliente</td>
+        <td width="17%" align="left" class="Left bold">Ragione Sociale</td>
+        <td width="19%" align="left" class="Left bold">Località - Indirizzo</td>
+        <td width="10%" align="left" class="Left bold">Cod eSIC Dir</td>
+        <td width="11%" align="left" class="Left bold">Cod eSic Centr</td>
+        <td width="7%" align="left" class="Left bold">Cod NAD</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!dMerce}" var="dm">
+        <tr>
+            <td width="9%" class="boxLeft">{!dm.idDM}</td>
+            <td width="8%" class="boxLeft">{!dm.dtCreazione}</td>
+            <td width="10%" class="boxLeft">{!dm.Operazione}</td>
+            <td width="9%" class="boxLeft">{!dm.TipoCli}</td>
+            <td width="17%" class="boxLeft">{!dm.RagSociale}</td>
+            <td width="19%" class="boxLeft">{!dm.Localita}</td>
+            <td width="10%" class="boxLeft">{!dm.CodEsicDir}</td>
+            <td width="11%" class="boxLeft">{!dm.CodEsicCentr}</td>
+            <td width="7%" class="boxLeft">{!dm.CodNad}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter10">
+        <td></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Macrofamiglie Trattate</td>
+    </tr>   
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="10%" align="left" class="Left bold">ID MT</td>
+        <td width="9%" align="left" class="Left bold">Dt Creaz</td>
+        <td width="17%" align="left" class="Left bold">Cond.Pagamento</td>
+        <td width="17%" align="left" class="Left bold">Macrofamiglia</td>
+        <td width="8%" align="left" class="Left bold">Fatt Centr</td>
+        <td width="21%" align="left" class="Left bold">FTC Assegnato</td>
+        <td width="8%" align="left" class="Left bold">C.Listino</td>
+        <td width="5%" align="left" class="Left bold">Sc.C.</td>
+        <td width="5%" align="left" class="Left bold">Decl</td>      
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!macroFamTratt}" var="mt">
+        <tr>
+            <td width="10%" class="boxLeft">{!mt.Name}</td>
+            <td width="9%" class="boxLeft">{!mt.dtCreazione}</td>           
+            <td width="17%" class="box">{!mt.CondPagamento}</td>
+            <td width="17%" class="boxLeft">{!mt.MacroFam}</td>
+            <td width="8%" class="box">{!IF(mt.FattCentr=true,'si','no')}</td>
+            <td width="21%" class="boxLeft">{!mt.FtcAssegnato}</td>
+            <td width="8%" class="boxLeft">{!mt.CodListino}</td>
+            <td width="5%" class="boxLeft">{!mt.ScontoCassa}</td>
+            <td width="5%" class="box">{!IF(mt.Declassificata=true,'si','no')}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter10">
+        <td></td>
+    </tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Banca Cliente Fatturabile</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="20%" align="left" class="Left bold">Nome Banca</td>
+        <td width="8%" align="left" class="Left bold">ID BA</td>
+        <td width="9%" align="left" class="Left bold">Dt Creaz</td>
+        <td width="26%" align="left" class="Left bold">IBAN</td>
+        <td width="8%" align="left" class="Left bold">Cod Paese</td>
+        <td width="4%" align="left" class="Left bold">CIN</td>
+        <td width="6%" align="left" class="Left bold">ABI</td>
+        <td width="6%" align="left" class="Left bold">CAB</td>   
+        <td width="13%" align="left" class="Left bold">N. Conto Corr</td>    
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!bancaCliFatt}" var="bf">
+        <tr>
+            <td width="20%" class="boxLeft">{!bf.Name}</td>
+            <td width="8%" class="boxLeft">{!bf.idBa}</td>
+            <td width="9%" class="boxLeft">{!bf.dtCreazione}</td>
+            <td width="26%" class="boxLeft">{!bf.Iban}</td>
+            <td width="8%" class="boxLeft">{!bf.CodPaese}</td>
+            <td width="4%" class="boxLeft">{!bf.Cin}</td>
+            <td width="6%" class="boxLeft">{!bf.Abi}</td>
+            <td width="6%" class="boxLeft">{!bf.Cab}</td>
+            <td width="13%" class="boxLeft">{!bf.NumCc}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter10">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Documenti WEA</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="15%" align="left" class="Left bold">Nome Doc WEA</td>
+        <td width="10%" align="left" class="Left bold">ID DM</td>
+        <td width="12%" align="left" class="Left bold">ID MT</td>
+        <td width="10%" align="left" class="Left bold">ID BA</td>
+        <td width="25%" align="left" class="Left bold">Tipo Documenti</td>
+        <td width="18%" align="left" class="Left bold">Utente Inseritore</td>
+        <td width="10%" align="left" class="Left bold">Dt creazione</td>   
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!ldocumWEA}" var="d">
+        <tr>
+            <td width="15%" class="boxLeft">{!d.nome}</td>
+            <td width="10%" class="boxLeft">{!d.iddm}</td>
+            <td width="12%" class="boxLeft">{!d.idmf}</td>
+            <td width="10%" class="boxLeft">{!d.idba}</td>
+            <td width="25%" class="boxLeft">{!d.tipoDoc}</td>
+            <td width="18%" class="boxLeft">{!d.utente}</td>
+            <td width="10%" class="boxLeft">{!d.dtCreaz}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td class="bold" style="font-size:1.2em;" align="left">Note</td>
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <tr class="lineDown" valign="buttom">
+        <td width="7%" align="left" class="Left bold">Tipo</td>
+        <td width="40%" align="left" class="Left bold">Titolo</td>
+        <td width="26%" align="left" class="Left bold">Correlato a</td>
+        <td width="12%" align="left" class="Left bold">Ultima modifica</td>
+        <td width="15%" align="left" class="Left bold"> Creato da </td>   
+    </tr>
+</table>
+<table cellspacing="2" cellpadding="0" class="standard" border="0">
+    <apex:repeat value="{!noteMsg}" var="n">
+        <tr>
+            <td width="7%" class="boxLeft">{!n.tipo}</td>
+            <td width="40%" class="boxLeft">{!n.titolo}</td>
+            <td width="26%" class="boxLeft">{!n.correlatoA}</td>
+            <td width="12%" class="boxLeft">{!n.dtUltimaMod}</td>
+            <td width="15%" class="boxLeft">{!n.creatoDa}</td>
+        </tr>
+    </apex:repeat>
+    <tr class="spaceAfter20">
+        <td></td>
+    </tr>
+</table>
+<table cellspacing="0" cellpadding="0" class="standard" border="0">
+    <tr class="lineUp lineDown" valign="buttom">
+        <td width="8%" class="bold" align="right">Utente: </td>
+        <td width="2%"></td>
+        <td width="30%" align="left">{!uPrint.Name}</td>
+        <td width="40%"></td>
+        <td width="8%" class="bold" align="right">Data: </td>
+        <td width="2%"></td>
+        <td width="10%" align="left">{!dateNow}</td>
+    </tr>
+</table>
+</body>
+</HTML>
+</apex:page>

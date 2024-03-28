@@ -1,0 +1,276 @@
+<apex:page controller="trasferisciClientiFTCFTC"  sidebar="true" id="page"> <!--tabStyle="gestioneParchiClienti__tab"-->
+    <script src="/soap/ajax/15.0/connection.js" type="text/javascript"></script>
+    <script src="/soap/ajax/15.0/apex.js" type="text/javascript"></script>
+    <script language="javascript">
+        function x() { 
+            sforce.connection.login('{!user}', '{!pwd}');
+        }
+
+        function deselect(obj) {
+            var i = 0;
+            var el= document.getElementById('page:form:block:change_owner_section:section_item_1:table:' + i + ':new_ftc');
+            
+           while (el != null) {
+            if (el != obj && obj.selectedIndex != 0) el.selectedIndex = 0;
+            el = document.getElementById('page:form:block:change_owner_section:section_item_1:table:' + i + ':new_ftc');
+                i++;
+            }
+        }
+    </script>
+  <apex:sectionHeader title="Gestione Parco Clienti" subtitle="Trasferisci da FTC a FTC" id="section_header" />
+  <apex:form id="form">
+  
+      <apex:outputText value="{!USER_TERRITORY_ID}" id="user_territory_id_to_delete" style="display: none; " />
+      <apex:outputText value="{!USER_TERRITORY}" id="user_territory_to_insert" style="display: none; " />
+      <apex:outputText value="{!ACCOUNT_IDS}" id="account_ids_for_roolback" style="display: none; " />
+      <apex:outputText value="{!OWNER_ID}" id="owner_id_for_roolback" style="display: none; " />
+      <apex:outputText value="{!USER_TERRITORY_ROOLBACK}" id="user_territory_for_roolback" style="display: none; " />
+
+    <p><apex:outputLink value="/apex/gestioneParcoClienti">Torna a Gestione Parco Clienti</apex:outputLink></p>
+   <apex:pageblock title="Region {!region}" id="block">
+      <apex:panelGrid columns="2" id="grid">
+          <apex:image title="Region {!region}" url="{!CASE(region,'01',$Resource.Region01,
+                                                                       '02',$Resource.Region02,
+                                                                       '05',$Resource.Region05,
+                                                                       '06',$Resource.Region06,
+                                                                       '08',$Resource.Region08,
+                                                                       '09',$Resource.Region09,
+                                                                       '14',$Resource.Region14,
+                                                                       '15',$Resource.Region15,
+                                                                       '31',$Resource.Region31,
+                                                                       '32',$Resource.Region32,
+                                                                       'DIY', $Resource.DIY,
+                                                                       '' )}"/>
+            <apex:panelGroup id="group">
+             <apex:pageMessage title="Selezionare un FTC per gestire il suo parco clienti."  severity="info" strength="2" rendered="{!ISNULL(selFTC)}" />
+             <apex:pageMessage title="FTC Selezionato: {!selFTC_Name}"   severity="info" strength="2" rendered="{!NOT(ISNULL(selFTC))}" />  
+             <apex:pageMessage title="Selezionare un cliente dall'elenco e il FTC a cui assegnarlo."    severity="info" strength="2" rendered="{!NOT(ISNULL(selFTC))}" />  
+            <apex:pageMessages id="messages" escape="true" />
+           </apex:panelGroup>
+      </apex:panelGrid>
+        <apex:pageBlockSection title="Seleziona FTC" columns="1" id="sel_ftc_section">
+            <apex:pageBlockSectionItem id="section_item_1" >
+             <apex:outputLabel value="FTC" for="sel_ftc" id="sel_ftc_label" />
+                  <apex:selectList value="{!selFTC}" size="1" id="sel_ftc" style="width: 50%" onchange="deselect(this)">
+                <apex:selectOptions value="{!FTCtoSelect}"></apex:selectOptions>
+                </apex:selectList>
+          </apex:pageBlockSectionItem>
+         <apex:pageBlockSectionItem id="section_item_2">
+            <apex:commandButton value="Seleziona"/>
+          </apex:pageBlockSectionItem>
+       </apex:pageBlockSection>
+
+        <apex:pageBlockSection title="Trasferisci Cliente" columns="1" id="change_owner_section" rendered="{!NOT( ISNULL(selFTC) )}">
+    <apex:pageBlockSectionItem id="section_item_1" >
+      <apex:pageBlockTable value="{!accountWrappers}" var="aw" id="table">
+        <apex:column >
+          <apex:facet name="header">Ragione Sociale</apex:facet>
+          <apex:outputLink value="/{!aw.account_instance.id}">{!aw.account_instance.name}</apex:outputLink>
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Codice Cliente</apex:facet>
+          <apex:outputField value="{!aw.account_instance.Z_IDCliente__c}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Città</apex:facet>
+          <apex:outputField value="{!aw.account_instance.billingCity}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Provincia</apex:facet>
+          <apex:outputField value="{!aw.account_instance.billingState}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Macrocategoria</apex:facet>
+          <apex:outputField value="{!aw.account_instance.Z_Macrocategoria__c}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Cognome titolare</apex:facet>
+          <apex:outputField value="{!aw.account_instance.owner.LastName}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Nome titolare</apex:facet>
+          <apex:outputField value="{!aw.account_instance.owner.FirstName}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Alias titolare</apex:facet>
+          <apex:outputField value="{!aw.account_instance.owner.Alias}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Sede principale</apex:facet>
+          <apex:outputField value="{!aw.account_instance.Z_Sede_Principale__c}" />
+        </apex:column>
+        <apex:column >
+          <apex:facet name="header">Territorio</apex:facet>
+          <apex:outputLink value="/{!aw.territory_instance.id}">{!aw.territory_instance.name}</apex:outputLink>
+        </apex:column><!--/*Migrazione Territory CHECK*/-->
+        <apex:column >
+                <apex:facet name="header">Nuovo FTC</apex:facet>
+                <apex:selectList value="{!aw.newFTC}" size="1" id="new_ftc" style="width: 100%; " onchange="deselect(this)">
+                 <apex:selectOptions value="{!FTC}"></apex:selectOptions>
+                </apex:selectList>
+        </apex:column>
+      </apex:pageBlockTable>      
+          </apex:pageBlockSectionItem>
+         <apex:pageBlockSectionItem id="section_item_2">
+            <apex:commandButton value="Trasferisci il cliente al FTC selezionato" id="trasferisci" action="{!changeOwner}" />
+      </apex:pageBlockSectionItem>
+       </apex:pageBlockSection>
+    </apex:pageBlock>
+  </apex:form>
+  
+    <script language="javascript">
+          var val = document.getElementById("page:form:user_territory_id_to_delete");
+          if (val != null) {
+                var user_territory_id = eval( val.innerHTML );
+                if (user_territory_id.length > 0) {
+                    function success(result) {
+                        if (result[0].getBoolean("success")) {
+                        var val = document.getElementById("page:form:user_territory_to_insert");
+                                  
+                      if (val != null) {          
+                                var user_territory = eval( val.innerHTML );
+                                if (user_territory.length > 0) {
+                                    var user_territory_conv = new Array ();
+                                    for (var index = 0;  index < user_territory.length; index++) {
+                                        var obj = new sforce.SObject("UserTerritory2Association");
+                                        obj.UserId = user_territory[ index ].UserId;
+                                        obj.Territory2Id = user_territory[ index ].Territory2Id;
+                                        user_territory_conv.push( obj );/*Migrazione Territory CHECK*/
+                                    }
+                                    
+                                    function success_2(result) {
+                                        if (result[0].getBoolean("success")) {
+                                            // TODO
+                                        } else {
+                                            a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                                            o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                                                   x();
+                                            sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                                        
+                                            var user_territory = eval( document.getElementById("page:form:user_territory_for_roolback").innetHTML );
+                                            if (user_territory.length > 0) {
+                                                var user_territory_conv = new Array ();
+                                                for (var index = 0;  index < user_territory.length; index++) {
+                                                    var obj = new sforce.SObject("UserTerritory2Association");
+                                                    obj.UserId = user_territory[ index ].UserId;
+                                                    obj.Territory2Id = user_territory[ index ].Territory2Id;
+                                                    user_territory_conv.push( obj );/*Migrazione Territory CHECK*/
+                                                }
+                                                       x();
+                                               sforce.connection.create( user_territory_conv );
+                                            }
+                                        }
+                                    }
+                                    
+                                    function failed_2(error) {
+                                        a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                                        o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                                               x();
+                                        sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                                        
+                                        var user_territory = eval( document.getElementById("page:form:user_territory_for_roolback").innetHTML);
+                                        if (user_territory.length > 0) {
+                                            var user_territory_conv = new Array ();
+                                            for (var index = 0;  index < user_territory.length; index++) {
+                                                var obj = new sforce.SObject("UserTerritory2Association");
+                                                obj.UserId = user_territory[ index ].UserId;
+                                                obj.Territory2Id = user_territory[ index ].Territory2Id;
+                                                user_territory_conv.push( obj );/*Migrazione Territory CHECK*/
+                                            }
+                                                   x();
+                                           sforce.connection.create( user_territory_conv );
+                                        }
+                                    }
+                                    
+                                    sforce.connection.sessionId='{!$Api.Session_ID}';
+                                           x();
+                                    var insResult = sforce.connection.create( user_territory_conv, {onSuccess : success_2, onFailure : failed_2} );
+                                }
+                            }
+                        } else {
+                            a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                            o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                                   x();
+                            sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                        }
+                    }
+                    
+                    function failed(error) {
+                        a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                        o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                               x();
+                        sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                    }
+    
+                  sforce.connection.sessionId='{!$Api.Session_ID}';
+                       x();
+                    sforce.connection.deleteIds( user_territory_id, {onSuccess : success, onFailure : failed} );
+                        
+                    } else { 
+                        var val = document.getElementById("page:form:user_territory_to_insert");
+                                  
+                      if (val != null) {          
+                                var user_territory = eval( val.innerHTML );
+                                if (user_territory.length > 0) {
+                                    var user_territory_conv = new Array ();
+                                    for (var index = 0;  index < user_territory.length; index++) {
+                                        var obj = new sforce.SObject("UserTerritory2Association");
+                                        obj.UserId = user_territory[ index ].UserId;
+                                        obj.Territory2Id = user_territory[ index ].Territory2Id;
+                                        user_territory_conv.push( obj );/*Migrazione Territory CHECK*/
+                                    }
+                                    
+                                    function success_2(result) {
+                                        if (result[0].getBoolean("success")) {
+                                            // TODO
+                                        } else {
+                                            a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                                            o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                                                   x();
+                                            sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                                        
+                                            var user_territory = eval( document.getElementById("page:form:user_territory_for_roolback").innetHTML );
+                                            if (user_territory.length > 0) {
+                                                var user_territory_conv = new Array ();
+                                                for (var index = 0;  index < user_territory.length; index++) {
+                                                    var obj = new sforce.SObject("UserTerritory2Association");
+                                                    obj.UserId = user_territory[ index ].UserId;
+                                                    obj.Territory2Id = user_territory[ index ].Territory2Id;
+                                                    user_territory_conv.push( obj );/*Migrazione Territory CHECK*/
+                                                }
+                                                     x();
+                                               sforce.connection.create( user_territory_conv );
+                                            }
+                                        }
+                                    }
+                                    
+                                    function failed_2(error) {
+                                        a_ids = eval( document.getElementById("page:form:account_ids_for_roolback").innerHTML );
+                                        o_id = document.getElementById("page:form:owner_id_for_roolback").innerHTML;
+                                               x();
+                                        sforce.apex.execute('WebService_UserTerritory', 'doRoolBack', { account_ids: a_ids, owner_id: o_id});
+                                        
+                                        var user_territory = eval( document.getElementById("page:form:user_territory_for_roolback").innetHTML);
+                                        if (user_territory.length > 0) {
+                                            var user_territory_conv = new Array ();
+                                            for (var index = 0;  index < user_territory.length; index++) {
+                                                var obj = new sforce.SObject("UserTerritory2Association");
+                                                obj.UserId = user_territory[ index ].UserId;
+                                                obj.Territory2Id = user_territory[ index ].Territory2Id;
+                                                user_territory_conv.push( obj );/*Migrazione Territory CHECK*/
+                                            }
+                                                   x();
+                                           sforce.connection.create( user_territory_conv );
+                                        }
+                                    }
+                                    
+                                    sforce.connection.sessionId='{!$Api.Session_ID}';
+                                           x();
+                                    var insResult = sforce.connection.create( user_territory_conv, {onSuccess : success_2, onFailure : failed_2} );
+                                }
+                            }
+                    }
+            }
+    </script>
+  
+</apex:page>

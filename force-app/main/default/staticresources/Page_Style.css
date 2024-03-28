@@ -1,0 +1,24 @@
+td.record_new {
+	font-weight: bold;
+	color: red;
+}
+
+td.record_edit {
+	text-decoration: italic;
+	color: blue;
+}
+
+input.size {
+	width: 80px;
+}
+
+.cell {
+	margin: 0px 10px;
+}
+
+span.cell_header {
+	display: inline-block;
+	padding-left: 12px;
+	padding-right: 12px;
+	width: 80px;
+}

@@ -1,0 +1,13 @@
+<apex:page standardController="CampaignMember" extensions="InvioInvitiPromozioni" action="{!GestioneInvito}">
+<apex:form >
+    <apex:pageMessages />
+	<apex:inputHidden value="{!CampaignMember.ContactId}"/>
+    <apex:inputHidden value="{!CampaignMember.CampaignId}"/>
+    <apex:inputHidden value="{!CampaignMember.Z_NumeroInviti__c}"/>
+    <apex:inputHidden value="{!CampaignMember.Z_EV_InvitatoDa__c}"/>
+	<apex:outputfield value="{!CampaignMember.Z_EV_DataUltimoInvito__c}" rendered="false"/> 
+    <apex:inputHidden value="{!CampaignMember.Status}"/>
+    <apex:inputHidden value="{!CampaignMember.Id}"/>
+    <apex:commandButton value="Indietro" action="{!back}" rendered="{!(errorMessage != null)}"/>
+</apex:form>
+</apex:page>

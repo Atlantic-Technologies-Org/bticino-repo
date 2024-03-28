@@ -1,0 +1,17 @@
+Id,Name,RecordTypeId,Z_Canale__c,Z_Codice__c,Z_Fase__c,Z_Invio_Automatico__c,Z_Invio_Auto_Recupero__c,Z_Modalita_Approvazione__c,Z_PaginaEditRighe__c,Z_Recupero_Periodico__c,Z_Tipologia__c,Z_Tipo_Fatturato_Effettivo__c,Z_tolleranza_erogazioneMO__c
+a0kM0000000p9a1IAA,"SO. Prezzo netto spot",012200000009YQlAAM,"Sell out",10,,true,false,,mdn10,false,Spot,"Sell In",0.0
+a0k20000000Gt6IAAS,"SO. Diretta su CF",012200000009YQlAAM,"Sell out",08,,false,false,,mdn08,false,Spot,,10.0
+a0k20000000Gt6JAAS,"Materiale Omaggio",012200000009YQmAAM,,MR01,"Chiusa Vinta",false,false,01,,false,,"Sell In",
+a0k20000000Gt6KAAS,"Nota di credito",012200000009YQmAAM,,MR02,"Chiusa Vinta",false,false,01,,false,,"Sell In",
+a0k20000000Gt6LAAS,"Fattura Passiva",012200000009YQmAAM,,MR03,"Chiusa Vinta",false,false,01,,false,,"Sell In",
+a0k20000000Gt6MAAS,"SO. Cotto e mangiato",012200000009YQlAAM,"Sell out",07,,true,false,,mdn07,false,,,10.0
+a0k20000000Gt6NAAS,"Sconto Merce",012200000009YQmAAM,,MR05,"Chiusa Vinta",true,false,01,,false,,"Sell In",
+a0k20000000Gt6OAAS,"Prezzo Netto",012200000009YQmAAM,,MR06,"Chiusa Vinta",true,false,02,,false,,"Sell In",0.0
+a0k20000000Gt6PAAS,"SO. CS prezzo netto",012200000009YQlAAM,"Sell out",09,,true,false,,mdn09,false,,,0.0
+a0k20000000Gt6QAAS,"SI. Extra su ordine",012200000009YQlAAM,"Sell in",04,,true,false,,mdn04,false,Spot,,0.0
+a0k20000000Gt6RAAS,"SO. Continuativa",012200000009YQlAAM,"Sell out",05,,true,false,,mdn05,true,Periodico,"Sell Out CF",0.0
+a0k20000000Gt6SAAS,"SI. Promo venduto GG",012200000009YQlAAM,"Sell in",02,,true,false,,mdn02,true,Periodico,"Sell Out",0.0
+a0k20000000Gt6TAAS,"SI. Promo periodo",012200000009YQlAAM,"Sell in",03,,true,false,,mdn03,false,Periodico,"Sell In",0.0
+a0k20000000Gt6UAAS,"SO. Lista recuperi",012200000009YQlAAM,"Sell out",06,,true,false,,mdn06,false,Spot,,0.0
+a0k20000000Gt6VAAS,"Extrasconto su ordine",012200000009YQmAAM,,MR04,"Chiusa Vinta",true,false,02,,false,,"Sell In",
+a0k20000000Gt6WAAS,"SI. Accordi con GG",012200000009YQlAAM,"Sell in",01,,true,false,,mdn01,true,Periodico,"Sell In",0.0

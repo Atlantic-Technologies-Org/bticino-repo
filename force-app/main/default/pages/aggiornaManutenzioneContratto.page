@@ -1,0 +1,71 @@
+<apex:page standardController="Contract" extensions="Aggiorna_Manutenzione_Contratto" id="thePage">
+    
+    <apex:pageMessages id="theMessage" />
+    
+    <apex:form >
+        <apex:pageBlock title="Manutenzione Contratto" mode="edit" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Salva" rendered="{!allowSave}" />
+                <apex:commandButton action="{!cancel}" value="Indietro"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection id="pbsContr" title="Contratto" columns="2" showHeader="true">  
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Codice Contratto"/>
+                    <apex:outputText value="{!codContratto}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Codice Impianto"/>
+                    <apex:outputText value="{!codImpianto}"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection id="pbsContrMan" title="Dettagli Manutenzione" columns="2" showHeader="true">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Data I° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Data_Prima_Manutenzione__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Data II° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Data_Seconda_Manutenzione__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Alert I° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Alert_prima_Manutenzione__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Alert II° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Alert_seconda_Manutenzione__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="N. Intervento I° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Num_Intervento_I_Manut__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="N. Intervento II° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Num_Intervento_II_Manut__c}"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Note I° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Note_I_Manutenzione__c}"/>
+                </apex:pageBlockSectionItem> 
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Note II° Manutenzione"/>
+                    <apex:inputField value="{!contratto.Z_Note_II_Manutenzione__c}"/>
+                </apex:pageBlockSectionItem> 
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+    </apex:form>
+
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+    
+
+</apex:page>

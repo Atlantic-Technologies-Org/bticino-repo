@@ -1,0 +1,80 @@
+<aura:component>
+    <!--START ATTRIBUTi-->
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="isPN" type="Boolean"/>
+    <aura:attribute name="isVD" type="Boolean" />
+    <aura:attribute name="righeList" type="List" />
+    <aura:attribute name="checkAll" type="Boolean" />
+    <aura:attribute name="checkAllPN" type="Boolean" />
+    <aura:attribute name="checkAllNPN" type="Boolean" />
+    <aura:attribute name="selectedRigheList" type="SObject[]" /> <!--lista righe wrapper selezionate per la modifica massiva-->
+    <aura:attribute name="selectedAccountFromConf" type = "Account" />
+    <aura:attribute name="selectedCampaignFromConf" type = "Campaign" /><!--BICSWITCHON POC4 Promozione-->
+    <aura:attribute name="backFromFuture" type="Boolean" />
+    <aura:attribute name="ttAndMrList" type="List" />
+    <aura:attribute name="ttList" type="List" />
+    <aura:attribute name="mrList" type="List" />
+    <aura:attribute name="isMobile" type="Boolean" />
+    <aura:attribute name="atLeast1NegArt" type="Boolean"/>
+    <aura:attribute name="righeTipoTrat" type="SObject[]" />
+    <aura:attribute name="loaded" type="Boolean" default="true" />
+
+    <aura:attribute name="recuperoList" type="String[]" /> <!-- BICSWITCHON 16/07/2020-->
+    <aura:attribute name="nettoIQList" type="String[]" /><!-- BICSWITCHON 16/07/2020-->
+    <aura:attribute name="scontoBaseList" type="String[]" /><!-- BICSWITCHON 16/07/2020-->
+    <aura:attribute name="rtOpty" type="String" /><!-- /*BICSWITCHON POC3 fidelizzazione*/-->
+    <aura:attribute name="totRecupero" type="Decimal" /><!-- /*BICSWITCHON POC4 Segnalazioni*/-->
+    <!--END ATTRIBUTI-->
+    <!--START HANDLER-->
+    <aura:handler name="recalculateRecupero" event="c:recalculateRecupero" action="{!c.recalculateRecupero}"/>
+    <aura:handler name="change" value="{!v.righeList}" action="{!c.recalculateRecupero}"/><!--//Segnalazine 159B MRicotta-->
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+    <!--END HANDLER-->
+
+    <table class="slds-table slds-table_bordered slds-table_fixed-layout slds-max-medium-table_stacked-horizontal slds-m-vertical_small slds-wrap">
+        <c:BS_TestataTableGeneraTrattativa isPN="{!v.isPN}" isVD="{!v.isVD}" checkAll="{!v.checkAll}" checkAllPN="{!v.checkAllPN}" checkAllNPN="{!v.checkAllNPN}" rtOpty="{!v.rtOpty}"/>
+        <tbody> 
+            <aura:iteration items="{!v.righeList}" var="objectItem" indexVar="index">
+                <c:BS_RigaTrattativaFromOli rtOpty ="{!v.rtOpty}" loaded ="{!v.loaded}" righeTipoTrat="{!v.righeTipoTrat}"  atLeast1NegArt="{!v.atLeast1NegArt}" isMobile="{!v.isMobile}" backFromFuture="{!v.backFromFuture}" isPN="{!v.isPN}" rigaWrapper="{!objectItem}" isVD="{!v.isVD}" checkAll="{!v.checkAll}" checkAllPN="{!v.checkAllPN}" checkAllNPN="{!v.checkAllNPN}" selectedRigheList="{!v.selectedRigheList}" righeList="{!v.righeList}" selectedAccountFromConf="{!v.selectedAccountFromConf}" ttAndMrList="{!v.ttAndMrList}" mrList="{!v.mrList}" ttList="{!v.ttList}" recuperoList="{!v.recuperoList}" infoIndex="{!index}" nettoIQList="{!v.nettoIQList}" scontoBaseList="{!v.scontoBaseList}" selectedCampaignFromConf="{!v.selectedCampaignFromConf}"/><!-- BICSWITCHON 16/07/2020 recuperoList infoIndex nettoIQList scontoBaseList --><!--BICSWITCHON POC4 Promozione-->
+            </aura:iteration>
+            <!-- /*BICSWITCHON POC4 Segnalazioni*/-->
+            <tr class="slds-p-vertical_small">
+                <aura:if isTrue="{!v.isPN}">
+                    <th></th>
+                    <th></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                </aura:if>
+                <aura:if isTrue="{!!v.isPN}">
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                    <th ></th>
+                </aura:if>
+                <th class="slds-text-title_caps" scope="col">
+                    <div aria-label="dynamicTruncate" title="Recupero" class="divCurrency paddingLeftNetto" >
+                        <lightning:formattedNumber value="{!v.totRecupero}" minimumFractionDigits="4" maximumFractionDigits="4"/>
+                    </div>
+                </th>
+            </tr>
+        </tbody>
+
+    </table>
+</aura:component>

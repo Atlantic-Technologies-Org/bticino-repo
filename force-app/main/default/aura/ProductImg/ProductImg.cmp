@@ -1,0 +1,16 @@
+<aura:component >
+    <aura:attribute name="product" type="Object" />
+    <aura:attribute name="prodottiAllestimentoMap" type="Object" />
+    <aura:attribute name="prodottiAllestimento" type="Z_ProdottoAllestimento__c[]" />
+    <aura:attribute name="prodottiAllestimentoToDelete" type="Z_ProdottoAllestimento__c[]"/>
+	<style>
+    	.selectedImg{
+            background-color : #1589ee !important;
+        }
+    </style>
+    <!--<div class="slds-p-around_x-small slds-col slds-size_6-of-12 selectedImg">-->
+    <div class="{!'slds-p-around_x-small slds-col slds-size_6-of-12 ' + ((v.product.selected) ? 'selectedImg' : '')}" border="1px">
+    	<img onclick="{! c.selectImg}" src="{!v.product.Z_URLImmagine__c}"/>
+        {!v.product.Name}
+    </div>
+</aura:component>

@@ -1,0 +1,75 @@
+<apex:page controller="invioMailContrattoController" tabStyle="Contract" id="thePage">
+    <apex:sectionHeader title="Invio Email" subtitle="Gestione Invio Email da Contratto" />
+    <apex:pageMessages rendered="true" id="theMessage" />
+    <apex:form id="theForm">
+    
+    <apex:pageBlock id="theBlock">
+        <apex:pageBlockButtons >
+            <apex:commandButton value="Torna al Contratto" action="{!cancel}"/>
+            <apex:commandButton value="Torna a Scelta Email" action="{!cancelEmail}" rendered="{!!error}"/>
+            <apex:commandButton value="Invia Email" action="{!sendEmail}" rendered="{!!error}" />
+        </apex:pageBlockButtons>
+        <apex:pageBlockSection id="theSectionContract" columns="2" title="Dettagli Contratto" collapsible="false">
+            <apex:outputField value="{!co.Name}"/>
+            <apex:outputField value="{!co.Status}"/>             
+            <apex:outputField value="{!imp.Z_Cod_Impianto__c}"/>
+            <apex:outputField value="{!imp.Name}"/>
+        </apex:pageBlockSection>   
+        <apex:pageBlockSection id="theSection" columns="1" title="Impostazioni Email" collapsible="false">
+            <apex:pageBlockSectionItem rendered="{!IF(isMailGenerica,true,false)}">
+                <apex:outputLabel for="indiGen" value="Indirizzo To"/>
+                <apex:inputText id="to" value="{!destGen}" style="widht:500px" size="50"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem rendered="{!IF(isMailGenerica,false,true)}">
+                <apex:outputLabel for="indi" value="Indirizzo To"/>
+                <apex:inputText id="to" value="{!co.Z_Email_Proprietario__c}" style="widht:500px" size="50"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="indiCC" value="Indirizzi Cc"/>
+                <apex:inputText id="toCc" value="{!toCc}" style="widht:200px" size="50"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem rendered="{!IF(isMailGenerica,true,false)}">
+                <apex:outputLabel for="object" value="Oggetto"/>
+                <apex:inputText id="obj" value="{!oggettoGen}" style="widht:200px" size="50"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem rendered="{!IF(isMailGenerica,false,true)}">
+                <apex:outputLabel for="object" value="Oggetto"/>
+                <apex:outputText id="obj" value="{!oggetto}" style="widht:200px"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem rendered="{!IF(isMailGenerica,false,true)}">
+                <apex:outputLabel for="body" value="Testo"/>
+                <apex:outputText id="body" value="{!emailText}" style="widht:200px"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="body" value="{!IF(isMailGenerica,'Testo','Testo Aggiuntivo')}"/>
+                <apex:inputTextArea id="body" value="{!emailTextAgg}" cols="100" rows="10"/>
+            </apex:pageBlockSectionItem> 
+        </apex:pageBlockSection>
+
+        <apex:pageBlockSection id="attachSection" columns="2" title="Gestione allegati" collapsible="false">
+            <apex:repeat value="{!newAttachments}" var="newAtt">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Seleziona allegato:"/>                      
+                    <apex:inputFile value="{!newAtt.body}" filename="{!newAtt.name}" contentType="{!newAtt.ContentType}" style="font: 100% 'helvetica',helvetica,sans-serif;"/>
+                </apex:pageBlockSectionItem>
+            </apex:repeat>        
+            <apex:pageBlockSectionItem >
+                <apex:outputText value="" />
+                <apex:outputText value="" />
+            </apex:pageBlockSectionItem>                        
+            <apex:commandButton value="Aggiungi allegati" action="{!addAttachment}" rendered="{!!error}"/>
+            <apex:commandButton value="Rimuovi selezionati" action="{!removeAttachment}" rendered="{!tblAttRender}"/>
+        </apex:pageBlockSection>
+
+        <apex:pageBlockTable id="filesTable" value="{!listCustAtt}" var="f" cellpadding="5" cellspacing="2" width="400px" rendered="{!tblAttRender}">
+            <apex:column >
+                <apex:inputCheckBox value="{!f.selected}" />
+            </apex:column>
+            <apex:column headerValue="Nome" >
+                <apex:outputText value="{!f.att.Name}" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none"/>
+            </apex:column>
+        </apex:pageBlockTable>
+        
+    </apex:pageBlock>    
+    </apex:form>
+</apex:page>

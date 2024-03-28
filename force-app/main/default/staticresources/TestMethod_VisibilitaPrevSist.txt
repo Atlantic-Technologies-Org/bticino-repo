@@ -1,0 +1,8 @@
+Z_CodProd__c,Z_CostoFisso__c,Z_CostoUdM__c,Z_CostoUnitarioTotale__c,Z_Descrizione__c,Z_DescrTradotta__c,Z_DimA__c,Z_DimB__c,Z_DimC__c,Z_DimU__c,Z_LivelloGrpPrevSist__c,Z_MargineModifica__c,Z_Margine__c,Z_NoteDim__c,Z_Posizione__c,Z_PrezzoGGFisso__c,Z_PrezzoGGVar__c,Z_PrezzoListinoFisso__c,Z_PrezzoListino__c,Z_PrezzoUnitarioVariabile__c,Z_PrezzoVendita__c,Z_Quantita__c,Z_Sconto__c,Z_Sistema__c,Z_TotaleCosto__c
+true,false,false,false,true,false,false,false,false,false,false,false,false,false,true,true,false,true,false,false,false,true,false,"My Home",false
+true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,true,true,true,true,true,true,"EDM Italia;EDM Estero",true
+true,true,false,false,true,false,false,false,false,false,false,true,true,false,true,true,false,true,false,false,true,true,true,"GammaP speciale;Cablofil speciale;Ceb quadri speciali;Ups - Metasystem",true
+true,true,false,false,true,false,false,false,false,false,false,true,true,false,true,true,false,true,false,false,true,true,false,"Sistemi terziari",true
+true,true,false,false,true,false,false,false,false,false,true,true,true,false,true,true,false,true,true,false,true,true,false,Quadri,true
+true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,"Zucchini Italia;Zucchini Estero",true
+true,true,false,false,true,false,false,false,false,false,true,true,true,false,true,true,false,true,false,false,true,true,true,"Media Tensione",false

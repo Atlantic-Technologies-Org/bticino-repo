@@ -1,0 +1,69 @@
+<apex:page standardController="Z_Offerta__c" extensions="Offerta_ContentList" tabStyle="ContentVersion" >
+    
+    <apex:form >
+    
+        <apex:pageBlock >
+        	
+        	<apex:repeat value="{!listCont}" var="contWrap">
+        
+        		<span style="font-weight:bolder">{!contWrap.Name}</span>
+        		
+	        	<apex:pageBlockTable value="{!contWrap.listCC}" var="cCont">
+	        	
+	        		<apex:column headerValue="{!$ObjectType.ContentVersion.Fields.Title.Label}" >
+	                    <apex:outputLink value="{!'/'& cCont.cv.Id}" target="_blank">
+	                        {!cCont.cv.title}
+	                    </apex:outputLink>
+	                </apex:column>
+	                <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Name.Label}" >
+	                    <apex:outputField value="{!cCont.cv.Z_Offerta__r.Name}" />
+	                </apex:column>
+	                
+	                <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.CreatedDate.Label}">
+	                    <apex:outputField value="{!cCont.cv.CreatedDate}" />
+	                </apex:column>
+	                <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.LastModifiedDate.Label}">
+	                    <apex:outputField value="{!cCont.cv.LastModifiedDate}" />
+	                </apex:column>
+	                <apex:column value="{!cCont.cv.Z_UltimaVersione__c}" />
+	                <apex:column headerValue="{!$Label.Author}">
+	                    <apex:outputField value="{!cCont.cv.Owner.Name}" />
+	                </apex:column>
+	                <apex:column headerValue="{!$Label.FileType}">
+	                    <apex:outputText value="{!cCont.cvFileExt}" /> 
+	                </apex:column>
+
+	        	</apex:pageBlockTable>
+	        	
+        		<br/>
+        	</apex:repeat>
+        	
+        	<!-- 
+            <apex:pageBlockTable value="{!listCont}" var="cont" >
+            
+            	<apex:column headerValue="{!$ObjectType.ContentVersion.Fields.Title.Label}" >
+                    <apex:outputLink value="{!'/'& cont.cv.Id}" target="_blank">
+                        {!cont.cv.title}
+                    </apex:outputLink>
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Name.Label}" >
+                    <apex:outputField value="{!cont.cv.Z_Offerta__r.Name}" />
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.CreatedDate.Label}">
+                    <apex:outputField value="{!cont.cv.CreatedDate}" />
+                </apex:column>
+                <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.LastModifiedDate.Label}">
+                    <apex:outputField value="{!cont.cv.LastModifiedDate}" />
+                </apex:column>
+                <apex:column headerValue="{!$Label.Author}">
+                    <apex:outputField value="{!cont.cv.Owner.Name}" />
+                </apex:column>
+                <apex:column headerValue="{!$Label.FileType}">
+                    <apex:outputText value="{!cont.cvFileExt}" /> 
+                </apex:column>
+            </apex:pageBlockTable>
+             -->
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

@@ -1,0 +1,142 @@
+<!-- BICSWT294 <apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Opportunity" id="thePage"> -->
+<apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Trattativa__c" id="thePage" lightningStylesheets="true">
+    <style>
+		body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+			border-radius: .25rem;
+			background-color: {!coloreiconaTrattativa};
+			background-image: url({!iconaTrattativa});
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 2rem;
+			width: 2rem;
+			height: 2rem;
+			display: inline-block;
+		}
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+		#salesFroceSource_StatusBox {
+			z-index: 991;
+		}
+		#salesforceSource_blurybackground {
+			z-index: 990;
+		}
+        .inputSmall {
+            width: 60px;
+            padding: 0 .5rem;
+        }
+        .inputMedium {
+            width: 70px;
+            padding: 0 .5rem;
+        }
+        .inputLarge {
+            width: 100%;
+            padding: 0 .5rem;
+        }
+    </style>
+    <apex:includeScript value="{!$Resource.ScriptEditRigheMDN}"/>
+    <!-- BICSWT294 <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Z_Tipo_MDN__c}" subtitle="Trattativa: {!trattativa.Name}"/> -->
+    <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Tipo_Trattativa__c}" subtitle="Trattativa: {!trattativa.Name}"/>
+    <apex:form id="theForm">
+        <apex:pageBlock title="Righe MDN" mode="edit" id="theBlock">
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!saveOther}" value="Calcola" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!save}" value="Salva" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:outputPanel id="panelRisultati">
+            <br/>
+            <apex:outputLabel value="Ricarica GG Trattativa" style="font-weight:bold;" />
+            <!-- BICSWT294<apex:inputField value="{!trattativa.Z_Ricarica_GG__c}" /> -->
+             <!-- <apex:commandButton value="Imposta ricarica GG" onclick="setRicaricaGG()" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/> -->
+            <!-- BICSWT294 <apex:commandButton value="Imposta ricarica GG" action="{!RicaricaGG}" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="myStatus"/> -->
+            <br/><br/>
+            <apex:dataTable value="{!RigheMDN}" var="r" id="tableArticoli" rowClasses="Odd,Even" styleClass="list">
+                <apex:column >
+                    <apex:facet name="header">Famiglia/Articolo</apex:facet>
+                    <apex:outputField value="{!r.Z_Prodotto__c}" id="name"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Cod prodotto</apex:facet>
+                    <apex:outputField value="{!r.Z_Codice_prodotto__c}" id="codice"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">GG punto vendita</apex:facet>
+                    <apex:outputField value="{!r.Z_GG_Rif__c}" id="ggRif"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Qta conf</apex:facet>
+                    <apex:outputField value="{!r.Z_Qconfezione__c}" id="qtyConfezione1"/>
+                    <apex:inputHidden value="{!r.Z_Qconfezione__c}" id="qtyConfezione"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Qta target</apex:facet>
+                    <apex:inputField value="{!r.Z_Quantit_Target__c}" id="qtyTarget" styleClass="inputSmall" onchange="checkTargetQuantity(this);"/>
+                </apex:column>
+                 <apex:column >
+                    <apex:facet name="header">Prezzo List GG (UP)</apex:facet>
+                    <apex:outputField value="{!r.Z_Prezzo_UP__c}" id="prezzoGGstd"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Prezzo RR (UP)</apex:facet>
+                    <apex:outputField value="{!r.Z_RR_UP__c}" id="prezzoRR"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Tot GG Netto</apex:facet>
+                    <apex:outputField value="{!r.Z_TotGGnetto__c}" id="totGGNetto"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Tot CF Netto</apex:facet>
+                    <apex:outputField value="{!r.Z_TotMFNetto__c}" id="totMFNetto"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Netto speciale CF (UP)</apex:facet>
+                    <apex:inputField value="{!r.Z_NettospecMF__c}" id="nettoSpecMF" styleClass="inputLarge"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Tot netto spec CF</apex:facet>
+                    <apex:outputField value="{!r.Z_TotNettospecMF__c}" id="totMFNettoSpec"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Ricarica GG</apex:facet>
+                    <apex:inputField value="{!r.Z_RicaricaGG__c}" id="ricaricaGG" styleClass="inputSmall"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Netto speciale GG (UP)</apex:facet>
+                    <apex:outputField value="{!r.Z_NettospecGG__c}" id="nettoSpecGG"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Tot netto spec GG</apex:facet>
+                    <apex:outputField value="{!r.Z_TotNettospecGG__c}" id="totGGNettoSpec"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Sct extra</apex:facet>
+                    <apex:outputField value="{!r.Z_Extra_UP__c}" id="scontoExtra"/>
+                </apex:column>
+                <apex:column ><!--BICSWITCHON POC4 Semaforo-->
+                    <apex:facet name="header">Semaforo</apex:facet>
+                    <apex:outputField value="{!r.Semaforo__c}" id="semaforo"/>
+                </apex:column>
+            </apex:dataTable>
+            </apex:outputPanel>
+             <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:pageBlock>
+    </apex:form>
+    <!-- <apex:form >
+        <apex:actionFunction name="setRicaricaGG" action="{!RicaricaGG}"
+                             rerender="thePage:theForm:theBlock:tableArticoli" status="myStatus" />
+    </apex:form>   -->
+</apex:page>

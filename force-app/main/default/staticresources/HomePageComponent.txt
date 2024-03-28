@@ -1,0 +1,197 @@
+﻿/* i commenti vanno inseriti solo in questo modo, non usare // */
+    //19/06/2015:ABorsani:distinzione ambienti non più necessaria in quanto con la summer'15 questo componente non è più valido
+    //          e viene spostato nelle pagine VF
+    var is_sandbox = 0;
+     
+    /* se quality = 0, se sandbox1 = 1, se production ignorare */
+    var env = new Array();
+    env[ "eu1" ] = 0; /* production */
+    env[ "cs7" ] = 1 + is_sandbox; /* quality | sandbox1 */
+    
+    
+    /* l'ordine è production, quality, sandbox1 */
+    var NotaSpese = new Array('a0V', 'a0V', 'a0M');
+    var Event = new Array('00U', '00U', '00U');
+    var Operation  = new Array('00T', '00T', '00T');
+    var Home = new Array('hom', 'hom', 'hom');
+    var Potenzialit = new Array('a0P', 'a0P', 'a0I');
+    
+    /*19/06/2015:ABorsani:non più necessaria
+    function nascondiTitoloComponente(){
+    
+      var items = document.getElementsByTagName('h2');
+      items.item(items.length - 1).parentNode.parentNode.style.display = 'none';
+    }
+    //19/06/2015:ABorsani:non più necessaria
+    nascondiTitoloComponente();
+    */
+    function isURL( stringToken ){
+        var location = window.location.toString();
+        var index = location.indexOf(".com") + 5;
+		
+		console.log('$$$ index '+index+' - location '+location);
+        var length = location.length;
+        
+        //19/06/2015:ABorsani:non più valida perchè le sandbox possono avere due cifre nel nome del server, ad es. CS14
+        //var env_token = location.substr( location.indexOf("//") + 2, 3);
+        
+        if ( index > 3 && index < length ){
+
+            //19/06/2015:ABorsani:distinzione ambienti non più necessaria a seguito del refresh avvenuo diversi anni fa
+            //if ( location.substr(index, stringToken[ env[ env_token ] ].length) == stringToken[ env[ env_token ] ] )
+            var objPrefix = stringToken[0];
+           
+            if (location.substr(index, objPrefix.length) == objPrefix){
+				console.log('$$$ found objPrefix '+objPrefix);
+                return true;
+			}
+        }
+        return false;
+    }
+
+    if ( isURL(NotaSpese) ){
+        var old = window.onload;
+        window.onload = function(event){ 
+            old(event);
+            var items = document.getElementsByTagName("a");
+            for (var i = 0; i  < items.length; i++){
+                    if (items.item(i).innerHTML == "Formato stampa"){
+                        items.item(i).style.display = "none";
+                        items.item(i).nextSibling.nodeValue = "";
+                        break;
+                    }
+            }
+        }            
+    }else if (isURL(Event)){
+        var old = window.onload;
+        window.onload = function(event){
+            old(event);
+            
+			console.log('$$$ document.getElementById(\"evt15\") '+ document.getElementById("evt15"));
+            if (document.getElementById("evt15") != null){
+                /*31/03/2011:ABorsani: aggiunto gli IF per assicurarmi che l'id dell'elemento esista sulla pagina HTML */
+                /*Visita/Attività intera giornata*/
+                /*31/03/2011:ABorsani: spostato nell'IF di sotto la "vecchia modalità"*/
+                /*document.getElementById("evt15").checked = true;*/                        
+                
+                /*Picklist Ore*/
+                if(document.getElementById("hh")!= null){
+					console.log('$$$ disabled hours hh');
+                    document.getElementById("hh").disabled = true;
+                    document.getElementById("evt15").checked = true;
+                }else /*31/03/2011:ABorsani: aggiunto else per disattivare le caselle di testo sulle ore di inizio e fine*/
+                {
+                }
+                /*Picklist minuti*/
+                if(document.getElementById("mi")!= null){
+					console.log('$$$ disabled minutes ');
+                    document.getElementById("mi").disabled = true;
+                }
+                    /*Campo di testo Ora*/
+                    if(document.getElementById("evt13")!= null){
+						console.log('$$$ disabled hours evt13 ');
+                        document.getElementById("evt13").disabled  = true;
+                    }
+                    /*Picklist delle entità a cui associare la visita/attività */
+                    document.getElementById("evt3_mlktp").options[3].selected = true;
+                    var sel = document.getElementById('evt3_mlktp');
+                    var num_option = sel.options.length;
+                    for (var j = 0; j  < num_option; j++){
+					
+						console.log('$$$ opt '+sel.options[j].innerHTML);
+                        if (sel.options[j].innerHTML == 'Cliente'){
+                            document.getElementById("evt3_mlktp").selectedIndex = j;
+                            break;
+                        }                                        
+                    }
+					
+                    /*Nascondo picklist delle entità a cui associare la visita/attività */
+                    document.getElementById("evt3_mlktp").style.display = 'none';
+
+                    /*Contiene l'entità che ho selezionato dall'elenco. Ad es. 001 per Account*/
+                    getElementByIdCS('evt3_lktp').value = getElementByIdCS('evt3_mlktp').options[getElementByIdCS('evt3_mlktp').selectedIndex].value;
+                    
+                    /*31/03/2011:ABorsani: commentata perchè in modifica rimuove l'id della voce selezionata dalla picklist*/
+                    /*getElementByIdCS('evt3_lkid').value='';*/
+                    /*31/03/2011:ABorsani: commentata perchè quando si seleziona una nuova voce viene modificata da 0 a 1: 
+                        sembra che la forzatura non abbia alcuna utilità*/
+                    /*getElementByIdCS('evt3_mod').value='1';*/
+                    /*Toglie la spunta dalla checkbox promemoria */
+					var objRem = document.getElementById("reminder_select_check");
+					if(objRem!=null)
+						objRem.checked = false;
+					
+                    if(document.getElementById("evt13")!=null)
+                        ActivityFunction.clearTimeElements('evt15','IsRecurrence','evt13',
+                                            'StartDateTime','StartDateTime_time','EndDateTime','EndDateTime_time',true);
+					ActivityFunction.adjustEventReminderOptions(false,'evt15',false,'IsRecurrence','reminder_dt_time');
+
+					/*Mette in sola lettura il titolare dell'evento*/
+					document.getElementById("evt1").readOnly = true;
+					document.getElementById("evt1_lkwgt").style.display = 'none';
+					/*document.getElementById("editEventCalendar").style.display = 'none';*/
+					/*document.getElementById("editEventCalendar").previousSibling.style.display = 'none';*/
+            }
+            
+            var items = document.getElementsByTagName('a');
+            for (var i = 0; i < items.length; i++){
+                if (items.item(i).innerHTML == "[Cambia]"){
+                    items.item(i).style.display = 'none';
+                    break;
+                }
+            }
+            
+        }                
+    }else if ( isURL(Operation) ){
+    
+        var old = window.onload;
+        window.onload = function(event){
+            old(event);
+            if (document.getElementById("tsk3_top") != null){
+                document.getElementById("tsk3_top").parentNode.style.display ='none';
+                document.getElementById("tsk3_top").parentNode.previousSibling.style.display = 'none';
+                /*20/10/2015:Aborsani: commentata in quanto è cambiato il riferimento alla checkbox del promemoria
+                document.getElementById("reminder_dts").checked = false;*/
+                document.getElementById("reminder_select_check").checked = false;
+                
+                /*20/10/2015:Aborsani: commentata in quanto non esiste più il metodo di sotto:
+                reenableReminders();*/
+                TaskEditPage.reenableReminders('tsk12','IsRecurrence','reminder_ldt','reminder_ldt_time','reminder_dt','reminder_dt_time');
+            }
+        }
+    }else if ( isURL(Home) ){
+        var old = window.onload;
+        window.onload = function(event){
+            old(event);
+            var items = document.getElementsByTagName('th');
+			
+			var colName = items.item(i).innerHTML;
+            for (var i = 0; i < items.length;i++){
+			
+				colName = items.item(i).innerHTML;
+                if (colName == "Nome" || colName == "Nome Cliente" || colName == "Cliente" )
+                    items.item(i).innerHTML = '';
+			}
+        }
+    }else if ( isURL(Potenzialit) ){
+        var old = window.onload;
+        window.onload = function(event){
+            old(event);
+            var items = document.getElementsByTagName("label");
+            for (var i = 0; i < items.length; i++){
+                if (items.item(i).innerHTML == "Usa parametri di default"){
+                    var e = items.item(i).parentNode.nextSibling.firstChild;
+                    e.onclick = function (){
+                        var man = this.parentNode.nextSibling.nextSibling.firstChild;
+                        var mat = document.getElementById("00NR0000000dfMM");
+                        var com = document.getElementById("00NR0000000dfMN");
+                        var add = document.getElementById("00NR0000000dfMa");
+                        man.disabled = mat.disabled = com.disabled = add.disabled = this.checked;
+                    }
+                    
+                    e.onclick();
+                    break;
+                }
+            }
+        }
+	}

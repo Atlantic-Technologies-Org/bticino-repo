@@ -1,0 +1,58 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName,flexipage:availableForRecordHome" 
+                controller="BS_PrevSistema_CambiaIncaricato" access="global">
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+        .test{
+        height: 80%;
+        }
+    </aura:html>
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="ps" type="Z_Offerta__c" default="{'sobjectType': 'Z_Offerta__c' }"/>
+    <aura:attribute name="ListCamPrev" type="Object[]" />
+    <aura:attribute name="inCaricoASelected" type="String" />
+    <aura:attribute name="CambiaPreventivistaCheck" type="Boolean" default="false"/>
+    <aura:attribute name="errorMsgWeb" type="String" default="" />
+    <aura:attribute name="retval" type="String" default="" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <lightning:card variant="Narrow" title="{!v.ps.Name}" iconName="standard:account" >
+        <aura:if isTrue="{!v.errorMsgWeb.length > 0}">
+            <lightning:card>
+                <ui:message title="{!v.errorMsgWeb}" severity="warning" closable="false">
+                </ui:message>
+            </lightning:card>
+        </aura:if>
+        
+        <div class="slds-p-horizontal_small" >
+            <div class="slds-grid slds-gutters_xxx-small slds-wrap slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <lightning:input type="text" aura:id="Preventivista" value="{!v.ps.Z_Preventivista__r.Name }" label="Preventivista" disabled="true" />
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <lightning:input type="text" aura:id="Tipo" value="{!v.ps.Z_Tipo__c}" label="Tipo" disabled="true" />
+                </div>
+                <div class="slds-col slds-size_10-of-12 slds-medium-size_11-of-12 slds-large-size_5-of-12 slds-m-bottom_small">
+                    <lightning:input type="text" aura:id="Owner" value="{!v.ps.Opportunity__r.Owner.Name}" label="Owner" disabled="true"/>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <ui:inputCheckbox aura:id="CambiaPreventivista" value="{!v.CambiaPreventivistaCheck}" label="Cambia Preventivista"/>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <ui:inputSelect class="single" aura:id="InputSelectSingle" label="In Carico a" change="{!c.onSingleSelectChange}">
+                        <ui:inputSelectOption text="" label="-- Seleziona --" />
+                        <aura:iteration items="{!v.ListCamPrev}" var="inc">
+                            <ui:inputSelectOption text="{!inc.myKey}" label="{!inc.label}" />
+                        </aura:iteration>
+                    </ui:inputSelect>
+                </div>
+                <div class="slds-col slds-size_10-of-12 slds-medium-size_11-of-12 slds-large-size_5-of-12 slds-m-bottom_small">
+                    <lightning:button variant="brand" label="Cambia" title="Salva" onclick="{!c.clickCambiaPreventivista}" disabled="{!or(v.inCaricoASelected=='',v.inCaricoASelected==null)}" />
+                </div>
+            </div>
+        </div>
+    </lightning:card>
+</aura:component>

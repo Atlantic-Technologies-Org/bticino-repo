@@ -1,0 +1,157 @@
+<apex:page controller="ConsoleAmministrazione" sidebar="false" standardStylesheets="true" >
+    <style>
+        .word_wrap{
+                     white-space: pre-wrap; /* css-3 */
+                    /* white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+                    /* white-space: -pre-wrap; /* Opera 4-6 */
+                    /* white-space: -o-pre-wrap; /* Opera 7 */
+                    word-wrap: break-word; /* Internet Explorer 5.5+ */
+                    border:1px solid;
+                    padding:5px;
+                    background-color:#72A0DA;
+                    text-align:center;
+        }
+        
+        th.header {
+            border:1px solid;
+            padding:5px;
+            background-color:#72A0DA;
+            text-align:center;
+        }
+    </style>
+    
+<apex:form >
+    <apex:composition template="ConsoleAmministrazioneTemplate">
+    
+        <apex:define name="buttons">
+                <center>
+                    <apex:commandLink value="Esci" action="{!goToEsci}" styleClass="btn"/> 
+                    <apex:commandLink value="Attiva/Disattiva" action="{!goToActiveInactive}" styleClass="btn" style="margin-left:10px;"/>
+                    <apex:commandLink value="Modifica Profilo" action="{!goToModificaProfili}" styleClass="btn" style="margin-left:10px;"/>
+                    <apex:commandLink value="Modifica Blocchi" action="{!goToModificaBlocchi}" styleClass="btn" style="margin-left:10px;"/>
+                </center>
+        </apex:define>
+
+        <apex:define name="mainContent">
+
+            <apex:pageBlock >
+                <apex:pageBlockSection title="Seleziona MDN e Region" columns="2">
+                
+                    <apex:pageBlockSectionItem >    
+                        <apex:outputLabel value="{!$ObjectType.Z_Abilitazioni_MDN__c.fields.Z_MDN__c.Label}"/>  
+                        <apex:inputField id="lookup" value="{!abMDN.Z_MDN__c}" styleClass="boldLabel"></apex:inputField>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem >    
+                        <apex:outputLabel value="{!$ObjectType.Z_Abilitazioni_MDN__c.fields.Z_Region__c.Label}" />  
+                        <apex:inputField id="region" value="{!abMDN.Z_Region__c}" styleClass="boldLabel" ></apex:inputField>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem >    
+                        <apex:outputLabel value="Estrai solo quelle attive"/>  
+                        <apex:inputCheckBox id="check" value="{!IsActive}" styleClass="boldLabel"/>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem >    
+                        <apex:commandButton value="cerca" action="{!cerca}" style="margin-left:250px;" />
+                    </apex:pageBlockSectionItem>
+              </apex:pageBlockSection>
+              
+              <br/>
+              <apex:pageBlock title="Elenco MDN" rendered="{!viewBlock}">
+                    
+                    <table style="border:1px solid;width:100%;" cellpadding="3px" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th class="word_wrap" >Azione</th>
+                                <th class="word_wrap">{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_Region__c.Label}</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_MDN__c.Label}</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_ModalitaRecupero__c.Label}</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_Attiva__c.Label}</th>
+                                <th class="word_wrap" >Mesi chiusura</th>
+                                <th class="word_wrap" >Profili Creazione</th>
+                                <th class="word_wrap" >Profili Erogazione</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneDa__c.Label}</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneA__c.Label}</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_PermettiAnnoSuccessivo__c.Label}</th>               
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Blocco_fatturato__c.Label}</th><!--BICSWITCHON-->
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoErogazioniDa__c.Label}</th>
+                                <th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoErogazioniA__c.Label}</th>
+                            </tr>
+                        </thead>
+                        
+                        <apex:repeat value="{!customList}" var="cl" >
+                        <tr>
+                            <td style="border:1px solid;padding:5px;vertical-align: middle;text-decoration:underline; text-align: center;">
+                            
+                                <apex:commandLink action="{!goToEdit}" value="Modifica" id="theCommandLink"
+                                                    style="{!IF(cl.abilit.Z_Attiva__c, '','display:none')};color:blue;">
+                                    <apex:param name="q" value="{!cl.abilit.Id}" assignTo="{!IdConf}"/>
+                                    <apex:param name="par" value="{!cl.abilit.Z_ModalitaRecupero__c}" assignTo="{!tab}"/>
+                                </apex:commandLink>
+                            </td>
+                            
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;" >{!cl.abilit.Z_Region__c}</td>
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">{!cl.abilit.Z_MDN__c}</td>
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">{!cl.abilit.Z_ModalitaRecupero__c}</td>
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">{!cl.abilit.Z_Attiva__c}</td>
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">{!TEXT(cl.abilit.Z_MesiBloccoPeriodo__c)}</td>
+                            
+                            <td style="border:1px solid;padding:5px;">
+                                <ul style="text-align: left;">
+                                    <apex:repeat value="{!cl.profiliCrea}" var="pc">
+                                        <li>{!pc}</li>
+                                    </apex:repeat>
+                                </ul>
+                            </td>
+                                
+                            <td style="border:1px solid;padding:5px;">
+                                <ul style="text-align: left;">
+                                    <apex:repeat value="{!cl.profiliEroga}" var="pc">
+                                        <li>{!pc}</li>
+                                    </apex:repeat>
+                                </ul>
+                            </td>
+                            
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+                                <apex:outputText value="{0,date,dd'/'MM'/'yyyy}">
+                                    <apex:param value="{!cl.abilit.Z_BloccoCreazioneDa__c}" /> 
+                                </apex:outputText>
+                            </td>
+                            
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+                                <apex:outputText value="{0,date,dd'/'MM'/'yyyy}">
+                                    <apex:param value="{!cl.abilit.Z_BloccoCreazioneA__c}" /> 
+                                </apex:outputText>
+                            </td>
+                            
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+                                {!cl.abilit.Z_PermettiAnnoSuccessivo__c}
+                            </td>
+
+                            <!--BICSWITCHON-->
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+                                {!cl.abilit.Blocco_fatturato__c}
+                            </td>
+                            
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+                                <apex:outputText value="{0,date,dd'/'MM'/'yyyy}">
+                                    <apex:param value="{!cl.abilit.Z_BloccoErogazioniDa__c}" /> 
+                                </apex:outputText>
+                            </td>
+                            
+                            <td style="border:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+                                <apex:outputText value="{0,date,dd'/'MM'/'yyyy}">
+                                    <apex:param value="{!cl.abilit.Z_BloccoErogazioniA__c}" /> 
+                                </apex:outputText>
+                            </td>
+                                
+                        </tr>
+                        </apex:repeat>
+                    </table>
+                </apex:pageBlock>
+            </apex:pageBlock>
+        </apex:define>
+    </apex:composition>
+</apex:form>
+</apex:page>

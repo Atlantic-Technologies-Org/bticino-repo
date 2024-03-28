@@ -1,0 +1,9 @@
+<apex:page controller="AccordiStudio_CreaDaCliCoinv" action="{!insertAccordo}">
+
+	<apex:pageMessages />
+	<apex:form >
+		<center>
+    		<apex:commandButton action="{!back}" value="Indietro" rendered="{!isError}" />
+    	</center>      
+	</apex:form>
+</apex:page>

@@ -1,0 +1,23 @@
+<apex:page controller="DisplayMovimenti" sidebar="false" showHeader="false">
+
+	<apex:form >
+	
+		<apex:pageBlock title="{!IF(!error,'Elenco movimenti articolo '& prodCode,'')}" mode="edit">
+			<apex:pageBlockButtons >
+	                <apex:commandButton value="Chiudi" onClick="javascript:window.close()" />
+	        </apex:pageBlockButtons>
+			<apex:pageBlockSection title="{!catName}" rendered="{!!error}" />
+			
+			<apex:pageMessages />
+			
+			<apex:pageBlockTable value="{!listMov}" var="custMov" rendered="{!!error}">
+				<apex:column headerValue="Data" value="{!custMov.dateFormatted}" />
+				<apex:column headerValue="Numero bolla" value="{!custMov.mov.numeroBolla}" />
+				<apex:column headerValue="Quantità" value="{!custMov.sQta}" />
+				<apex:column headerValue="Causale" value="{!custMov.mov.descrizioneCausale}" />
+			</apex:pageBlockTable>
+			
+		</apex:pageBlock>
+	</apex:form>
+
+</apex:page>

@@ -1,0 +1,1737 @@
+<apex:page controller="StampaDocOds" renderas="Pdf" applyBodyTag="false"
+            showHeader="false">
+
+    <HEAD>
+    <TITLE>Stampa documento per ODS {!ods.Name}</TITLE>
+    
+    <STYLE TYPE="text/css" media="all">
+    body {
+        font-family:    Arial, sans-serif;
+        font-size:      1em;
+        margin:         0px;
+        padding:        0px;
+    }
+    
+    h3 {
+        text-align: center
+    }
+    
+    tr.lineUp td, td.lineUp {
+        border-top: 2px #000000 solid;
+    }
+    
+    tr.lineDown td, td.lineDown {
+        border-bottom: 2px #000000 solid;
+        padding: 0px;
+        margin: 0px;
+    }
+    
+    table.standard {
+        font-size: 1em;
+        width: 100%;
+    }
+    
+    .box {
+        border: 1px solid #999999;
+        text-align: center;
+    }
+    
+    .box1 {
+        font-size: 9px;
+        font-family: Tahoma;
+        padding-left: 9px;
+        border: 1px solid black;
+        overflow: hidden;
+    }
+    
+    .boxLeft {
+        border: 1px solid #999999;
+        text-align: left;
+    }
+    
+    .boxRight {
+        border: 1px solid #999999;
+        text-align: right;
+    }
+    
+    tr.bold td, td.bold {
+        font-weight: bold;
+    }
+    
+    tr.spaceAfter5 td, td.spaceAfter5 {
+        padding-bottom: 5px;
+    }
+    
+    tr.BottomLeft5 td, td.BottomLeft5 {
+        padding-bottom: 1px;
+        padding-left: 8px;
+        padding-top: 1px;
+    }
+    
+    tr.BottomLeft1 td, td.BottomLeft1 {
+        padding-bottom: 1px;
+        padding-top: 1px;
+    }
+    
+    tr.BottomTop2 td, td.BottomTop2 {
+        padding-bottom: 2px;
+        padding-top: 2px;
+    }
+    
+    tr.spaceAfter10 td, td.spaceAfter10 {
+        padding-bottom: 10px;
+    }
+    
+    tr.spaceAfter20 td, td.spaceAfter20 {
+        padding-bottom: 20px;
+    }
+    
+    tr.spaceAfter30 td, td.spaceAfter30 {
+        padding-bottom: 30px;
+    }
+    
+    tr.spaceAfter40 td, td.spaceAfter40 {
+        padding-bottom: 40px;
+    }
+    
+    tr.spaceAfter50 td, td.spaceAfter50 {
+        padding-bottom: 50px;
+    }
+    
+    tr.spaceAfter100 td, td.spaceAfter100 {
+        padding-bottom: 100px;
+    }
+    
+    td.left10 {
+        padding-left: 10px;
+    }
+    
+    td.left25 {
+        padding-left: 25px;
+    }
+    
+    td.footer {
+        font-size: 1em;
+        line-height: 90%
+    }
+    
+    div.elencoPad25 {
+        padding-left: 25px
+    }
+    
+    .blank_row {
+        height: 12px !important;
+        background-color: #FFFFFF;
+    }
+    
+    @page {
+        size: a4;
+        margin: 15mm;
+        
+        @top-center {
+            content : element( header);
+            margin-top: 20px;
+        }
+    
+        @bottom-right {
+            content: element(footer_pagenumber);
+        }
+        
+        @bottom-center {
+            content: element(footer);
+        }
+        
+        margin-top:     130px;
+        margin-bottom:  120px;              
+    }
+    
+    .pagenumber:before {
+        content: counter(page);
+    }
+    
+    .pagecount:before {
+        content: counter(pages);
+    }
+    
+    div.header {
+    
+        margin-top: 0px;
+        font-size:  14px;
+        
+        display:    block;
+        position:   running(header);
+    }
+    
+    div.content {
+    
+        height:         840px;
+        
+        font-family:    calibri;
+        font-size:      12px;
+        line-height:    130%;
+        
+        display:        block;
+        position:       relative;
+    }
+    
+    div.footer {
+        
+        font-family:    cambria;
+        font-size:      12px;
+        color:          #666666;
+        
+        display:        block;
+        position:       running(footer);
+    }
+    
+    th.intestazione {
+        border: 0;
+        padding: 4px;
+        align: left;
+        background-color: #E4E4E4;
+    }
+    
+    td.dettaglio {
+        border-bottom-style: solid;
+        border-color: #000000;
+        border-bottom-width: 1px;
+        padding-left: 5px;
+        padding: 5px;
+        word-wrap: break-word;
+        background-color: #FFFFFF;
+    }
+    
+    td.dettArticolo {
+        border-bottom-style: solid;
+        border-bottom-width: 1px;
+        border-color: #000000;
+        padding-left: 5px;
+        padding: 5px;
+        word-wrap: break-word;
+        background-color: #E4E4E4;
+    }
+    
+    </STYLE>
+    
+    </HEAD>
+
+    <!-- INTESTAZIONE -- START -->
+    <div class="header" width="100%">
+    <table cellpadding="0" cellspacing="0" width="100%">
+        <!--Ramona 03/03/21 - Aggiunto su richista di Juvarra-->
+            <tr class="spaceAfter5">              
+                <td valign="baseline" width="100px" align="right" style= "font-size:10px;">
+                <br/>
+                 <span style= "padding-top:100px">
+                     {!$Label.PrimatechQualityCode}
+                 </span>
+                </td>
+            </tr>
+            
+        
+            <tr class="spaceAfter5">
+                <td valign="baseline" width="100px">
+                    <apex:image id="myimg"
+                                value="{!$Resource.Logo_Borri_Primetech_Stampa_New}" width="100%" />
+                </td>
+            </tr>
+        </table>
+        
+    </div>
+    <!-- INTESTAZIONE -- END -->
+    
+    <!-- CONTENUTO -- START -->
+    <div class="content" width="100%">
+    
+        <table border="0" cellspacing="0" cellpadding="15 px">
+                <tr class="spaceAfter20">
+                    <td width="300" >
+                    </td>
+                    <td width="65" >
+                            <strong>Spett.le</strong>
+                    </td>
+                    <td width="297" >
+                            <strong>{!ragSocCli}</strong>
+                            <strong></strong>
+                    </td>
+                </tr>
+                <tr class="spaceAfter20">
+                    <td width="300" >
+                    </td>
+                    <td width="65">
+                       {!IF(!ISBLANK(contactAddress),'C.a.','')}
+                    </td>
+                    <td width="297">
+                        <apex:outputText value="{!contactName}" /><br/>
+                        <apex:outputText value="{!contactAddress}" escape="false" />
+                        <apex:outputText value="{!otherContactVal}" escape="false" />
+                    </td>
+                </tr>
+        </table>
+        
+        <div style="height:1px;"/>
+        <p>
+            Bibbiena, {!dtgg} <!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+        </p>
+        <br/>
+        <p align="center" style="Text-decoration:underline">
+            <strong>
+                Oggetto: Offerta di assistenza tecnica ({!ods.Name})
+            </strong>
+        </p>
+        <div style="height:5px;"/>
+        
+        <p>
+          {!IF(ISBLANK(contactName), 'Gentile cliente,' , 'Gentilissimo Sig./Sig.ra '& contactName)}
+          <!--  -->
+        </p>
+        <p>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a seguito della Sua cortese richiesta le inviamo la nostra proposta di assistenza
+        </p>
+        <p>
+            Primetech è un marchio del gruppo Legrand che opera da 30 anni nell’assistenza multimarca di gruppi di continuità.
+            Il team si occupa del service sui gruppi di continuità a marchio LEGRAND e BORRI distribuiti in Italia.
+            Il personale tecnico specializzato è dislocato su tutto il territorio nazionale ed è in grado di eseguire le attività di manutenzione
+            (preventiva, su condizione e correttiva) anche su tutti gli altri principali marchi di UPS
+            
+        </p>
+        <p>
+            <b>Valutazione tecnica:</b>
+        </p>
+        <p>
+            A seguito della diagnosi e dell’analisi telefonica effettuate (rif. {!ods.Name}) sull’UPS modello: ({!ods.Z_Prodotto_BT__r.Name}) VA s/N: {!ods.Z_Serial_Number__c} si rilevano le seguenti anomalie:
+        </p>
+        <p>
+            <apex:outputText value="{!difetto}" escape="false" />
+        </p>
+        <p>
+            per le quali si rende necessaria la sostituzione di: <br/>
+            -   &nbsp;<apex:outputText value="{!artSost}" escape="false" /><br/>
+            -   Intervento tecnico specialistico in sito
+        </p>
+        <p>
+            A seguito di quanto riportato nell’analisi tecnica si propongono le seguenti modalità di ripristino:
+        </p>
+        <p>
+            <table>
+                <tr>
+                    <td>
+                        1.  Intervento di ripristino con stipula di <b>contratto di assistenza annuale</b> (*)
+                    </td>
+                    <td>
+                        <apex:outputText value="{!IF(isCombo, sImportoContrPT , valueND)}" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span style="padding-left:40px;">-contratto</span>
+                    </td>
+                    <td>
+                        <apex:outputText value="{!IF(isCombo , sImportoContr, valueND)}" />
+                    </td>
+                </tr>
+                <tr >
+                    <td style="padding-bottom:20px;">
+                        <span style="padding-left:40px;">-ricambi (<b>sconto {!sScontoPerc} per sottoscrizione CM</b>)</span>
+                    </td>
+                    <td style="padding-bottom:20px;">
+                        <apex:outputText value="{!IF(isCombo, sImportoRicContr, valueND)}" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        2.  Intervento SPOT di ripristino (**)
+                    </td>
+                    <td>
+                         {!sImportoInt}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span style="padding-left:40px;">-intervento</span>
+                    </td>
+                    <td>
+                        {!sImportoAtt}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span style="padding-left:40px;">-ricambi</span>
+                    </td>
+                    <td>
+                        {!sImportoRicSpot}
+                    </td>
+                </tr>
+            </table>
+        </p>
+        
+        <div style="page-break-after:always;" />
+        
+        <strong>(*) Contratto di assistenza annuale</strong>
+        <br/>
+            Prestazioni comprese:
+        <ul type="disc">
+        
+            <li >
+                Visite di manutenzione periodica preventiva concordate:    <strong>N. {!ManutAnnTipoOds}</strong>
+                <br/>
+                La visita verrà effettuata contestualmente al ripristino con le modalità indicate
+                nell' Articolo 4 del Programma di Manutenzione Gruppi Statici di Continuità – Condizioni
+                Generali
+            </li>
+            <li>
+                Servizio preferenziale prioritario per interventi tecnici in sito per
+                guasto UPS, entro {!TempoIntTipoOds} ore lavorative dalla richiesta d’intervento dal
+                lunedì al venerdì 8:00 -18:00
+            </li>
+            <li>
+                Assistenza telefonica dedicata e diretta con esperto tecnico 24/7
+            </li>
+            <li>
+                Interventi di manutenzione correttiva  in numero illimitato (comprensivi di costo di manodopera, viaggio, trasferta)
+            </li>
+            <li >
+                <apex:outputtext value="Sconto del 20% su ricambi e cassetti batterie" rendered="{!!RicambiTipoOds}"/>
+            </li>
+            <li>
+               Aggiornamento a ultima versione FW e SW (se disponibile)
+            </li>
+        </ul>
+        <p><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+            Il presente contratto tra Borri Spa e {!ragSocCli}, di seguito denominato "cliente", decorre dalla data di accettazione della presente
+            per 12 mesi per il/i gruppo/i di continuità citato/i nel modulo di accettazione. 
+        </p>
+        
+        <p>
+            <strong>(**) Intervento di RIPRISTINO su diagnosi telefonica:</strong>
+        </p>
+        <ul type="disc">
+        
+            <li>
+            La formulazione d’offerta e la conseguente fornitura di ricambi e/o componenti viene redatta a seguito di diagnosi.
+            Nel caso venga riscontrato in sito un guasto diverso da quello dichiarato/diagnosticato verrà formulato un nuovo preventivo
+            </li>
+            <li>
+            L’intervento è preventivato in giorno lavorativo e in fascia oraria 8:00 -18:00 ma su richiesta Borri Spa è disponibile a pianificare
+            l’attività in giornata festiva/prefestiva e in diversa fascia oraria a seguito di accettazione di eventuale integrazione d’offerta
+            </li>
+        </ul>
+        
+        <!-- <table border="1" cellspacing="0" cellpadding="0" width="100%">
+                <tr class="BottomLeft5">
+                    <td width="78%" valign="top" > class="left10"
+                            <strong>Descrizione</strong>
+                    </td>
+                    <td width="22%" valign="top" > class="left10"
+                            <strong>Imponibile + IVA</strong>
+                    </td>
+                </tr>
+                <tr class="BottomLeft5">
+                    <td width="78%" valign="top">
+                            Contratto di assistenza {!LabelTipoOds}
+                    </td>
+                    <td width="22%" valign="top">
+                            € &nbsp;&nbsp;&nbsp; {!RigaOdSNonFatt.Z_Importo_attivita__c} + IVA
+                    </td>
+                </tr>
+                <tr class="BottomLeft5">
+                    <td width="78%" valign="top">
+                            Intervento di ripristino su diagnosi
+                    </td>
+                    <td width="22%" valign="top">
+                            € &nbsp;&nbsp;&nbsp; {!RigaOdSNonFatt.Z_Importo_ricambi__c} + IVA
+                    </td>
+                </tr>
+                <tr class="BottomLeft5">
+                    <td width="78%" valign="top">
+                            <strong>Totale</strong>
+                    </td>
+                    <td width="22%" valign="top">
+                            <apex:outputText value="<strong>€ &nbsp;&nbsp;&nbsp; {0, number, 0.00} + IVA</strong>" escape="false">
+                                <apex:param value="{!RigaOdSNonFatt.Z_Importo_Primetech__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+            </table> -->
+
+            <table cellspacing="0" cellpadding="0" width="100%">
+                 <tr class="BottomLeft1">
+                    <td width="200" colspan="3">
+                        &nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        Condizioni di pagamento:
+                    </td>
+                    <td width="100" colspan="2">
+                        {!ods.Z_Condizioni_di_Pagamento__c}
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        Dati per Bonifico:
+                    </td>
+                    <td width="100">
+                        Banca:
+                    </td>
+                    <td width="300"><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                        Banca Nazionale del Lavoro
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        &nbsp;
+                    </td>
+                    <td width="100">
+                        Iban:
+                    </td>
+                    <td width="300"><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                        <strong>IT 45 Y 01005 14100 000000002630</strong>
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        &nbsp;
+                    </td>
+                    <td width="100">
+                        Causale:
+                    </td>
+                    <td width="300">
+                        <em>“Rif.: Contratto di assistenza tecnica ({!ods.Name})”</em>
+                    </td>
+                </tr>
+            </table>
+            <p  style="page-break-after:always;">
+                 Per maggiori informazioni sulla presente offerta Vi invitiamo a contattarci
+                 al numero 800.837.035, fornendo il riferimento a <b>{!ods.Name}</b>
+                <br/><br/>
+                 Cogliamo l’occasione per porgere cordiali saluti.
+            </p>
+            
+            
+            <p align="center">
+                <strong>Programma di Manutenzione</strong>
+                <br/>
+                <strong>Gruppi di Statici di Continuità</strong>
+            </p>
+            <p align="center">
+                <strong>Condizioni Generali</strong>
+            </p>
+            <p>
+                 <strong>Art. 1.  Durata del servizio di manutenzione</strong>
+                 <br/>
+                 Per tutte le apparecchiature che, al momento della stipula del Contratto, 
+                 risultano in buone condizioni e perfettamente funzionanti,
+                 le date di inizio e di fine del servizio saranno quelle indicate nel Contratto
+            </p>
+            <p>
+                <strong>Art. 2. Canoni</strong>
+                <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                 Fermo restando quanto previsto all’Art.1, alla scadenza contrattuale, Borri Spa Unipersonale, di seguito indicata come
+                 Borri Spa, farà pervenire al Cliente una proposta di rinnovo, riservandosi il diritto di rideterminare i canoni sulla base delle tariffe
+                 vigenti. Borri Spa invierà tale comunicazione al cliente per iscritto almeno 30 giorni prima della scadenza.
+            </p>
+            <p>
+                <strong>Art. 3. Oggetto del servizio di manutenzione</strong>
+                <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Borri Spa si impegna ad assistere le apparecchiature descritte nel Contratto di manutenzione per il periodo indicato.
+            </p>
+            <p>
+                <strong>
+                     Art. 4. Modalità di prestazione del servizio di manutenzione
+                </strong>
+            </p>
+            <p>
+                <strong>Art. 4.1. Manutenzione periodica preventiva</strong>
+            <br/>
+                Nel corso di ogni visita di manutenzione preventiva verranno eseguite verifiche accurate e approfondite sull’apparecchiatura.
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                La programmazione di ogni visita sarà a cura di Borri Spa, se non diversamente concordato.
+            <br/>
+                Le prestazioni sottoelencate si intendono fornite dove la consistenza e la configurazione delle apparecchiature lo consentono
+            </p>
+                <strong>1. &nbsp; Verifiche generali ed esterne </strong>
+            <br/>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Controllo degli allarmi e dei parametri di sicurezza.
+            <br/>
+                • &nbsp;&nbsp; Verifica ambientale, funzionale e di installazione.
+            <br/>
+               • &nbsp;&nbsp; Misura delle tensioni di ingresso e di uscita.
+            <br/>
+               • &nbsp;&nbsp; Controlli meccanici e controlli visivi.
+            <br/>
+               • &nbsp;&nbsp; Controllo elettronico funzionale.
+            <br/>
+               • &nbsp;&nbsp; Controllo della ventilazione.
+            </div>
+            <br/>
+                <strong>2. &nbsp; Verifiche software (se installato)</strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Controllo dei parametri di programmazione dei microprocessori,
+                riallineamento degli stessi ove necessario.
+            <br/>
+                • &nbsp;&nbsp; Taratura e calibrazione delle catene di misura.
+            </div>
+            <br/>
+                <strong>3. &nbsp; Controlli batterie</strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp;      Prova d'autonomia con il carico effettivo.
+            <br/>
+                •  &nbsp;&nbsp;     Controllo di tensione dei monoblocchi batterie, se accessibili.
+            <br/>
+                •  &nbsp;&nbsp;     Compensazione della tensione tampone in funzione della temperatura ambiente.
+            </div>
+            <br/>
+                <strong>4. &nbsp; Pulizia interna e delle schede elettroniche</strong>
+            <br/>
+            <br/>
+                <strong>5. &nbsp; Verifica funzionale del raddrizzatore</strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Misura a vuoto e a carico della corrente di fase del raddrizzatore (verifica bilanciamento).
+            <br/>
+                •  &nbsp;&nbsp; Misura a vuoto e a carico della tensione tampone (tensione continua).
+            <br/>
+                •  &nbsp;&nbsp; Misura delle tensioni d'alimentazione del ponte raddrizzatore.
+            <br/>
+                •  &nbsp;&nbsp; Controllo allarmi e parametri di sicurezza.
+            </div>
+            <br/>
+                <strong>6. Verifica funzionale dell’inverter </strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Misura delle correnti sul filtro d'uscita.
+            <br/>
+                •  &nbsp;&nbsp; Misura delle tensioni d'uscita inverter.
+            <br/>
+                •  &nbsp;&nbsp; Verifica del carico effettivo alimentato dalla tensione d'inverter
+                    (corrente efficace, corrente di picco, fattore di cresta, potenza &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; attiva e
+                    apparente, fattore di potenza, tasso di distorsione in tensione e
+                    corrente).
+            <br/>
+                •  &nbsp;&nbsp; Prova funzionale in autonomia e verifica della frequenza propria.
+            <br/>
+                •  &nbsp;&nbsp; Controllo allarmi e parametri di sicurezza.
+            </div>
+            <br/>
+                 <strong> 7. &nbsp; Verifica del commutatore statico di bypass </strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Prove di commutazione.
+            <br/>
+                • &nbsp;&nbsp; Verifica elettronica della logica del bypass.
+            <br/>
+                • &nbsp;&nbsp; Controllo allarmi e parametri di sicurezza.
+            </div>
+            <br/>
+                <strong>8. &nbsp; Pulizia Esterna</strong>
+
+            <p>
+                <strong>9.  &nbsp; Redazione report tecnico di intervento</strong>
+            </p>
+            <p>
+                <strong>Art. 4.2. Visite di manutenzione previste nel Contratto</strong>
+            <br/>
+                La quantità delle visite è quella indicata nel Contratto. Il numero delle visite sarà proporzionalmente ridotto e arrotondato all’unità
+                inferiore per Contratti che si riferiscono a frazioni di anno.
+            </p>
+            <p>
+                <strong>Art. 4.3. Aggiornamento tecnico</strong>
+            <br/>
+                Borri Spa si impegna ad apportare alle apparecchiature oggetto del presente
+                Contratto aggiornamenti tecnici utili a migliorarne le prestazioni.
+            </p>
+            <p>
+                <strong>Art. 4.4. Manutenzione correttiva</strong>
+            <br/>
+                La stipula del Contratto dà diritto alla priorità di intervento per l’eliminazione delle anomalie che hanno determinato la richiesta di
+                intervento. La fornitura delle parti di ricambio originali è inclusa per i contratti di tipo ONSI e a pagamento per quelli di tipo ONMA.
+                (Le parti sostituite restano di proprietà Borri Spa).<!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+            <br/>
+                Il cliente è tenuto a chiedere al servizio di assistenza competente per la propria area gli interventi di manutenzione correttiva, a
+                fornire contestualmente allo stesso le opportune informazioni e a prestare la collaborazione che potrà di volta in volta essergli
+                richiesta.
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Borri Spa si riserva il diritto di programmare una visita di manutenzione preventiva collegata ad un intervento di manutenzione
+                correttiva richiesta dal cliente.
+            </p>
+            <p>
+                <strong>Art.</strong>
+                <strong>5. Orario di lavoro e tempi di intervento</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Quando non diversamente indicato nel Contratto, le richieste di intervento e gli interventi stessi vengono svolti durante il normale
+                orario di lavoro dei dipendenti Borri Spa, dal lunedì al venerdì, con esclusione dei giorni festivi.
+            </p>
+                <strong>Art. 6. Obblighi a carico del cliente</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                L’assistenza di cui al presente Contratto è fornita da Borri Spa subordinatamente all’osservanza da parte del cliente delle seguenti
+                condizioni:
+            <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                <tr>
+                    <td>
+                        -
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                        Le caratteristiche tecniche dell’installazione (ambiente, impianto elettrico, ecc.) devono rispondere ai requisiti di
+                        installazione dei produttori indicati nei manuali d’uso e installazione delle diverse apparecchiature.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <td>
+                        -
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                        Il cliente dovrà informare il personale Borri Spa incaricato delle operazioni di manutenzione degli eventuali pericoli o dei
+                        rischi connessi all’ambiente o al tipo di produzione che esistono nel proprio stabilimento e nella zona in cui deve
+                        espletarsi l’attività di assistenza
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                </table>
+            </div>
+            <br/>
+                <strong>Art. 7. Esclusioni</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Borri Spa declina ogni responsabilità in ordine agli obblighi ad essa
+                derivati dal presente contratto nei seguenti casi:
+            <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                <tr>
+                    <td>
+                        -
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                        Le prestazioni di assistenza tecnica da parte di Borri Spa diventino
+                        temporaneamente o definitivamente impossibili per causa di forza maggiore,
+                        come ad esempio scioperi, inondazioni, incendi ecc.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <td>
+                        -
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                        Guasti causati alle apparecchiature per uso non corretto delle
+                        stesse, incuria o dolo del personale del cliente nei suoi tentativi di
+                        effettuare riparazioni, modifiche, spostamenti.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <td>
+                        -
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                        Fenomeni naturali.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                </table>
+            </div>
+            <p>
+                <strong></strong>
+            </p>
+            <p>
+                <strong>Art. 8. Copertura assicurativa</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Borri Spa ha stipulato una polizza assicurativa a copertura di eventuali
+                danni arrecati alle persone o alle cose da azioni inconfutabilmente
+                imputabili al proprio personale autorizzato.
+            </p>
+            <p>
+                <strong>Art. 9. Esecuzione dei lavori</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Borri Spa si riserva di affidare in tutto od in parte, anche nel corso di esecuzione del presente Contratto, l’assistenza delle
+                apparecchiature a ditte specializzate e autorizzate nell’ambito dell’organizzazione indiretta Borri Spa.
+            </p>
+            <p>
+                <strong>Art. 10. Batterie di accumulatori </strong>
+            <br/>
+                Quando non diversamente indicato nel Contratto, le batterie non sono incluse nel presente contratto
+            <br/>
+                Il listino è quello in vigore al momento della sostituzione. 
+            <br/>
+                Lo smaltimento delle batterie esauste è a carico del cliente, se non diversamente concordato.
+            </p>
+            <p>
+                <strong>Art. 11. Fatturazione</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                I canoni saranno fatturati da Borri Spa, quando non diversamente
+                concordato, su base annuale in via anticipata il primo mese di inizio
+                Contratto e dovranno essere pagati entro 30 gg. dalla data di fatturazione.
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Sulle fatture non pagate alle scadenze contrattualmente definite, Borri Spa
+                si riserva di attivare tutte le azioni che riterrà opportune per il
+                recupero del credito e si riserva inoltre di sospendere il servizio di
+                assistenza tecnica.
+            </p>
+            <p>
+                <strong>Art. 12. Imposte</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                I canoni indicati (ivi compresi gli addebiti aggiuntivi) sono al netto di qualsiasi tassa, imposta e contributo. Qualsiasi tassa, imposta o
+                contributo comunque denominato, che gravi o sia commisurato ai canoni, ivi inclusi gli addebiti aggiuntivi, o alle presenti condizioni
+                o al Contratto e ai servizi resi o alle parti di manutenzione fornite in esecuzione di ciascun Contratto, e comunque tassa, imposta o
+                contributo in sostituzione dei precedenti, comunque non denominato, corrisposto o dovuto a Borri Spa relativamente a quanto
+                sopra, ad esclusione delle imposte sul reddito dovute da Borri Spa, sarà a carico del cliente e l’importo corrispondente verrà
+                aggiunto ai canoni.
+            </p>
+            <p>
+                <strong>Art. 13. Decadenza</strong>
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Borri Spa potrà risolvere di diritto, in ogni momento, il Contratto ai
+                sensi dell’Art. 1456 del Codice Civile qualora il cliente non adempia un
+                qualsiasi obbligo in esso previsto.
+            </p>
+            <p>
+                <strong>Art. 14. Disposizioni generali</strong>
+            <br/>
+                Il cliente dichiara di essere proprietario delle apparecchiature elencate nel Contratto e comunque di essere autorizzato dal
+                proprietario a sottoscrivere il medesimo Contratto.
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                I servizi Borri Spa non previsti nelle presenti condizioni verranno forniti, se disponibili, alle tariffe Borri Spa vigenti al momento
+                della prestazione oppure in base a separato Contratto.
+            <br/><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Nessuna altra obbligazione oltre a quelle espressamente previste nel presente Contratto viene assunta da Borri Spa.
+            </p>
+            <p>
+                <strong>Art. 15. Foro competente</strong>
+            <br/>
+                Per qualsiasi controversia tra le parti relativa all’interpretazione, esecuzione e risoluzione del Contratto e a qualsiasi ragione di dare
+                ed avere, sarà competente in via esclusiva il Foro di Arezzo.<!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+            </p>
+            <br/>
+            <p>
+            <strong>NOTA BENE. </strong>
+                Il presente modulo è parte integrante del Contratto di Assistenza Tecnica.
+            </p>
+            <br/>
+
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="400px" style="font-size: 1.2em;">Per accettazione</td>
+                <td align="left" width="400px" style="font-size: 1.2em;">
+                    Data</td>
+            </tr>
+            <br/>
+            <br/>
+            <br/>
+            <br/>
+            <tr>
+                <td align="left" width="400px" style="font-size: 1.2em;">____________________</td>
+                <td align="left" width="400px" style="font-size: 1.2em;">
+                    ____________________</td>
+            </tr>
+            <tr>
+                <td align="centre" width="400px" style="font-size: 1.2em;">(timbro e firma)</td>
+                <td align="left" width="400px" style="font-size: 1.2em;"></td>
+            </tr>
+        </table>
+
+        <div style="page-break-after:always;" />
+        
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter20">
+                <td width="100px" align="center" style="font-size: 1.3em;"><b>Modulo
+                        Accettazione Offerta</b></td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter0">
+                <td width="100px" align="left"
+                    style="font-size: 1em; font-weight: bold;"><strong>Oggetto:
+                        Offerta per contratto di assistenza tecnica</strong></td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td align="left" width="300px" style="font-size: 1em;"><strong><apex:outputtext value="Rif.: {!ods.Name}" /></strong> - Data: {!dtInvioOff}</td>
+            </tr>
+        </table>
+        <div style="height: 15px;" />
+        
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td width="100px" align="left" style="font-size: 1em;">Il
+                    presente modulo una volta compilato in modo chiaro e leggibile,
+                    deve essere inviato{!testoVariabile1} <strong
+                    style="border-bottom: 1px solid black;">{!emailAccettODSNonFatt}<!-- ordini@legrand.it --></strong>
+                </td>
+            </tr>
+        </table>
+        
+        <div style="height: 15px;" />
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td width="100px" align="left" style="font-size: 0.8em;"><strong>NOTA:
+                </strong> i dati richiesti sono indispensabili per procedere all’evasione
+                    della richiesta.</td>
+            </tr>
+        </table>
+        
+        <div style="height: 12px;" />
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td width="100px" align="left"
+                    style="font-size: 1em; font-weight: bold;"><strong>Dati
+                        gruppo di continuità:</strong></td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td align="left" width="300px" style="font-size: 0.9em;">
+                    Articolo: ____________________________________________</td>
+                <td align="left" width="400px" style="font-size: 0.9em;">N°
+                    matricola: ___________________________________________</td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">
+                    Difetto rilevato:
+                    _______________________________________________________________________________________________
+                </td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">
+                    _____________________________________________________________________________________________________________
+                </td>
+            </tr>
+        </table>
+        
+        <div style="height: 12px;" />
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td width="100px" align="left"
+                    style="font-size: 1em; font-weight: bold;"><strong>Soggetto
+                        presso cui intervenire:</strong></td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td align="left" width="150px" style="font-size: 0.9em;">
+                    Società:__________________________________________________</td>
+                <td align="left" width="400px" style="font-size: 0.9em;">
+                    &nbsp;Contatto:_____________________________________________</td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">
+                    Indirizzo:______________________________________________________________________________________________________
+                </td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="150px" style="font-size: 0.9em;">
+                    Località:_________________________________________________</td>
+                <td align="left" width="400px" style="font-size: 0.9em;">
+                    &nbsp;Provincia:____________________ C.A.P.____________________</td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="150px" style="font-size: 0.9em;">
+                    Telefono:____________________________________________</td>
+                <td align="left" width="400px" style="font-size: 0.9em;">
+                    &nbsp;e-mail:________________________________________________</td>
+            </tr>
+        </table>
+        
+        <div style="height: 12px;" />
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td width="100px" align="left"
+                    style="font-size: 1em; font-weight: bold;"><strong>Dati
+                        anagrafici per fatturazione:</strong></td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td align="left" width="150px" style="font-size: 0.9em;">
+                    Società:_______________________________________________________________________________________________________
+                </td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">
+                    Indirizzo:______________________________________________________________________________________________________
+                </td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="150px" style="font-size: 0.9em;">
+                    Località:_________________________________________________</td>
+                <td align="left" width="400px" style="font-size: 0.9em;">
+                    &nbsp;Provincia:____________________ C.A.P.____________________</td>
+            </tr>
+        </table>
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="150px" style="font-size: 0.9em;">
+                    Telefono:____________________________________________</td>
+                    
+                <!-- 25/03/2019:ABorsani: sostituito per 24260 - Modifiche a nuovo ODS Primetech
+                    <td align="left" width="400px" style="font-size: 0.9em;">
+                    &nbsp;e-mail:________________________________________________</td> -->
+                <td />
+                <!--  -->
+            </tr>
+        </table>
+        
+        <!-- 25/03/2019:ABorsani:aggiunto per 24260 - Modifiche a nuovo ODS Primetech -->
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">
+                    Codice SDI:_______________________&nbsp;PEC SDI:________________________________________________</td>
+                <td />
+            </tr>
+        </table>
+        <!--  -->
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">P.IVA
+                    e CF:______________________________________________________</td><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+            </tr>
+        </table>
+        
+        <!--Ramona 02/03/2021 - Inserito IBAN e Email Referenze - modifica richista da Juvarra-->
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">IBAN:______________________________________________________</td>
+            </tr>
+        </table>
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">E-mail Amministrazione:______________________________________________________</td>
+            </tr>
+        </table>
+        
+        
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">
+                    Referente aziendale (se diverso da
+                    intestatario):_______________________________________________________________________
+                </td>
+            </tr>
+        </table>
+        
+        <div style="height: 10px;" />
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;">Il
+                    cliente dichiara di aver preso visione di tutti gli articoli di cui
+                    all’allegato “Programma di Manutenzione Gruppi di Statici di
+                    Continuità – Condizioni Generali” e di approvarle espressamente.</td>
+            </tr>
+        </table>
+        
+        <div style="height: 10px;" />
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="550px" style="font-size: 0.9em;"><strong>Per
+                        accettazione:</strong></td>
+            </tr>
+        </table>
+        
+        <div style="height: 25px;" />
+        <table cellpadding="0" cellspacing="0">
+            <tr class="spaceAfter5">
+                <td align="left" width="400px" style="font-size: 1.2em;">Data</td>
+                <td align="left" width="400px" style="font-size: 1.2em;">
+                    Timbro e Firma Cliente</td>
+            </tr>
+        </table>
+        
+        <div style="page-break-after:always;" />
+        <!--test 03-->
+        <div style="text-align: justify;">
+            <table cellpadding="0" cellspacing="0">
+                <tr class="spaceAfter5">
+                    <td align="left" style="font-size: 1.1em;">
+                        <strong>Informativa per il trattamento dati ai sensi Regolamento UE 679/2016</strong>
+                    </td>
+                </tr>
+            </table>
+
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:1000px;">
+                        La Borri Spa, con sede legale in Via 8 Marzo 2, Bibbiena (AR) P.Iva 03471720965 (in seguito, “Titolare”), in qualità<br/>
+                        di titolare del trattamento,
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        La informa ai sensi dell’art. 13 D.Lgs. 30.6.2003 n. 196 (in seguito, “Codice Privacy”) e dell’art. 13 Regolamento UE n.<br/>
+                        2016/679 (in seguito, “GDPR”) che i Suoi dati saranno trattati con le modalità e per le finalità seguenti:<br/>
+                    </td>
+                </tr>
+            </table>
+
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;;">
+                        <b>1. Oggetto del Trattamento</b><br/>
+                        Il Titolare tratta i dati personali, identificativi (ad esempio nome, cognome, ragione sociale, indirizzo, telefono, e-mail,<br/>
+                        riferimenti bancari e di pagamento - in seguito “dati”) da Lei comunicati in sede di sottoscrizione del contratto e per<br/>
+                        tutti gli altri eventuali servizi da lei richiesti al Titolare. Non verranno trattati dati di natura sanitaria e penale.<br/>
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>2. Finalità del trattamento</b><br/>
+                        I Suoi dati personali sono trattati:<br/>
+                        A) senza il Suo consenso espresso (art. 24 lett. a), b), c) Codice Privacy e art. 6 lett. b), e) GDPR), per le seguenti Finalità<br/>
+                        di Servizio:<br/>
+                        - Vendita, noleggio e assistenza di gruppi di continuità e/o altri prodotti che sono nel nostro catalogo prodotti;<br/>
+                        - adempiere agli obblighi previsti dalla legge (amministrativi, contabili, fiscali e tributari), da un regolamento, dalla<br/>
+                        normativa comunitaria o da un ordine dell’Autorità;<br/>
+                        - esercitare i diritti del Titolare, ad esempio il diritto di difesa in giudizio;<br/>
+                        B) Solo previo Suo specifico e distinto consenso (artt. 23 e 130 Codice Privacy e art. 7 GDPR), per le seguenti Finalità di<br/>
+                        Marketing:<br/>
+                        - inviarLe via e-mail, posta e/o sms e/o contatti telefonici, newsletter, comunicazioni commerciali e/o materiale<br/>
+                        pubblicitario servizi e offerte speciali.
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>3. Modalità di trattamento</b><br/>
+                        Il trattamento dei Suoi dati personali è realizzato per mezzo delle operazioni indicate all’art. 4 Codice Privacy e all’art.<br/>
+                        4 n. 2) GDPR e precisamente: raccolta, registrazione, organizzazione, conservazione, consultazione, elaborazione,<br/>
+                        modificazione, selezione, estrazione, raffronto, utilizzo, interconnessione, blocco, comunicazione, cancellazione e<br/>
+                        distruzione dei dati. I Suoi dati personali sono sottoposti a trattamento sia cartaceo che elettronico. I dati verranno<br/>
+                        trattati, elaborati e conservati all’interno dei nostri sistemi informatici. Il Titolare tratterà i dati personali per il tempo<br/>
+                        necessario per adempiere alle finalità di cui sopra e comunque per non oltre 10 anni dalla cessazione del rapporto per<br/>
+                        le finalità di servizio amministrativo e per non oltre 1 anno dalla raccolta dei dati per le Finalità di Marketing.<br/>
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>4. Accesso ai dati</b><br/>
+                        I Suoi dati potranno essere resi accessibili per le finalità di cui all’art. 2.A) e 2.B):<br/>
+                        - a dipendenti e collaboratori del Titolare nella loro qualità di incaricati e/o responsabili interni del trattamento e/o<br/>
+                        amministratori di sistema;<br/>
+                        - a società terze o altri soggetti (a titolo indicativo, istituti di credito, studi professionali, consulenti assicurativi, etc.)<br/>
+                        che svolgono attività in outsourcing per conto del Titolare, nella loro qualità di responsabili esterni del trattamento; <br/>
+                        - alla società controllante il nostro gruppo ma solo per fini amministrativi, fiscali e contabili;<br/>
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>5. Comunicazione dei dati</b><br/>
+                        Senza la necessità di un espresso consenso (ex art. 24 lett. a), b), d) Codice Privacy e art. 6 lett. b) e c) GDPR), il Titolare<br/>
+                        potrà comunicare i Suoi dati per le finalità di cui all’art. 2.A) Autorità giudiziarie nel caso in cui ne facciano esplicita<br/>
+                        richiesta, nonché a quei soggetti ai quali la comunicazione sia obbligatoria per legge per l’espletamento delle finalità<br/>
+                        dette. Detti soggetti tratteranno i dati nella loro qualità di autonomi titolari del trattamento. I Suoi dati non saranno<br/>
+                        diffusi.
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>6. Trasferimento dati</b><br/>
+                        I dati personali sono conservati presso il nostro sistema informatico con server locale. Resta in ogni caso inteso che il<br/>
+                        Titolare, ove si rendesse necessario, avrà facoltà di usare server esterni posizionati presso server farm residenti in<br/>
+                        territorio extra UE. In tal caso, il Titolare assicura sin d’ora che il trasferimento dei dati avverrà in conformità alle<br/>
+                        disposizioni di legge applicabili, previa stipula delle clausole contrattuali standard previste dalla Commissione<br/>
+                        Europea.
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>7. Natura del conferimento dei dati e conseguenze del rifiuto di rispondere</b><br/>
+                        Il conferimento dei dati per le finalità di cui all’art. 2.A) è obbligatorio. In loro assenza, non potremo garantirle i Servizi<br/>
+                        dell’art. 2.A).
+                    </td>
+                </tr>
+            </table>
+            <br/><br/><br/><br/>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>8. Diritti dell’interessato</b><br/>
+                        Nella Sua qualità di interessato, ha i diritti di cui all’art. 7 Codice Privacy e art. 15 GDPR e precisamente i diritti di:<br/>
+                        i. ottenere la conferma dell'esistenza o meno di dati personali che La riguardano, anche se non ancora registrati, e la<br/>
+                        loro comunicazione in forma intelligibile;<br/>
+                        ii. ottenere l'indicazione: a) dell'origine dei dati personali; b) delle finalità e modalità del trattamento; c) della logica<br/>
+                        applicata in caso di trattamento effettuato con l'ausilio di strumenti elettronici; d) degli estremi identificativi del<br/>
+                        titolare, dei responsabili e del rappresentante designato ai sensi dell'art. 5, comma 2 Codice Privacy e art. 3, comma1,<br/>
+                        GDPR; e) dei soggetti o delle categorie di soggetti ai quali i dati personali possono essere comunicati o che possono<br/>
+                        venirne a conoscenza in qualità di rappresentante designato nel territorio dello Stato, di responsabili o incaricati;<br/>
+                        iii. ottenere: a) l'aggiornamento, la rettificazione ovvero, quando vi ha interesse, l'integrazione dei dati; b) la<br/>
+                        cancellazione, la trasformazione in forma anonima o il blocco dei dati trattati in violazione di legge, compresi quelli di<br/>
+                        cui non è necessaria la conservazione in relazione agli scopi per i quali i dati sono stati raccolti o successivamente<br/>
+                        trattati; c) l'attestazione che le operazioni di cui alle lettere a) e b) sono state portate a conoscenza, anche per quanto<br/>
+                        riguarda il loro contenuto, di coloro ai quali i dati sono stati comunicati, eccettuato il caso in cui tale adempimento si<br/>
+                        rivela impossibile o comporta un impiego di mezzi manifestamente sproporzionato rispetto al diritto tutelato;<br/>
+                        iv. opporsi, in tutto o in parte: a) per motivi legittimi al trattamento dei dati personali che La riguardano, ancorché<br/>
+                        pertinenti allo scopo della raccolta; b) al trattamento di dati personali che La riguardano a fini di invio di materiale<br/>
+                        pubblicitario. Si fa presente che il diritto di opposizione dell’interessato, esposto al precedente punto b), per finalità di<br/>
+                        marketing diretto mediante modalità automatizzate si estende a quelle tradizionali e che comunque resta salva la<br/>
+                        possibilità per l’interessato di esercitare il diritto di opposizione anche solo in parte. Pertanto, l’interessato può<br/>
+                        decidere di ricevere solo comunicazioni mediante modalità tradizionali ovvero solo comunicazioni automatizzate<br/>
+                        oppure nessuna delle due tipologie di comunicazione.<br/>
+                        Ove applicabili, ha altresì i diritti di cui agli artt. 16-21 GDPR (Diritto di rettifica, diritto all’oblio, diritto di limitazione di<br/>
+                        trattamento, diritto alla portabilità dei dati, diritto di opposizione), nonché il diritto di reclamo all’Autorità Garante. Si<br/>
+                        fa altresì presente che sarà suo dovere comunicare tempestivamente l’aggiornamento dei suoi dati per mezzo mail<br/>
+                        e/o raccomandata ar.
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>9. Modalità di esercizio dei diritti</b><br/>
+                        Potrà in qualsiasi momento esercitare i diritti inviando:<br/>
+                        - una raccomandata a.r. a: Via 8 Marzo 2, Bibbiena (AR) P.Iva 03471720965<br/>
+                        - una e-mail all’indirizzo: borri@pec.borri.it
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        <b>10. Titolare, responsabile e incaricati</b><br/>
+                        Il Titolare del trattamento è Borri Spa con sede legale in Via 8 Marzo 2, Bibbiena (AR) P.Iva 03471720965.<br/>
+                        L’elenco aggiornato dei responsabili e degli incaricati al trattamento è custodito presso la sede legale del Titolare del<br/>
+                        trattamento.
+                    </td>
+                </tr>
+            </table>
+
+            <br/>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        Consenso per il trattamento dei dati a fini di marketing<br/>
+                        Consapevole che non è vincolante per l’espletamento del servizio da me richiesto (riferimento 2.A)<br/>
+                        <span class="box1">&nbsp;</span>&nbsp;Do il mio consenso<br/>
+                        <span class="box1">&nbsp;</span>&nbsp;Nego il mio consenso<br/>
+                        all’invio di materiale pubblicitario presso il seguente indirizzo di posta elettronica ________________________<br/>
+                        e/o presso _________________________________________________________ <br/>
+                        Consapevole che non è vincolante per l’espletamento del servizio da me richiesto (riferimento 2.A)<br/>
+                        <span class="box1">&nbsp;</span>&nbsp;Do il mio consenso<br/>
+                        <span class="box1">&nbsp;</span>&nbsp;Nego il mio consenso<br/>
+                        alla ricezione di telefonate e sms per tenermi aggiornato su promozioni e offerte, da ricevere al seguente numero<br/>
+                        _________________________________ <br/>
+                        <br/>
+                        In fede (Nome e Cognome leggibile) ________________________________________________<br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        Data __________________________________ &nbsp;&nbsp;&nbsp;Firma ____________________________________________<br/>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <br/>
+            <br/>
+
+
+<!-- Ramona 03/03/21 - Modifica richiesta da Juvarra -->
+
+           <!-- <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em;width:1000px;">
+                        Longare, {!DAY(TODAY())}.{!MONTH(TODAY())}.{!YEAR(TODAY())} <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <b>Oggetto: Dati anagrafici nuovo cliente</b><br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        Gentile cliente, <br/>
+                        <br/>
+                        in caso di accettazione offerta Vi preghiamo di inviare il presente modulo debitamente compilato <b>via fax allo 0444 </b><br/>
+                        <br/>
+                        <b>953284 o via e-mail all’indirizzo <u><a>giulia.smith@primetech.it</a></u> </b>.<br/>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <br/>
+            <table cellpadding="0" cellspacing="0" border="1px" width="100%">
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%" >
+                        &nbsp;Ragione sociale
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Indirizzo Sede Legale
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Indirizzo sede operativa (se diverso)
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Partita IVA
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Codice fiscale
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Telefono
+
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Fax
+
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;IBAN
+
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;Codice Destinatario SDI
+
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomTop2;">
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        &nbsp;PEC SDI
+
+                        <br/>&nbsp;
+                    </td>
+                    <td align="left" style="font-size: 1.1em; width:50%">
+                        <br/>&nbsp;
+                    </td>
+                </tr>
+            </table>
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" style="padding-left:450px">
+                        <br/><br/>
+                        Cordiali saluti,<br/><br/>
+                        Primetech srl unipersonale
+                    </td>
+                </tr>
+            </table-->
+
+        </div>
+        
+        
+        <!--test 03-->
+
+
+        <!--<div style="text-align: justify;">
+            <table cellpadding="0" cellspacing="0" width="100%">
+                <tr class="spaceAfter20">
+                    <td width="100px" align="center" style="font-size: 0.98em;"><b>INFORMATIVA
+                            IN MATERIA DI PROTEZIONE DEI DATI PERSONALI AI SENSI DELL'ART. 13
+                            D. LGS. 30.06.2003, N. 196</b></td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;">Ai
+                        sensi dell’art.13, del D. Lgs 196/2003, ed in relazione ai Vostri
+                        dati personali, oggetto di trattamento da parte nostra, Vi
+                        informiamo di quanto segue:</td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;"><b>Finalità
+                            del trattamento.</b> Il trattamento a cui sono sottoposti i Vostri
+                        dati personali è necessario per l’adempimento dei servizi
+                        richiesti. Inoltre, previa prestazione del consenso, che rimane
+                        facoltativo, i suddetti dati possono essere utilizzati per l’invio
+                        di comunicazioni e documentazione tecnica e commerciale
+                        (newsletter, cataloghi, scontistica, partecipazione a community di
+                        vario genere (blog) etc.) propria del Titolare ovvero di società
+                        terze facenti capo al medesimo Gruppo Legrand di cui fa parte il
+                        Titolare, nonché per il servizio di preventivazione, e per
+                        finalità connesse alla vendita dei prodotti di Primetech Srl e del
+                        Gruppo Legrand, ivi compreso il servizio di assistenza clienti,
+                        nonché per attività di marketing, effettuate mediante posta
+                        elettronica, su prodotti e/o servizi analoghi a quelli oggetto
+                        della vendita, nonché per proporre offerte commerciali per nuovi e
+                        diversi servizi/prodotti.</td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;">Previa
+                        prestazione del consenso,che rimane facoltativo, i dati raccolti
+                        potranno essere comunicati a Società facenti capo al medesimo
+                        Gruppo Legrand di cui fa parte il Titolare, affinché vengano dalle
+                        stesse utilizzate per le medesime finalità.</td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;">Previa
+                        prestazione del consenso, che rimane facoltativo, l’attività di
+                        invio di comunicazioni commerciali e documentazione tecnica
+                        (newsletter, cataloghi, scontistica, partecipazione a community di
+                        vario genere (blog) etc.), potrà essere effettuata anche da
+                        Società terze appositamente autorizzate dal Titolare, attraverso
+                        telefono, sms, mms, posta cartacea e elettronica, sempre fermo il
+                        diritto di opposizione garantito all’interessato.</td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;">Previa
+                        prestazione del consenso, che rimane facoltativo, i dati potranno
+                        essere raccolti ed utilizzati per attività di rilevazione del
+                        grado di soddisfazione sulla qualità dei servizi resi da Primetech
+                        Srl (customer satisfaction). Tale attività potrà essere erogata
+                        dal Titolare stesso, da Società facenti capo al medesimo Gruppo
+                        Legrand, da Società terze appositamente autorizzate dal Titolare.
+                    </td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;"><b>Modalità
+                            del trattamento.</b> Il trattamento dei dati è eseguito attraverso
+                        supporti elettronici cartacei e telematici ad opera di soggetti
+                        interni appositamente nominati, nonché di soggetti esterni
+                        espressamente nominati responsabili del trattamento. I dati sono
+                        conservati in archivi elettronici cartacei e telematici con piena
+                        assicurazione delle misure di sicurezza minime previste dal
+                        legislatore.</td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;"><b>Comunicazione
+                            e Diffusione dei dati, Responsabile e incaricati che potranno
+                            venire a conoscenza dei dati.</b> L’accesso ai dati potrà avvenire
+                        esclusivamente da parte del Responsabile e degli Incaricati al
+                        trattamento dei dati personali dei clienti. La comunicazione a
+                        terzi, diversi dal Titolare, dai responsabili, interni ma anche
+                        esterni alla struttura aziendale, e dagli incaricati al
+                        trattamento individuati e nominati rispettivamente ex artt. 29 e
+                        30 del D.lgs. n. 196/2003 e s.m.i., è prevista nei confronti di:</td>
+                </tr>
+            </table>
+            
+            <div style="height: 5px" />
+            <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                    <tr>
+                        <td>•</td>
+                        <td rowspan="2" style="padding-left: 5px">società del Gruppo
+                            Legrand cui il Titolare appartiene ove consentita dalla legge
+                            oppure, previo consenso dell’interessato, per finalità di
+                            marketing;</td>
+                    </tr>
+                    <tr>
+                    </tr>
+                    <tr>
+                        <td>•</td>
+                        <td rowspan="2" style="padding-left: 5px">terzi autorizzati,
+                            per lo svolgimento di attività funzionali a quelle svolte dal
+                            titolare, quali a titolo esemplificativo quelle amministrative,
+                            contabili e fiscali.</td>
+                    </tr>
+                    <tr>
+                    </tr>
+                    <tr>
+                        <td>•</td>
+                        <td rowspan="2" style="padding-left: 5px">società terze di
+                            fornitura e assistenza informatica impegnate nel corretto e
+                            regolare perseguimento delle finalità descritte.</td>
+                    </tr>
+                    <tr>
+                    </tr>
+                </table>
+            </div>
+            
+            <div style="height: 5px" />
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;">In ogni
+                        caso il trattamento da parte di soggetti terzi dovrà avvenire
+                        secondo correttezza e nel rispetto delle disposizioni di legge
+                        vigenti.</td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;"><b>Tempi
+                            di conservazione.</b> I dati saranno conservati per il tempo
+                        necessario all’espletamento delle finalità indicate e relative al
+                        servizio usufruito ovvero alle attività ricevuti e altresì
+                        discendenti dagli obblighi previsti dalla legge, comunque entro i
+                        termini prescrizionali fissati per i diritti e gli obblighi
+                        sottesi al trattamento. Con riferimento al trattamento per
+                        finalità di invio di comunicazioni commerciali e promozionali di
+                        servizi propri del Titolare e per l’invio di messaggi informativi
+                        relativi alla sua attività, i dati saranno conservati nel rispetto
+                        di legge, come altresì specificato dall’Autorità Garante per la
+                        protezione dei dati personali, e comunque fatta salva
+                        l’opposizione al trattamento da parte dell’interessato.
+                        L’opposizione al trattamento può essere avanzata dall’Interessato
+                        in maniera indipendente per l’una o per l’altra modalità di invio.
+                    </td>
+                </tr>
+            </table>
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="BottomTop2;">
+                    <td align="left" width="550px" style="font-size: 1em;"><b>Diritti
+                            dell’interessato.</b> All’interessato del trattamento in esame è
+                        riconosciuto l’esercizio dei diritti di cui all’art.7, D.Lgs
+                        196/2003, diritti che potranno essere esercitati nei confronti del
+                        Responsabile delle banche dati clienti, identificato nellafigura
+                        del Direttore Commerciale Italia, presso Primetech Srl, Via
+                        Ghizzole, 35, 36023 Ghizzole VI . Titolare del trattamento è la
+                        Primetech Srl. in persona del suo Legale Rappresentante <i>pro
+                            tempore.</i></td>
+                </tr>
+            </table>
+            
+            <div style="height: 180px;" />
+            <table cellpadding="0" cellspacing="0">
+                <tr class="spaceAfter5">
+                    <td align="left" width="550px" style="font-size: 1em;">Presa
+                        visione dell’informativa, in riferimento alla finalità del
+                        trattamento utile per l’erogazione dei servizi richiesti,
+                        l'interessato PRESTA il consenso al trattamento dei propri dati.</td>
+                </tr>
+            </table>
+            <div style="height: 25px;" />
+            
+            <table cellpadding="0" cellspacing="0">
+                <tr class="spaceAfter5">
+                    <td align="left" width="400px" style="font-size: 1.2em;">Data
+                    </td>
+                    <td align="left" width="400px" style="font-size: 1.2em;">
+                        Firma Cliente</td>
+                </tr>
+            </table>
+            
+            <div style="height: 80px;" />
+            <table cellpadding="0" cellspacing="0">
+                <tr class="spaceAfter5">
+                    <td align="left" width="550px" style="font-size: 1em;">Presa
+                        visione dell’informativa, barrando le rispettive caselle,
+                        l’interessato può decidere liberamente di esprimere o meno il
+                        proprio consenso a BTicino finalizzato all’esecuzione delle
+                        seguenti attività:</td>
+                </tr>
+            </table>
+            
+            <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                    <tr>
+                        <td>-</td>
+                        <td rowspan="2" style="padding-left: 25px">invio di
+                            newsletter, informazioni commerciali e promozionali (Telefonate,
+                            Sms, Mms, Fax, posta elettronica e mezzi tradizionali) per le
+                            previste finalità di informazione societaria e commerciale
+                            proprie del Titolare ovvero di società facenti capo al Gruppo cui
+                            lo stesso appartiene</td>
+                    </tr>
+                    <tr>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td style="Text-align: center"><span class="box1">&nbsp;</span>
+                            presto il consenso &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span
+                            class="box1">&nbsp;</span> nego il consenso</td>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td rowspan="2" style="padding-left: 25px">invio di
+                            newsletter, informazioni commerciali e promozionali (Telefonate,
+                            Sms, Mms, Fax, posta elettronica e mezzi tradizionali) per le
+                            previste finalità di informazione societaria e commerciale
+                            proprie dei soggetti nominati Responsabili esterni</td>
+                    </tr>
+                    <tr>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td style="Text-align: center"><span class="box1">&nbsp;</span>
+                            presto il consenso &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span
+                            class="box1">&nbsp;</span> nego il consenso</td>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td rowspan="2" style="padding-left: 25px">trattamento di
+                            customer satisfaction in relazione ai beni e servizi offerti dal
+                            Titolare e dalle Società del Gruppo cui fa parte</td>
+                    </tr>
+                    <tr>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td style="Text-align: center"><span class="box1">&nbsp;</span>
+                            presto il consenso &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span
+                            class="box1">&nbsp;</span> nego il consenso</td>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                </table>
+                
+                <div style="height: 35px;" />
+                
+                <table cellpadding="0" cellspacing="0">
+                    <tr class="spaceAfter5">
+                        <td align="left" width="400px" style="font-size: 1.2em;">
+                            Data</td>
+                        <td align="left" width="400px" style="font-size: 1.2em;">
+                            Firma Cliente</td>
+                    </tr>
+                </table>
+            </div>
+        </div>-->
+    </div>
+    <!-- CONTENUTO -- END -->
+    
+    <!-- FOOTER -- START -->
+    <div class="footer">
+        <div style="text-align: center; font-size: 12px;">
+            <span class="pagenumber" /> / <span class="pagecount" />
+        </div>
+        <hr />
+        <tr>
+            <td width="200px" align="left" class="footer"><b>Borri Spa</b>
+            </td>
+            <td width="250px" align="left" class="footer">Società a Socio Unico</td>
+            <td width="250px" align="left" class="footer"></td>
+        </tr>
+        <tr>
+            <td width="200px" align="left" class="footer">Via 8 Marzo 2
+            </td>
+            <td width="250px" align="left" class="footer">P.IVA 03471720965
+            </td>
+            <td width="250px" align="left" class="footer">Area Service - Sede Operativa</td>
+        </tr>
+        <tr>
+            <td width="200px" align="left" class="footer">52010 Bibbiena (AR) Italia
+                (VI) - Italia</td>
+            <td width="250px" align="left" class="footer">Registro Imprese Arezzo - Siena
+            </td>
+            <td width="250px" align="left" class="footer">Via Ghizzole 35</td>
+        </tr>
+        <tr>
+            <td width="200px" align="left" class="footer">Tel. +39 0575 5361
+                </td>
+            <td width="250px" align="left" class="footer">Cod. Fisc. 10030570153
+            </td>
+            <td width="250px" align="left" class="footer">36023 Longare, Vicenza</td>
+        </tr>
+        <tr>
+            <td width="200px" align="left" class="footer">Fax. +39 0575 561811
+            </td>
+            <td width="250px" align="left" class="footer">R.E.A. Arezzo 135781</td>
+            <td width="250px" align="left" class="footer">Tel +39 0444 953234</td>
+        </tr>
+        <tr>
+            <td width="200px" align="left" class="footer">info@borri.it - www.borri.it
+            </td>
+            <td width="250px" align="left" class="footer">Cap. Soc. Euro 793.341 int. vers.</td>
+            <td width="250px" align="left" class="footer">Fax +39 0444 953284</td>
+        </tr>
+    </div>
+    <!-- FOOTER -- END -->
+
+</apex:page>

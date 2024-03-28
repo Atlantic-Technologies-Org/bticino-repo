@@ -1,0 +1,62 @@
+<apex:page controller="ProgettiCoinvoltoReport" tabStyle="Z_Progetto__c" lightningStylesheets="true" id="thePage">
+    <apex:sectionHeader title="{!titolo}" subtitle="{!sottoTitolo}">
+    <apex:pageBlock >
+        <apex:pageMessages rendered="{!rendered}" id="theMessage"/>
+
+        <apex:form id="theForm">
+        <apex:pageBlockTable value="{!listCustomPRG }" var="item" rendered="{!rendered}">
+
+            <apex:column headerValue="Nome Opportunità">
+                <!--apex:commandLink action="{!redirectPRG}" value="{!item.prg.Name}">
+                    <apex:param name="idPRG" value="{!item.prg.Id}"></apex:param>
+                </apex:commandLink-->
+                <apex:outputLink value="{!UrlFor($Action.Z_Progetto__c.View,item.prg.Id)}" target="_blank">
+                    {!item.prg.Name}
+                </apex:outputLink>
+            </apex:column>
+            <apex:column headerValue="ID Opportunità">
+                <apex:outputField value="{!item.prg.Z_ID_Opportunit__c}" />
+            </apex:column>
+            <apex:column headerValue="Tipo">
+                <apex:outputField value="{!item.prg.Z_Tipo_di_Opportunita__c}" />
+            </apex:column>
+            <apex:column headerValue="Stato">
+                <apex:outputField value="{!item.prg.Z_Stato_dell_Opportunit__c}" />
+            </apex:column>
+            <apex:column headerValue="Titolare">
+                <apex:outputField value="{!item.prg.OwnerId}" />
+            </apex:column>
+            <apex:column headerValue="Città">
+                <apex:outputField value="{!item.prg.Z_citta__c}" />
+            </apex:column>
+            <apex:column headerValue="Provincia">
+                <apex:outputField value="{!item.prg.Z_Provincia__c}" />
+            </apex:column>
+            <apex:column headerValue="Nazione">
+                <apex:outputField value="{!item.prg.Z_Nazione__c}" />
+            </apex:column>
+            <apex:column headerValue="Cliente di riferimento">
+                <apex:outputField value="{!item.prg.Z_Account__c}" />
+            </apex:column>
+            <!--apex:column headerValue="Codice Cliente">
+                <apex:outputField value="{!item.prg.Z_ID_Cliente__c}" />
+            </apex:column-->
+            <apex:column headerValue="Risultato">
+                <apex:outputField value="{!item.prg.Z_Completamento_Lavoro__c}" />
+            </apex:column>
+            <apex:column headerValue="Tot Potenziale Gruppo (€)">
+                <apex:outputField value="{!item.prg.Z_Totale_Potenziale_Gruppo__c}" />
+            </apex:column>
+            <apex:column headerValue="Tot Risultati (€)">
+                <apex:outputField value="{!item.prg.Z_Totale_Risultati__c}" />
+            </apex:column>
+            <apex:column headerValue="Ruolo in Team Azione">
+                <apex:outputField value="{!item.tAz.Z_Ruolo_Venditore__c}" />
+            </apex:column>
+            
+        </apex:pageBlockTable> 
+        </apex:form>
+
+    </apex:pageBlock>
+    </apex:sectionHeader>
+</apex:page>

@@ -1,0 +1,87 @@
+<apex:page standardController="Z_Soglia_Approvazione__c" extensions="SoglieAppr_Manager" id="thePage">
+	
+	<apex:sectionHeader title="Soglia di approvazione" subtitle="Selezione ruolo utente approvatore"/>
+	
+	<apex:form id="theForm">
+
+        <apex:pageBlock title="Elenco ruoli utenti" mode="edit" id="theBlock">
+        	<apex:pageBlockButtons >
+	           	<apex:commandButton action="{!save}" value="Salva" status="statusSalvataggio"
+	           						reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" />
+	           						
+	           	<apex:commandButton action="{!saveAndNew}" value="Salva e nuovo" status="statusSalvataggio"
+	           						reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" />
+	            <apex:commandButton action="{!cancel}" value="Annulla"/>
+            </apex:pageBlockButtons>
+        	
+        	<apex:pageMessages rendered="true" id="theMessage"/>
+        	
+        	<apex:outputPanel id="panelRisultati">
+	        	<apex:actionStatus startText="Salvataggio in corso..." stopText="" id="statusSalvataggio" layout="block"/>
+	        </apex:outputPanel>
+	        
+	        <apex:pageBlockSection title="Modalità di negoziazione" columns="1" collapsible="true">
+	        	<apex:dataTable value="{!mdn}" var="m" id="theTable" cellpadding="0" cellspacing="2" headerClass="headerRow">
+					<apex:column >
+						<apex:outputText value="{!m.Z_Codice__c} - {!m.name}"/>
+					</apex:column>
+				</apex:dataTable>
+	        </apex:pageBlockSection>
+        	
+        	<apex:pageBlockSection title="Soglia" columns="1" collapsible="true">
+  	  	  	  	<apex:inputField value="{!newSoglia.Z_MDN__c}" required="true"/>
+  	  	  	  	<apex:inputField value="{!newSoglia.Z_Valore_dal__c}"/>
+  	  	  	  	<!-- <apex:inputField value="{!newSoglia.Z_Valore_al__c}"/> -->
+  	  	  	</apex:pageBlockSection>
+			
+			<div class="bDescription">Selezionare il ruolo dell'utente approvatore. Nel caso in cui vi siano più utenti 
+			associati allo stesso ruolo ricordarsi di specificare nel campo "Utente approvatore" la persona di riferimento.
+			Se non verrà definito l'utente approvatore verrà impostato un utente casuale avente il ruolo indicato.</div>
+        	
+        	<apex:pageBlockSection title="Ruoli utente" columns="2" showHeader="false">
+	        	<apex:pageBlockSectionItem >
+	        		<apex:outputLabel value="{!$ObjectType.Z_Soglia_Approvazione__c.Fields.Z_Solo_Responsabili__c.Label}"/>
+	        		<apex:inputCheckbox value="{!newSoglia.Z_Solo_Responsabili__c}" selected="true"/>
+	        	</apex:pageBlockSectionItem>
+	        	
+	        	<apex:pageBlockSectionItem />
+	        	
+	        	<apex:pageBlockSectionItem >
+	        		<apex:outputLabel value="{!$ObjectType.Z_Soglia_Approvazione__c.Fields.Z_Utente_MKO__c.Label}"/>
+	        		<apex:inputField value="{!newSoglia.Z_Utente_MKO__c}"/>
+	        	</apex:pageBlockSectionItem>
+	        	
+	        	<apex:pageBlockSectionItem >
+  	    	    	<apex:outputLabel value="Ruolo approvatore:"/>
+  	    	    	<!-- <apex:selectRadio value="{!selectedIdRoleAppr}" layout="pageDirection">
+	            		<apex:selectOptions value="{!items}"/>
+	            	</apex:selectRadio> -->
+	            	
+	            	<apex:selectList value="{!selectedIdRoleAppr}" size="1" multiselect="false" style="max-width:500px;">
+	            		<apex:selectOptions value="{!listSOAppr}"/>
+	            	</apex:selectList>
+	            	
+  	    	    </apex:pageBlockSectionItem>
+  	    	    
+  	    	    <!-- 03/08/2018:ABorsani:aggiunto per CRM-1077:Modifica della configurazione delle soglie di approvazione trattative -->
+  	    	    <apex:pageBlockSectionItem >
+	        		<apex:outputLabel value="{!$ObjectType.Z_Soglia_Approvazione__c.Fields.Z_UtenteRich__c.Label}"/>
+	        		<apex:inputField value="{!newSoglia.Z_UtenteRich__c}"/>
+	        	</apex:pageBlockSectionItem>
+  	    	    <!--  -->
+  	    	    
+  	    	    <apex:pageBlockSectionItem >
+  	    	    	<apex:outputLabel value="Ruolo richiedente:"/>
+  	    	    	<!-- <apex:selectRadio value="{!selectedIdRoleRich}" layout="pageDirection">
+	            		<apex:selectOptions value="{!items}"/>
+	            	</apex:selectRadio> -->
+	            	
+	            	<apex:selectList value="{!selectedIdRoleRich}" size="1" multiselect="false" style="max-width:500px;">
+	            		<apex:selectOptions value="{!listSORich}"/>
+	            	</apex:selectList>
+  	    	    </apex:pageBlockSectionItem>
+  	    	    
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

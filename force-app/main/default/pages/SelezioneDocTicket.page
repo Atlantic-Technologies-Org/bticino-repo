@@ -1,0 +1,45 @@
+<apex:page controller="SelezioneDocTicket" tabStyle="Case" id="thePage">
+    <apex:sectionHeader title="Ricerca Documentazione" subtitle="Documenti"/>
+    
+   <apex:form id="theForm">
+        <apex:pageBlock title="Ricerca Documenti" mode="edit" id="theBlock">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!findDoc}" value="Cerca" reRender="thePage:panelRisultati" status="statusRicerca"/>
+                <apex:commandButton action="{!cancel}" value="Torna a Ticket"/>
+            </apex:pageBlockButtons>
+            
+            <apex:panelGrid columns="2" id="theGrid">
+                <apex:outputLabel value="Nome / Codice Documento" styleClass="labelCol" for="campoRicerca"/>
+                <apex:inputText value="{!docInfo}" id="campoRicerca"/>
+            </apex:panelGrid>
+        </apex:pageBlock>
+    </apex:form>
+
+    <apex:outputPanel id="panelRisultati">  
+        <apex:form id="theForm2">
+            <apex:pageBlock title="Risultati ricerca" mode="edit" id="theBlock2">
+                    <apex:actionStatus id="statusRicerca" startText="Ricerca in corso..."/>
+                    <apex:actionStatus id="statusSalvataggio">
+                    <apex:facet name="start">
+                        <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                        </apex:facet>
+                    </apex:actionStatus>
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!save}" value="Avanti" reRender="thePage:panelRisultati" status="statusSalvataggio"/>
+                        <!--apex:commandButton action="{!saveOther}" value="Aggiungi" reRender="thePage:panelRisultati" status="statusSalvataggio"/-->
+                    </apex:pageBlockButtons>
+                    
+                    <apex:pageMessages rendered="true" id="theMessage"/>
+
+                    <apex:pageblockTable value="{!customDoc}" var="ris"> 
+                        <apex:column headerValue="" width="10">
+                            <apex:image value="{!$Resource.Accepted}" rendered="{!IF(ris.selezionato=true,true,false)}" width="20" />
+                        </apex:column>     
+                        <apex:column headerValue="Selezione"><apex:inputCheckbox value="{!ris.document.Z_DocTecnica_Seleziona__c}" id="theCheckbox"/>{!ris.document.Z_DocTecnica_Descrizione__c}</apex:column>
+                        <apex:column headerValue="Codice Catalogo">{!ris.document.Name}</apex:column>                         
+                    </apex:pageblockTable>
+                   
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel>
+</apex:page>

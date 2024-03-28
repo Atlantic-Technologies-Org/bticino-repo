@@ -1,0 +1,149 @@
+<apex:page standardController="Z_RichiestaReso__c" extensions="StampaRichReso" renderAs="{!isPDF}" applyBodyTag="false" applyHtmlTag="false" showHeader="false"> <!-- renderAs="PDF"-->
+    <html>
+        <head>
+          <!-- Latest compiled and minified CSS -->
+            <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+
+            <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous" />
+            <apex:stylesheet value="{! $Resource.StampaRichResoCss }" />
+        </head>
+        <body>
+          <apex:pageMessages />
+          <div class="container" style="{!IF(or(richiestaReso.Z_TipoReso__c=='Commerciale DIY',richiestaReso.Z_TipoReso__c=='Commerciale Italia'),'display: visible;','display: none;')}">
+                <div class="logo">
+                  <apex:image alt="logo" title="logo" value="{!$Resource.Logo_BT_stampa}" />
+              </div>
+              <p style="font-size:20px; margin-top:20px !important">Modulo di accettazione delle condizioni di reso commerciale</p>
+              <table class="tableDetailsBottom" >
+                <tr>
+                    <td style="vertical-align: top;">Codice Cliente</td>
+                    <td style="text-align: left;">{! richiestaReso.Z_CodiceCliente__c }</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Ragione sociale</td>
+                    <td style="text-align: left;">{! richiestaReso.Z_Cliente__r.Name }</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Destinazione</td>
+                    <td style="text-align: left;">{! richiestaReso.Z_CodiceDestinazione__c }</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Indirizzo</td>
+                    <td style="text-align: left;">{! richiestaReso.Z_IndirizzoCliente__c}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Codice di reso</td>
+                    <td style="text-align: left;">{! richiestaReso.Name }</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Valore indicativo dell'accredito (espresso in €)</td>
+                    <td style="text-align: left;">
+                      <div class="borderLine">
+                        &nbsp;
+                      </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Percentuale di abbattimento</td>
+                    <td style="text-align: left;">{! richiestaReso.Z_Abbattimento__c}%</td>
+                </tr>
+              </table>
+              <table class="tableDetailsBottom" style="padding-top:10px !important">
+                    <tbody>
+                        <tr>
+                            <td>
+                              Si allega al presente modulo, per Vostra presa visione e conferma, la lista degli articoli e le quantità oggetto di reso.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Il valore dell'accredito è meramente indicativo e può essere soggetto a variazione da parte della nostra amministrazione.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Vi ricordiamo che nel caso in cui siano resi articoli non inclusi nella lista allegata, essi saranno considerati come resi, trattenuti dalla scrivente. Sugli stessi inoltre verrà applicata una percentuale di abbattimento pari al 99,9%. Anche l'eventuale eccedenza di quantità consegnata rispetto a quanto indicato nella lista allegata, articolo per articolo, sarà soggetta al medesimo trattamento.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+                <div class="container divSignature" style="{!IF(richiestaReso.Z_TipoReso__c=='Commerciale Italia','display: visible;padding-top:10px !important','display: none;')}">
+                  <div>
+                  Vi chiediamo di firmare il presente modulo tramite vostro rappresentante a ciò legalmente autorizzato. Tale sottoscrizione vale quale incondizionata accettazione di tutte le condizioni sopra esposte.
+                </div>
+                  <table class="tableSignature">
+                        <thead>
+                            <tr>
+                                <td style="width: 50%; text-align: left; height:50px">Data e luogo</td>
+                                <td style="width: 50%; text-align: center">
+                                  <div style="width:80%; ">
+                                  Timbro e firma del cliente
+                                  </div>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="width: 50%; text-align: center; ">
+                                  <div class="borderLine" >
+                                    &nbsp;
+                                  </div>
+
+                                </td>
+                                <td style="width: 50%; text-align: center;">
+                                  <div class="borderLine">
+                                    &nbsp;
+                                  </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+              	<div style="{!IF(AND(richiestaReso.Z_TipoReso__c=='Commerciale DIY',richiestaReso.Z_RitiroCliente__c== true),'display: visible;padding-top:10px !important','display: none;')}">
+                    NOTA PER IL CLIENTE Vi preghiamo contattare il Sig. Valerio Bossi e-mail: v.bossi@susa.it
+					tel. 0377 804044 per concordare il ritiro della merce comunicando i dati necessari
+                    (colli, volume, peso ect.). 
+                    <br/>
+                    Bolla da intestare a:
+                     <br/>
+                    CE.DI. BTICINO SS Mantovana km 11 26864 OSPEDALETTO LODIGIANO (LO)
+              	</div>
+                <div style="{!IF(richiestaReso.Z_TipoReso__c=='Commerciale Italia','margin-top: 280px !important;',IF(richiestaReso.Z_RitiroCliente__c == true,'margin-top: 280px !important;','margin-top: 360px !important;'))}">
+                  <table style="width:100%; " >
+                    <tr>
+                        <td style="vertical-align: top; width:40% !important"><strong>BTicino SpA</strong></td>
+                        <td style="text-align: left;">Capitale Sociale euro 98.800.000 i.v.</td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">Viale Borri, 231</td>
+                        <td style="text-align: left;">R.I. Varese e C.F. 10991860155</td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">21100 Varese – Italia</td>
+                        <td style="text-align: left;">R.E.A. Varese 237038</td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">Tel. +39 0332 272111</td>
+                        <td style="text-align: left;">P.IVA IT10991860155</td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">Fax +39 0332 423675</td>
+                        <td style="text-align: left;">S.p.A. a socio unico</td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top;">www.bticino.it</td>
+                        <td style="text-align: left;">Gruppo Legrand</td>
+                    </tr>
+                  </table>
+                </div>
+            </div>
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js">
+            </script>
+            <!-- Latest compiled and minified JavaScript -->
+            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous">
+            </script>
+        </body>
+    </html>
+</apex:page>

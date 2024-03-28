@@ -1,0 +1,117 @@
+<!--<apex:page controller="SelezioneCorsi" tabStyle="Campaign" id="thePage">-->
+<apex:page standardController="Contact" extensions="SelezioneCorsi"
+	tabStyle="Campaign" id="thePage">
+	<apex:sectionHeader title="Iscrizione Corsi"
+		subtitle="Elenco Corsi di cui è aperta l'iscrizione" />
+
+	<apex:form id="theForm">
+		<apex:pageBlock title="Ricerca Corsi" mode="edit" id="theBlock">
+			<apex:pageBlockButtons >
+				<apex:commandButton action="{!findCorso}" value="Cerca"
+					reRender="panelRisultati" status="statusRicerca"
+					disabled="{!isErrorCli}" />
+				<apex:commandButton action="{!cancel}" value="Indietro" />
+			</apex:pageBlockButtons>
+
+			<apex:panelGrid columns="2" id="theGrid">
+				<apex:outputLabel value="Nominativo" styleClass="labelCol" />
+				<apex:outputText value="{!nominativo.Name}" id="nominativo" />
+				<apex:outputLabel value="Cliente" styleClass="labelCol" />
+				<apex:outputText value="{!cliente.Z_IDCliente__c} - {!cliente.Name}"
+					id="cliente" />
+				<apex:outputLabel rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="Email" styleClass="labelCol" for="campoEmail" />
+				<apex:inputText rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="{!email}" id="campoEmail" />
+					
+				<!-- INIZIO - Ticket 00024268 - Pulsanti invito nominativi/lead -->
+				<apex:outputLabel rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="Cellulare" styleClass="labelCol" for="campoCell" />
+				<apex:inputText rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="{!cellulare}" id="campoCell" />
+				<!-- FINE - Ticket 00024268 - Pulsanti invito nominativi/lead -->
+				<apex:outputLabel value="" styleClass="labelCol" />
+				<apex:outputText value="" />
+				<apex:outputLabel value="Nome del Corso" styleClass="labelCol"
+					for="campoRicerca" />
+				<apex:inputText value="{!corso}" id="campoRicerca" />
+				<!--<apex:outputLabel value="Località" styleClass="labelCol" for="campoRicercaLoca"/>
+                <apex:inputText value="{!loca}" id="campoRicercaLoca"/>
+                <apex:outputLabel value="Provincia" styleClass="labelCol" for="campoRicercaProv"/>
+                <apex:inputText value="{!Prov}" id="campoRicercaProv"/>-->
+			</apex:panelGrid>
+		</apex:pageBlock>
+		<apex:outputPanel id="panelRisultati">
+			<apex:pageBlock title="Risultati della Ricerca" mode="edit"
+				id="theBlock2">
+				<apex:actionStatus id="statusRicerca"
+					startText="Ricerca in corso..." />
+				<apex:actionStatus id="statusSalvataggio">
+					<apex:facet name="start">
+						<c:enhancedActionStatus BackColor="#efefef" borderColor="#336699"
+							borderSize="1" height="50px" width="120px"
+							ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..."
+							messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+					</apex:facet>
+				</apex:actionStatus>
+				<apex:pageBlockButtons >
+					<apex:commandButton action="{!saveInv}" value="Invito"
+						reRender="panelRisultati" status="statusSalvataggio"
+						disabled="{!isErrorCli}" />
+					<!-- Ramona: 01/10/2014 Commentato perché queste operazioni sono consentite solo lato Academy-->
+					<!--apex:commandButton action="{!saveIscr}" value="Iscrizione" reRender="thePage:panelRisultati" status="statusSalvataggio" disabled="{!isErrorCli}"/-->
+					<!--apex:commandButton action="{!savePranzo}" value="Pranzo" reRender="thePage:panelRisultati" status="statusSalvataggio" disabled="{!isErrorCli}"/-->
+					<apex:commandButton action="{!annulla}" value="Annulla Tutto"
+						reRender="panelRisultati" status="statusSalvataggio"
+						disabled="{!isErrorCli}" />
+				</apex:pageBlockButtons>
+
+				<apex:pageMessages rendered="true" id="theMessage" />
+
+				<apex:pageblockTable value="{!customCorso}" var="c">
+					<apex:column headerValue="Nome Corso">
+						<apex:inputCheckbox value="{!c.corso.Z_CF_Selezionato__c}"
+							id="theCheckbox"
+							disabled="{!IF((c.corso.NumberOfContacts==c.corso.Z_CF_MaxPart__c && (!(c.invitato || c.selezionato))) || (c.corso.Z_CF_Chiusura_Forzata__c && (!(c.invitato || c.selezionato))),true,false)}" />
+						<apex:outputLink value="{!UrlFor($Action.Campaign.View,c.corso.Id)}"
+							target="_blank">
+                                {!c.corso.Name}
+                            </apex:outputLink>
+					</apex:column>
+					<apex:column headerValue="Località">{!c.corso.Z_CF_Localita__c}</apex:column>
+					<apex:column headerValue="Provincia">{!c.corso.Z_CF_Provincia__c}</apex:column>
+					<apex:column headerValue="N° Giorni">{!c.corso.Z_CF_Durata_Corso__c}</apex:column>
+					<apex:column headerValue="Dal">{!day(c.corso.StartDate)}/{!month(c.corso.StartDate)}/{!year(c.corso.StartDate)}</apex:column>
+					<apex:column headerValue="Al">{!day(c.corso.EndDate)}/{!month(c.corso.EndDate)}/{!year(c.corso.EndDate)}</apex:column>
+					<apex:column headerValue="Inizio Iscrizione">{!day(c.corso.Z_CF_DataInizioIscri__c)}/{!month(c.corso.Z_CF_DataInizioIscri__c)}/{!year(c.corso.Z_CF_DataInizioIscri__c)}</apex:column>
+					<apex:column headerValue="Termine Iscrizione">{!day(c.corso.Z_CF_DataFineIscr__c)}/{!month(c.corso.Z_CF_DataFineIscr__c)}/{!year(c.corso.Z_CF_DataFineIscr__c)}</apex:column>
+					<apex:column headerValue="Posti disponibili">{!c.corso.Z_CF_Posti_Disponibili__c}</apex:column>
+					<apex:column headerValue="Pranzo" width="10">
+						<!--apex:inputCheckbox value="{!c.pranzo}" id="pranzoCBX" disabled="{!IF((c.corso.NumberOfContacts==c.corso.Z_CF_MaxPart__c && (!(c.invitato || c.selezionato))) || (c.corso.Z_CF_Chiusura_Forzata__c && (!(c.invitato || c.selezionato))),true,false)}"/-->
+						<apex:image value="{!$Resource.icon_restaurant}"
+							rendered="{!IF(c.pranzo=true,true,false)}" width="20" />
+					</apex:column>
+					<apex:column headerValue="Invitato" width="10">
+						<apex:image value="{!$Resource.Email_Validated}"
+							rendered="{!IF(c.invitato=true,true,false)}" width="20" />
+					</apex:column>
+					<apex:column headerValue="Iscritto" width="10">
+						<apex:image value="{!$Resource.icon_valid}"
+							rendered="{!IF(c.selezionato=true,true,false)}" width="20" />
+					</apex:column>
+					<apex:column headerValue="Completo" width="10">
+						<apex:image value="{!$Resource.icon_close}"
+							rendered="{!IF(c.corso.NumberOfContacts==c.corso.Z_CF_MaxPart__c,true,false)}"
+							width="20" />
+						<apex:image value="{!$Resource.icon_locked}"
+							rendered="{!IF(c.corso.Z_CF_Chiusura_Forzata__c,true,false)}"
+							width="20" />
+					</apex:column>
+				</apex:pageblockTable>
+
+			</apex:pageBlock>
+		</apex:outputPanel>
+	</apex:form>
+
+
+</apex:page>

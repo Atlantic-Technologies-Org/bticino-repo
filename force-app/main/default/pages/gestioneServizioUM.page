@@ -1,0 +1,138 @@
+<apex:page standardController="Contract" extensions="GestioneServizioUM" id="thisPage" lightningStylesheets="true">
+
+    <script type="text/javascript">
+        function resetContrSerNum() {
+            var contrId = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkid");          
+            contrId.value = '000000000000000';
+            var contrIdOld = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkold");
+            contrIdOld.value = '';        
+        }
+    </script>
+    <script type="text/javascript">
+    
+    	/* //06/06/2017:ABorsani:commentato per CRM-749:Contratti - nel pulsante Servizio/serial number modifica del campo Contratto/servizio UM
+        function openLookup(baseURL, width, modified, searchParam){
+        var originalbaseURL = baseURL;
+        var originalwidth = width;
+        var originalmodified = modified;
+        var originalsearchParam = searchParam;
+     
+        var lookupType = baseURL.substr(baseURL.length-3, 3);
+        if (modified == '1') baseURL = baseURL + searchParam;
+     
+        var isCustomLookup = false;
+
+        // Following "01t" is the lookup type for Product object so change this as per your standard or custom object
+        if(lookupType == "01t"){
+
+          var urlArr = baseURL.split("&");
+          var txtId = '';
+          if(urlArr.length > 2) {
+            urlArr = urlArr[1].split('=');
+            txtId = urlArr[1];
+          }
+        
+          baseURL = "/apex/SelezionePrdServizio?txt=" + txtId;
+   
+          // Following is the id of apex:form control "theForm". You need to change that accordingly
+          baseURL = baseURL + "&frm=" + escapeUTF("{!$Component.theForm}");
+          if (modified == '1') {
+            baseURL = baseURL + "&lksearch=" + searchParam;
+          }
+          
+          // Following is the ID of inputField that is the lookup to be customized as custom lookup
+          if(txtId.indexOf('itCodPrd') > -1 ){
+            isCustomLookup = true;
+          }
+        } else if(lookupType == "a1x"){
+
+          var urlArr = baseURL.split("&");
+          var txtId = '';
+          if(urlArr.length > 2) {
+            urlArr = urlArr[1].split('=');
+            txtId = urlArr[1];
+          }
+
+          // Following is the url of Custom Lookup page. You need to change that accordingly
+          var prdCode = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkid");
+          if(prdCode.value == '000000000000000') {
+              alert('Attenzione: occorre specificare il Prodotto-Servizio per poter selezionare un Serial Number!');
+              return;
+          }
+
+          baseURL = "/apex/SelezioneSerialNumber?txt=" + txtId +"&prdCode=" + prdCode.value;
+     
+          // Following is the id of apex:form control "theForm". You need to change that accordingly
+          baseURL = baseURL + "&frm=" + escapeUTF("{!$Component.theForm}");
+          if (modified == '') {
+            baseURL = baseURL + "&lksearch=" + searchParam;
+          }
+          
+          // Following is the ID of inputField that is the lookup to be customized as custom lookup
+          if(txtId.indexOf('itSerNum') > -1 ){
+            isCustomLookup = true;
+          }
+        
+        }
+ 
+        if(isCustomLookup == true){
+          openPopup(baseURL, "lookup", 350, 480, "width="+width+",height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=yes,scrollable=yes", true);
+        }
+        else {
+          if (modified == '1') originalbaseURL = originalbaseURL + originalsearchParam;
+          openPopup(originalbaseURL, "lookup", 350, 480, "width="+originalwidth+",height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=yes,scrollable=yes", true);
+        } 
+      }
+      */
+    </script>        
+    
+    <apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+
+    <apex:sectionHeader title="Contratto: {!c_Orig.Name}" subtitle="Inserimento Codice Servizio e Serial Number"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+
+    <apex:form id="theForm">
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva" rendered="{!!isError}" />
+            <apex:commandButton action="{!cancel}" value="Annulla"/>
+        </apex:pageBlockButtons>
+
+        <apex:pageBlockSection id="pbsInfoContr" title="Dettagli UM" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem id="pbsiTipo">
+                <apex:outputLabel value="Tipologia Contratto" />
+                <apex:outputField value="{!c_Orig.Z_Tipologia__c}" id="contrType"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="" />
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem id="pbsiPrdServ">
+                <apex:outputLabel value="Contratto/Servizio UM"/>
+                <apex:outputPanel >
+	                <apex:inputField id="itCodPrd" value="{!c_Orig.Z_Codice_Prodotto__c}"/>
+                	<!-- 
+                	06/06/2017:ABorsani:commentato per CRM-749:Contratti - nel pulsante Servizio/serial number modifica del campo Contratto/servizio UM
+                	<script>document.getElementById('{!$Component.itCodPrd}').disabled = true; </script>
+	                <apex:commandLink onclick="resetContrSerNum()" value="" id="reset" style="border-width:24px" title="Cancella Contratto/Servizio e Serial Number">
+	                	<apex:image value="{!$Resource.cestino}"/>
+	                </apex:commandlink> -->
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Serial Number UM"/>
+                <apex:inputField value="{!c_Orig.Z_Serial_Number_UM__c}"/>
+            </apex:pageBlockSectionItem>        
+        </apex:pageBlockSection>
+    
+    </apex:pageBlock>
+    </apex:form>    
+</apex:page>

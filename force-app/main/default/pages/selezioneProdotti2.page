@@ -1,0 +1,51 @@
+<apex:page controller="SelezioneProdotti2" tabStyle="Opportunity" id="thePage">
+	<apex:sectionHeader title="Ricerca prodotti" subtitle="Listino"/>
+	
+    <apex:form id="theForm">
+        <apex:pageBlock title="Ricerca prodotti" mode="edit" id="theBlock">
+        	<apex:pageBlockButtons >
+                <apex:commandButton action="{!findProdotti}" value="Cerca" reRender="thePage:panelRisultati" status="statusRicerca"/>
+                <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+            </apex:pageBlockButtons>
+            
+			<apex:panelGrid columns="2" id="theGrid">
+				<apex:outputLabel value="Nome / Codice prodotto" styleClass="labelCol" for="campoRicerca"/>
+				<apex:inputText value="{!prodInfo}" id="campoRicerca"/>
+			</apex:panelGrid>
+        </apex:pageBlock>
+    </apex:form>
+    
+    <apex:outputPanel id="panelRisultati">
+        
+        <apex:form id="theForm2">
+            <apex:pageBlock title="Risultati ricerca" mode="edit" id="theBlock2">
+            		<apex:actionStatus id="statusRicerca" startText="Ricerca in corso..."/>
+            		<apex:actionStatus id="statusSalvataggio">
+						<apex:facet name="start">
+							<c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+						</apex:facet>
+			    	</apex:actionStatus>
+            		
+		            <apex:pageBlockButtons >
+		            	<apex:commandButton action="{!save}" value="Avanti" reRender="thePage:panelRisultati" status="statusSalvataggio"/>
+		                <apex:commandButton action="{!saveOther}" value="Aggiungi" reRender="thePage:panelRisultati" status="statusSalvataggio"/>
+		            </apex:pageBlockButtons>
+					
+					<apex:pageMessages rendered="true" id="theMessage"/>
+					
+                    <apex:pageblockTable value="{!prodottiTrovati}" var="ris">
+                        <apex:column headerValue="Nome"><apex:inputCheckbox value="{!ris.Z_Selezionato__c}" id="theCheckbox"/>{!ris.Name}</apex:column>
+                        <apex:column headerValue="Codice prodotto">{!ris.ProductCode}</apex:column>
+                        
+                        <apex:column headerValue="Tipo"><apex:outputField value="{!ris.RecordType.Name}"/></apex:column>
+                        
+                        <apex:column headerValue="Sottogruppo"><apex:outputField value="{!ris.Z_Sottogruppo__c}"/></apex:column>
+                        <apex:column headerValue="Gruppo"><apex:outputField value="{!ris.Z_Gruppo__c}"/></apex:column>
+                        <apex:column headerValue="Squadra"><apex:outputField value="{!ris.Z_Squadra__c}"/></apex:column>
+                        <apex:column headerValue="Macrofamiglia"><apex:outputField value="{!ris.Z_Macrofamiglia__c}"/></apex:column>
+                    </apex:pageblockTable>
+            </apex:pageBlock>
+        </apex:form>
+        
+    </apex:outputPanel>
+</apex:page>

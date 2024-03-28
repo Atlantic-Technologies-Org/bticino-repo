@@ -1,0 +1,9 @@
+<apex:component controller="InformativaPrivacyComponent" access="global" >
+
+    <apex:attribute name="leadid" type="String" description="Id lead" assignTo="{!leaId}" />
+    <apex:attribute name="contactid" type="String" description="Id contact" assignTo="{!contId}" />
+    <apex:attribute name="campaignid" type="String" description="Id campaign" assignTo="{!campId}" />
+    
+    <apex:outputText value="{!content}" escape="false" />
+
+</apex:component>

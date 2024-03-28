@@ -1,0 +1,278 @@
+<!-- BICSWT294 <apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Opportunity" id="thePage"> -->
+<apex:page sidebar="false" standardController="Z_Righe_MDN__c" extensions="RigheMDN_Manager" tabStyle="Trattativa__c" id="thePage" lightningStylesheets="true"  docType="html-5.0">
+    <style>
+        body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+            border-radius: .25rem;
+            background-color: {!coloreiconaTrattativa};
+            background-image: url({!iconaTrattativa});
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 2rem;
+            width: 2rem;
+            height: 2rem;
+            display: inline-block;
+        }
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+        #salesFroceSource_StatusBox {
+            z-index: 991;
+        }
+        #salesforceSource_blurybackground {
+            z-index: 990;
+        }
+        .inputSmall {
+            width: 60px;
+            padding: 0 .5rem;
+        }
+        .inputMedium {
+            width: 70px;
+            padding: 0 .5rem;
+        }
+        .inputLarge {
+            width: 100%;
+            padding: 0 .5rem;
+        }
+    </style>
+    <script>
+        var prodRowPrefix = 'thePage:theForm:theBlock:tableArticoli:';
+
+        function getRowNum(elemId){
+            var rowNum = elemId.replace(prodRowPrefix,'');
+            return rowNum.substring(0,rowNum.indexOf(':'));
+        }
+
+        function calculate(elemId){
+
+            var rowNum = getRowNum(elemId);
+
+            var idScontoBase = prodRowPrefix+rowNum+':scontoBase';
+            var idScontoExtra = prodRowPrefix+rowNum+':scontoExtra';
+            var idScontoFinale = prodRowPrefix+rowNum+':scontoFinale';
+            var idPrezzoPromo = prodRowPrefix+rowNum+':PrezzoPromo';
+            var idPrezzoRR = prodRowPrefix+rowNum+':PrezzoRR';
+
+            var valueScontoBase = document.getElementById(idScontoBase).value.replace(',','.');
+            var valueScontoFinale = document.getElementById(idScontoFinale).value.replace(',','.');
+            var valuePrezzoPromo = document.getElementById(idPrezzoPromo).value.replace('.','').replace(',','.');
+            var valuePrezzoRR = document.getElementById(idPrezzoRR).innerHTML.replace('.','').replace(',','.').replace('EUR ','');
+
+            if(elemId.includes('scontoFinale')){
+               if(document.getElementById(idScontoFinale).value < document.getElementById(idScontoBase).value.replace(',','.')){
+                document.getElementById(idScontoBase).value = document.getElementById(idScontoFinale).value;
+              }
+            }
+
+            if(elemId.includes('PrezzoPromo')){
+                var scontoFinaleRicalcolato = 100 - (valuePrezzoPromo * 100)/valuePrezzoRR;
+                document.getElementById(idScontoFinale).value = scontoFinaleRicalcolato.toFixed(2).replace('.',',');
+
+                if(parseFloat(document.getElementById(idScontoBase).value) > parseFloat(scontoFinaleRicalcolato)){
+                    document.getElementById(idScontoBase).value = scontoFinaleRicalcolato.toFixed(2).replace('.',',');
+                }
+            } else if(elemId.includes('scontoBase')){
+                if(document.getElementById(idScontoFinale).value < valueScontoBase){
+                    document.getElementById(idScontoFinale).value = valueScontoBase;
+                }
+            }
+
+            if(elemId.includes('scontoBase') || elemId.includes('scontoFinale')){
+                var PrezzoPromoRicalcolato = valuePrezzoRR - (valuePrezzoRR * document.getElementById(idScontoFinale).value.replace(',','.')/100);
+                document.getElementById(idPrezzoPromo).value = PrezzoPromoRicalcolato.toFixed(4).replace('.',',');
+
+                if(document.getElementById(idScontoFinale).value < document.getElementById(idScontoBase).value.replace(',','.')){
+                    document.getElementById(idScontoFinale).value = document.getElementById(idScontoBase);
+                }
+            }
+            
+            var valueScontoExtra = 0;
+            if(document.getElementById(idScontoFinale).value==document.getElementById(idScontoBase).value){
+                valueScontoExtra = 0;
+            } else {
+                valueScontoExtra = (1 - (1 - (document.getElementById(idScontoFinale).value.replace(',','.') / 100)) / (1 - (document.getElementById(idScontoBase).value.replace(',','.') / 100))) * 100;
+            }
+
+           
+            document.getElementById(idScontoExtra).innerHTML = valueScontoExtra.toFixed(2).replace('.',',')+'%';
+
+        }
+
+        function calculateExtra(elemId){
+
+
+            var rowNum = getRowNum(elemId);
+
+            var idScontoBase = prodRowPrefix+rowNum+':scontoBase';
+            var idScontoFinale = prodRowPrefix+rowNum+':scontoFinale';
+            var idScontoExtra = prodRowPrefix+rowNum+':scontoExtra';
+
+
+            var valueScontoBase = document.getElementById(idScontoBase).value.replace(',','.');
+            var valueScontoFinale = document.getElementById(idScontoFinale).value.replace(',','.');
+
+            console.log('valueScontoBase ' + valueScontoBase + ' valueScontoFinale ' + valueScontoFinale);
+            if(elemId.includes('scontoFinale')){
+                if(parseFloat(valueScontoFinale) < parseFloat(valueScontoBase)){
+                    document.getElementById(idScontoBase).value = document.getElementById(idScontoFinale).value;
+                }
+            } else if(elemId.includes('scontoBase')){
+
+                if(parseFloat(valueScontoFinale) < parseFloat(valueScontoBase)){
+                    document.getElementById(idScontoFinale).value = valueScontoBase.replace('.',',');
+                }
+            }
+
+            var valueScontoExtra = (1 - (1 - (document.getElementById(idScontoFinale).value.replace(',','.') / 100)) / (1 - (document.getElementById(idScontoBase).value.replace(',','.') / 100))) * 100;
+            document.getElementById(idScontoExtra).innerHTML = valueScontoExtra.toFixed(2).replace('.',',')+'%';
+
+        }
+
+
+
+    </script>
+
+
+    <apex:includeScript value="{!$Resource.ScriptEditRigheMDN}"/>
+    <!-- BICSWT294 <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Z_Tipo_MDN__c}" subtitle="Trattativa: {!trattativa.Name}"/> -->
+    <apex:sectionHeader title="Gestione accordi commerciali: {!trattativa.Tipo_Trattativa__c}" subtitle="Trattativa: {!trattativa.Name}"/>
+
+    <apex:form id="theForm">
+        <apex:pageBlock title="Righe MDN" mode="edit" id="theBlock">
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!save}" value="Salva" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+            </apex:pageBlockButtons>
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            <apex:outputPanel id="panelRisultati">
+
+                <apex:pageBlock >-->
+                     <!-- BICSWT294 <apex:outputLabel styleClass="labelCol" style="text-align:center;" for="grossista" value="GG Punto Vendita" rendered="{!IF(OR(trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/> -->
+                     <!--Dario Buitta 2023-09-05 Pulizia
+	                 <apex:outputLabel styleClass="labelCol" style="text-align:center;" for="grossista" value="GG Punto Vendita" rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/>-->
+                     <!-- BICSWT294 <apex:selectList value="{!rispostaListaGG}" size="1" required="true" rendered="{!IF(OR(trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Account'),IF(ISNULL(grossista),false,true),false)}"> -->
+                     <!--Dario Buitta 2023-09-05 Pulizia
+                     <apex:selectList value="{!rispostaListaGG}" size="1" required="true" rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),IF(ISNULL(grossista),false,true),false)}">
+                         <apex:selectOptions value="{!loadGG}" />
+                     </apex:selectList>-->
+                   <!-- BICSWT294 <apex:inputField value="{!trattativa.Z_GGRiferimento__c}" rendered="{!IF(OR(trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Account'),IF(ISNULL(grossista),true,false),false)}" required="true"/> -->
+                    <!--Dario Buitta 2023-09-05 Pulizia
+                   <apex:inputField value="{!trattativa.GG_Punto_Vendita__c}" rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),IF(ISNULL(grossista),true,false),false)}" required="true"/>-->
+                   <apex:inputField value="{!trattativa.GG_Punto_Vendita__c}" rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}" required="true"/>
+                </apex:pageBlock>
+
+            <apex:pageBlock >
+                <!-- BICSWT294 <apex:outputLabel styleClass="labelCol" style="float:top;text-align:center;" value="Note Promo:" rendered="{!IF(OR(trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/><BR/><BR/> -->
+                <apex:outputLabel styleClass="labelCol" style="float:top;text-align:center;" value="Note Promo:" rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/><BR/><BR/>
+                  <!-- BICSWT294 <apex:inputTextarea rows="5" cols="35" value="{!trattativa.Z_Note_Promo__c}" rendered="{!IF(OR(trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/> -->
+                <apex:inputTextarea rows="5" cols="35" value="{!trattativa.NotePromo__c}" rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/>
+            </apex:pageBlock>
+            <!-- BICSWT294 <apex:dataTable id="tableArticoli" value="{!RigheMDN}" var="r" id="tableArticoli" rowClasses="Odd,Even" styleClass="list" rendered="{!trattativa.Z_KIT__c==FALSE}"> -->
+                <apex:outputPanel id="condizioneFissa" rendered="{!trattativa.Template_Promo__c && condizioneFissa!=null}">
+                    <apex:outputLabel styleClass="labelCol">
+                        Condizione Fissa Campagna: {!condizioneFissa}
+                    </apex:outputLabel>
+
+                </apex:outputPanel>
+
+            <apex:dataTable id="tableArticoli" value="{!RigheMDN}" var="r" id="tableArticoli" rowClasses="Odd,Even" styleClass="list" > <!--rendered="{!trattativa.PromozioneKIT__c==FALSE}" 24/02/2021 promo kit-->
+                <apex:column >
+                    <apex:facet name="header">Famiglia/Articolo</apex:facet>
+                    <apex:outputField value="{!r.Z_Prodotto__c}" id="name"/>
+                </apex:column>
+                <apex:column >
+                    <apex:facet name="header">Cod prodotto</apex:facet>
+                    <apex:outputField value="{!r.Z_Codice_prodotto__c}" id="codice"/>
+                </apex:column>
+                <!--BICSW294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Famiglia)}"> -->
+                 <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Famiglia)}">
+                    <apex:facet name="header">Fatt. Target</apex:facet>
+                    <apex:inputField value="{!r.Z_Fatt_Target_Famiglia__c}" id="fattTarget" required="true"/>
+                </apex:column>
+                <!--BICSW294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo)}">
+                    <apex:facet name="header">Qta conf</apex:facet>
+                    <apex:outputField value="{!r.Z_Qconfezione__c}" id="qtyConfezione1"/>
+                    <apex:inputHidden value="{!r.Z_Qconfezione__c}" id="qtyConfezione"/>
+                </apex:column>
+                <!--BICSW294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+               <!-- 24/02/2021 promo kit -->
+                <apex:column rendered="{!and(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo),!trattativa.PromozioneKIT__c)}">
+                    <apex:facet name="header">Qta</apex:facet>
+                    <apex:inputField value="{!r.Z_Quantit_Target__c}" id="qtyTarget" styleClass="inputSmall" onchange="checkTargetQuantity(this);" required="true" />
+                </apex:column>
+                <apex:column rendered="{!and(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo),trattativa.PromozioneKIT__c)}">
+                    <apex:facet name="header">Qta</apex:facet>
+                    <apex:outputField value="{!r.Z_Quantit_Target__c}" id="qtyTarget2"/>
+
+                </apex:column>
+                <!--EScudo 07/06/17 CRM-598 aggiungo prezzo e prezzo RR per righe articolo -->
+                <!--BICSW294  <apex:column rendered="{!IF(AND( UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo),
+                 trattativa.Z_Tipo_Transfer_Order__c!='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c!='Creazione da Account'),true,false)}"> -->
+                 <apex:column rendered="{!IF(AND( UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo),
+                 trattativa.Tipo_Transfer_Order__c!='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c!='Creazione da Account'),true,false)}">
+                    <apex:facet name="header">Prezzo RR</apex:facet>
+                    <apex:outputField value="{!r.Z_Prezzo_RR__c}" id="PrezzoRR" styleClass="inputSmall" />
+                </apex:column>
+                <!--BICSW294 <apex:column rendered="{!UPPER(trattativa.Z_Famiglia_Articolo__c)==UPPER(Articolo)}"> -->
+                <apex:column rendered="{!UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo) && !trattativa.Template_Promo__c}">
+                    <apex:facet name="header">Prezzo</apex:facet>
+                    <!--BICSW294 <apex:inputField value="{!r.Z_NettospecMF__c}" id="Prezzo" style="width:70px;"
+                                     rendered="{!IF(AND(trattativa.Z_Tipo_Transfer_Order__c!='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c!='Creazione da Account'),true,false)}"/> -->
+                    <apex:inputField value="{!r.Z_NettospecMF__c}" id="Prezzo" styleClass="inputLarge"
+                                     rendered="{!IF(AND(trattativa.Tipo_Transfer_Order__c!='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c!='Creazione da Account'),true,false)}"/>
+                    <!--BICSW294 <apex:outputField value="{!r.Z_NettospecMF__c}" id="PrezzoRO" style="width:70px;"
+                                      rendered="{!IF(OR(trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Z_Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/> -->
+                    <apex:outputField value="{!r.Z_NettospecMF__c}" id="PrezzoRO" styleClass="inputLarge"
+                                      rendered="{!IF(OR(trattativa.Tipo_Transfer_Order__c=='Creazione da Campagna',trattativa.Tipo_Transfer_Order__c=='Creazione da Account'),true,false)}"/>
+                </apex:column>
+                <!-- BICSWITCH ON POC 4 adeguamenti per opportunità Promo, aggiunto sconto finale e sconto base-->
+                <!-- BICSWITCH ON POC 4 promo articolo prezzo -->
+                <apex:column rendered="{!trattativa.Template_Promo__c && UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo)}" >
+                    <apex:facet name="header">Prezzo</apex:facet>
+                    <apex:inputField value="{!r.Z_NettospecMF__c}" id="PrezzoPromo" styleClass="inputLarge" onchange="calculate(this.id);" required="true"/>
+                </apex:column>
+
+                <!-- BICSWITCH ON POC 4 promo articolo / famiglia sconto base -->
+                <apex:column rendered="{!trattativa.Template_Promo__c}" >
+                    <apex:facet name="header">Sct base</apex:facet>
+                    <apex:inputField value="{!r.Z_Sconto_Base__c}" id="scontoBase" styleClass="inputSmall" onchange="{!IF(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo),'calculate(this.id);','calculateExtra(this.id);')}" required="true"/>
+                </apex:column>
+
+                <!-- BICSWITCH ON POC 4 promo articolo / famiglia sconto finale -->
+                <apex:column rendered="{!trattativa.Template_Promo__c}" >
+                    <apex:facet name="header">Sct finale</apex:facet>
+                    <apex:inputField value="{!r.Z_Sconto__c}" id="scontoFinale" styleClass="inputSmall" onchange="{!IF(UPPER(trattativa.Famiglia_Articolo__c)==UPPER(Articolo),'calculate(this.id);','calculateExtra(this.id);')}" required="true"/>
+                </apex:column>
+
+               <apex:column rendered="{!trattativa.Template_Promo__c}" >
+                    <apex:facet name="header">Sct Extra</apex:facet>
+                    <apex:outputField value="{!r.Z_Sconto_Extra__c}" id="scontoExtra" styleClass="inputLarge"/>
+                </apex:column>
+
+
+                <apex:column ><!--BICSWITCHON POC4 Semaforo-->
+                    <apex:facet name="header">Semaforo</apex:facet>
+                    <apex:outputField value="{!r.Semaforo__c}" id="semaforo"/>
+                </apex:column>
+            </apex:dataTable>
+            <!-- BICSW294 <apex:dataTable id="tableKIT" value="{!trattativa}" var="t" rowClasses="Odd,Even" styleClass="list" rendered="{!trattativa.Z_KIT__c==true}"> -->
+            <!--apex:dataTable id="tableKIT" value="{!trattativa}" var="t" rowClasses="Odd,Even" styleClass="list" rendered="{!trattativa.PromozioneKIT__c==true}">
+                <apex:column >
+                    <apex:facet name="header">Quantità KIT</apex:facet>
+                    <apex:inputText id="quantitaKIT" value="{!quantitaKIT}" required="true"/>
+                </apex:column>
+            </apex:dataTable-->
+            </apex:outputPanel>
+             <apex:actionStatus id="myStatus">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

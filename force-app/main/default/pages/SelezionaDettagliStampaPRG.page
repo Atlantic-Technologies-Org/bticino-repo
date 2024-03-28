@@ -1,0 +1,50 @@
+<apex:page standardController="Z_Progetto__c" extensions="SelezionaDettagliStampaPRG" tabStyle="Z_Progetto__c" id="thePage">
+    <script>
+        function DisableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=true
+        }
+        
+        function EnableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=false;
+        }
+    </script>
+    <apex:sectionHeader title="Selezionare gli elenchi correlati da stampare in aggiunta ai dati di Testata ed ai Clienti Coinvolti e Team Azione" subtitle="{!'Stampa del progetto: '&Z_Progetto__c.Name}"/>
+    <apex:form id="theForm">
+        <apex:pageBlock title="Elenchi Correlati selezionabili" mode="edit" id="theBlock">
+
+            <apex:actionStatus id="statusSalvataggio" onstart="DisableButton()" onstop="EnableButton()">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                </apex:facet>
+            </apex:actionStatus>
+            
+            <apex:pageBlockButtons >
+                <apex:commandLink target="_blank" action="{!print}" value="Stampa" id="stampa" style="border-width:20px"><apex:image value="{!$Resource.Pdf}"/></apex:commandlink>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                              
+                <apex:commandButton action="{!cancel}" value="Torna al Progetto"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageMessages rendered="true" id="theMessage"/>
+
+            <apex:pageblockSection columns="2">
+                <apex:pageblockTable value="{!ElCorr}" var="c">
+
+                    <apex:column headerValue="Seleziona">
+                        <apex:inputCheckbox value="{!c.flag}" id="theCheckbox"/>
+                    </apex:column>
+
+                    <apex:column headerValue="Elenco Correlato">
+                        <apex:outputLabel value="{!c.elencoCorrelato}"></apex:outputLabel>
+                    </apex:column>
+                    
+                    <!--apex:column headerValue="">
+                        <apex:inputCheckbox rendered="{!IF(c.elencoCorrelato=='Note',true,false)}" value="{!c.descNote}" style="text-align:right">Stampa Dettaglio Note</apex:inputCheckbox>
+                    </apex:column-->
+
+                </apex:pageblockTable>
+            </apex:pageblockSection>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

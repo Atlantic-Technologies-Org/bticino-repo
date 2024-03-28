@@ -1,0 +1,65 @@
+<apex:page name="Preventivo_Carica" standardController="Document"
+  extensions="Preventivo_Carica" tabStyle="Z_Preventivo_Testata__c"
+  cache="true" label="Preventivi - Nuovo - Caricamento" showHeader="true"
+  title="Preventivi - Nuovo - Caricamento" lightningStylesheets="true" id="page">
+  <apex:stylesheet value="{!$Resource.Page_Style}"/>
+  <apex:sectionHeader title="Preventivi" subtitle="Nuovo" />	<!-- standardController="Document" -->
+
+  <apex:form id="form">
+    <apex:pageBlock title="Caricamento" id="block">
+ 
+      <apex:pageMessages id="messages" escape="true" />
+
+      <apex:pageBlockButtons location="both" id="block_buttons">
+        <apex:commandButton action="{!save}" value="Carica" id="save" rendered="{!isStateLoad}" />
+        <apex:commandbutton action="{!cancel}" value="Annulla" id="cancel" rendered="{!isStateLoad}" />
+        <apex:commandButton action="{!completeSave}" value="Continua il caricamento" id="complete_save" rendered="{!isStateConfirmSave}" />
+        <apex:commandButton action="{!cancel}" value="Annulla" id="cancel_confirm_save" rendered="{!isStateConfirmSave}" />
+        <apex:commandButton action="{!cancel}" value="Torna all'area Preventivi" id="cancel_results" rendered="{!isStateResults}" />
+      </apex:pageBlockButtons>
+
+      <apex:inputFile value="{!document.body}" filename="{!document.name}" id="document" rendered="{!isStateLoad}" />
+
+      <apex:pageBlockTable value="{!Records}" var="r" id="table" rendered="{!NOT(isStateLoad)}">
+
+        <apex:column >
+          <apex:facet name="header">Preventivo</apex:facet>
+          <apex:outputLink value="/{!r.Id}" >{!r.Name}</apex:outputLink>
+        </apex:column>
+
+        <apex:column >
+          <apex:facet name="header">Codice FTC</apex:facet>
+          <apex:outputField value="{!r.Z_Cod_FTC__c}" />
+        </apex:column>
+
+        <apex:column >
+          <apex:facet name="header">Data Preventivo</apex:facet>
+          <apex:outputField value="{!r.Z_Data_Prev__c}" />
+        </apex:column>
+
+        <apex:column >
+          <apex:facet name="header">ID Cliente SFDC</apex:facet>
+          <apex:outputField value="{!r.Z_Cod_Cliente__c}" />
+        </apex:column>
+
+        <apex:column >
+          <apex:facet name="header">Ragione Sociale Cliente Tipre</apex:facet>
+          <apex:outputField value="{!r.Z_Rag_Soc_Tipre__c}" />
+        </apex:column>
+
+        <apex:column >
+          <apex:facet name="header">Descrizione</apex:facet>
+          <apex:outputField value="{!r.Z_Descr_Prev__c}" />
+        </apex:column>
+
+        <apex:column >
+          <apex:facet name="header">Descrizione Listino</apex:facet>
+          <apex:outputField value="{!r.Z_Descr_Listino__c}" />
+        </apex:column>
+      </apex:pageBlockTable>
+
+    </apex:pageBlock>
+
+  </apex:form>
+
+</apex:page>

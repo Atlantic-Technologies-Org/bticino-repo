@@ -1,0 +1,48 @@
+<aura:component implements="force:hasRecordId,lightning:actionOverride,force:appHostable,force:lightningQuickAction,flexipage:availableForAllPageTypes" access="global" controller="InviteMemberCampaignCtrl">
+
+    <aura:attribute name="campaignName" type="String"/>
+    <aura:attribute name="email" type="String"/>
+    <aura:attribute name="checkPermission" type="Boolean" default="true"/>
+    <aura:attribute name="checkMemberStatus" type="Boolean" default="false"/>
+    <aura:attribute name="checkContact" type="Boolean" default="false"/>
+    <aura:attribute name="messageEmail" type="String" default=""/>
+    <aura:attribute name="sendCorrect" type="Boolean" default="false"/>
+    <aura:attribute name="disabledButton" type="Boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <aura:if isTrue="{!not(v.checkPermission)}">
+        <ui:message title="{!$Label.c.checkPermission}" severity="error" closable="false"/>
+    </aura:if>
+
+    <aura:if isTrue="{!v.checkMemberStatus}">
+        <ui:message title="{!$Label.c.checkMemberStatus}" severity="error" closable="false"/>
+    </aura:if>
+
+    <aura:if isTrue="{!v.checkContact}">
+        <ui:message title="{!$Label.c.checkContact}" severity="error" closable="false"/>
+    </aura:if>
+
+    <aura:if isTrue="{!and(not(v.sendCorrect), not(empty(v.messageEmail)))}">
+        <ui:message title="{!v.messageEmail}" severity="error" closable="false"/>
+    </aura:if>
+
+    <aura:if isTrue="{!v.sendCorrect}">
+        <ui:message title="La mail è stata inviata correttamente" severity="confirm" closable="false"/>
+    </aura:if>
+
+    <aura:if isTrue="{!and(v.checkPermission, and(not(v.checkMemberStatus), not(checkContact)))}">
+        <lightning:card title="Invia Email">
+            <div style="padding:5px">
+                <div class="slds-form-element__label">
+                    Campagna: <strong>{!v.campaignName}</strong>
+                </div>
+                <lightning:input name="email" type="email" label="Email" value="{!v.email}"/>
+            </div>
+        </lightning:card>
+        <div style="text-align: center; margin-top:2%;">
+            <lightning:button variant="brand" label="Invia" title="Invia" onclick="{!c.send}" iconName="action:email" disabled="{!v.disabledButton}"/>
+            <lightning:button variant="brand" label="Indietro" title="Indietro" onclick="{!c.back}"/>
+        </div>
+    </aura:if>
+</aura:component>

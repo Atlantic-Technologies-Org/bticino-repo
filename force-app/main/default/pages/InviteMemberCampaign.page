@@ -1,0 +1,16 @@
+<apex:page id="InviteMemberCampaign" standardController="CampaignMember">
+
+    <apex:includeLightning />
+
+    <div id="lightning" />
+    <script>
+        var campaignMemberId = '{!CampaignMember.Id}';
+            $Lightning.use("c:InviteMemberCampaignApp", function() {
+            $Lightning.createComponent(
+                "c:InviteMemberCampaign",
+                { recordId : campaignMemberId },
+                "lightning"
+                );
+            });
+    </script>
+</apex:page>

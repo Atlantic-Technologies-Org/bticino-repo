@@ -1,0 +1,112 @@
+<aura:component controller="BS_UnisciPreventivi" access="global">
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="preventiviList" type="Z_Offerta__c[]" />
+    <aura:attribute name="preventiviSelezionatiList" type="Z_Offerta__c[]" />
+    <aura:attribute name="verifyOliInProgress" type="Boolean" default="false" />
+    <aura:attribute name="goToGestisciRighe" type="Boolean" />
+    <aura:attribute name="loaded" type="Boolean" />
+    <aura:attribute name="opty" type="Opportunity" />  <!--BICSWITCHON passo opty-->
+    <aura:attribute name="optyPassed" type="Boolean" default="false"/> <!--BICSWITCHON Segnalazioni-->
+    <aura:attribute name="moltiplicatoriNull" type="Boolean"/>
+    <aura:attribute name="FamArtTemplateTO" type="String" default=""/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Famiglia/Articolo -->
+    <aura:attribute name="promoKitTemplateTO" type="Boolean" default="false"/> <!--BICSWITCHON POC4 tipo di oli generata dal template TO Promo kit -->
+    <aura:attribute name="soloArticoli" type="Boolean" default="false" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.preventiviSelezionatiList}" action="{!c.checkMoltiplicatore}"/><!--BICSWITCHON-->
+
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+    <!--BICSWITCHON-->
+    <aura:if isTrue="{!v.moltiplicatoriNull}">
+        <ui:message title="{!$Label.c.Impossibile_proseguire}" severity="error" closable="true">
+            {!$Label.c.errore_moltiplicatore}
+        </ui:message>
+    </aura:if>
+    <aura:if isTrue="{!v.preventiviList.length>0}">
+        <table aria-label="responsiveTableBSLP" disabled="true">
+            <thead>
+                <tr class="slds-p-vertical_small">
+                    <th class="slds-text-title_caps" scope="col" width="5%">
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Nome">Nome</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Nome Univoco">Nome Univoco</div>
+                    </th>
+                    <!--BICSWITCHON-->
+                    <th class="slds-text-title_caps" scope="col" width="7%">
+                        <div aria-label="dynamicTruncate" title="Moltiplicatore">Moltiplicatore</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Articolo">Articolo</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Preventivista">Preventivista</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Fase">Fase</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col">
+                        <div aria-label="dynamicTruncate" title="Sincronizzato">Sincronizzato</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <aura:iteration items="{!v.preventiviList}" var="objectItem">
+                    <tr class="slds-p-vertical_large">
+                        <th data-label="Seleziona" >
+                            <ui:inputCheckbox aura:id="checkbox"
+                                     text=""
+                                     name="{!objectItem}"
+                                     label=""
+                                     change="{!c.preventiviSelezionatiList}"
+                                     disabled="{!or(objectItem.requiredPrev,v.verifyOliInProgress)}"
+                                     value="{!objectItem.defaultCheck}"/>
+                        </th>
+                        <th data-label="Nome" scope="row" >
+                            <div aria-label="dynamicTruncate" title="{!objectItem.Name}">{!objectItem.Name}</div>
+                        </th>
+                        <th data-label="Nome Univoco" scope="row" >
+                            <div aria-label="dynamicTruncate"  title="{!objectItem.Z_NomeUnivoco__c}">{!objectItem.Z_NomeUnivoco__c}</div>
+                        </th>
+                        <!--BICSWITCHON-->
+                        <th data-label="Moltiplicatore" scope="row" width="7%">
+                            <div aria-label="dynamicTruncate"  title="{!objectItem.Moltiplicatore__c}">
+                                <lightning:input type="number" label=""  name="{!objectItem}" value="{!objectItem.Moltiplicatore__c}" onchange="{!c.checkMoltiplicatore}" required="true"  variant="label-hidden" step="any" disabled="{!objectItem.requiredPrev}"/>
+                            </div>
+                        </th>
+                        <th data-label="Articolo" scope="row" >
+                            <div aria-label="dynamicTruncate"  title="{!objectItem.NegoziatoAdArticoli__c}">
+                                <!--BICSWITCHON POC 4 aggiunto controllo per opty cliente-->
+                                <lightning:input type="checkbox" label=""  name="{!objectItem}" checked="{!objectItem.NegoziatoAdArticoli__c}" disabled="{!or(objectItem.requiredPrev,v.soloArticoli)}"/>
+                            </div>
+                        </th>
+                        <th data-label="Preventivista" scope="row" >
+                            <div aria-label="dynamicTruncate"  title="{!objectItem.Z_Preventivista__r.Name}">{!objectItem.Z_Preventivista__r.Name}</div>
+                        </th>
+                        <th data-label="Fase" scope="row" >
+                            <div aria-label="dynamicTruncate"  title="{!objectItem.Z_Stato__c}">{!objectItem.Z_Stato__c}</div>
+                        </th>
+                        <th data-label="Sincronizzato" scope="row" >
+                            <div aria-label="dynamicTruncate"  title="{!objectItem.Sincronizzato__c}">
+                                <lightning:input type="checkbox" label=""  name="{!objectItem}" checked="{!objectItem.Sincronizzato__c}" disabled="true"/>
+                                <!--ui:inputCheckbox aura:id="checkboxCanvass"
+                                         value="{!objectItem.Sincronizzato__c}"
+                                         text=""
+                                         name="{!objectItem}"
+                                         label=""
+                                         disabled="true"/-->
+                            </div>
+                        </th>
+                    </tr>
+                </aura:iteration>
+            </tbody>
+        </table>
+        <aura:set attribute="else">
+            <ui:message title="Impossibile selezionare preventivi" severity="warning" closable="true">
+                Non sono disponibili preventivi e/o righe di preventivo per questa opportunità.
+            </ui:message>
+        </aura:set>
+    </aura:if>
+
+</aura:component>

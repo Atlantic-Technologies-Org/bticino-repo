@@ -1,0 +1,168 @@
+<apex:page controller="RigheOrdineController" tabStyle="Z_Ordine__c">
+	
+	<apex:actionStatus id="status">
+	    <apex:facet name="start">
+	        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0"
+	        				height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+	    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:form id="theForm">
+		<apex:pageMessages />
+		
+		<apex:pageBlock >
+		<apex:panelGrid cellpadding="2" cellspacing="2" columns="3" width="100%" bgcolor="#e3e3d7">
+	        <apex:outputPanel >
+	        <apex:image value="{!$Resource.icon_order}" width="30"/>
+	        <apex:outputText value="Numero ordine: {!mainOrder.Name}" style="position:absolute;margin-top:6px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+	        </apex:outputPanel>
+	    	<apex:outputText value="{!mainOrder.RecordType.Name}" style="position:absolute;margin-top:6px;font-size:14px;font-weight:bold;text-align:center;color:grey;float:right"/>
+			<apex:commandLink action="{!closePage}" title="CHIUDI" immediate="true">
+	        	<apex:image value="{!$Resource.icon_close}" width="30" style="float:right;"/>
+	        </apex:commandLink>  
+		</apex:panelGrid>
+		<br/>
+		<br/>
+		<center>
+			<apex:panelGrid columns="2" >
+				<apex:panelGroup >
+					<apex:outputLabel value="Nome/Codice prodotto"/>
+					<apex:inputText value="{!qsearch}" onkeypress="return keywordKeyPress(event,'{!$Component.cmLinkSearch}');"/>
+				</apex:panelGroup>
+				<apex:commandLink id="cmLinkSearch" action="{!search}" status="status" reRender="theForm">
+		           	<apex:image value="{!$Resource.Search}" height="30" title="CERCA"/>
+		       	</apex:commandLink>
+			</apex:panelGrid>
+		</center>
+		
+		<br/>
+		<br/>
+		</apex:pageBlock>
+		
+		<apex:pageBlock title="Prodotti inseriti">
+			<apex:pageBlockButtons location="top">
+
+				<apex:outputPanel style="position: relative;top:-10px;">
+					<apex:commandButton value="Aggiorna Disponibilità" action="{!ricalcDisp}" rerender="theForm" status="status"
+										style="margin-right:20px;font-weight:bold;text-align:center;"  />
+            	</apex:outputPanel>
+				<apex:commandLink action="{!saveAll}" title="SALVA" rendered="{!!isBlocked}" reRender="theForm" status="status">
+		        	<apex:image value="{!$Resource.icon_save}" width="35"/>
+		        </apex:commandLink>
+	        </apex:pageBlockButtons>
+	        <br/>
+	         
+			<apex:pageBlockTable value="{!prodotti}" var="p">
+			
+				<apex:column headerValue="Nome Prodotto Installato">
+					<apex:outputField value="{!p.riga.Z_Prodotto__c}"/>
+				</apex:column>
+				
+				<apex:column headerValue="Codice">
+					<apex:outputText value="{!p.prodCode}" />
+				</apex:column>
+				
+				<apex:column headerValue="Nome Prodotto Smontato" rendered="{!isAnticipata}">
+					<apex:inputField value="{!p.riga.Z_Smontato__c}"/>
+				</apex:column>
+				
+				<apex:column headerValue="Codice" rendered="{!isAnticipata}">
+					<apex:outputText value="{!p.prodCodeSmont}" />
+				</apex:column>
+				
+				<apex:column headerValue="Quantità" width="60">
+					<apex:inputField value="{!p.riga.Z_Quantita__c}" rendered="{!!isBlocked}"/>
+					<apex:outputField value="{!p.riga.Z_Quantita__c}" rendered="{!isBlocked}"/>
+				</apex:column>
+				
+				<!-- 25/01/2017:ABorsani: aggiunte per CRM-571:Disponibilità Conto deposito su ordine SA -->
+				<apex:column headerValue="Quantità Magazzino" width="60" style="background-color: #E3E3D7;">
+					<apex:outputField value="{!p.cd.Z_Quantita__c}" />
+				</apex:column>
+				
+				<apex:column headerValue="Impegnato" width="60" style=";background-color: #E3E3D7;">
+					<apex:outputField value="{!p.cd.Z_Impegnato__c}" />
+				</apex:column>
+				
+				<apex:column headerValue="Disponibile" width="60" style="background-color: #E3E3D7;">
+					<apex:outputField value="{!p.cd.Z_Disponibilita__c}" />
+				</apex:column>
+				<!-- 25/01/2017:ABorsani-->
+				
+				<apex:column headerValue="Note" width="180">
+					<apex:inputTextArea value="{!p.riga.Z_Note__c}" cols="25" rows="4" disabled="{!isBlocked}" />
+				</apex:column>
+				
+				<apex:column width="30">
+					<apex:commandLink action="{!deleteRiga}" reRender="theForm" status="status" rendered="{!!isBlocked}">
+	       				<apex:image value="{!$Resource.del}" width="25" title="ELIMINA"/>
+	       				<apex:param name="delete" value="{!p.key}" assignTo="{!toDel}"/>
+	       			</apex:commandLink>
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+		
+		<apex:pageBlock title="Risultati ricerca">
+	    	<center>
+				<apex:commandLink action="{!addRighe}" title="AGGIUNGI" reRender="theForm"  status="status" rendered="{!!isBlocked}">
+		        	<apex:image value="{!$Resource.icon_up}" width="40"/>
+		        </apex:commandLink>
+	        </center>
+	        <br/>  
+			<apex:pageBlockTable value="{!results}" var="r">
+				<apex:column width="30">
+					<apex:inputCheckbox value="{!r.selected}" disabled="{!r.isNotReinteg && isDeposito}" />
+				</apex:column>
+				<apex:column headerValue="Nome">
+					<apex:outputField value="{!r.pbe.Product2.Name}"/>
+				</apex:column>
+				<apex:column headerValue="Codice">
+					<apex:outputField value="{!r.pbe.Product2.ProductCode}"/>
+				</apex:column>
+				<apex:column headerValue="Non reintegrabile">
+					<apex:outputField value="{!r.pbe.Product2.Z_NonReintegrabile__c}"/>
+				</apex:column>
+				<apex:column headerValue="Prezzo">
+					<apex:outputField value="{!r.pbe.UnitPrice}"/>
+				</apex:column>
+			</apex:pageBlockTable>
+		</apex:pageBlock>
+	
+	</apex:form>
+	
+	<script>
+	
+	//Prevent focus losses when pressing enter on textboxes, checboxes, radio buttons
+    function stopEnterKey(evt) {
+    
+       var evt = (evt) ? evt : ((event) ? event : null);
+       var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);
+       
+       if ((evt.keyCode == 13) && (node.type=="text" || node.type=="checkbox" || node.type=="radio")) {
+       
+            //alert('prevent enter key');
+            return false;
+       }
+    }
+    
+    document.onkeypress = stopEnterKey;
+
+	function keywordKeyPress(e,btnId){
+        
+        var keycode = (e.keyCode ? e.keyCode : e.which);
+        var retVal = true;
+        if (keycode == 13){
+        
+            //Clicco il bottone di ricerca
+            if(document.getElementById(btnId)!=null)
+                document.getElementById(btnId).click();
+            
+            retVal = false;
+        }
+        
+        return retVal;
+    }
+	
+	</script>
+	
+</apex:page>

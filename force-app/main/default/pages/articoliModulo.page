@@ -1,0 +1,231 @@
+<apex:page standardController="Z_Intervento__c" extensions="RigheModuloController">
+    
+    <apex:actionStatus id="status">
+        <apex:facet name="start">
+            <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+        </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:form id="theForm">
+    
+        <apex:actionFunction name="copy" action="{!copyProd}" reRender="theForm" status="status">
+            <apex:param name="code" value="" assignTo="{!copyCode}"/>
+            <apex:param name="keyline" value="" assignTo="{!keyLine}"/>
+        </apex:actionFunction>
+    
+    <apex:pageMessages id="pgMsg" escape="false" />
+    
+        <!-- 07/03/2019:ABorsani:aggiunto per gestioen ricambi 22013 - ODS gestiti da Primetech -->
+        
+        <apex:pageBlock tabStyle="Z_Intervento__c" rendered="{!!listRicambi.Empty}">
+        
+        	<apex:pageBlockButtons location="top">
+				<apex:commandButton value="Gestisci Ricambi"
+                					action="{!URLFOR('/apex/ManageSparePart?id='& Z_Intervento__c.Id)}" />
+			</apex:pageBlockButtons>
+        
+            <apex:pageBlockSection columns="1" collapsible="true">
+        
+                <apex:pageBlockTable value="{!listRicambi}" var="ric" >
+                
+                    <apex:column headerValue="{!$ObjectType.Z_ArticoloSostituito__c.Fields.isRicambio__c.Label}" width="30">
+                        <!-- <apex:image value="{!$Resource.icon_warning}" width="25" title="NON DISPONIBILE" rendered="{!a.isOut}"/> -->
+                        <apex:outputField value="{!ric.art.isRicambio__c}" />
+                    </apex:column>
+                    
+                    <apex:column headerValue="Codice">
+                        <apex:outputField value="{!ric.art.Z_Cod_Installato__c}" />
+                    </apex:column>
+                    
+                    <apex:column headerValue="Descrizione">
+                        <apex:outputLink value="{!'/' & ric.art.Z_Installato__c}" rendered="{!!ISBLANK(ric.art.Z_Installato__c)}" target="_blank">
+                            <apex:outputText value="{!ric.art.Z_Installato__r.Name}" />
+                        </apex:outputLink>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Quantità">
+                        <apex:outputField value="{!ric.art.Z_Quantita__c}" />
+                    </apex:column>
+                    
+                    <apex:column width="30">
+                    
+                        <apex:commandLink action="{!applicaRicambio}" ><!-- status="status" rerender="pbArtInt" -->
+                            <apex:param value="{!ric.art.Id}" name="ricIdSelParam" assignTo="{!ricIdSel}" />
+                            <apex:image value="{!$Resource.icon_right}" width="25" title="COPIA"/>
+                        </apex:commandLink>
+                        
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+        <!--  -->
+    
+        <apex:pageBlock title="Gestione articoli intervento" tabStyle="Z_Intervento__c" id="pbArtInt">
+        
+            <apex:panelGrid cellpadding="2" cellspacing="2" columns="4" width="100%" bgcolor="#e3e3d7">
+            
+                <apex:panelGroup id="pg" style="display: inline-block;">
+					<apex:image value="{!$Resource.icon_tool}" width="30"/>
+					<apex:outputPanel style="position: relative;top:-10px;">
+					    <apex:outputText value="Articoli da Installare/Sostituire" style="margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"  />
+					</apex:outputPanel>
+                </apex:panelGroup>
+                
+                <apex:panelGroup style="position:relative;display: inline-block;">
+					<apex:outputPanel >
+					    <apex:actionRegion >
+					        <apex:commandButton value="Aggiorna Disponibilità" action="{!ricalcDisp}" rerender="theForm, pgMsg" />
+					    </apex:actionRegion>
+					</apex:outputPanel>
+                </apex:panelGroup>
+                
+                <apex:panelGroup style="position:relative;left:-50%;display: inline-block;">
+					<apex:commandLink action="{!saveArticolo}" rerender="theForm" rendered="{!!isBlocked}">
+					    <apex:image value="{!$Resource.icon_save}" width="30" title="SALVA" style="float:right;" />
+					</apex:commandLink>
+                </apex:panelGroup>
+                
+                <apex:commandLink action="{!closePage}" title="CHIUDI" immediate="true">
+                    <apex:image value="{!$Resource.icon_close}" width="30" style="float:right;"/>
+                </apex:commandLink>
+            </apex:panelGrid>
+            
+            <apex:pageBlockTable value="{!custArt}" var="a">
+            
+                <apex:column width="30">
+                    <apex:image value="{!$Resource.icon_warning}" width="25" title="NON DISPONIBILE" rendered="{!a.isOut}"/>
+                </apex:column>
+                
+                <apex:column headerValue="Installato">
+					<div class="requiredInput">
+					    <div class="requiredBlock"></div>
+					    
+					    <!-- 15/03/2019:ABorsani: aggiunto attributo rendered per 22013 - ODS gestiti da Primetech -->
+					   	<apex:inputField value="{!a.art.Z_Installato__c}" rendered="{!!a.isRicambio}" />
+					    <!--  -->
+                    
+	                    <!-- 15/03/2019:ABorsani: aggiunto per 22013 - ODS gestiti da Primetech -->
+	                    <apex:outputField value="{!a.art.Z_Installato__c}" rendered="{!a.isRicambio}" />
+	                    <!--  -->
+					</div>
+                </apex:column>
+                
+                <apex:column width="30">
+                
+                </apex:column>
+                     
+                <apex:column >
+                    <apex:facet name="header">
+                        Sostituito
+                        <span id="project_help" class="helpButton">
+                            <img class="helpOrb" title="Se non specificato sarà popolato con il valore di Installato" src="/s.gif"/>
+                        </span>
+                    </apex:facet>
+                    
+                    <apex:inputField value="{!a.art.Z_Smontato__c}" />
+                    
+                </apex:column>
+                
+                <apex:column headerValue="Stato">
+                    <div class="requiredInput">
+                        <div class="requiredBlock"></div>
+                        <apex:inputField value="{!a.art.Z_Stato__c}" />
+                    </div>
+                </apex:column>
+                
+                <apex:column headerValue="Difettosità">
+                    <div class="requiredInput">
+                        <div class="requiredBlock"></div>
+                        <apex:inputField value="{!a.art.Z_Difettosita__c}" />
+                    </div>
+                </apex:column>
+                
+                <apex:column headerValue="Quantità" width="60">
+                    <apex:outputField value="{!a.art.Z_Quantita__c}" />
+                </apex:column>
+                
+                <apex:column width="30">
+                	<apex:commandLink action="{!resetArticolo}" >
+                        <apex:image value="{!$Resource.del}" width="25" title="SVUOTA"/>
+                    </apex:commandLink>
+                </apex:column>
+            </apex:pageBlockTable>
+            
+            <br/>
+            
+            <apex:panelGrid cellpadding="2" cellspacing="2" columns="1" width="100%" bgcolor="#e3e3d7">
+                <apex:outputPanel >
+                    <apex:image value="{!$Resource.icon_tool}" width="30"/>
+                    <apex:outputText value="Articoli Installati/Sostituiti"
+                                    style="position:absolute;margin-top:6px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+                </apex:outputPanel>
+            </apex:panelGrid>
+            
+            <apex:pageBlockTable value="{!articoli}" var="a">
+            
+                <apex:column width="30">
+                    <apex:image value="{!$Resource.icon_warning}" width="25" title="NON DISPONIBILE" rendered="{!a.isOut}"/>
+                </apex:column>
+                
+                <apex:column headerValue="Installato">
+                    <apex:outputField value="{!a.art.Z_Installato__c}" />
+                </apex:column>
+                
+                <apex:column >
+                    <apex:outputField value="{!a.art.Z_Cod_Installato__c}" />
+                </apex:column>
+                
+                <apex:column width="30">
+                
+                </apex:column>
+                
+                <apex:column headerValue="Sostituito">
+                    <apex:outputField value="{!a.art.Z_Smontato__c}" />
+                </apex:column>
+                
+                <apex:column >
+                    <apex:outputField value="{!a.art.Z_Cod_Smontato__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Stato">
+                    <apex:outputField value="{!a.art.Z_Stato__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Difettosità">
+                    <apex:outputField value="{!a.art.Z_Difettosita__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Quantità" width="60">
+                    <apex:outputField value="{!a.art.Z_Quantita__c}" />
+                </apex:column>
+                
+                <!-- 25/01/2017:ABorsani: aggiunte per CRM-570:Disponibilità Conto deposito su Articoli sostituiti all'interno dell'intervento -->
+                <apex:column headerValue="Quantità Magazzino" width="60" style="border-left:1px black solid;background-color: #E3E3D7;">
+                    <apex:outputField value="{!a.cd.Z_Quantita__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Impegnato" width="60" style=";background-color: #E3E3D7;">
+                    <apex:outputField value="{!a.cd.Z_Impegnato__c}" />
+                </apex:column>
+                
+                <apex:column headerValue="Disponibile" width="60" style="background-color: #E3E3D7;">
+                    <apex:outputField value="{!a.cd.Z_Disponibilita__c}" />
+                </apex:column>
+                
+                <!-- 25/01/2017:ABorsani-->
+                <apex:column width="30">
+                    <apex:commandLink action="{!removeArticoli}" reRender="theForm" status="status" rendered="{!!isBlocked}">
+                        <apex:image value="{!$Resource.del}" width="25" title="ELIMINA"/>
+                        <apex:param name="delete" value="{!a.key}" assignTo="{!toDel}"/>
+                    </apex:commandLink>
+                </apex:column>
+            </apex:pageBlockTable>
+            
+            <br/>
+            <br/>
+            
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

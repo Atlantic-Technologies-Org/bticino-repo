@@ -1,0 +1,11 @@
+.THIS .slds-modal__container{
+       max-width: 50rem !important;
+     /*  width:100% !important;*/
+
+}
+
+/* Modal Content */
+.THIS .slds-scope, .THIS .slds-fade-in-open {
+    background-color: rgb(0,0,0) !important; /* Fallback color */
+    background-color: rgba(0,0,0,0.6) !important; /* Black w/ opacity */
+}

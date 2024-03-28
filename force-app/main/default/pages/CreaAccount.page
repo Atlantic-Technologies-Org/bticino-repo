@@ -1,0 +1,188 @@
+<apex:page standardController="Account" extensions="SearchFirstController" id="thisPage" lightningStylesheets="true">
+
+    <apex:pageMessages rendered="true" escape="false" id="theMessage"/>
+    <apex:sectionHeader title="Inserimento Anagrafica Base del Cliente" subtitle="Nuovo Cliente"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" 
+                                    Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>    
+    
+    <apex:form id="theForm">
+
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons location="top"> <!-- Marinelli aggiunto location="top"-->
+            <apex:commandButton action="{!save}" value="Prosegui" rendered="{!(isBlank(idContract) || (!isBlank(idContract) && !isSavedContract)) && !hasDupRes}"/>
+            <!--  apex:commandButton action="{!saveAndNew}" value="Salva e Nuovo" reRender="thisPage:theForm:block,thisPage:theMessage" status="myStatus" rendered="{!isBlank(idContract)}"/-->
+            <!-- 10/02/2016:ABorsani:commentato e aggregato al pulsante in alto
+                <apex:commandButton action="{!save}" value="Prosegui" rendered="{!!isBlank(idContract) && !isSavedContract}"/>
+            -->
+            <apex:commandButton action="{!saveDup}" value="Prosegui (ignora avviso{!IF(isAccDupl && !isConDupl,' '& $ObjectType.Account.Label,IF(isConDupl,' '& $ObjectType.Contact.Label,''))})"
+                                rendered="{!(isBlank(idContract) || (!isBlank(idContract) && !isSavedContract)) && hasDupRes}"/>
+            <apex:commandButton action="{!redirectContratto}" value="Avanti" rendered="{!!isBlank(idContract) && isSavedContract}"/>
+            <apex:commandButton action="{!cancel}" value="Annulla" rendered="{!!isSavedContract}"/>
+        </apex:pageBlockButtons>
+    
+        <apex:pageBlockSection title="Duplicati Identificati" rendered="{!hasDupRes}">
+            <apex:outputPanel style="background-color:#FFFFCC;width:100%;">
+                <apex:pageBlockTable value="{!dupRecords}" var="item" style="background-color:#FFFFCC;width:100%;">
+                    <apex:column >
+                        <apex:facet name="header">Tipo</apex:facet>
+                        <apex:outputText value="{!tipoOggetto}" />
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Nome</apex:facet>
+                        <apex:outputLink value="/{!item['Id']}" target="_blank">{!nameObject}</apex:outputLink>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Via</apex:facet>
+                        <apex:outputText value="{!streetObject}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Città</apex:facet>
+                        <apex:outputText value="{!cityObject}"/>
+                    </apex:column>
+                    <apex:column >
+                        <apex:facet name="header">Nazione</apex:facet>
+                        <apex:outputText value="{!stateObject}"/>
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:outputPanel>
+        </apex:pageBlockSection>
+    
+        <apex:pageBlockSection title="Cliente" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Ragione Sociale"/>
+                <apex:inputField value="{!acc.Name}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Via"/>
+                <apex:inputField value="{!acc.BillingStreet}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Area di competenza"/>
+                <apex:inputField value="{!acc.Z_Canale_Territori__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Città"/>
+                <apex:inputField value="{!acc.BillingCity}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Partita IVA"/>
+                <apex:inputField value="{!acc.Z_Partita_IVA__c}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Sigla Provincia"/>
+                <apex:inputField value="{!acc.BillingState}"  required="true"/>
+            </apex:pageBlockSectionItem>    
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Codice Fiscale"/>
+                <apex:inputField value="{!acc.Z_Codice_Fiscale__c}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!acc.BillingPostalCode}"  required="true"/>   
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Telefono"/>
+                <apex:inputField value="{!acc.Phone}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Nazione"/>
+                <apex:outputField value="{!acc.BillingCountry}"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Fax"/>
+                <apex:inputField value="{!acc.Fax}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Nazione per Cliente Estero"/>
+                <apex:inputField value="{!acc.Z_Descrizione_Nazione__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Posta elettronica"/>
+                <apex:inputField value="{!acc.Z_Posta_Elettronica__c}"  required="false"/>
+            </apex:pageBlockSectionItem>  
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Sede Principale"/>
+                <apex:inputField value="{!acc.Z_Sede_Principale__c}"  required="false"/>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Riferimento Codifica"/>
+                <apex:inputField value="{!acc.Z_Riferimento_Codifica__c}"  required="false"/>
+            </apex:pageBlockSectionItem>        
+        </apex:pageBlockSection>
+        <apex:pageBlockSection title="Primo Nominativo" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Nome"/>
+                <apex:inputField value="{!nom.FirstName}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Cognome"/>
+                <apex:inputField value="{!nom.LastName}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Cellulare"/>
+                <apex:inputField value="{!nom.MobilePhone}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Cellulare CC"/>
+                <apex:inputField value="{!nom.Z_Cellulare__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Posta elettronica"/>
+                <apex:inputField value="{!nom.Email}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Posta elettronica CC"/>
+                <apex:inputField value="{!nom.Z_Email__c}"  required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem > <!-- 04/02/2016 - Rotatori Aggiunto nuovo campo Macrocategoria 2016-->        
+                <apex:outputLabel value="Macrocategoria"/>
+                <apex:inputField value="{!nom.Z_MacroCat__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem > <!-- 04/02/2016 - Rotatori Aggiunto campo Ruolo-->        
+                <apex:outputLabel value="{!$ObjectType.Contact.fields.Z_Ruolo__c.label}"/>
+                <apex:inputField value="{!nom.Z_Ruolo__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+<!--         <apex:pageBlockSection title="Marchio BT" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Macrocategoria BT"/>
+                <apex:inputField value="{!acc.Z_Macrocategoria_BT__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Categoria BT"/>
+                <apex:inputField value="{!acc.Z_Categoria_BT__c}"  required="true"/>
+            </apex:pageBlockSectionItem>        
+        </apex:pageBlockSection>  -->
+        
+        <!--apex:pageBlockSection title="Marchio Cliente" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Marchio"/>
+                <apex:inputField value="{!mar.Z_Marchio__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Macrocategoria"/>
+                <apex:inputField value="{!mar.Z_Macrocategoria__c}"  required="true"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >        
+                <apex:outputLabel value="Categoria"/>
+                <apex:inputField value="{!mar.Z_Categoria__c}"  required="true"/>
+            </apex:pageBlockSectionItem>        
+        </apex:pageBlockSection-->
+        
+     </apex:pageBlock>     
+    
+    </apex:form>
+</apex:page>

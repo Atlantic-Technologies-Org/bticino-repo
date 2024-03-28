@@ -1,0 +1,32 @@
+<!--
+ - Created by mmarinelli on 10/09/2020.
+ -->
+
+<aura:component description="ChiudiFatturaCC_Component"
+                controller="ChiudiFatturaCC_ControllerLightning"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction">
+
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="fattura" type="Z_FatturaCC__c"/>
+    <aura:attribute name="errorMessage" type="String" default=""/>
+    <aura:attribute name="bError" type="Boolean" default="false"/>
+
+
+
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:if isTrue="{!v.bError}">
+        <ui:message title="Attenzione" severity="error" closable="false">
+            {!v.errorMessage}
+        </ui:message>
+    </aura:if>
+    <aura:if isTrue="{!!v.bError}">
+        <ui:message title="" severity="warning" closable="false">
+            ATTENDERE PER FAVORE...
+        </ui:message>
+    </aura:if>
+
+
+
+</aura:component>

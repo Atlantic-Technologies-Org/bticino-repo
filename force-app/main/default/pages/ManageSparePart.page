@@ -1,0 +1,111 @@
+<apex:page standardController="Z_Intervento__c" extensions="ManageSparePart" id="thePage">
+
+    <apex:sectionHeader subtitle="Gestione Ricambi {!$ObjectType.Z_Intervento__c.Label & ' ' & Z_Intervento__c.Name}"/>
+
+    <script>
+    
+    function enableButtons(isEnabled){
+
+        var input = document.getElementsByTagName('input');
+        var obj;
+        for (var y = 0; y < input.length; y++) {
+        
+            obj = input[y];
+            if ( obj.type== 'submit' || obj.type=='button'){
+                obj.disabled = !isEnabled;
+                //console.log('$$$ obj.Id '+obj.Id+' -  disabled - '+obj.disabled);
+            }
+        }
+    }
+        
+    
+    </script>
+
+    <apex:actionStatus id="statusSave">
+        <apex:facet name="start">
+            <c:CustomStatusWait message=""/>
+        </apex:facet>
+    </apex:actionStatus>
+
+    <apex:form id="theForm">
+
+        <apex:pageMessages id="pgMsgs" />
+
+        <apex:pageBlock >
+        
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Chiudi" action="{!cancel}" />
+                <apex:commandButton value="{!'Gestisci ' & $ObjectType.Z_ArticoloSostituito__c.LabelPlural}"
+                					action="{!URLFOR('/apex/articoliModulo?id=' & Z_Intervento__c.id)}" />
+            </apex:pageBlockButtons>
+        
+            <apex:pageBlockSection columns="2">
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$ObjectType.Z_Intervento__c.Fields.Z_Modello_UPS__c.Label}" />
+                    <apex:outputField value="{!Z_Intervento__c.Z_Modello_UPS__c}" />
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                
+                    <c:MultiselectPicklist leftLabel="Ricambi disponibili" leftOptions="{!listRicAvail}"
+                                            rightLabel="Ricambi selezionati" rightOptions="{!listRicSel}"
+                                            size="5" width="150px"/>
+                    
+                    <apex:outputPanel style="padding-top:50px; position:absolute;">
+                        <apex:commandLink action="{!preparaRicambi}">
+                            <apex:image value="{!$Resource.icon_right}" width="25" title="Aggiungi Ricambi"/>
+                        </apex:commandLink>
+                    </apex:outputPanel>
+                    
+                </apex:pageBlockSectionItem>
+                
+            </apex:pageBlockSection>
+            
+            <br/>
+            
+            <apex:outputPanel id="opRic">
+            
+                <apex:pageBlock rendered="{!!listCustRic.Empty}">
+                
+                    <apex:pageBlockButtons location="Top">
+                    
+                        <apex:commandButton value="Salva Ricambi" onclick="enableButtons(false);"
+                                            action="{!SaveRicambi}"
+                                            oncomplete="enableButtons(true);"
+                                            rerender="theForm, pgMsgs" status="statusSave" />
+                        
+                    </apex:pageBlockButtons>
+                
+                    <apex:pageBlockTable value="{!listCustRic}" var="cric">
+                    
+                        <apex:column >
+                            
+                            <apex:commandLink id="btnDel" action="{!deleteRicambio}" ><!-- rerender="btnDel, opRic, pgMsgs" -->
+                                <apex:image value="{!$Resource.del}" width="25" title="ELIMINA"/>
+                                <apex:param name="ricDelIdParam" value="{!cric.prod.Id}" assignTo="{!ricIdDel}" />
+                            </apex:commandLink>
+                        </apex:column>
+                    
+                        <apex:column headerValue="Codice ricambio">
+                            <apex:outputField value="{!cric.prod.ProductCode}" />
+                        </apex:column>
+                    
+                        <apex:column headerValue="Nome ricambio">
+                            <apex:outputField value="{!cric.prod.Name}" />
+                        </apex:column>
+                        
+                        <apex:column headerValue="Quantità">
+                            <apex:inputField value="{!cric.artSost.Z_Quantita__c}" />
+                        </apex:column>
+                    
+                    </apex:pageBlockTable>
+                
+                </apex:pageBlock>
+            </apex:outputPanel>
+            
+        </apex:pageBlock>
+        
+    </apex:form>
+    
+</apex:page>

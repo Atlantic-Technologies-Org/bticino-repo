@@ -1,0 +1,125 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+	<aura:attribute name="preventivo" type="Z_Offerta__c" />
+	<aura:attribute name="showPrevDocs" type="Boolean" default="false" />
+	<aura:attribute name="selectedPreventiviList" type="Z_Offerta__c[]" />
+	<aura:attribute name="preventivoAndDocs" type="Object" />
+	<aura:attribute name="selectedPreventiviAndDocsList" type="List" />
+	<aura:attribute name="docPrevList" type="ContentDocumentLink[]" />
+	<aura:attribute name="viewTestata" type="Boolean" default="true" />
+	<aura:attribute name="selectedDocPrevList" type="ContentDocumentLink[]" />
+	<aura:attribute name="rtOpty" type="String" /><!--//BICSWITCHON POC4 segnalazioni-->
+	<aura:attribute name="disableCheck" type="Boolean" default="false"/><!--//BICSWITCHON POC4 segnalazioni-->
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="change" value="{!v.preventivoAndDocs}" action="{!c.splitPrevAndDocs}"/>
+	<aura:handler name="change" value="{!v.selectedDocPrevList}" action="{!c.viewSelectedDocs}"/>
+	<aura:handler name="change" value="{!v.rtOpty}" action="{!c.setCheckbox}"/>
+	<aura:handler name="change" value="{!v.preventivo}" action="{!c.setCheckbox}"/>
+	<tr class="slds-p-vertical_large">
+		<th data-label="Name" scope="row" >
+			<div>
+				<ui:inputCheckbox aura:id="checkbox"
+								  name="{!v.preventivo}"
+								  change="{!c.checkBoxEvent}"
+								  disabled="{!and(or(equals(v.rtOpty,'Cliente'),equals(v.rtOpty,'Cliente_Chiuso')),v.preventivo.Sincronizzato__c)}"
+								  class="{!if(v.disableCheck,'slds-color__background_gray-8','')}"
+				/>
+			</div>
+		</th>
+		<th data-label="Name" scope="row" >
+		 <div aria-label="dynamicTruncate"  title="{!v.preventivo.Name}">
+			 <ui:outputText value="{!v.preventivo.Name}" class="sld"/>
+		 </div>
+		</th>
+		<th data-label="Tipo" scope="row" >
+		 <div aria-label="dynamicTruncate"  title="{!v.preventivo.Z_Tipo__c}">
+			 <ui:outputText value="{!v.preventivo.Z_Tipo__c}"/>
+		 </div>
+		</th>
+		<th data-label="Stato" scope="row" >
+		 <div aria-label="dynamicTruncate"  title="{!v.preventivo.Z_Stato__c}">
+			 <ui:outputText value="{!v.preventivo.Z_Stato__c}"/>
+		 </div>
+		</th>
+		<th data-label="Name" scope="row" >
+		 <div aria-label="dynamicTruncate"  title="{!v.preventivo.Z_TotNettoIQ__c}">
+			 <lightning:formattedNumber value="{!v.preventivo.Z_TotNettoIQ__c}" formatter="decimal"  maximumFractionDigits="4" minimumFractionDigits="4" />
+		 </div>
+		</th>
+		<th data-label="Moltiplicatore" scope="row" >
+		 <div aria-label="dynamicTruncate" title="{!v.preventivo.Moltiplicatore__c}">
+			 <ui:inputNumber  value="{!v.preventivo.Moltiplicatore__c}" />
+		 </div>
+		</th>
+	</tr>
+	<aura:if isTrue="{!and(v.showPrevDocs,v.docPrevList.length>0)}">
+		<tr class="slds-p-vertical_large">
+			<th colspan="5">
+				<aura:if isTrue="{!!v.viewTestata}">
+					<div class="slds-box slds-theme_shade slds-theme_alert-texture">
+						<table class="slds-table slds-table_bordered slds-table_fixed-layout slds-max-medium-table_stacked-horizontal slds-m-vertical_small slds-wrap">
+							<thead>
+								<tr class="slds-p-vertical_small">
+									<th class="slds-text-title_caps" scope="col">
+										<div aria-label="dynamicTruncate" title="Seleziona">Seleziona</div>
+									</th>
+									<th class="slds-text-title_caps" scope="col">
+										<div aria-label="dynamicTruncate" title="Nome File">Nome File</div>
+									</th>
+									<th class="slds-text-title_caps" scope="col">
+										<div aria-label="dynamicTruncate" title="Data Caricamento">Data Caricamento</div>
+									</th>
+
+									<th class="slds-text-title_caps" scope="col">
+										<div aria-label="dynamicTruncate" title="Autore">Autore</div>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<aura:iteration items="{!v.docPrevList}" var="objectItem">
+									<c:BS_RowDocsInClonaOpty objectItem="{!objectItem}" selectedDocList="{!v.selectedDocPrevList}" />
+								</aura:iteration>
+							</tbody>
+						</table>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!v.viewTestata}">
+					<lightning:card>
+						<aura:set attribute="title">
+							<div style="font-weight: bold">
+								<img src="/resource/1549899775000/File_da_Preventivi?"/>
+							    Clona Documenti preventivo
+							</div>
+						</aura:set>
+						<table class="slds-table slds-table_bordered slds-table_fixed-layout slds-max-medium-table_stacked-horizontal slds-m-vertical_small slds-wrap">
+								<thead>
+									<tr class="slds-p-vertical_small">
+										<th class="slds-text-title_caps" scope="col">
+											<div aria-label="dynamicTruncate" title="Seleziona">Seleziona</div>
+										</th>
+										<th class="slds-text-title_caps" scope="col">
+											<div aria-label="dynamicTruncate" title="Nome File">Nome File</div>
+										</th>
+										<th class="slds-text-title_caps" scope="col">
+											<div aria-label="dynamicTruncate" title="Data Caricamento">Data Caricamento</div>
+										</th>
+
+										<th class="slds-text-title_caps" scope="col">
+											<div aria-label="dynamicTruncate" title="Autore">Autore</div>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<aura:iteration items="{!v.docPrevList}" var="objectItem">
+
+										<c:BS_RowDocsInClonaOpty objectItem="{!objectItem}" selectedDocList="{!v.selectedDocPrevList}" />
+								</aura:iteration>
+
+								</tbody>
+							</table>
+					</lightning:card>
+				</aura:if>
+			</th>
+		</tr>
+
+	</aura:if>
+</aura:component>

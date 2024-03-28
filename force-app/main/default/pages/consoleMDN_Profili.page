@@ -1,0 +1,35 @@
+<apex:page controller="ConsoleMDN_Profili" id="thePage" >
+
+    <apex:sectionHeader title="Console abilitazione MDN" subtitle="Abilitazione profili utente"/>
+    
+    <h3 class="recordTypesHeading">Legenda codici Modalità di Negoziazione</h3>
+    <apex:dataTable value="{!mdn}" var="m" id="theTable" rowClasses="odd,even" styleClass="infoTable" cellpadding="0" cellspacing="0" headerClass="headerRow">
+        <apex:column >
+            <apex:facet name="header">Codice MDN</apex:facet>
+            <apex:outputText value="{!m.Z_Codice__c}"/>
+        </apex:column>
+        <apex:column >
+            <apex:facet name="header">Descrizione</apex:facet>
+            <apex:outputText value="{!m.name}"/>
+        </apex:column>
+    </apex:dataTable>
+    
+    <div class="bDescription">Per abilitare gli utenti a creare trattative con diverse modalità di negoziazione, selezionare per il profilo utente i codici MDN corrispondenti.</div>
+    <apex:form >
+        <apex:pageBlock title="Elenco profili" mode="edit">
+            <apex:pageblockButtons >
+                <apex:commandButton value="Salva" action="{!save}"/>
+                <apex:commandButton value="Annulla" action="{!cancel}" immediate="true"/>
+            </apex:pageblockButtons>
+            
+            <apex:pageMessages rendered="true" id="theMessage"/>
+            
+            <apex:pageblockTable value="{!profiliMDN}" var="p">
+                <apex:column headervalue="Profili">{!p.Z_Nome_profilo__c}</apex:column>
+                <apex:column headervalue="MDN">
+                    <apex:inputField value="{!p.Z_MDN__c}"/>
+                </apex:column>
+            </apex:pageblockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

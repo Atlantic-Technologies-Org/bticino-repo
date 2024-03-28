@@ -1,0 +1,85 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <!-- Others Variable -->
+    <aura:attribute name="type" type="String" default="default"/>
+    <aura:attribute name="duration" type="Integer" default="5000"/>
+    <aura:attribute name="text" type="String"/>
+    <aura:attribute name="visible" type="Boolean" default="false"/>
+    <aura:handler name="change" value="{!v.visible}" action="{!c.delayCloseToast}"/>
+    
+    <!-- Event -->
+    <aura:handler event="c:LE_ToastEvent" action="{!c.showToast}"/>
+    
+    <aura:if isTrue="{!v.visible}">
+        <aura:if isTrue="{!v.type == 'default'}">
+            <!-- default toast type -->
+            <div class="slds-notify_container">
+                <div class="slds-notify slds-notify--toast" role="alert">
+                    <span class="slds-assistive-text">Info</span>
+                    <button class="slds-button slds-notify__close slds-button--icon-inverse" title="Close" onclick="{!c.closeToast}">
+                        <lightning:icon class="iconWhite" iconName="utility:close" size="small" alternativeText="Close"/>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading--small">{!v.text}</h2>
+                    </div>
+                </div>
+            </div>
+            <aura:set attribute="else">
+                <aura:if isTrue="{!v.type == 'success'}">
+                    <!-- success toast type -->
+                    <div class="slds-notify_container">
+                        <div class="slds-notify slds-notify--toast slds-theme--success" role="alert">
+                            <span class="slds-assistive-text">Success</span>
+                            <button class="slds-button slds-notify__close slds-button--icon-inverse" title="Close" onclick="{!c.closeToast}">
+                                <lightning:icon iconName="utility:close" size="small" alternativeText="Close" variant="inverse"/>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <div class="slds-notify__content slds-grid">
+                                <lightning:icon class="slds-m-right--small slds-col slds-no-flex" variant="inverse" iconName="utility:success" size="small" alternativeText="Notification"/>
+                                <div class="slds-col slds-align-middle">
+                                    <h2 class="slds-text-heading--small "><ui:outputtext value="{!v.text}"/></h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aura:set attribute="else">
+                        <aura:if isTrue="{!v.type == 'warning'}">
+                            <!-- warning toast type -->
+                            <div class="slds-notify_container">
+                                <div class="slds-notify slds-notify--toast slds-theme--warning" role="alert">
+                                    <span class="slds-assistive-text">Warning</span>
+                                    <button class="slds-button slds-notify__close slds-button--icon-inverse" variant="inverse" title="Close" onclick="{!c.closeToast}">
+                                        <lightning:icon iconName="utility:close" size="small" alternativeText="Close"/>
+                                        <span class="slds-assistive-text">Close</span>
+                                    </button>
+                                    <div class="slds-notify__content">
+                                        <h2 class="slds-text-heading--small">{!v.text}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <aura:set attribute="else">
+                                <!-- error toast type -->
+                                <div class="slds-notify_container">
+                                    <div class="slds-notify slds-notify--toast slds-theme--error" role="alert">
+                                        <span class="slds-assistive-text">Error</span>
+                                        <button class="slds-button slds-notify__close slds-button--icon-inverse" title="Close" onclick="{!c.closeToast}">
+                                            <lightning:icon iconName="utility:close" size="small" alternativeText="Close" variant="inverse"/>
+                                            <span class="slds-assistive-text">Close</span>
+                                        </button>
+                                        <div class="slds-notify__content slds-grid">
+                                            <lightning:icon class="slds-m-right--small slds-col slds-no-flex" variant="inverse" iconName="utility:warning" size="small" alternativeText="Notification"/>
+                                            <div class="slds-col slds-align-middle">
+                                                <h2 class="slds-text-heading--small"><ui:outputtext value="{!v.text}"/></h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </aura:if>
+                    </aura:set>
+                </aura:if>
+            </aura:set>
+        </aura:if>
+    </aura:if>
+</aura:component>

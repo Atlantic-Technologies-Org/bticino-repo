@@ -1,0 +1,42 @@
+<apex:page controller="EmailContentController" tabstyle="Task" lightningStylesheets="true">
+
+    <apex:sectionHeader title="Invio Email" subtitle="Esito invio messaggio" />
+    
+    <apex:form id="TheForm">
+        <apex:pageBlock id="TheBlock">
+        
+        <apex:pageMessage strength="2" severity="confirm" summary="Email inviata con successo" rendered="{!isSuccess}"/>
+        
+        <apex:pageMessage strength="2" severity="warning" summary="ATTENZIONE: Non è stato possibile inviare la mail. Premere INDIETRO e riprovare." rendered="{!!isSuccess}"/>
+        
+        <apex:pageBlockSection columns="1" title="Riepilogo messaggio" collapsible="false">
+            <apex:outputField value="{!email.ToAddress}"/>
+            <apex:outputField value="{!email.CcAddress}"/>
+            <apex:outputField value="{!email.BccAddress}"/>
+            <apex:outputField value="{!email.ParentId}"/>
+            <apex:outputField value="{!email.Subject}"/>
+            <apex:outputField value="{!email.TextBody}"/>
+        </apex:pageBlockSection>
+        <apex:pageBlockButtons location="top" >
+            <div align="center" draggable="false" >
+                <apex:commandButton value="Fine" action="{!backToCase}"/>
+            </div>
+        </apex:pageBlockButtons>
+
+        
+        <!--<apex:panelGrid columns="2" rendered="{!isSuccess}" cellpadding="5">
+            <apex:image id="idOk" value="{!$Resource.conferma_invio}" height="50"/>
+            <apex:pageMessage strength="2" severity="confirm" summary="Email inviata con successo"/>
+        </apex:panelGrid>-->
+        <!--<apex:pageBlockSectionItem rendered="{!isSuccess}">
+            <apex:outputLabel for="idOk" value="Email inviata con successo"/>
+            <apex:image id="idOk" value="{!$Resource.conferma_invio}" height="50"/>
+        </apex:pageBlockSectionItem>
+        <apex:pageBlockSectionItem rendered="{!!isSuccess}">
+            <apex:outputLabel for="idNo" value="ATTENZIONE: Non è stato possibile inviare la mail. Premere INDIETRO e riprovare."/>
+            <apex:image id="idNo" value="{!$Resource.errore_invio}" height="50"/>
+        </apex:pageBlockSectionItem>-->
+            
+    </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,639 @@
+<apex:page renderas="Pdf" Controller="StampaDocOds" applyHtmlTag="false" showHeader="false">
+    <HTML>
+        <HEAD>
+            <TITLE>Stampa del Documento per l'Ods {!ods.Name}</TITLE>
+            <STYLE TYPE="text/css" media="all">
+                body {font-family:Arial,sans-serif;font-size:1em; }
+                h3 { text-align: center }
+                tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+                tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; padding:0px; margin:0px;}
+                table.standard { font-size: 1em; width: 100%; }
+                .box { border:1px solid #999999; text-align:center; }
+                .boxLeft { border:1px solid #999999; text-align:left; }
+                .boxRight { border:1px solid #999999; text-align:right; }   
+                tr.bold td, td.bold { font-weight: bold; }
+                tr.spaceAfter5 td, td.spaceAfter5     { padding-bottom: 5px; }
+                tr.BottomLeft5 td, td.BottomLeft5	  { padding-bottom: 1px; padding-left: 8px; padding-top: 1px;}
+                tr.BottomLeft1 td, td.BottomLeft1	  { padding-bottom: 1px; padding-top: 1px;}
+                tr.BottomTop2 td, td.BottomTop2	  	  { padding-bottom: 2px; padding-top: 2px;}
+                tr.spaceAfter10 td, td.spaceAfter10   { padding-bottom: 10px; }
+                tr.spaceAfter20 td, td.spaceAfter20   { padding-bottom: 20px; }
+                tr.spaceAfter30 td, td.spaceAfter30   { padding-bottom: 30px; }
+                tr.spaceAfter40 td, td.spaceAfter40   { padding-bottom: 40px; }
+                tr.spaceAfter50 td, td.spaceAfter50   { padding-bottom: 50px; }
+                tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+                td.left10	{padding-left: 10px; }
+                td.left25	{padding-left: 25px; }
+                td.footer	{ font-size:1em; line-height:90%}
+                div.elencoPad25 {padding-left:25px}
+                .box1 { font-size:9px; font-family:Tahoma; padding-left:9px; border:1px solid black; overflow:hidden; }
+                .blank_row
+                    {
+                        height: 12px !important; 
+                        background-color: #FFFFFF;
+                    }
+                @page { size: a4; 
+                margin: 15mm;
+                
+                @top-center {                  
+                content: element(header);
+                margin-top:20px;         
+                }
+                
+                @bottom-right {
+                content: element(footer_pagenumber);
+                
+                }
+                
+                @bottom-center {
+                content: element(footer);
+                }
+                
+                margin-top: 100px; 
+                margin-bottom:150px;
+                }
+                
+                .pagenumber:before {
+                content: counter(page); 
+                }
+                
+                .pagecount:before {
+                content: counter(pages)                                                                                                                  ;    
+                
+                }
+                
+                div.header{
+               
+                font-size:14px;
+                display: block;		
+                position: running(header);
+                
+                } 
+                
+                div.content {
+                
+                height:800px;
+                font-family:calibri;
+                font-size:12px;
+                display: block;
+                line-height:130%;
+                position:relative;
+                
+                }
+                
+                div.footer{
+                
+                font-family:cambria;
+                font-size:12px;
+                color: #666666;
+                display: block;
+                position: running(footer);
+                
+                }
+                
+                
+                th.intestazione{
+                border:0;
+                padding:4px;
+                align:left;
+                background-color:#E4E4E4;
+                }
+                
+                td.dettaglio{
+                border-bottom-style:solid;
+                border-color:#000000;
+                border-bottom-width : 1px;
+                padding-left:5px;
+                padding:5px;
+                word-wrap:break-word;
+                background-color:#FFFFFF;
+                }
+                td.dettArticolo{
+                border-bottom-style:solid;
+                border-bottom-width : 1px;
+                border-color:#000000;
+                padding-left:5px;
+                padding:5px;
+                word-wrap:break-word;
+                background-color:#E4E4E4;
+                }
+            </STYLE>
+            <STYLE TYPE="text/css">
+                .printButton {
+                position: absolute;
+                right: 20px;
+                top: 20px;
+                display: none;
+                }
+                .checkbox {
+                width: 50px;
+                height: 50px;
+                background-image: $Resource.Accepted};
+            </STYLE>
+            <body>
+                <div class="header" width="100%">
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr class="spaceAfter5">
+                            <td valign="baseline" width="100px">
+                                <apex:image id="myimg" value="{!$Resource.Logo_Primetech_stampa}" width="100%" />
+                            </td>  
+                        </tr>
+                    </table>
+                </div>
+                <div class="content" width="100%">
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr class="spaceAfter20">
+                            <td width="100px" align="center" style="font-size:1.3em;">
+                                <b>Modulo Accettazione Offerta</b>
+                            </td>   
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr class="spaceAfter0">
+                            <td width="100px" align="left" style="font-size:1em;font-weight:bold;">
+                                <strong>Oggetto:  Offerta per Intervento assistenza On site</strong>
+                            </td> 
+                        </tr>
+                        <tr class="spaceAfter5">
+                            <td align="left" width="300px" style="font-size:1em;">
+                                <strong><apex:outputtext value="Rif.: {!ods.Name}"/></strong> - Data: {!dtInvioOff}
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:15px;"/>
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr class="spaceAfter5">
+                            <td width="100px" align="left" style="font-size:1em;">
+                                Il presente modulo una volta compilato in modo chiaro e leggibile, deve essere inviato{!testoVariabile1} 
+                                <strong style="border-bottom:1px solid black;">{!emailAccettODSNonFatt}<!-- ordini@primetech.it --></strong>
+                            </td>   
+                        </tr>
+                    </table>
+                    <div style="height:15px;"/>
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr class="spaceAfter5">
+                            <td width="100px" align="left" style="font-size:0.8em;">
+                                <strong>NOTA: </strong> i dati richiesti sono indispensabili per procedere all’evasione della richiesta.
+                            </td>   
+                        </tr>
+                    </table>
+                    <div style="height:12px;"/>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td width="100px" align="left" style="font-size:1em;font-weight:bold;">
+                                <strong>Dati gruppo di continuità:</strong>
+                            </td> 
+                        </tr>
+                        <tr class="spaceAfter5">
+                            <td align="left" width="300px" style="font-size:0.9em;">
+                                Articolo: ____________________________________________
+                            </td>
+                            <td align="left" width="400px" style="font-size:0.9em;">
+                                N° matricola: ___________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                Difetto rilevato: _______________________________________________________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                _____________________________________________________________________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:12px;"/>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td width="100px" align="left" style="font-size:1em;font-weight:bold;">
+                                <strong>Soggetto presso cui intervenire:</strong>
+                            </td> 
+                        </tr>
+                        <tr class="spaceAfter5">
+                            <td align="left" width="150px" style="font-size:0.9em;">
+                                Società:__________________________________________________
+                            </td>
+                            <td align="left" width="400px" style="font-size:0.9em;">
+                                &nbsp;Contatto:_____________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                Indirizzo:______________________________________________________________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td align="left" width="150px" style="font-size:0.9em;">
+                                Località:_________________________________________________
+                            </td>
+                            <td align="left" width="400px" style="font-size:0.9em;">
+                                &nbsp;Provincia:____________________ C.A.P.____________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td align="left" width="150px" style="font-size:0.9em;">
+                                Telefono:____________________________________________
+                            </td>
+                            <td align="left" width="400px" style="font-size:0.9em;">
+                                &nbsp;e-mail:________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:12px;"/>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td width="100px" align="left" style="font-size:1em;font-weight:bold;">
+                                <strong>Dati anagrafici per fatturazione:</strong>
+                            </td> 
+                        </tr>
+                        <tr class="spaceAfter5">
+                            <td align="left" width="150px" style="font-size:0.9em;">
+                                Società:_______________________________________________________________________________________________________
+                            </td> 
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                Indirizzo:______________________________________________________________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="150px" style="font-size:0.9em;">
+                                Località:_________________________________________________
+                            </td>
+                            <td align="left" width="400px" style="font-size:0.9em;">
+                                &nbsp;Provincia:____________________ C.A.P.____________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="150px" style="font-size:0.9em;">
+                                Telefono:____________________________________________
+                            </td>
+                            <td align="left" width="400px" style="font-size:0.9em;">
+                                &nbsp;e-mail:________________________________________________
+                            </td>   
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                P.IVA o CF:______________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                Referente aziendale (se diverso da intestatario):_______________________________________________________________________
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:10px;"/>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                Il cliente dichiara di aver preso visione di tutti gli articoli di cui all’allegato “Programma di Manutenzione Gruppi di Statici di Continuità – 
+                                Condizioni Generali” e di approvarle espressamente.
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:10px;"/>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="spaceAfter5">
+                            <td align="left" width="550px" style="font-size:0.9em;">
+                                <strong>Per accettazione:</strong>
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:25px;"/>
+                    <table cellpadding="0" cellspacing="0">
+                        <tr class="spaceAfter5">
+                            <td align="left" width="400px" style="font-size:1.2em;">
+                                Data
+                            </td> 
+                            <td align="left" width="400px" style="font-size:1.2em;">
+                                Timbro e Firma Cliente
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:220px;"/>
+                    <div style="text-align: justify;">
+                	<table cellpadding="0" cellspacing="0" width="100%">
+                        <tr class="spaceAfter20">
+                            <td width="100px" align="center" style="font-size:0.98em;">
+                                <b>INFORMATIVA IN MATERIA DI PROTEZIONE DEI DATI PERSONALI AI SENSI DELL'ART. 13 D. LGS. 30.06.2003, N. 196</b>
+                            </td>   
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                Ai sensi dell’art.13, del D. Lgs 196/2003, ed in relazione ai Vostri dati personali, oggetto di trattamento da parte nostra, Vi informiamo di quanto segue:
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                <b>Finalità del trattamento.</b> Il trattamento a cui sono sottoposti i Vostri dati personali è necessario per l’adempimento dei servizi richiesti. 
+                                Inoltre, previa prestazione del consenso, che rimane facoltativo, i suddetti dati possono essere utilizzati per l’invio di comunicazioni e 
+                                documentazione tecnica e commerciale (newsletter, cataloghi, scontistica, partecipazione a community di vario genere (blog) etc.) propria del Titolare 
+                                ovvero di società terze facenti capo al medesimo Gruppo Legrand di cui fa parte il Titolare, nonché per il servizio di preventivazione, e per finalità 
+                                connesse alla vendita dei prodotti di Primetech Srl e del Gruppo Legrand, ivi compreso il servizio di assistenza clienti, nonché per attività di marketing, 
+                                effettuate mediante posta elettronica, su prodotti e/o servizi analoghi a quelli oggetto della vendita, nonché per proporre offerte commerciali
+                                per nuovi e diversi servizi/prodotti. 
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                Previa prestazione del consenso,che rimane facoltativo, i dati raccolti potranno essere comunicati a Società facenti capo al medesimo Gruppo Legrand
+                                di cui fa parte il Titolare, affinché vengano dalle stesse utilizzate per le medesime finalità. 
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                Previa prestazione del consenso, che rimane facoltativo, l’attività di invio di comunicazioni commerciali e documentazione tecnica 
+                                (newsletter, cataloghi, scontistica, partecipazione a community di vario genere (blog) etc.), potrà essere effettuata anche da Società terze 
+                                appositamente autorizzate dal Titolare, attraverso telefono, sms, mms, posta cartacea e elettronica, sempre fermo il diritto di opposizione 
+                                garantito all’interessato. 
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                Previa prestazione del consenso, che rimane facoltativo, i dati potranno essere raccolti ed utilizzati per attività di rilevazione del grado 
+                                di soddisfazione sulla qualità dei servizi resi da Primetech Srl (customer satisfaction). Tale attività potrà essere erogata dal Titolare stesso, 
+                                da Società facenti capo al medesimo Gruppo Legrand, da Società terze appositamente autorizzate dal Titolare.
+                            </td>  
+                        </tr>
+                    </table>
+                    <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                <b>Modalità del trattamento.</b> Il trattamento dei dati è eseguito attraverso supporti elettronici cartacei e telematici ad opera di soggetti interni 
+                                appositamente nominati, nonché di soggetti esterni espressamente nominati responsabili del trattamento. I dati sono conservati in archivi elettronici 
+                                cartacei e telematici con piena assicurazione delle misure di sicurezza minime previste dal legislatore.
+                            </td>  
+                        </tr>
+                    </table>
+                     <table cellpadding="0" cellspacing="0" >
+                        <tr class="BottomTop2;">
+                            <td align="left" width="550px" style="font-size:1em;">
+                                <b>Comunicazione e Diffusione dei dati, Responsabile e incaricati che potranno venire a conoscenza dei dati.</b> L’accesso ai dati potrà avvenire 
+                                    esclusivamente da parte del Responsabile e degli Incaricati al trattamento dei dati personali dei clienti. La comunicazione a terzi, 
+                                    diversi dal Titolare, dai responsabili, interni ma anche esterni alla struttura aziendale, e dagli incaricati al trattamento individuati e 
+                                    nominati rispettivamente ex artt. 29 e 30 del D.lgs. n. 196/2003 e s.m.i., è prevista nei confronti di: 
+                            </td>  
+                        </tr>
+                    </table>
+                    <div style="height:5px"/>
+                    <div class="elencoPad25">
+                    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                    <tr>
+                        <td>
+                            •
+                        </td>
+                        <td rowspan="2" style="padding-left:5px">
+                            società del Gruppo Legrand cui il Titolare appartiene ove consentita dalla legge oppure, previo consenso dell’interessato, per finalità di marketing; 
+                        </td>
+                    </tr>
+                    <tr>
+                    </tr>    
+                    <tr>
+                        <td>
+                            •
+                        </td>
+                        <td rowspan="2" style="padding-left:5px">
+                            terzi autorizzati, per lo svolgimento di attività funzionali a quelle svolte dal titolare, quali a titolo esemplificativo quelle amministrative, contabili e fiscali.
+                        </td>
+                    </tr>
+                    <tr>
+                    </tr> 
+                    <tr>
+                        <td>
+                            •
+                        </td>
+                        <td rowspan="2" style="padding-left:5px">
+                            società terze di fornitura e assistenza informatica impegnate nel corretto e regolare perseguimento delle finalità descritte.
+                        </td>
+                    </tr>
+                    <tr>
+                    </tr> 
+                    </table>
+            	</div>
+                <div style="height:5px"/>
+                <table cellpadding="0" cellspacing="0" >
+                    <tr class="BottomTop2;">
+                        <td align="left" width="550px" style="font-size:1em;">
+                           In ogni caso il trattamento da parte di soggetti terzi dovrà avvenire secondo correttezza e nel rispetto delle disposizioni di legge vigenti.
+                        </td>  
+                    </tr>
+                </table>   
+                <table cellpadding="0" cellspacing="0" >
+                    <tr class="BottomTop2;">
+                        <td align="left" width="550px" style="font-size:1em;">
+                           <b>Tempi di conservazione.</b> I dati saranno conservati per il tempo necessario all’espletamento delle finalità indicate e relative al servizio usufruito ovvero 
+                            alle attività ricevuti e altresì discendenti dagli obblighi previsti dalla legge, comunque entro i termini prescrizionali fissati per i diritti e gli obblighi sottesi 
+                            al trattamento. Con riferimento al trattamento per finalità di invio di comunicazioni commerciali e promozionali di servizi propri del Titolare e per l’invio di messaggi 
+                            informativi relativi alla sua attività, i dati saranno conservati nel rispetto di legge, come altresì specificato dall’Autorità Garante per la protezione dei dati personali, 
+                            e comunque fatta salva l’opposizione al trattamento da parte dell’interessato. L’opposizione al trattamento può essere avanzata dall’Interessato in maniera indipendente
+                            per l’una o per l’altra modalità di invio.
+                        </td>  
+                    </tr>
+                </table> 
+                <table cellpadding="0" cellspacing="0" >
+                    <tr class="BottomTop2;">
+                        <td align="left" width="550px" style="font-size:1em;">
+                           <b>Diritti dell’interessato.</b> All’interessato del trattamento in esame è riconosciuto l’esercizio dei diritti di cui all’art.7, D.Lgs 196/2003, 
+                            diritti che potranno essere esercitati nei confronti del Responsabile delle banche dati clienti, identificato nellafigura del Direttore Commerciale Italia, 
+                            presso Primetech Srl, Via Ghizzole, 35, 36023 Ghizzole VI . Titolare del trattamento è la Primetech Srl. in persona del suo Legale Rappresentante <i>pro tempore.</i>
+                        </td>  
+                    </tr>
+                </table>
+                <div style="height:180px;"/>
+                <table cellpadding="0" cellspacing="0" >
+                    <tr class="spaceAfter5">
+                        <td align="left" width="550px" style="font-size:1em;">
+                            Presa visione dell’informativa, in riferimento alla finalità del trattamento utile per l’erogazione dei servizi richiesti, 
+                            l'interessato PRESTA il consenso al trattamento dei propri dati.
+                        </td>  
+                    </tr>
+                </table>
+                <div style="height:25px;"/>
+                <table cellpadding="0" cellspacing="0">
+                    <tr class="spaceAfter5">
+                        <td align="left" width="400px" style="font-size:1.2em;">
+                            Data
+                        </td> 
+                        <td align="left" width="400px" style="font-size:1.2em;">
+                            Firma Cliente
+                        </td>  
+                    </tr>
+                </table>
+                <div style="height:80px;"/> 
+                 <table cellpadding="0" cellspacing="0" >
+                    <tr class="spaceAfter5">
+                        <td align="left" width="550px" style="font-size:1em;">
+                            Presa visione dell’informativa, barrando le rispettive caselle, l’interessato può decidere liberamente di esprimere o meno il proprio consenso a 
+                            BTicino finalizzato all’esecuzione delle seguenti attività: 
+                        </td>  
+                    </tr>
+                </table>
+                <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                	<tr>
+                        <td>
+                            -
+                        </td>
+                        <td rowspan="2" style="padding-left:25px">
+                            invio di newsletter, informazioni commerciali e promozionali (Telefonate, Sms, Mms, Fax, posta elettronica e mezzi tradizionali) per le previste 
+                            finalità di informazione societaria e commerciale proprie del Titolare ovvero di società facenti capo al Gruppo cui lo stesso appartiene 
+                        </td>
+                    </tr>
+                    <tr>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td style="Text-align:center">
+                            <span class="box1">&nbsp;</span> do il consenso &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="box1">&nbsp;</span> nego il consenso
+                        </td>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            -
+                        </td>
+                        <td rowspan="2" style="padding-left:25px">
+                           	invio di newsletter, informazioni commerciali e promozionali (Telefonate, Sms, Mms, Fax, posta elettronica e mezzi tradizionali) 
+                            per le previste finalità di informazione societaria e commerciale proprie dei soggetti nominati Responsabili esterni 
+                        </td>
+                    </tr>
+                    <tr>
+                    </tr> 
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td style="Text-align:center">
+                            <span class="box1">&nbsp;</span> do il consenso &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="box1">&nbsp;</span> nego il consenso
+                        </td>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            -
+                        </td>
+                        <td rowspan="2" style="padding-left:25px">
+                           	trattamento di customer satisfaction in relazione ai beni e servizi offerti dal Titolare e dalle Società del Gruppo cui fa parte
+                        </td>
+                    </tr>
+                    <tr>
+                    </tr> 
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                        </td>
+                        <td style="Text-align:center">
+                            <span class="box1">&nbsp;</span> do il consenso &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="box1">&nbsp;</span> nego il consenso
+                        </td>
+                    </tr>
+                    <tr class="blank_row">
+                        <td colspan="2"></td>
+                    </tr>
+                </table>
+                <div style="height:35px;"/>
+                <table cellpadding="0" cellspacing="0">
+                    <tr class="spaceAfter5">
+                        <td align="left" width="400px" style="font-size:1.2em;">
+                            Data
+                        </td> 
+                        <td align="left" width="400px" style="font-size:1.2em;">
+                            Firma Cliente
+                        </td>  
+                    </tr>
+                </table>
+            	</div>
+                </div>
+                </div>
+                <div class="footer">
+                    <div style="text-align:center;font-size:15px;">
+                        <span class="pagenumber"/> / <span class="pagecount"/>
+                    </div>
+                    <hr/>
+                    <tr>
+                        <td width="200px" align="left" class="footer" >
+                            Primetech S.r.l.
+                        </td> 
+                        <td width="250px" align="left" class="footer">
+                            Capitale Sociale euro 50.000 i.v.
+                        </td>  
+                    </tr>
+                    <tr>
+                        <td width="200px" align="left" class="footer" >
+                            Via Ghizzole, 35
+                        </td> 
+                        <td width="250px" align="left" class="footer" >
+                            C.F. 02091610242
+                        </td>  
+                    </tr>
+                    <tr>
+                        <td width="200px" align="left" class="footer" >
+                            36023 Longare (VI) - Italia
+                        </td> 
+                        <td width="250px" align="left" class="footer" >
+                            R.E.A. VI-206242
+                        </td>  
+                    </tr>
+                    <tr>
+                        <td width="200px" align="left" class="footer" >
+                            Tel. +39 0444 953234
+                        </td> 
+                        <td width="250px" align="left" class="footer" >
+                            P.IVA 02091610242
+                        </td>  
+                    </tr>
+                    <tr>
+                        <td width="200px" align="left" class="footer" >
+                            www.primetech.it
+                        </td> 
+                        <td width="250px" align="left" class="footer" >
+                        </td>  
+                    </tr>
+                </div>
+            </body>
+        </HEAD>
+    </HTML>
+</apex:page>

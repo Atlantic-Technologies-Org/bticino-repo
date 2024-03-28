@@ -1,0 +1,47 @@
+<!--
+ - Created by mmarinelli on 30/10/2020.
+ -->
+
+<aura:component description="InoltroFrontOfficeComponent"
+                controller="InoltroFrontOfficeController"
+                implements="lightning:availableForFlowScreens,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"> <!--  -->
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="ticket" type="Case" />
+    <aura:attribute name="esigenzaCliente" type="String" default=""/>
+    <aura:attribute name="statoPrev" type="Boolean" default="false"/>
+    <aura:attribute name="tipoCaso" type="String" default=""/>
+    <aura:attribute name="sistemi" type="String" default=""/>
+    <aura:attribute name="ownerFirst" type="String" default=""/>
+    <aura:attribute name="listOwner" type="String[]" />
+    <aura:attribute name="checkOwner" type="Boolean" default="false" />
+    <aura:attribute name="picklistValues" type="List"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <aura:if isTrue="{!v.checkOwner}">
+
+        <lightning:layout horizontalAlign="spread" verticalAlign="start" >
+            <lightning:layoutItem flexibility="auto"  size="6">
+                <c:PicklistValues  picklistValues="{!v.picklistValues}" label="Coda" value="{!v.ownerFirst}" isMobile="true" required="true"/>
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:textarea class="slds-m-top_small" value="{!v.esigenzaCliente}" label="EsigenzaCliente" maxlength="300" />
+        <div class="slds-grid slds-m-top_small">
+            <div class="slds-col slds-size_1-of-9"> <lightning:input type="checkbox" label="Stato Preventivo" name="statPreventivo" checked="{!v.statoPrev}"/> </div>
+            <div class="slds-col slds-size_1-of-12"> <lightning:helptext content="True = preventivo in lavorazione."/> </div>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 mt5 slds-clearfix">
+            <div class="slds-align_absolute-center slds-m-top_medium">
+                <lightning:button variant="brand" label="Inoltra" onclick="{!c.inoltra}" disabled="{!v.ownerFirst==''}"/>
+            </div>
+        </div>
+
+        <aura:set attribute="else">
+            <div class="slds-text-color_error slds-m-top_medium">Attenzione prendere in carico il ticket prima di procedere!</div>
+        </aura:set>
+    </aura:if>
+
+</aura:component>

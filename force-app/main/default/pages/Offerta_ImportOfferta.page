@@ -1,0 +1,110 @@
+<apex:page standardController="Z_Offerta__c" extensions="Offerta_ImportOfferta">
+
+	<apex:sectionHeader title="{!$ObjectType.Z_Offerta__c.Label & ' ' & Z_Offerta__c.Name}" 
+							subTitle="{!Z_Offerta__c.Z_Tipo__c} - Selezionare un solo {!$ObjectType.Z_Offerta__c.Label}" />
+
+	<apex:pageMessages />
+	
+    <apex:form id="theForm">
+
+		<apex:pageBlock >
+
+           	<apex:pageBlockButtons >
+           		<!-- 04/06/2018:ABorsani: aggiunto criterio !isBatchRunning per CRM-1008 Rendere Batch il processo di Importa del preventivo di sistema -->
+             	<apex:commandButton value="Importa" action="{!Import}" rendered="{!showTable && !isBatchRunning}" />
+             	<apex:commandButton value="Esci" action="{!cancel}" />
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="{!'Ricerca ' & $ObjectType.Z_Offerta__c.Label}" columns="1" collapsible="false" >
+
+          		<apex:pageBlockSectionItem >
+          			<apex:outputPanel layout="inline">
+						<span class="helpButton" >
+						    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Name.Label}" style="font-weight:bold;">
+						    	<img class="helpOrb" title="Ricerca Esatta Per Nome" alt="" src="/s.gif" />
+						    </apex:outputLabel>
+						</span>
+						
+						<apex:outputPanel style="margin-left:25px;">
+							<apex:inputField value="{!tmpOff.Name}" style="width:30%;" onKeyPress="keywordKeyPress(event,'{!$Component.btnSearch}')" />
+							<apex:commandButton id="btnSearch" value="Ricerca" action="{!searchOff}" />
+						</apex:outputPanel>
+					</apex:outputPanel>
+					
+				</apex:pageBlockSectionItem>
+				
+          	</apex:pageBlockSection>
+          	
+          	<apex:pageBlockSection collapsible="false" rendered="{!showTable}" columns="1">
+	            <apex:pageBlockTable value="{!listOff}" var="cOff">
+	             	<apex:column >
+	             		<apex:inputCheckbox value="{!cOff.selected}" />
+	             	</apex:column>
+	             	<apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Name.Label}">
+	             		<apex:outputLink value="{!URLFOR($Action.Z_Offerta__c.View,cOff.off.Id)}" target="_blank">
+	             			{!cOff.off.Name}
+	             		</apex:outputLink>
+	             	</apex:column>
+	             	<!-- 16/05/2017:ABorsani:aggiunto campo Z_DescrizioneRichiesta__c per CRM-696 Import Offerta -->
+	             	<apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Z_DescrizioneRichiesta__c.Label}">
+	             		<apex:outputField value="{!cOff.off.Z_DescrizioneRichiesta__c}"/>
+	             	</apex:column>
+	             	<apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Z_Stato__c.Label}">
+	             		<apex:outputField value="{!cOff.off.Z_Stato__c}"/>
+	             	</apex:column>
+	             	<apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Z_Richiedente__c.Label}">
+	             		<apex:outputField value="{!cOff.off.Z_Richiedente__c}"/>
+	             	</apex:column>
+	             	<!-- 04/06/2018:ABorsani:aggiunta per CRM-1008: Rendere Batch il processo di Importa del preventivo di sistema -->
+	             	<apex:column >
+	             		<apex:facet name="header">
+	             			<apex:outputLabel value="Importazione differita">
+	             				<img class="helpOrb" title="{!$Label.MsgRunBatchDefPrezzi}" alt="" src="/s.gif" 
+	             					style="position: relative; margin:0px; padding:0px;right:0px;"
+	             				/>
+	             			</apex:outputLabel>
+	             		</apex:facet>
+	             		<apex:image value="{!'/img/checkbox_' & IF(cOff.need2RunBatch, '', 'un')& 'checked.gif'}" />
+	             	</apex:column>
+	             	<!--  -->
+				</apex:pageBlockTable> 
+ 			</apex:pageBlockSection>
+		</apex:pageBlock>
+    </apex:form>
+    
+    <script>
+	
+		//Prevent focus losses when pressing enter on textboxes, checboxes, radio buttons
+	    function stopEnterKey(evt) {
+	    
+	       var evt = (evt) ? evt : ((event) ? event : null);
+	       var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);
+	       
+	       if ((evt.keyCode == 13) && (node.type=="text" || node.type=="checkbox" || node.type=="radio")) {
+	       
+	            //alert('prevent enter key');
+	            return false;
+	       }
+	    }
+	    
+	    document.onkeypress = stopEnterKey;
+	
+		function keywordKeyPress(e,btnId){
+	        
+	        var keycode = (e.keyCode ? e.keyCode : e.which);
+	        var retVal = true;
+	        if (keycode == 13){
+	        
+	            //Clicco il bottone di ricerca
+	            if(document.getElementById(btnId)!=null)
+	                document.getElementById(btnId).click();
+	            
+	            retVal = false;
+	        }
+	        
+	        return retVal;
+	    }
+	
+	</script>
+    
+</apex:page>

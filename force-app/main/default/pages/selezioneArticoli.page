@@ -1,0 +1,68 @@
+<!--<apex:page controller="SelezioneProdotti" tabStyle="Opportunity" id="thePage">-->
+<apex:page controller="SelezioneProdotti" lightningStylesheets="true" tabStyle="Trattativa__c" id="thePage">
+<apex:slds />    
+    <script>
+        function DisableButton()
+        {
+            document.getElementById({!$Component.avanti}).disabled=true;
+            document.getElementById({!$Component.aggiungi}).disabled=true;
+        }
+        
+        function EnableButton()
+        {
+            document.getElementById({!$Component.avanti}).disable=false;
+            document.getElementById({!$Component.aggiungi}).disabled=false;
+        }
+    </script>
+    
+    <apex:sectionHeader title="Ricerca gerarchica prodotti" subtitle="Livello 5 - Articoli"/>
+
+    <apex:actionStatus id="StatusFindArticoli" onstart="DisableButton()" onstop="EnableButton()">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Ricerca in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+        </apex:facet>
+    </apex:actionStatus>
+            
+        <apex:form id="theForm">
+        
+            <apex:commandLink action="{!previusMacrofamiglie}" value="Macrofamiglie"/> - 
+            <apex:commandLink action="{!previusFamiglie}" value="Famiglie {!nomeMacrofamiglia}"/> - 
+            <apex:commandLink action="{!previusGruppi}" value="Gruppi {!nomeFamiglia}"/> - 
+            <apex:commandLink action="{!previusSottogruppi}" value="Sottogruppi {!nomeGruppo}"/>
+            
+            <apex:pageBlock title="Articoli" mode="edit" id="theBlock">
+            <apex:actionStatus id="statusSalvataggio">
+                <apex:facet name="start">
+                    <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+            
+                <apex:pageBlockButtons > 
+                    <apex:commandButton action="{!save5}" value="Avanti" id="avanti" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                    <apex:commandButton action="{!saveOther5}" value="Aggiungi" id="aggiungi" reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+                    <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+                </apex:pageBlockButtons>
+                
+                <apex:pageMessages rendered="true" id="theMessage"/>
+            
+                <apex:pageblockSection columns="1">  
+                    <apex:pageblockTable value="{!articoli}" var="a">
+                        <apex:column headerValue="{!nomeSottogruppo}" >
+                            
+                            <!--<apex:inputCheckbox value="{!a.Z_Selezionato__c}" style="{!IF(OR(AND(OR(!CONTAINS(a.Z_MDN__c,trattativa.Z_Tipo_Negoziazione__c),ISNULL(a.Z_MDN__c)),OR(!CONTAINS(a.Z_Sottogruppo__r.Z_MDN__c,trattativa.Z_Tipo_Negoziazione__c),ISNULL(a.Z_Sottogruppo__r.Z_MDN__c))),OR(trattativa.Z_Famiglia_Articolo__c='Famiglia',trattativa.Z_Famiglia_Articolo__c='Preventivo')),'VISIBILITY: hidden;','')}" id="theCheckbox"/>-->
+                            <apex:inputCheckbox value="{!a.Z_Selezionato__c}" style="{!IF(OR(AND(OR(!CONTAINS(a.Z_MDN__c,trattativa.Tipo_Trattativa__c),ISNULL(a.Z_MDN__c)),OR(!CONTAINS(a.Z_Sottogruppo__r.Z_MDN__c,trattativa.Tipo_Trattativa__c),ISNULL(a.Z_Sottogruppo__r.Z_MDN__c))),OR(trattativa.Famiglia_Articolo__c='Famiglia',trattativa.Famiglia_Articolo__c='Preventivo')),'VISIBILITY: hidden;','')}" id="theCheckbox"/>
+                            <apex:outputField value="{!a.ProductCode}" />&nbsp;-&nbsp;<apex:outputField value="{!a.Name}"/>                            
+                        </apex:column>
+                    </apex:pageblockTable>
+                </apex:pageblockSection>
+                <apex:pageblockSection >
+                    <apex:panelGrid columns="3" cellspacing="5" id="theGrid">
+                        <apex:commandLink action="{!prevArticoli}" value="Precedenti" id="prev" rendered="{!indexArt!=0}" status="loadArt" reRender="thePage:theForm:theBlock"/>
+                        |
+                        <apex:commandLink action="{!nextArticoli}" value="Prossimi" id="next" rendered="{!indexArt!=maxIndex}" status="loadArt" reRender="thePage:theForm:theBlock"/>
+                    </apex:panelGrid>
+                </apex:pageblockSection>
+                <apex:actionStatus startText="Caricamento in corso..." stopText="" id="loadArt" layout="block"/>
+            </apex:pageBlock>
+        </apex:form>
+</apex:page>

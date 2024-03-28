@@ -1,0 +1,111 @@
+<!--  	
+	Autore:         Ettore Scudo
+    Data creazione: 22/12/2016
+	Descrizione:    Pagina  per unire due contatti segnalati come duplicati
+-->
+<apex:page controller="MergeContacts" tabstyle="Contact" >
+	<style>
+		table {width: 100%;}
+		div.MergeDimensione table tr td{width: 200px;border: 0px !important ;}
+	</style>
+    <style>
+        table {width: 100%;}
+        div.MergeIntestazione table tr th{width: 200px;border: 0px !important ;}
+    </style>
+
+	<apex:form rendered="{!!bSalvaSuccess && !bInoltrato}">
+		<apex:actionFunction name="ChangeOption" action="{!ChangeOption}" />
+		<apex:sectionHeader title="{!$Label.Merge_Select_Fields}" />
+	
+		<apex:pageBlock >
+			<apex:pageblockbuttons rendered="{!!isErrorPage}">
+				<apex:commandButton action="{!SalvaAccount}" value="Salva" id="SaveButton" onclick="return confirm('Sei sicuro di voler salvare il merge?')" disabled="{!isErrorPage2}"/>
+				<apex:commandButton action="{!InoltraBO}" value="Inoltra BO" id="InoltraBOButton"/>
+				<apex:commandButton action="{!NonDoppio}" value="Non Doppio" id="NonDoppioButton" disabled="{!isErrorPage2}"/>
+			</apex:pageblockbuttons>
+            
+            
+			<apex:pagemessages />
+            <table style="background-color: #ffffff; ">
+                 <tr>
+                    <th style="width:25.6%">
+                    </th>
+                    <th style=" width: 35.5%; height: 30px; padding-left: 30px">{!Intestazione1} {!Intestazione1Agg}</th>
+                    <th style="padding-left: 30px">{!Intestazione2} {!Intestazione2Agg}</th>         
+                </tr>
+            </table>
+			<table style="background-color: #ffffff; " cellpadding= "10">
+				<apex:repeat value="{!listaCampi}" var="lc" >
+					<tr style="{!IF(lc.selectable,'background-color: #def4fb; font-weight:bold; color: white !important','') }">
+						<td style=" border: 1px solid white; width: 25.6%"> 
+							<apex:outputText value="{!lc.sNomeLabel}"  />
+						</td>
+						<td style=" border: 1px solid white;">
+							<div class = "MergeDimensione">
+                                <apex:selectRadio value="{!lc.sScelta}" disabled="{!!lc.selectable}"
+                                    rendered="{!lc.options.size>1 && lc.sType = 'FORMULA' && lc.sCampoPrincipale = '' && lc.sCampoVincente != 'SUM'}">
+                                    <apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" itemlabel="{!SUBSTITUTE(lc.options[0].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}" />
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}" itemlabel="{!SUBSTITUTE(lc.options[1].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}"/>
+								</apex:selectRadio>
+								
+								<apex:selectRadio onclick="ChangeOption()" value="{!lc.sScelta}" disabled="{!!lc.selectable}" rendered="{!lc.options.size>1 && lc.sType != 'BOOLEAN' && lc.sCampoPrincipale != ''}">
+                                    <apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" itemlabel="{!SUBSTITUTE(lc.options[0].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}" />
+                                    <apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}" itemlabel="{!SUBSTITUTE(lc.options[1].Label,'<br>','<br/>&nbsp &nbsp &nbsp &nbsp')}"/>
+								</apex:selectRadio>
+								
+								<apex:selectRadio value="{!lc.sScelta}" disabled="{!!lc.selectable}" rendered="{!lc.options.size>1 && lc.sType != 'BOOLEAN' && lc.sType != 'FORMULA' && lc.sCampoPrincipale = '' && lc.sCampoVincente != 'SUM'}">
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" itemlabel="{!SUBSTITUTE(lc.options[0].Label,'<br>',', ')}" />
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}" itemlabel="{!SUBSTITUTE(lc.options[1].Label,'<br>',', ')}"/>
+								</apex:selectRadio>   
+								
+                                <apex:selectRadio onclick="ChangeOption()" value="{!lc.sScelta}" disabled="{!!lc.selectable}" rendered="{!AND(lc.options.size>1,lc.sType = 'BOOLEAN')}">
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[0].Value}" >
+                                    	<apex:inputcheckbox value="{!lc.val1}" disabled="true" />
+                                    </apex:selectOption>
+									<apex:selectOption itemEscaped="false" itemValue="{!lc.options[1].Value}">
+                                        <apex:inputcheckbox value="{!lc.val2}" disabled="true" style="width: 95.2%"/>
+                                    </apex:selectOption>
+								</apex:selectRadio> 
+	
+								<apex:outputPanel rendered="{!lc.options.size<2 && lc.sType != 'BOOLEAN' && lc.sCampoVincente != 'SUM'}">
+									<apex:outputText escape="false" value="{!lc.val1}" />
+								</apex:outputPanel>
+                               
+                                <apex:outputPanel rendered="{!lc.options.size<2 && lc.sType == 'BOOLEAN'}">
+									<apex:inputcheckbox value="{!lc.sScelta}" disabled="{!!lc.selectable}" />
+								</apex:outputPanel>
+								
+                                <apex:outputPanel rendered="{!lc.sCampoVincente == 'SUM'}">
+									<apex:outputtext value="{!lc.val1}" style="padding-right: 47.5%"/>
+                                    <apex:outputtext value="{!lc.val2}"/>
+								</apex:outputPanel>
+							</div>
+						</td>
+					</tr>
+				</apex:repeat>
+			</table>
+			</apex:pageBlock>
+	</apex:form>
+    
+	<apex:form rendered="{!bSalvaSuccess && !bInoltrato}">
+		<apex:sectionHeader title="" />
+		<apex:pageBlock > 
+			<apex:pageMessage summary="Operazione conclusa con successo." severity="confirm" strength="3" />
+			<apex:pageMessages />
+			<apex:pageblockbuttons >
+				<apex:commandButton action="{!GoToContact}" value="Vai al Nominativo" id="GoToContact"/>
+			</apex:pageblockbuttons>
+		</apex:pageBlock>   
+		
+	</apex:form>
+	<apex:form rendered="{!!bSalvaSuccess && bInoltrato }">
+		<apex:sectionHeader title="Inserire Note" />
+		<apex:pageBlock > 
+		<apex:inputField value="{!cont5.Z_Note_Inoltro__c}" id="Notes"/>
+			<apex:pageblockbuttons >
+				<apex:commandButton action="{!SalvaNote}" value="Salva Note" id="SalvaNote"/>
+			</apex:pageblockbuttons>
+		</apex:pageBlock>
+	</apex:form>
+
+</apex:page>

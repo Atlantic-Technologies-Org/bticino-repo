@@ -1,0 +1,18 @@
+.THIS .errorMessageContainer {
+    text-align: center;
+    padding: 2rem;
+}
+
+.THIS .stepButtonGroup {
+    padding: 2rem;
+}
+
+.THIS .customtext {
+    font-size: 14px !important;
+}
+
+.THIS .checkboxContainer {
+    vertical-align: middle;
+    /*min-height: 53px;*/
+    padding-top: 15px;
+}

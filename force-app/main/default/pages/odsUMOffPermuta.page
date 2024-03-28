@@ -1,0 +1,189 @@
+<!--
+ - Created by slantini on 2/1/2023.
+ -->
+
+<apex:page id="odsUMOffPermuta" renderas="Pdf" Controller="StampaDocOds" applyHtmlTag="false" showHeader="false">
+    <HTML>
+    <HEAD>
+        <TITLE>Stampa del Documento per l'Ods {!ods.Name}</TITLE>
+        <STYLE TYPE="text/css" media="all">
+    html { margin:5mm; }
+    body {font-family:Arial,sans-serif;font-size:0.8em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; }
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter { padding-bottom: 20px; }
+    tr.spaceAfter50 td, td.spaceAfter50 { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    @page {size: a4; margin: 5mm;}
+</STYLE>
+        <STYLE TYPE="text/css">
+    .printButton {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: none;
+        }
+    .checkbox {
+        width: 50px;
+        height: 50px;
+        background-image: $Resource.Accepted};
+</STYLE>
+    <body>
+    <table cellpadding="0" cellspacing="0" width="100%">
+        <tr class="spaceAfter5">
+            <td valign="baseline" width="100px">
+                <img id="myimg" src="{!$Resource.Logo_BT_stampa}" width="100px" />
+            </td>
+            <td valign="baseline" align="right" width="100px">
+                <img id="myimg" src="{!$Resource.Logo_GroupBT}" width="175px" />
+            </td>
+        </tr>
+    </table>
+    <table cellpadding="0" cellspacing="0" width="100%">
+        <tr class="spaceAfter5">
+            <td width="100px" align="right" style="font-size:0.8em;">
+                Reggio Emilia, {!dtgg}
+            </td>
+        </tr>
+    </table>
+    <div style="height:20px;"/>
+
+    <div class="content" width="100%">
+        <table border="0" cellspacing="0" cellpadding="0 px">
+            <!--<tr class="">
+                <td  >
+                    Bticino Spa
+                </td>
+            </tr>
+            <tr class="">
+                <td  >
+                    VIALE LUIGI BORRI
+                </td>
+            </tr>
+            <tr class="">
+                <td  >
+                    21100 - VARESE (VA)
+                </td><br/>
+            </tr>-->
+            <tr class="">
+                <td  >
+                    Spett.le
+                </td>
+                <td >
+                    {!ragSocCli}
+                </td><br/>
+            </tr>
+            <tr class="">
+                <td  >
+                    <strong>Rif.:</strong>
+                </td>
+                <td >
+                    <strong>{!ods.Name}</strong>
+                </td>
+            </tr>            
+        </table>
+    </div><br/><br/>
+
+    <div class="content" width="100%" STYLE="padding-left:15px;">
+        <b>Oggetto: Offerta di sostituzione UPS non riparabile</b><br/><br/>
+        Gentilissimo/i<br/><br/>
+        A seguito della diagnosi e dell’analisi telefonica effettuate dal nostro personale tecnico sull’UPS<br/><br/> modello:
+        {!ods.Z_Prodotto_BT__r.Name}<br/><br/>
+        si rileva l’impossibilità di procedere alla riparazione dello stesso.<br/><br/>
+        Certi di fare cosa gradita, le proponiamo la sostituzione del dispositivo guasto con un prodotto nuovo a prezzo speciale:<br/><br/>
+        CODICE: {!ods.Codice_Articolo_Prodotto_in_Permuta__c}<br/>
+        MODELLO: {!ods.Prodotto_in_Permuta__r.Name}<br/>
+        PREZZO: {!prezzoVendita}<br/>
+        INSTALLAZIONE Esclusa<br/>
+    </div><br/><br/>
+<!-- , -->
+    <div class="content" width="100%">
+        Per usufruire della proposta è sufficiente rivolgersi al Suo rivenditore Bticino/Legrand di fiducia unitamente al presente documento.
+        Se non ha un rivenditore di riferimento può chiamare uno dei nostri uffici commerciali:<br/><br/>
+
+        <img id="myimg" src="{!$Resource.InfoUfficiRegionali}" width="100%" />
+
+        <b>Condizioni Commerciali:</b>
+        <ul>
+            <li>Tutti i prezzi esposti sono da considerarsi IVA esclusa</li>
+            <li>Prezzi Validi solo per la sostituzione in oggetto</li>
+            <li>Prezzi validi 30 giorni dalla data dell’offerta</li>
+        </ul>
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td width="100px" align="right" style="font-size:0.8em;">
+                    <b>BTicino SpA</b>
+                    <!--<b style="color:red;">BTicino SpA</b>-->
+                </td>
+            </tr>
+        </table>
+    </div><br/><br/><br/><br/><br/><br/>
+
+    <div style="border: 1px solid black; ">
+    </div><br/>
+
+
+
+    <footer cellpadding="0" cellspacing="0">
+        <tr>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                <strong>BTicino SpA</strong>
+            </td>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                Capitale Sociale euro 98.800.000 i.v.
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                Viale Borri, 231
+            </td>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                R.I. Varese e C.F. 10991860155
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                21100 Varese - Italia
+            </td>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                R.E.A. Varese 237038
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                Tel. +39 0332 272111
+            </td>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                P.IVA IT10991860155
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                Fax +39 0332 423675
+            </td>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                S.p.A. a socio unico
+            </td>
+        </tr>
+        <tr>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                www.bticino.it
+            </td>
+            <td width="250px" align="left" style="font-size:1em;color:#848484;" >
+                Gruppo Legrand
+            </td>
+        </tr>
+    </footer>
+    </body>
+    </HEAD>
+    </HTML>
+</apex:page>

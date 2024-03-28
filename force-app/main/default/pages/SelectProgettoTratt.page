@@ -1,0 +1,98 @@
+<apex:page standardController="Opportunity" >
+   <!-- BICSWITCHON 24/07/2020  extensions="CreaOpportunityNew" tabStyle="Opportunity" id="thePage"
+    <apex:form id="theForm">
+        <apex:sectionHeader title="Associazione Trattativa - Progetto" subtitle="Trattativa: {!Opty.Name}" rendered="{!NOT(ISBLANK(Opty.Id))}"/>
+        <apex:pageBlock title="Ricerca progetto" mode="edit" id="theBlock">
+                <apex:pageBlockButtons >
+                    <apex:commandButton value="Cerca" action="{!findProgetti}" >
+                        <apex:actionSupport event="onclick" status="myStatus"
+                                reRender="thePage:panelRisultati,thePage:theForm:theBlock:theMessage" 
+                                 />
+                    </apex:commandButton>
+                    <apex:commandButton action="{!findAll}" value="Cerca tutti">
+                        <apex:actionSupport event="onclick" status="myStatus"
+                                reRender="thePage:panelRisultati,thePage:theForm:theBlock:theMessage" />
+                    </apex:commandButton>
+                    <apex:commandButton action="{!Back}" value="Annulla" />
+                </apex:pageBlockButtons>
+                
+                <apex:pageMessages rendered="true" id="theMessage"/>
+                
+                <apex:pageBlockSection columns="2" showHeader="false">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="ID Progetto"/>
+                         <apex:inputText value="{!projectId}"/>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputLabel value="Descrizione"/>
+                        <apex:inputText value="{!projectDescription}"/>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!ISBLANK(Opty.Id)}">
+                        <apex:outputLabel value="IQ Aggiudicatario"/>
+                        <apex:inputField value="{!iqAgg.cc.Z_Account__c}"/>
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem rendered="{!NOT(ISBLANK(Opty.Id))}">
+                        <apex:outputLabel value="IQ Aggiudicatario"/>
+                        <apex:outputField value="{!iqAgg.cc.Z_Account__c}"/>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+    
+    <apex:actionStatus id="myStatus">
+           <apex:facet name="start">
+               <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Ricerca in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+           </apex:facet>
+    </apex:actionStatus>
+    
+     <apex:outputPanel id="panelRisultati" rendered="{!NOT(disabled)}">
+        <apex:form id="form">  
+            <apex:pageBlock title="Risultati ricerca" mode="edit" id="block">
+                
+                    <apex:pageblockTable value="{!listCustomCC}" var="ris">
+                      <apex:column headerValue="Azione" >
+                        <apex:commandLink action="{!Seleziona}" value="Seleziona">
+                            <apex:param name="index" value="{!ris.index}"/>
+                           </apex:commandLink>
+                      </apex:column>
+                      <apex:column headerValue="Progetto">
+                        <apex:outputField value="{!ris.cc.Z_Progetto__r.Z_ID_Opportunit__c}" />
+                      </apex:column>
+                      <apex:column headerValue="Progetto">
+                        <apex:outputField value="{!ris.cc.Z_Progetto__r.Name}" />
+                      </apex:column>
+                      <apex:column headerValue="Stato">
+                        <apex:outputField value="{!ris.cc.Z_Progetto__r.Z_Stato_dell_Opportunit__c}" />
+                      </apex:column>
+                      <apex:column headerValue="Venditore Associato">
+                        <apex:outputField value="{!ris.cc.Z_Utente__c}"/>
+                      </apex:column>
+                      <apex:column headerValue="Ruolo Cliente">
+                        <apex:outputField value="{!ris.cc.Z_Ruolo_Cliente__c}"/>
+                      </apex:column>
+                      <apex:column headerValue="Cliente">
+                        <apex:outputField value="{!ris.cc.Z_Account__c}"/>
+                      </apex:column>
+                      <apex:column headerValue="ID Cliente">
+                        <apex:outputField value="{!ris.cc.Z_Account__r.Z_IDCliente__c}"/>
+                      </apex:column>
+                      <apex:column headerValue="Area">
+                        <apex:outputField value="{!ris.cc.Z_Region__c}"/>
+                      </apex:column>
+                      &lt;!&ndash;  Roberto 07/04/2017 per dismissione
+                            campo Z_Referente__c
+	                      <apex:column headerValue="Nome Contatto">
+	                        <apex:outputField value="{!ris.cc.Z_Mansione_Contatto__c}"/>
+	                      </apex:column>
+	                      <apex:column headerValue="Mansione Contatto">
+	                        <apex:outputField value="{!ris.cc.Z_Referente__c}"/>
+	                      </apex:column>
+                      &ndash;&gt;
+                  </apex:pageblockTable>
+                
+            </apex:pageBlock> 
+          </apex:form> 
+    </apex:outputPanel> -->
+    
+    
+</apex:page>

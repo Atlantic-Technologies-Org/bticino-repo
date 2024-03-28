@@ -1,0 +1,713 @@
+<apex:page renderas="Pdf" Controller="StampaDocOds" applyHtmlTag="false" showHeader="false">
+    <HTML>
+        <HEAD>
+            <TITLE>Stampa del Contratto di assistenza tecnica XXXX (ODS) </TITLE>
+            <STYLE TYPE="text/css" media="all">
+
+    body {font-family:Arial,sans-serif;font-size:1em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; padding:0px; margin:0px;}
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter5     { padding-bottom: 5px; }
+    tr.BottomLeft5 td, td.BottomLeft5	  { padding-bottom: 1px; padding-left: 8px; padding-top: 1px;}
+    tr.BottomLeft1 td, td.BottomLeft1	  { padding-bottom: 1px; padding-top: 1px;}
+    tr.spaceAfter10 td, td.spaceAfter10   { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter20   { padding-bottom: 20px; }
+    tr.spaceAfter30 td, td.spaceAfter30   { padding-bottom: 30px; }
+    tr.spaceAfter40 td, td.spaceAfter40   { padding-bottom: 40px; }
+    tr.spaceAfter50 td, td.spaceAfter50   { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+    td.left10	{padding-left: 10px; }
+    td.left25	{padding-left: 25px; }
+    td.footer	{ font-size:1em; line-height:90%}
+    div.elencoPad25 {padding-left:25px}
+
+    @page { size: a4;
+    		margin: 15mm;
+
+                @top-center {
+                    content: element(header);
+                    margin-top:20px;
+                }
+
+                @bottom-right {
+                    content: element(footer_pagenumber);
+
+                }
+
+                @bottom-center {
+                    content: element(footer);
+                }
+
+                margin-top: 100px;
+    			margin-bottom:150px;
+            }
+
+    .pagenumber:before {
+         content: counter(page);
+     }
+
+     .pagecount:before {
+         content: counter(pages);
+
+     }
+
+    div.header{
+				/* margin-top:100px;
+				margin-left:380px;
+				margin-right:5px; */
+
+				font-size:14px;
+				display: block;
+				position: running(header);
+
+			}
+
+	div.content {
+
+				height:800px;
+				font-family:calibri;
+				font-size:12px;
+				display: block;
+                line-height:130%;
+				position:relative;
+
+			}
+
+	div.footer{
+				/*21/10/2014:ABorsani rimossa height
+				height:120px; */
+				font-family:cambria;
+				font-size:12px;
+                color: #666666;
+				display: block;
+				position: running(footer);
+
+			}
+
+
+	th.intestazione{
+                border:0;
+                padding:4px;
+                align:left;
+                background-color:#E4E4E4;
+	}
+
+    td.dettaglio{
+        border-bottom-style:solid;
+        border-color:#000000;
+        border-bottom-width : 1px;
+        padding-left:5px;
+        padding:5px;
+        word-wrap:break-word;
+        background-color:#FFFFFF;
+    }
+    td.dettArticolo{
+        border-bottom-style:solid;
+        border-bottom-width : 1px;
+        border-color:#000000;
+        padding-left:5px;
+        padding:5px;
+        word-wrap:break-word;
+        background-color:#E4E4E4;
+    }
+            </STYLE>
+        </HEAD>
+        <body>
+            <div class="header" width="100%">
+                <table cellpadding="0" cellspacing="0" width="100%">
+                    <tr class="spaceAfter5">
+                        <td valign="baseline" width="100px">
+                            <apex:image id="myimg" value="{!$Resource.Logo_Borri_Primetech_Stampa_New}" width="25%" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="content" width="100%">
+            <table border="0" cellspacing="0" cellpadding="15 px">
+                    <tr class="spaceAfter20">
+                        <td width="300" >
+                        </td>
+                        <td width="65" >
+                                <strong>Spett.le</strong>
+                        </td>
+                        <td width="297" >
+                                <strong>{!ragSocCli}</strong>
+                                <strong></strong>
+                        </td>
+                    </tr>
+                    <tr class="spaceAfter20">
+                        <td width="300" >
+                        </td>
+                        <td width="65">
+                           <!--      C.a.    -->
+                        </td>
+                        <td width="297">
+                            <!--    {!ods.Z_Contatto_Intervento__c} -->
+                        </td>
+                    </tr>
+            </table>
+            <div style="height:1px;"/>
+            <p>
+                Bibbiena, {!dtgg}<!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+            </p>
+            <br/>
+            <p align="center" style="Text-decoration:underline">
+                <strong>
+                    Oggetto: Offerta Contratto di assistenza tecnica {!LabelTipoOds} ({!ods.Name})
+                </strong>
+            </p>
+            <div style="height:5px;"/>
+            <p>
+              <!--  Gentilissimo Sig. {!ods.Z_Contatto_Intervento__c}-->Gentile cliente,
+            </p>
+            <p>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ringraziando per la cortesia dimostrata nell’averci interpellato,
+                proponiamo di seguito la nostra migliore offerta per i servizi/articoli di
+                seguito elencati:
+            </p>
+                <strong>Contratto di assistenza {!LabelTipoOds}</strong>
+            <br/>
+                Prestazioni comprese:
+            <ul type="disc">
+
+                <li >
+                    Visite di manutenzione periodica preventiva concordate:    <strong>N. {!ManutAnnTipoOds}</strong>
+                    <br/>
+                    Le suddette visite verranno effettuate con le modalità indicate
+                    nell' Articolo 4 del Programma di Manutenzione Gruppi Statici di Continuità – Condizioni
+                    Generali.
+                </li>
+                <li>
+                    Servizio preferenziale prioritario per interventi tecnici in sito per
+                    guasto UPS, entro {!TempoIntTipoOds} ore lavorative dalla richiesta d’intervento dal
+                    lunedì al venerdì 8:30 -18:30.
+                </li>
+                <li>
+                    Interventi straordinari (guasti, verifiche diverse dalla manutenzione
+                    ordinaria, etc.), in numero illimitato
+                </li>
+                <li >
+                    <apex:outputtext value="Sconto del 20% su batterie." rendered="{!RicambiTipoOds}"/>
+                </li>
+                <li >
+                    <apex:outputtext value="Sconto del 20% su ricambistica e batterie." rendered="{!!RicambiTipoOds}"/>
+                </li>
+                <li>
+                    Aggiornamenti tecnici.
+                </li>
+                <li>
+                    Costi di manodopera, viaggio e trasferta.
+                </li>
+            </ul>
+            <p>
+                <strong>Intervento di RIPRISTINO su diagnosi telefonica:</strong>
+            <br/>
+                Fornitura di ricambi e/o componenti in seguito a diagnosi.
+            </p>
+            <p>
+                Nel caso venga riscontrato in sito un guasto diverso da quello
+                dichiarato/diagnosticato o in caso di richiesta d’intervento in giorno
+                festivo e/o dalle 18.00 alle 8.00 le tariffe verranno maggiorate e verrà
+                formulato un nuovo preventivo.
+            </p>
+            <p><!--SLantini::8/7/2022::BICSWT-1369 CAT - Modifica Modulo Offerta di Assistenza Tecnica-->
+                Il presente contratto tra Borri Spa e {!ragSocCli} di seguito denominata
+                “cliente” decorre dalla data di accettazione della presente per 12 mesi per
+                il/i gruppo/i di continuità citato/i nel modulo di accettazione.
+            </p>
+            <table border="1" cellspacing="0" cellpadding="0" width="100%">
+                    <tr class="BottomLeft5">
+                        <td width="78%" valign="top" > <!-- class="left10"-->
+                                <strong>Descrizione</strong>
+                        </td>
+                        <td width="22%" valign="top" > <!-- class="left10"-->
+                                <strong>Imponibile + IVA</strong>
+                        </td>
+                    </tr>
+                    <tr class="BottomLeft5">
+                        <td width="78%" valign="top">
+                                Contratto di assistenza {!LabelTipoOds}
+                        </td>
+                        <td width="22%" valign="top">
+                                € &nbsp;&nbsp;&nbsp; {!RigaOdSNonFatt.Z_Importo_attivita__c} + IVA
+                        </td>
+                    </tr>
+                    <tr class="BottomLeft5">
+                        <td width="78%" valign="top">
+                                Intervento di ripristino su diagnosi
+                        </td>
+                        <td width="22%" valign="top">
+                                € &nbsp;&nbsp;&nbsp; {!RigaOdSNonFatt.Z_Importo_ricambi__c} + IVA
+                        </td>
+                    </tr>
+                    <tr class="BottomLeft5">
+                        <td width="78%" valign="top">
+                                <strong>Totale</strong>
+                        </td>
+                        <td width="22%" valign="top">
+                          <!--      <strong>€ &nbsp;&nbsp;&nbsp; {!RigaOdSNonFatt.Z_Importo__c} + IVA</strong>  -->
+                            <apex:outputText value="<strong>€ &nbsp;&nbsp;&nbsp; {0, number, 0.00} + IVA</strong>" escape="false">
+       							<apex:param value="{!RigaOdSNonFatt.Z_Importo_Primetech__c}" />
+ 							</apex:outputText>
+                        </td>
+                    </tr>
+            </table>
+
+            <table cellspacing="0" cellpadding="0" width="100%">
+                 <tr class="BottomLeft1">
+                    <td width="200" colspan="3">
+                        &nbsp;
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        Condizioni di pagamento:
+                    </td>
+                    <td width="100" colspan="2">
+                        {!ods.Z_Condizioni_di_Pagamento__c}
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        Dati per Bonifico:
+                    </td>
+                    <td width="100">
+                        Banca:
+                    </td>
+                    <td width="300">
+                        Banca Nazionale del Lavoro
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        &nbsp;
+                    </td>
+                    <td width="100">
+                        Iban:
+                    </td>
+                    <td width="300">
+                        <strong>IT 45 Y 01005 14100 000000002630</strong>
+                    </td>
+                </tr>
+                <tr class="BottomLeft1">
+                    <td width="200" >
+                        &nbsp;
+                    </td>
+                    <td width="100">
+                        Causale:
+                    </td>
+                    <td width="300">
+                        <em>“Rif.: Contratto di assistenza tecnica {!LabelTipoOds} (ODS)”</em>
+                    </td>
+                </tr>
+            </table>
+            <p>
+                Per maggiori informazioni sulla presente offerta Vi invitiamo a contattarci
+                al numero 800.837.035.
+            <br/>
+                Cogliamo l’occasione per porgere cordiali saluti.
+            </p>
+             	<br/>
+                <br/>
+                <br/>
+
+            <strong>
+                <br clear="all"/>
+            </strong>
+            <p align="center">
+                <strong>Programma di Manutenzione</strong>
+                <br/>
+                <strong>Gruppi di Statici di Continuità</strong>
+            </p>
+            <p align="center">
+                <strong>Condizioni Generali</strong>
+            </p>
+            <p>
+                <strong>     </strong>
+            </p>
+            <p>
+                <strong>Art. 1. Durata del servizio di manutenzione</strong>
+            </p>
+            <p>
+                <strong>Art. 1.1. Data di inizio del servizio di manutenzione</strong>
+                <br/>
+                Per tutte le apparecchiature che, al momento della stipula del Contratto,
+                risultano in buone condizioni e perfettamente funzionanti, la data di
+                inizio del servizio sarà quella indicata nel Contratto.
+            </p>
+            <p>
+                <strong>Art. 1.2. Rinnovo tacito</strong>
+            <br/>
+                Il Contratto si intende tacitamente rinnovato di anno in anno alle
+                condizioni ivi descritte; ad entrambe le Parti è riservato il diritto di
+                recedere anticipatamente dal dando comunicazione scritta all’altra a mezzo
+                raccomandata AR con almeno 30 giorni di preavviso rispetto alla scadenza
+            </p>
+            <p>
+                <strong>Art. 2. Canoni</strong>
+            <br/>
+                Fermo restando quanto previsto all’Art.1, Borri Spa Unipersonale, di
+                seguito indicata come Borri Spa, comunicherà al Cliente l’eventuale
+                variazione in aumento dei canoni, con xx giorni di preavviso rispetto alla
+                data del rinnovo; al Cliente è riservato il diritto di recedere qualora non
+                accetti la suddetta variazione.
+            </p>
+            <p>
+                <strong>Art. 3. Oggetto del servizio di manutenzione</strong>
+            <br/>
+                Borri Spa si impegna ad effettuare il servizio di assistenza sulle
+                apparecchiature indicate nell’offerta e descritte nel Contratto di
+                manutenzione per il periodo indicato.
+            </p>
+            <p>
+                <strong>
+                    Art. 4. Modalità di prestazione del servizio di manutenzione
+                </strong>
+            </p>
+            <p>
+                <strong>Art. 4.1. Manutenzione periodica preventiva</strong>
+            <br/>
+                Nel corso di ogni visita di manutenzione preventiva verranno eseguite
+                verifiche accurate e approfondite sull’apparecchia­tura.
+            <br/>
+                La programmazione di ogni visita sarà a cura di Borri Spa, se non
+                diversamente concordato.
+            <br/>
+                Le prestazioni sottoelencate si intendono fornite laddove il
+                posizionamento e la configurazione delle apparecchiature lo consentono.
+            </p>
+                <strong>1. &nbsp; Verifiche generali ed esterne </strong>
+            <br/>
+           	<div class="elencoPad25">
+                • &nbsp;&nbsp; Controllo degli allarmi e dei parametri di sicurezza.
+            <br/>
+                • &nbsp;&nbsp; Verifica ambientale, funzionale e di installazione.
+            <br/>
+               • &nbsp;&nbsp; Misura delle tensioni di ingresso e di uscita.
+            <br/>
+               • &nbsp;&nbsp; Controlli meccanici e controlli visivi.
+            <br/>
+               • &nbsp;&nbsp; Controllo elettronico funzionale.
+            <br/>
+               • &nbsp;&nbsp; Controllo della ventilazione.
+            </div>
+            <br/>
+                <strong>2. &nbsp; Verifiche software (se installato)</strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Controllo dei parametri di programmazione dei microprocessori,
+                riallineamento degli stessi ove necessario.
+            <br/>
+                • &nbsp;&nbsp; Taratura e calibrazione delle catene di misura.
+            </div>
+           <br/>
+                <strong>3. &nbsp; Controlli batterie</strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp;      Prova d'autonomia con il carico effettivo.
+            <br/>
+                •  &nbsp;&nbsp;     Controllo di tensione dei monoblocchi batterie, se accessibili.
+            <br/>
+                •  &nbsp;&nbsp;     Compensazione della tensione tampone in funzione della temperatura ambiente.
+            </div>
+            <br/>
+                <strong>4. &nbsp; Pulizia interna e delle schede elettroniche</strong>
+            <br/>
+            <br/>
+                <strong>5. &nbsp; Verifica funzionale del raddrizzatore</strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Misura a vuoto e a carico della corrente di fase del raddrizzatore (verifica bilanciamento).
+            <br/>
+                •  &nbsp;&nbsp; Misura a vuoto e a carico della tensione tampone (tensione continua).
+            <br/>
+                •  &nbsp;&nbsp; Misura delle tensioni d'alimentazione del ponte raddrizzatore.
+            <br/>
+                •  &nbsp;&nbsp; Controllo allarmi e parametri di sicurezza.
+            </div>
+            <br/>
+                <strong>6. Verifica funzionale dell’inverter </strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Misura delle correnti sul filtro d'uscita.
+            <br/>
+                •  &nbsp;&nbsp; Misura delle tensioni d'uscita inverter.
+            <br/>
+                •  &nbsp;&nbsp; Verifica del carico effettivo alimentato dalla tensione d'inverter
+                	(corrente efficace, corrente di picco, fattore di cresta, potenza &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; attiva e
+                	apparente, fattore di potenza, tasso di distorsione in tensione e
+                	corrente).
+            <br/>
+                •  &nbsp;&nbsp; Prova funzionale in autonomia e verifica della frequenza propria.
+            <br/>
+                •  &nbsp;&nbsp; Controllo allarmi e parametri di sicurezza.
+            </div>
+            <br/>
+                 <strong> 7. &nbsp; Verifica del commutatore statico di bypass </strong>
+            <div class="elencoPad25">
+                • &nbsp;&nbsp; Prove di commutazione.
+            <br/>
+                • &nbsp;&nbsp; Verifica elettronica della logica del bypass.
+            <br/>
+                • &nbsp;&nbsp; Controllo allarmi e parametri di sicurezza.
+            </div>
+            <br/>
+                <strong>8. &nbsp; Pulizia Esterna</strong>
+
+            <p>
+                <strong>9.  &nbsp; Redazione report tecnico di intervento</strong>
+            </p>
+            <p>
+                <strong>Art. 4.2. Visite di manutenzione previste nel Contratto</strong>
+            <br/>
+                La quantità delle visite è quella indicata nel Contratto.
+            </p>
+            <p>
+                <strong>Art. 4.3. Aggiornamento tecnico</strong>
+            <br/>
+                Borri Spa si impegna ad apportare alle apparecchiature oggetto del presente
+                Contratto aggiornamenti tecnici utili a migliorarne le prestazioni.
+            </p>
+            <p>
+                <strong>Art. 4.4. Manutenzione correttiva</strong>
+            <br/>
+                La stipula del Contratto dà diritto alla priorità di intervento per
+                l’eliminazione delle anomalie che hanno determinato la richiesta di
+                intervento. La fornitura delle parti di ricambio originali è inclusa per i
+                contratti di tipo ONSI e a pagamento per quelli di tipo ONMA. (Le parti
+                sostituite diventano di proprietà Borri Spa).
+            <br/>
+                Il cliente è tenuto a rendersi disponibile per supporto alla diagnosi sia
+                telefonica che in sito ee  a prestare la collaborazione che potrà di volta
+                in volta essergli richiesta.
+            <br/>
+                Borri Spa si riserva il diritto di programmare una visita di manutenzione
+                preventiva collegata ad un intervento di manutenzione correttiva richiesta
+                dal cliente.
+            </p>
+            <p>
+                <strong>Art.</strong>
+                <strong>5. Orario di lavoro e tempi di intervento</strong>
+            <br/>
+                Quando non diversamente indicato nel Contratto, le richie­ste di intervento
+                e gli interventi stessi vengono svolti dal lunedì al venerdì dalle 8:30
+                alle 18:30  con esclusione dei giorni festivi.
+            </p>
+                <strong>Art. 6. Obblighi a carico del cliente</strong>
+            <br/>
+                L’assistenza di cui al presente Contratto è fornita da Borri Spa
+                subordinatamente all’osservanza da parte del cliente delle seguenti
+                condizioni:
+            <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                <tr>
+                    <td>
+                    	-
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                    	Le caratteristiche tecniche dell’installazione (ambiente, impianto
+                		elettrico, ecc.) devono rispondere ai requisiti di installazione dei
+                		produttori indicati nei manuali d’uso e installazione delle diverse
+                		apparecchiature.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <td>
+                    	-
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                    	Il cliente dovrà informare il personale Borri Spa incaricato delle
+                		operazioni di manutenzione degli eventuali pericoli o dei rischi connessi
+                		all’ambiente o al tipo di produzione che esistono nel proprio stabilimento
+                		e nella zona in cui deve espletarsi l’attività di assistenza.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                </table>
+            </div>
+            <br/>
+                <strong>Art. 7. Esclusioni</strong>
+            <br/>
+                Borri Spa declina ogni responsabilità in ordine agli obblighi ad essa
+                derivati dal presente contratto nei seguenti casi:
+            <div class="elencoPad25">
+                <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                <tr>
+                    <td>
+                    	-
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                    	Le prestazioni di assistenza tecnica da parte di Borri Spa diventino
+                		temporaneamente o definitivamente impossibili per causa di forza maggiore,
+                		come ad esempio scioperi, inondazioni, incendi ecc.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <td>
+                    	-
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                    	Guasti causati alle apparecchiature per uso non corretto delle
+                    	stesse, incuria o dolo del personale del cliente nei suoi tentativi di
+                    	effettuare riparazioni, modifiche, spostamenti.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <td>
+                    	-
+                    </td>
+                    <td rowspan="2" style="padding-left:25px">
+                    	Fenomeni naturali.
+                    </td>
+                </tr>
+                <tr>
+                </tr>
+                </table>
+            </div>
+            <p>
+                <strong></strong>
+            </p>
+            <p>
+                <strong>Art. 8. Copertura assicurativa</strong>
+            <br/>
+                Borri Spa ha stipulato una polizza assicurativa a copertura di eventuali
+                danni arrecati alle persone o alle cose da azioni inconfutabilmente
+                imputabili al proprio personale autorizzato.
+            </p>
+            <p>
+                <strong>Art. 9. Esecuzione dei lavori</strong>
+            <br/>
+                Borri Spa si riserva di affidare in tutto od in parte, anche nel corso di
+                esecuzione del presente Contratto, l’esecuzione delle attività di cui al
+                programma di manutenzione a ditte specializzate e autorizzate nell’ambito
+                dell’organizzazione indiretta Borri Spa.
+            </p>
+            <p>
+                <strong>Art. 10. Batterie di accumulatori </strong>
+            <br/>
+                Quando non diversamente indicato nel Contratto, la sostituzione delle
+                batterie non sono incluse nel presente contratto.
+            <br/>
+                Il listino è quello in vigore al momento della sostituzione.
+            <br/>
+                Lo smaltimento delle batterie esauste è a carico del cliente, se non
+                diversamente concordato.
+            </p>
+            <p>
+                <strong>Art. 11. Fatturazione</strong>
+            <br/>
+                I canoni saranno fatturati da Borri Spa, quando non diversamente
+                concordato, su base annuale in via anticipata il primo mese di inizio
+                Contratto e dovranno essere pagati entro 30 gg. dalla data di fatturazione.
+            <br/>
+                Sulle fatture non pagate alle scadenze contrattualmente definite, Borri Spa
+                si riserva di attivare tutte le azioni che riterrà opportune per il
+                recupero del credito e si riserva inoltre di sospendere il servizio di
+                assistenza tecnica.
+            </p>
+            <p>
+                <strong>Art. 12. Imposte</strong>
+            <br/>
+                I canoni indicati (ivi compresi gli addebiti aggiuntivi) sono al netto di
+                qualsiasi tassa, imposta e contributo. Qualsiasi tassa, imposta o
+                contributo comunque denominato, che gravi o sia commisurato ai canoni, ivi
+                inclusi gli addebiti aggiuntivi, o alle presenti condizioni o al Contratto
+                e ai servizi resi o alle parti di manutenzione fornite in esecuzione di
+                ciascun Contratto, e comunque tassa, imposta o contributo in sostituzione
+                dei precedenti, comunque non denominato, corrisposto o dovuto a Borri Spa
+                relativamente a quanto sopra, ad esclusione delle imposte sul reddito
+                dovute da Borri Spa, sarà a carico del cliente e l’importo corrispondente
+                verrà aggiunto ai canoni.
+            </p>
+            <p>
+                <strong>Art. 13. Decadenza</strong>
+            <br/>
+                Borri Spa potrà risolvere di diritto, in ogni momento, il Contratto ai
+                sensi dell’Art. 1456 del Codice Civile qualora il cliente non adempia un
+                qualsiasi obbligo in esso previsto.
+            </p>
+            <p>
+                <strong>Art. 14. Disposizioni generali</strong>
+            <br/>
+                Il cliente dichiara di essere proprietario delle apparec­chiature elencate
+                nel Contratto e comunque di essere autorizzato dal proprietario a
+                sottoscrivere il medesimo Contratto.
+            <br/>
+                I servizi Borri Spa non previsti nelle presenti condizioni verranno
+                forniti, se disponibili, alle tariffe Borri Spa vigenti al momento della
+                prestazione oppure in base a separato Contratto.
+            <br/>
+                Nessuna altra obbligazione oltre a quelle espressamente previste nel
+                presente Contratto viene assunta da Borri Spa.
+            </p>
+            <p>
+                <strong>Art. 15. Foro competente</strong>
+            <br/>
+                Per qualsiasi controversia tra le parti relativa all’interpreta­zione,
+                esecuzione e risoluzione del Contratto e a qualsiasi ragione di dare ed
+                avere, sarà competente in via esclusiva il Foro di Arezzo.
+            </p>
+            <br/>
+            <strong>NOTA BENE. </strong>
+                Il presente modulo è parte integrante del Contratto di Assistenza Tecnica.
+
+            <!-- sezione finale FOOTER  corretta -->
+            </div>
+            <div class="footer">
+                <div style="text-align:center;font-size:15px;">
+					<span class="pagenumber"/> / <span class="pagecount"/>
+				</div>
+                <hr/>
+                <tr>
+                    <td width="200px" align="left" class="footer"><b>Borri Spa</b>
+                    </td>
+                    <td width="250px" align="left" class="footer">Società a Socio Unico</td>
+                    <td width="250px" align="left" class="footer"></td>
+                </tr>
+                <tr>
+                    <td width="200px" align="left" class="footer">Via 8 Marzo 2
+                    </td>
+                    <td width="250px" align="left" class="footer">P.IVA 03471720965
+                    </td>
+                    <td width="250px" align="left" class="footer">Area Service - Sede Operativa</td>
+                </tr>
+                <tr>
+                    <td width="200px" align="left" class="footer">52010 Bibbiena (AR) Italia
+                        (VI) - Italia</td>
+                    <td width="250px" align="left" class="footer">Registro Imprese Arezzo - Siena
+                    </td>
+                    <td width="250px" align="left" class="footer">Via Ghizzole 35</td>
+                </tr>
+                <tr>
+                    <td width="200px" align="left" class="footer">Tel. +39 0575 5361
+                    </td>
+                    <td width="250px" align="left" class="footer">Cod. Fisc. 10030570153
+                    </td>
+                    <td width="250px" align="left" class="footer">36023 Longare, Vicenza</td>
+                </tr>
+                <tr>
+                    <td width="200px" align="left" class="footer">Fax. +39 0575 561811
+                    </td>
+                    <td width="250px" align="left" class="footer">R.E.A. Arezzo 135781</td>
+                    <td width="250px" align="left" class="footer">Tel +39 0444 953234</td>
+                </tr>
+                <tr>
+                    <td width="200px" align="left" class="footer">info@borri.it - www.borri.it
+                    </td>
+                    <td width="250px" align="left" class="footer">Cap. Soc. Euro 793.341 int. vers.</td>
+                    <td width="250px" align="left" class="footer">Fax +39 0444 953284</td>
+                </tr>
+            </div>
+
+    	</body>
+	</HTML>
+</apex:page>

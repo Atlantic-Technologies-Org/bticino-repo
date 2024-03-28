@@ -1,0 +1,79 @@
+<aura:component description="ErogaTrattativeDaCliente" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="ErogaTrattativeDaCliente_ApexCtrl">
+
+    <!-- UI Controlling Attributes -->
+    <aura:attribute access="private" name="isMobile" type="Boolean" />
+    <aura:attribute access="private" name="isSpinner" type="Boolean" default="true" />
+    <aura:attribute access="private" name="showErrorMessage" type="Boolean" default="false" />
+
+    <!-- Content Attributes -->
+    <aura:attribute access="private" name="labels" type="Map" />
+    <aura:attribute access="private" name="errorType" type="String" />
+    <aura:attribute access="private" name="errorTitle" type="String" />
+    <aura:attribute access="private" name="errorMessage" type="String" />
+    <!--<aura:attribute access="private" name="tableFilters" type="Object" default="{}"/>BICSWITCHON-->
+    <aura:attribute access="private" name="tableHeader" type="List" />
+    <aura:attribute access="private" name="trattativeList" type="List" />
+    <aura:attribute access="private" name="selectedGroup" type="Object" />
+    <aura:attribute access="private" name="reportUrls" type="List" default="" />
+    <aura:attribute access="private" name="maxRowSelection" type="Integer" default="1"/>
+    <aura:attribute access="private" name="isDaCumulare" type="Boolean" default="false"/>
+
+
+
+
+    <!-- Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.initMethod}" />
+
+    <!-- Notifications -->
+    <lightning:notificationsLibrary aura:id="notifyCmp" />
+
+    <!-- Spinner -->
+    <aura:if isTrue="{!v.isSpinner}">
+        <lightning:spinner aura:id="spinner" alternativeText="Loading" size="medium" />
+    </aura:if>
+ 
+    <!-- Error Message Section -->
+    <aura:if isTrue="{!v.showErrorMessage}">
+        <ui:message class="paddingMedium" severity="{!v.errorType}" title="{!v.errorTitle}" closable="false">
+            <lightning:layout class="slds-p-top_xx-small" multipleRows="false">
+                <lightning:layoutItem size="11" class="centerAligned">
+                    {!v.errorMessage}
+                </lightning:layoutItem>
+                <lightning:layoutItem size="1" class="centerAligned messageIcon">
+                    <lightning:icon iconName="{!'utility:' + v.errorType}" alternativeText="{!v.errorType}" class="slds-m-right_small slds-no-flex slds-align-top" variant="inverse" />
+                </lightning:layoutItem>
+            </lightning:layout>
+        </ui:message>
+    </aura:if>
+
+    <!-- Filters Section --><!--BICSWITCHON-->
+   <lightning:layout class="slds-p-around_small" multipleRows="true" horizontalAlign="center">
+         <!--<lightning:layoutItem size="12" largeDeviceSize="3" class="centeredText">
+            <lightning:input type="checkbox" label="{!v.labels.Tr_RagSoc}" checked="{!v.tableFilters.isRagSociale}" onchange="{!c.filtersUpdated}" />
+        </lightning:layoutItem>
+        <lightning:layoutItem size="12" largeDeviceSize="3" class="centeredText">
+            <lightning:input type="checkbox" label="{!v.labels.Tr_GGPuntoVendita}" checked="{!v.tableFilters.isGgPuntoVendita}" onchange="{!c.filtersUpdated}" disabled="{!!v.tableFilters.isGG}" />
+        </lightning:layoutItem>
+        <lightning:layoutItem size="12" largeDeviceSize="3" class="centeredText">
+            <lightning:input type="checkbox" label="{!v.labels.Tr_SedeInvio}" checked="{!v.tableFilters.isSedeInvio}" onchange="{!c.filtersUpdated}" />
+        </lightning:layoutItem>-->
+        <lightning:layoutItem size="12" class="slds-p-top_x-small centeredText">
+
+            <lightning:button variant="brand" label="{!$Label.c.Eroga}" onclick="{!c.goToAsIsAction}"   disabled="{!!v.isDaCumulare}"
+                               /><!--disabled="{!or(!v.isDaCumulare,and(and(!v.tableFilters.isRagSociale, !v.tableFilters.isGgPuntoVendita), !v.tableFilters.isSedeInvio))}"-->
+            <lightning:button variant="brand" label="{!$Label.c.ShowDetail}" onclick="{!c.goToReportAction}"
+                              /><!--disabled="{!and(and(!v.tableFilters.isRagSociale, !v.tableFilters.isGgPuntoVendita), !v.tableFilters.isSedeInvio)}" -->
+        </lightning:layoutItem> 
+    </lightning:layout>
+
+    <!-- Table Section -->
+    <lightning:layout class="slds-p-bottom_large" multipleRows="true" horizontalAlign="center">
+        <lightning:layoutItem size="12" class="tableBorders">
+            <lightning:datatable aura:id="tableComponent" columns="{!v.tableHeader}" data="{!v.trattativeList}" keyField="groupKey" maxRowSelection="{!v.maxRowSelection}" onrowselection="{!c.updateIsDaCumulareBoolean}"/>
+        </lightning:layoutItem>
+    </lightning:layout>
+    <aura:if isTrue="{!v.trattativeList.length == 0}" >
+        <p class="slds-text-heading_medium slds-text-align_center slds-text-color_error slds-wrap slds-p-bottom_large">{!$Label.c.NoRecordsFound}</p>
+    </aura:if>
+
+</aura:component>

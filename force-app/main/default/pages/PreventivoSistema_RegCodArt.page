@@ -1,0 +1,110 @@
+<apex:page standardController="Z_Offerta__c" lightningStylesheets="true" extensions="PreventivoSistema_RegCodArt"> <!-- extensions="PreventivoSistema_ReqCodArt" -->
+    <apex:slds />
+    <apex:sectionheader title="Registrazione Codice Articolo" 
+                        subtitle="Registrazione Codice Articolo {!$ObjectType.Z_Offerta__c.Label & ' ' & Z_Offerta__c.Name}"/>
+    
+    <apex:pageMessages id="pMsgs"/>
+    
+    <apex:form id="theForm">
+
+        
+        <apex:pageBlock >
+            
+        <apex:pageBlockButtons >
+            <apex:commandButton value="Salva" action="{!saveCodArt}" rendered="{!!isError}"/> <!--  -->
+            <apex:commandButton value="Salva e Invia"  action="{!generaOrdine}" rendered="{!!isError && showInviaOrd}"/><!-- action="{!generaOrdine}" rendered="{!!isError && showInviaOrd}" -->
+            <apex:commandButton value="Esci" action="{!cancel}" immediate="true" />
+        </apex:pageBlockButtons>            
+            
+            
+            <apex:pageBlockSection title="Informazioni Principali" >
+                <apex:outputField value="{!Z_Offerta__c.Opportunity__c}"/>
+                <apex:outputField value="{!Z_Offerta__c.Opportunity__r.Owner.Name}"/>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Dati Cliente" id="pbsCliente">
+
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_ClienteRegCodArt__c.Label}" />
+                    <apex:actionRegion >
+                        <apex:inputField value="{!grpAcc.Z_ClienteRegCodArt__c}" style="width:250px;">
+                            <apex:actionSupport event="onchange" action="{!reloadClienteRegCodArt}" rerender="pbsCliente,pMsgs" />
+                        </apex:inputField>
+                    </apex:actionRegion>
+                </apex:pageBlockSectionItem>
+                
+                <apex:inputField value="{!ord.Z_NumRif__c}" />
+                <apex:outputField value="{!tmpAccRegCodArt.BillingCity}" />
+                <apex:inputField value="{!ord.Z_DataScadenza__c}"  />
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Codice Cliente" />
+                    <apex:outputText value="{!codiceCliente}"  />
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Destinazione Cliente" />
+                    <apex:outputText value="{!codiceSede}"  />
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem >
+                    <apex:outputText value="{!$ObjectType.Z_Codice_Cliente_Bic_Esic__c.Label}" />
+                    <apex:selectList value="{!selCode}" required="true" multiselect="false" size="1">
+                        <apex:selectOptions value="{!listSO}" />
+                    </apex:selectList>
+                </apex:pageBlockSectionItem>
+                
+            </apex:pageBlockSection>            
+
+
+            <apex:pageBlockSection title="Gruppi" columns="1">
+                <apex:pageBlockTable value="{!custListGrp}" var="custGrp">
+                    <apex:column headerValue="Ordine">
+                        <apex:inputCheckbox value="{!custGrp.selected}"  />
+                    </apex:column>
+                    <!--
+                    <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Name.Label}" >
+                        <apex:outputLink value="{!URLFOR($Action.Z_Offerta__c.View,custGrp.grp.Z_Offerta__c)}" target="_blank">
+                            {!custGrp.grp.Z_Offerta__r.Name}
+                        </apex:outputLink>
+                    </apex:column>
+                    -->
+                    <apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Z_Stato__c.Label}" >
+                        <apex:outputField value="{!custGrp.grp.Z_Offerta__r.Z_Stato__c}" />
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Name.Label}">
+                        <apex:outputLink value="{!URLFOR($Action.Z_Gruppo_offerta__c.View,custGrp.grp.Id)}" target="_blank">
+                            {!custGrp.grp.Name}
+                        </apex:outputLink>
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_ClienteRegCodArt__c.Label}">
+                        <apex:outputLink value="{!URLFOR($Action.Account.View,custGrp.grp.Z_ClienteRegCodArt__c)}" target="_blank" rendered="{!!ISBLANK(custGrp.grp.Z_ClienteRegCodArt__c)}">
+                            {!custGrp.grp.Z_ClienteRegCodArt__r.Name}
+                        </apex:outputLink>
+                    </apex:column>
+                    <apex:column value="{!custGrp.grp.Z_CodArtReg__c}" />
+                    
+                    <apex:column headerValue="Qtà">
+                        <apex:inputField value="{!custGrp.grp.Z_QtaArtAcc__c}" />
+                    </apex:column>
+                    
+                    <apex:column headerValue="Prezzo GG">
+                        <apex:selectList value="{!custGrp.selLotto}" multiselect="false" size="1" rendered="{!custGrp.grp.Z_GestioneLotti__c}">
+                            <apex:selectOptions value="{!custGrp.listSO}" />
+                        </apex:selectList>
+                        <apex:outputField value="{!custGrp.grp.Z_Totale_GG_Commerciale__c}" rendered="{!!custGrp.grp.Z_GestioneLotti__c}" />
+                    </apex:column>
+                    
+                    <apex:column headerValue="Articolo Speciale">
+                        <apex:outputField value="{!custGrp.grp.Z_GestioneLotti__c}" />
+                    </apex:column>
+                    
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            
+        </apex:pageBlock>
+    </apex:form>
+    
+    
+</apex:page>

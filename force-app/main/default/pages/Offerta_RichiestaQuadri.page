@@ -1,0 +1,170 @@
+<apex:page >
+<!--<apex:page standardController="Z_Offerta__c" extensions="Offerta_RichiestaQuadri" >
+
+	<apex:sectionheader title="Richiesta Quadri" 
+                        subtitle="Richiesta Quadri {!$ObjectType.Z_Offerta__c.Label & ' ' & Z_Offerta__c.Name}"/>
+	
+	<apex:pageMessages />
+	<apex:variable var="isVendDiretta" value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c}" />
+	<apex:form >
+	
+		<apex:pageBlock >
+			<apex:pageBlockButtons >
+				<apex:commandButton value="Avanti" action="{!next}" rendered="{!!error}" />
+				<apex:commandButton value="Salva" action="{!quickSave}" rendered="{!!error}" />
+				<apex:commandButton value="Salva ed esci" action="{!save}" rendered="{!!error}" />
+				<apex:commandButton value="Esci" action="{!cancel}" />
+			</apex:pageBlockButtons>
+		
+			<apex:pageBlockSection title="Informazioni Principali" columns="1">
+			
+
+				<apex:pageBlockSection columns="2">
+					<apex:pageBlockSectionItem labelStyle="width:5%" >
+						<apex:outputLabel value="Offerta N°" />
+						<apex:outputField value="{!Z_Offerta__c.Name}" />
+					</apex:pageBlockSectionItem>
+					<apex:pageBlockSectionItem />
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Nome FTC" />
+						<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Owner.Name}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:outputLabel value="Codice FTC" />				
+					<apex:outputField value="{!Z_Offerta__c.Z_Preventivista__c}" />
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Cod.:" />
+						<apex:outputField value="{!usFTC.Z_Cod_FTC_RM__c}" />
+					</apex:pageBlockSectionItem>
+					
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection columns="1">
+					<apex:pageBlockSectionItem labelStyle="width:5%" dataStyle="width:90%" >
+						<apex:outputLabel value="Descrizione lavoro" />
+						<apex:inputField value="{!off.Z_DescrLavoro__c}" style="width:100%" />
+					</apex:pageBlockSectionItem>
+				</apex:pageBlockSection>
+
+			</apex:pageBlockSection>			
+				<apex:pageBlockSection title="Richiedente" >
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Ragione sociale" />
+						<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.Name}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem />
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Indirizzo" />
+						<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.BillingStreet}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="CAP" />
+						<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.BillingPostalCode}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Citta" />
+						<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.BillingCity}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Provincia" />
+						<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.BillingState}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Riferimento per chiarimenti tecnici, sig./ing." />
+						<apex:inputField value="{!off.Z_RiferimentoTecnico__c}" />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Telefono" />
+						<apex:inputField value="{!off.Z_TelefonoRifTec__c}" />
+					</apex:pageBlockSectionItem>
+					
+				</apex:pageBlockSection>
+
+
+				<apex:pageBlockSection title="Installatore" >
+					
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Installatore__r.Name}" />
+					
+					<apex:pageBlockSectionItem />
+					
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Installatore__r.BillingStreet}" />
+					
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Installatore__r.BillingPostalCode}" />
+					
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Installatore__r.BillingCity}" />
+					
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Installatore__r.BillingState}" />
+					
+					<apex:inputField value="{!off.Z_EmailCertSchemi__c}" />
+				</apex:pageBlockSection>
+				
+				<apex:variable var="IdCliente" value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.Z_IDCliente__c}" />
+				<apex:variable var="CodCliente" value="{!IF(ISBLANK(IdCliente),'',SUBSTITUTE(MID(IdCliente, 1, FIND('-', IdCliente)-1),'-',''))}" />
+				<apex:variable var="CodSedeCliente" value="{!IF(ISBLANK(IdCliente),'',MID(IdCliente, FIND('-', IdCliente)+1, LEN(IdCliente)- FIND('-', IdCliente)+1))}" />
+				
+				<apex:variable var="IdGG" value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_GG_Riferimento__r.Z_IDCliente__c}" />
+				<apex:variable var="CodGG" value="{!IF(ISBLANK(IdGG),'',SUBSTITUTE(MID(IdGG, 1, FIND('-', IdGG)),'-',''))}" />
+				<apex:variable var="CodSedeGG" value="{!IF(ISBLANK(IdGG),'',MID(IdGG, FIND('-', IdGG)+1, LEN(IdGG)- FIND('-', IdGG)+1))}" />
+				
+				<apex:pageBlockSection title="Dati Cliente GG o VD" >
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.Name}" rendered="{!isVendDiretta}" />
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_GG_Riferimento__r.Name}" rendered="{!!isVendDiretta}" />
+					
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_Cliente__r.BillingCity}" rendered="{!isVendDiretta}" />
+					<apex:outputField value="{!Z_Offerta__c.Z_Richiesta_Preventivo__r.Z_GG_Riferimento__r.BillingCity}" rendered="{!!isVendDiretta}"  />
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Codice GG/VD" />
+						<apex:outputText value="{!IF(isVendDiretta,CodCliente,CodGG)}"  />
+					</apex:pageBlockSectionItem>
+					
+					<apex:pageBlockSectionItem >
+						<apex:outputLabel value="Destinazione GG/VD" />
+						<apex:outputText value="{!IF(isVendDiretta,CodSedeCliente,CodSedeGG)}"  />
+					</apex:pageBlockSectionItem>
+					
+					<apex:inputField value="{!off.Z_Fax_GGVD__c}" />
+					<apex:inputField value="{!off.Z_Email_GGVD__c}" />
+					
+					<apex:inputField value="{!off.Z_NumOrdine_GGVD__c}" />
+					<apex:inputField value="{!off.Z_DataOrdine__c}" />
+					
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection title="Dati consegna">
+				
+					<apex:inputField value="{!off.Z_DataConsegna__c}" />
+					<apex:pageBlockSectionItem />
+					
+					<apex:inputField value="{!off.Z_TrasportoDa__c}" />
+					<apex:inputField value="{!off.Z_TrasportoTipo__c}" />
+					
+					<apex:inputField value="{!off.Z_TrasportoIndirizzo__c}" />
+					<apex:inputField value="{!off.Z_TrasportoCAP__c}" />
+					
+					<apex:inputField value="{!off.Z_TrasportoCitta__c}" />
+					<apex:inputField value="{!off.Z_TrasportoProvincia__c}" />
+					
+					<apex:inputField value="{!off.Z_PersonaContatto__c}" />
+					<apex:inputField value="{!off.Z_TrasportoTelefono__c}" />
+				</apex:pageBlockSection>
+				
+				<apex:pageBlockSection columns="1">
+					<apex:pageBlockSectionItem labelStyle="width:5%" >
+						<apex:outputLabel value="NOTE FTC" />
+						<apex:inputField value="{!off.Z_NoteFTC__c}" style="width:100%" />
+					</apex:pageBlockSectionItem>
+				</apex:pageBlockSection>
+				
+		</apex:pageBlock>
+	
+	</apex:form>
+-->
+</apex:page>

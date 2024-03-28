@@ -1,0 +1,56 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                controller="BS_PrezzoNettoController">
+
+    <aura:attribute name="bChoiceProd" type="Boolean" default="true"/>
+    <aura:attribute name="bModifyProdWr" type="Boolean" default="false"/>
+    <aura:attribute name="prodotto" type="BS_PrezzoNettoController.ProductWr"/>
+
+    <!--<aura:attribute name="editedList" type="BS_PrezzoNettoController.ProductWr[]" default="[]"/>-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.bChoiceProd}" action="{!c.verifyCheck}"/>
+    <!--<aura:handler name="change" value="{!v.prodotto.bPrezzoNetto}" action="{!c.verifyCheckSingleRow}"/>-->
+
+    <tr class="{!if(v.prodotto.bModificatoDistinto,'bckgrndSel','')}">
+        <td data-label="ProductCode" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.prodotto.codiceProdotto}">{!v.prodotto.codiceProdotto}</div>
+        </td>
+        <td data-label="ProductName" scope="row" colspan="2">
+            <div aria-label="dynamicTruncate" title="{!v.prodotto.nomeProdotto}">{!v.prodotto.nomeProdotto}</div>
+        </td>
+        <td data-label="ProductQuantity" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.prodotto.qtyProdotto}">{!v.prodotto.qtyProdotto}</div>
+        </td>
+        <td data-label="ProductListinoRR" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.prodotto.totListinoRR}">
+
+                    <ui:outputCurrency value="{!v.prodotto.totListinoRR}" format="EUR #.0000"/>
+            </div>
+        </td>
+        <td data-label="bPrezzoNetto" scope="row">
+            <!--<lightning:input type="checkbox" name="PrezzoNetto" checked="{!v.prodotto.bPrezzoNetto}" disabled="false"/>-->
+            <ui:inputCheckbox aura:id="chkPN" name="bPrezzoNetto" value="{!v.prodotto.bPrezzoNetto}" change="{!c.verifyCheckSingleRow}" disabled="{!v.prodotto.bModificatoDistinto}"/>
+            <!-- disabled="true" -->
+            <!--lightning:input type="checkbox" name="PrezzoNetto" checked="{!v.prodotto.bPrezzoNetto}" disabled="false" onchange="{!c.changeprodottoPN}" aura:id="chkPN"/-->
+        </td>
+        <td data-label="PrezzoNetto" scope="row">
+            <ui:inputNumber aura:id="chkPNvalue" value="{!v.prodotto.PrezzoNetto}" change="{!c.verifyCheckSingleRow}" format="EUR #.###,00" disabled="{!or(!v.prodotto.bPrezzoNetto,v.prodotto.bModificatoDistinto)}"/>
+        </td>
+        <td data-label="Differenzia" scope="row" class="alCenter">
+            <!-- <lightning:buttonIcon iconName="action:share_thanks" variant="bare" onclick="{! c.handleClick }" alternativeText="Settings" /> -->
+            <aura:if isTrue="{!v.prodotto.numeroRighe > 1 &amp;&amp; v.prodotto.bPrezzoNetto}">
+                <button name="lead" class="slds-button">
+                    <span onclick="{!c.differenziaSingleRow}"><!--  data-value="{!value}" -->
+                        <lightning:icon iconName="action:share_thanks" size="x-small"/>
+                    </span>
+                </button>
+            </aura:if>
+        </td>
+    </tr>
+
+    <aura:if isTrue="{!v.prodotto.bModificatoDistinto}">
+        <aura:iteration items="{!v.prodotto.lstRighe}" var="riga">
+            <c:BS_PrezzoNettoRigaWr riga="{!riga}" bChoiceRiga="{!v.bChoiceProd}" bModifyRigaWr="{!v.bModifyProdWr}" totListinoRR="{!v.prodotto.totListinoRR}"/><!--  editedList="{!v.editedList}"-->
+        </aura:iteration>
+    </aura:if>
+</aura:component>

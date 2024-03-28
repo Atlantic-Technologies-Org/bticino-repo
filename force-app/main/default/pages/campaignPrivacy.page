@@ -1,0 +1,94 @@
+<apex:page controller="CampaignPrivacyController">
+    
+    <apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:form id="theForm">
+   		<apex:pagemessages />
+   		
+        <apex:pageBlock id="listBlock" title="{!mainCam.Name}" tabStyle="Campaign">
+        
+	        <apex:panelGrid cellpadding="2" cellspacing="2" columns="4" width="100%" bgcolor="#e3e3d7">
+	            <apex:outputPanel >
+	            	<apex:image value="{!$Resource.ClienteOriginale}" width="30"/>
+	            	<apex:outputText value="Membri Campagna" style="position:absolute;margin-top:6px;margin-left:20px;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+	            </apex:outputPanel>
+	            
+	            <apex:outputPanel >
+		            <apex:commandLink action="{!generatePDF}" target="_blank">
+		                <apex:image value="{!$Resource.icon_print}" width="30"/>
+		            </apex:commandLink>
+	            	<apex:outputText value="Stampa" style="position:absolute;margin-left:15px;margin-top:3px;font-size:14px;font-weight:bold;text-align:center;color:black;"/>     
+	            </apex:outputPanel>
+	            
+	            <apex:outputPanel >
+		            <apex:commandLink action="{!impostaSpedito}" reRender="theForm" status="status">
+		                <apex:image value="{!$Resource.icon_spedito}" width="30"/>
+		            </apex:commandLink>
+		            <apex:outputText value="Conferma Stampa" style="position:absolute;margin-left:15px;margin-top:3px;font-size:14px;font-weight:bold;text-align:center;color:black;"/>     
+	            </apex:outputPanel>
+	            
+	            <apex:commandLink action="{!closePage}" >
+	                <apex:image value="{!$Resource.icon_close}" width="30" title="CHIUDI" style="float:right;"/>
+	            </apex:commandLink>
+	            
+	        </apex:panelGrid>
+	        
+	        <apex:pageBlockTable value="{!members}" var="m">
+	        
+	            <apex:column width="30">
+		            <apex:facet name="header">
+		                <apex:outputPanel >
+		                <apex:commandLink action="{!selectAll}" status="status" rendered="{!!allCheck}" reRender="theForm">
+		                    <apex:image value="{!$Resource.icon_valid}" width="20" title="SELEZIONA TUTTI"/>
+		                </apex:commandLink>
+		                <apex:commandLink action="{!deselectAll}" status="status" rendered="{!allCheck}" reRender="theForm">
+		                    <apex:image value="{!$Resource.icon_invalid}" width="20" title="DESELEZIONA TUTTI"/>
+		                </apex:commandLink>
+		                </apex:outputPanel>
+		            </apex:facet>
+	                <apex:inputCheckbox value="{!m.selected}"/>
+	            </apex:column>
+	            
+	            <apex:column headerValue="Nome">
+	                <apex:outputField value="{!m.member.Contact.Name}" rendered="{!m.isContact}" />
+					<apex:outputField value="{!m.member.Lead.Name}" rendered="{!!m.isContact}" />
+	            </apex:column>
+	            
+	            <apex:column headerValue="Mansione">
+	                <!-- <apex:outputField value="{!m.member.Contact.Z_Qualifica_Contatto__c}"/> -->
+	                <apex:outputField value="{!m.member.Contact.Z_Ruolo__c}" rendered="{!m.isContact}" />
+	                <apex:outputField value="{!m.member.Lead.Z_Ruolo__c}" rendered="{!!m.isContact}" />
+	            </apex:column>
+	            
+	            <apex:column headerValue="Cliente">
+	                <apex:outputField value="{!m.member.Contact.Account.Name}" rendered="{!m.isContact}" />
+	                <apex:outputField value="{!m.member.Lead.Company}" rendered="{!!m.isContact}" />        
+	            </apex:column>
+	            
+	            <apex:column headerValue="Codice Cliente">
+	                <apex:outputField value="{!m.member.Contact.Account.Z_IDCliente__c}"/>      
+	            </apex:column>
+	            
+	            <apex:column headerValue="Stato">
+	                <apex:outputField value="{!m.member.Status}"/>      
+	            </apex:column>
+	            
+	            <apex:column width="30">
+		            <apex:facet name="header">
+		                <apex:commandLink action="{!saveSelection}" reRender="theForm" status="status">
+		                    <apex:image value="{!$Resource.icon_save}" width="20" title="SALVA SELEZIONE"/>
+		                </apex:commandLink>
+		            </apex:facet>
+	                <apex:image value="{!$Resource.icon_valid}" width="20" rendered="{!m.member.Z_Selected__c}" title="PRONTO PER LA STAMPA"/>
+	                <apex:image value="{!$Resource.icon_invalid}" width="20" rendered="{!!m.member.Z_Selected__c}" title="NON IN STAMPA"/>
+	            </apex:column>
+	            
+	        </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

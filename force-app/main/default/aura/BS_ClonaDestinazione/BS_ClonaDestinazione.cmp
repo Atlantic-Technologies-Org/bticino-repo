@@ -1,0 +1,66 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global"
+                controller="BS_ClonaDestinazioneController">
+
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 80% !important;
+        max-width : 80% !important;
+        }
+        .test{
+        height: 80%;
+        }
+    </aura:html>
+    
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="noRecord" type="Boolean" default="true"/>
+    <aura:attribute name="destinazioneListWR" type="BS_ClonaDestinazioneController.DestWr[]" />
+    <aura:attribute name="destinazioneList" type="Z_Destinazioni_Merce__c[]" />
+    <aura:attribute name="messaggioErrore" type="String" default=""/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/>
+    
+    <aura:if isTrue="{!v.messaggioErrore == ''}">
+        <ui:message title="Selezionare le destinazioni Merci che si vogliono clonare" severity="Information" closable="false"></ui:message>
+        
+        <table aria-label="responsiveTableBS">
+            <thead>
+                <tr class="slds-p-vertical_small">
+                    <th class="slds-row-select" scope="col" style="background-color:#E6ECF2" label="Seleziona">
+                        <div aria-label="dynamicTruncate" title="Seleziona">Seleziona</div>
+                    </th>                
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="ID DM">ID DM</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Ragione Sociale">Ragione Sociale</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="eSic Diretto">eSic Diretto</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="eSic Centralizzato">eSic Centralizzato</div>
+                    </th>
+                    <th class="slds-text-title_caps" scope="col" style="background-color:#E6ECF2">
+                        <div aria-label="dynamicTruncate" title="Codice NAD">Codice NAD</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <aura:iteration items="{!v.destinazioneListWR}" var="riga">
+                    <c:BS_ClonaDestinazioneItemWr riga="{!riga}" noRecord="{!v.noRecord}" destinazioneListWR="{!v.destinazioneListWR}"/>
+                </aura:iteration>
+            </tbody>
+        </table>
+        
+        <div class="slds-align_absolute-center">
+            <lightning:buttonGroup>
+                <lightning:button variant="brand" label="Clona" onclick="{!c.clona}" disabled="{!v.noRecord}"/>
+            </lightning:buttonGroup>
+        </div>        
+	</aura:if>
+    <aura:if isTrue="{!v.messaggioErrore != ''}">
+        <ui:message title="{!v.messaggioErrore}" severity="error" closable="false"></ui:message>
+    </aura:if>    
+
+</aura:component>

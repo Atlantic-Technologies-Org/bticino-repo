@@ -1,0 +1,35 @@
+<apex:page standardController="Z_OrdineServizio__c" extensions="OrdineServAssociaImp" lightningStylesheets="true" tabStyle="Z_OrdineServizio__c">
+
+	<apex:sectionHeader title="Selezione impianto" subtitle="{!Z_OrdineServizio__c.Name}" />
+	
+	<apex:pageMessages />
+	
+	<apex:form >
+	
+		<apex:pageBlock >
+		
+			<apex:pageBlockButtons >
+				<apex:commandButton value="Associa" action="{!AssociaImpianto}" rendered="{!listCustImp.size>0}" />
+				<apex:commandButton value="Esci" action="{!cancel}" />
+			</apex:pageBlockButtons>
+			
+			<apex:pageBlockTable value="{!listCustImp}" var="custImp" rendered="{!listCustImp.size>0}">
+				<apex:column headerValue="Seleziona">
+					<apex:inputCheckBox value="{!custImp.selected}" />
+				</apex:column>
+				<apex:column headerValue="Impianto">
+					<apex:outputLink value="{!'/'& custImp.Imp.Id}" target="_blank">
+						<apex:outputText value="{!custImp.imp.Name}" />
+					</apex:outputLink>
+				</apex:column>
+				<!--<apex:column value="{!custImp.imp.Z_Tipo_Impianto_Descr__c}" /> -->
+				<apex:repeat value="{!$ObjectType.Asset.FieldSets.BindAssetODS}" var="field">
+					<apex:column value="{!custImp.imp[field]}" />
+				</apex:repeat>
+			</apex:pageBlockTable>
+		
+		</apex:pageBlock>
+	
+	</apex:form>
+	
+</apex:page>

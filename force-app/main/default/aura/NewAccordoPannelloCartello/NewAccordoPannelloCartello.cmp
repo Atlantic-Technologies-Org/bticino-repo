@@ -1,0 +1,321 @@
+<aura:component description="NewAccordoPannelloCartello" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader"
+                                                                                                                    access="global" controller="NewAccordoPannelloCartello_ApexCtrl">
+
+    <!-- UI Controlling Attributes -->
+    <aura:attribute access="private" name="isMobile" type="Boolean" default="false" />
+    <aura:attribute access="private" name="isSpinner" type="Boolean" default="true" />
+    <aura:attribute access="private" name="showErrorMessage" type="Boolean" default="false" />
+    <aura:attribute access="private" name="showForm" type="Boolean" default="false" />
+    <aura:attribute access="private" name="currentSection" type="Integer" default="1" />
+    <aura:attribute access="private" name="lastSection" type="Integer" default="2" />
+
+    <!-- Content Attributes -->
+    <aura:attribute access="private" name="errorMessage" type="String" default="" />
+    <aura:attribute access="private" name="labels" type="Map" />
+    <aura:attribute access="private" name="defaultValuesObj" type="Object" default="{}" />
+    <aura:attribute access="private" name="availableRTs" type="List" />
+    <aura:attribute access="private" name="lineaExcludedValues" type="List" default="['MyHome/Smart']"/>
+    <aura:attribute access="private" name="allestimentoReq" type="Z_RichiestaAllestimento__c" default="{ 'sobjectType': 'Z_RichiestaAllestimento__c' }" />
+
+    <!-- Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.initMethod}" />
+
+    <!-- Notifications -->
+    <lightning:notificationsLibrary aura:id="notifyCmp" />
+
+    <!-- Spinner -->
+    <aura:if isTrue="{!v.isSpinner}">
+        <lightning:spinner aura:id="spinner" alternativeText="Loading" size="medium" />
+    </aura:if>
+
+    <!-- Modal CSS Override -->
+    <aura:html tag="style">
+        .slds-modal__container {
+            width : 50% !important;
+            max-width : 50% !important;
+        }
+    </aura:html>
+
+    <!-- Error Message Section -->
+    <aura:if isTrue="{!v.showErrorMessage}">
+        <div id="errormEssageSection">
+            <div class="errorMessageContainer">
+                <p class="slds-text-heading_medium slds-text-align_center slds-text-color_error slds-wrap">{!v.errorMessage}</p>
+            </div>
+            <div class="errorMessageContainer">
+                <lightning:button variant="brand" label="{!$Label.c.OkLabel}" onclick="{!c.closeTheAction}" />
+            </div>
+        </div>
+    </aura:if>
+
+    <!-- Form Section -->
+    <aura:if isTrue="{!v.showForm}">
+        <lightning:layout horizontalAlign="center" multipleRows="true">
+            <lightning:layoutItem padding="around-small" size="12" largeDeviceSize="8">
+                <lightning:card title="{!$Label.c.RichiestaDispositivo}" iconName="custom:custom18">
+                    <div class="slds-p-around_small">
+
+                        <!-- First Section -->
+                        <aura:if isTrue="{!v.currentSection == 1}" >
+                            <lightning:layout horizontalAlign="center" multipleRows="true">
+
+                                <!-- Titolare -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <label for="ownerName" class="slds-form-element__label slds-no-flex">{!$Label.c.OwnerFieldLabel}</label> <br/>
+                                    &#8239;&#8239;&#8239;&#8239;<ui:outputText class="customtext" aura:id="ownerName" value="{!v.defaultValuesObj.ownerName}" />
+                                </lightning:layoutItem>
+
+                                <!-- Progetto -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <label for="projectName" class="slds-form-element__label slds-no-flex">{!v.labels.RA_Progetto}</label> <br/>
+                                    &#8239;&#8239;&#8239;&#8239;<ui:outputText class="customtext" aura:id="projectName" value="{!v.defaultValuesObj.projectName}" />
+                                </lightning:layoutItem>
+
+                                <!-- Accordo Immobiliare -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <label for="accImmobName" class="slds-form-element__label slds-no-flex">{!v.labels.RA_AccordoImmob}</label> <br/>
+                                    &#8239;&#8239;&#8239;&#8239;<ui:outputText class="customtext" aura:id="accImmobName" value="{!v.defaultValuesObj.accordoImmobName}" />
+                                </lightning:layoutItem>
+
+                                <!-- Cliente -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <label for="clienteName" class="slds-form-element__label slds-no-flex">{!v.labels.RA_Cliente}</label> <br/>
+                                    &#8239;&#8239;&#8239;&#8239;<ui:outputText class="customtext" aura:id="clienteName" value="{!v.defaultValuesObj.accountName}" />
+                                </lightning:layoutItem>
+
+                                <!-- Presso -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="presso" label="{!v.labels.RA_Presso}" value="{!v.allestimentoReq.Presso__c}" required="false" />
+                                </lightning:layoutItem>
+
+                                <!-- Indirizzo Spedizione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="shippingAdd" label="{!v.labels.RA_Indirizzo}" value="{!v.allestimentoReq.Indirizzo__c}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- CAP Spedizione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="shippingZip" label="{!v.labels.RA_CAP}" value="{!v.allestimentoReq.CAP__c}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Città Spedizione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="shippingCity" label="{!v.labels.RA_City}" value="{!v.allestimentoReq.Citta__c}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Nazione Spedizione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection1" label="{!v.labels.RA_Nazione}" value="{!v.allestimentoReq.Nazione__c}"
+                                                      fieldName="Nazione__c" sObjectName="Z_RichiestaAllestimento__c" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Provincia Spedizione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection1" label="{!v.labels.RA_Provincia}" value="{!v.allestimentoReq.Provincia__c}"
+                                                      fieldName="Provincia__c" sObjectName="Z_RichiestaAllestimento__c" ParentAPIName="Nazione__c"
+                                                      parentValue="{!v.allestimentoReq.Nazione__c}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Cellulare -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="mobile" type="tel" label="{!v.labels.RA_Cell}" value="{!v.allestimentoReq.Cellulare__c}"
+                                                     required="true" pattern="[+]?[0-9]+" />
+                                </lightning:layoutItem>
+
+                                <!-- Email -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="email" type="email" label="{!v.labels.RA_Email}" value="{!v.allestimentoReq.Email__c}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Orari Cantiere -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection1" name="siteHours" label="{!v.labels.RA_OrariCantiere}" value="{!v.allestimentoReq.Orari_Cantiere__c}" required="false" />
+                                </lightning:layoutItem>
+
+                                <!-- Connessione Web -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection1" label="{!v.labels.RA_ConnessioneWeb}" value="{!v.allestimentoReq.Connessione_Web__c}"
+                                                      fieldName="Connessione_Web__c" sObjectName="Z_RichiestaAllestimento__c" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Note -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:textarea aura:id="inputSection1" name="notes" label="{!v.labels.RA_Note}" value="{!v.allestimentoReq.Note__c}" required="false" />
+                                </lightning:layoutItem>
+
+                            </lightning:layout>
+                        </aura:if>
+
+                        <!-- Second Section -->
+                        <aura:if isTrue="{!v.currentSection == 2}" >
+                            <lightning:layout horizontalAlign="center" multipleRows="true">
+
+                                <!-- Tipo -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!$Label.c.TipoDispositivo}" value="{!v.allestimentoReq.RecordTypeId}"
+                                                      picklistValues="{!v.availableRTs}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Linea -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!v.labels.RA_Linea}" value="{!v.allestimentoReq.Linea__c}"
+                                                      fieldName="Linea__c" sObjectName="Z_RichiestaAllestimento__c" excludedValues="{!v.lineaExcludedValues}" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Realizzazione -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!v.labels.RA_Realizzazione}" value="{!v.allestimentoReq.Realizzazione__c}"
+                                                          fieldName="Realizzazione__c" sObjectName="Z_RichiestaAllestimento__c" required="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Versione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!v.labels.RA_Versione}" value="{!v.allestimentoReq.Versione__c}"
+                                                      fieldName="Versione__c" sObjectName="Z_RichiestaAllestimento__c" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Priorità -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!v.labels.RA_Priorita}" value="{!v.allestimentoReq.Priorita__c}"
+                                                      fieldName="Priorita__c" sObjectName="Z_RichiestaAllestimento__c" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Data Consegna Richiesta -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:input aura:id="inputSection2" name="shippingDate" type="date" label="{!v.labels.RA_DataConsegnaReq}"
+                                                     value="{!v.allestimentoReq.Data_Consegna_Richiesta__c}" required="true" dateStyle="short"/>
+                                </lightning:layoutItem>
+
+                                <!-- Logo -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10" >
+                                    <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!v.labels.RA_Logo}" value="{!v.allestimentoReq.Logo__c}"
+                                                      fieldName="Logo__c" sObjectName="Z_RichiestaAllestimento__c" required="true" />
+                                </lightning:layoutItem>
+
+                                <!-- Cliente Informato -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtCartello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection2" label="{!$Label.c.InformedCustomerOnFees}"
+                                                          value="{!v.allestimentoReq.Cliente_Informato_di_Tasse_a_Suo_Carico__c}"
+                                                          fieldName="Cliente_Informato_di_Tasse_a_Suo_Carico__c" sObjectName="Z_RichiestaAllestimento__c" required="true" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                            </lightning:layout>
+                        </aura:if>
+
+                        <!-- Last Section -->
+                        <aura:if isTrue="{!v.currentSection == 3}" >
+                            <lightning:layout horizontalAlign="center" multipleRows="true">
+
+                                <!-- Serie Civile -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection3" label="{!v.labels.RA_SerieCivile}" value="{!v.allestimentoReq.Serie_Civile__c}"
+                                                          fieldName="Serie_Civile__c" sObjectName="Z_RichiestaAllestimento__c" ParentAPIName="Versione__c"
+                                                          parentValue="{!v.allestimentoReq.Versione__c}" required="true" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Colore Frutti -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection3" label="{!v.labels.RA_ColoreFrutti}" value="{!v.allestimentoReq.Colore_Frutti__c}"
+                                                          fieldName="Colore_Frutti__c" sObjectName="Z_RichiestaAllestimento__c" ParentAPIName="Serie_Civile__c" parentValue="{!v.allestimentoReq.Serie_Civile__c}"
+                                                           multiPicklist="true" required="true" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Colore Placca -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection3" label="{!v.labels.RA_ColorePlacca}" value="{!v.allestimentoReq.Colore_Placca__c}"
+                                                          fieldName="Colore_Placca__c" sObjectName="Z_RichiestaAllestimento__c" ParentAPIName="Serie_Civile__c" parentValue="{!v.allestimentoReq.Serie_Civile__c}"
+                                                          multiPicklist="true" required="true" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Tipo Comandi -->
+                                <aura:if isTrue="{!and(v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello,v.allestimentoReq.Linea__c == 'MyHome')}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <c:PicklistValues isMobile="{!v.isMobile}" aura:id="picklistSection3" label="{!v.labels.RA_TipoComandi}" value="{!v.allestimentoReq.Tipo_Comandi__c}"
+                                                          fieldName="Tipo_Comandi__c" sObjectName="Z_RichiestaAllestimento__c" ParentAPIName="Serie_Civile__c" parentValue="{!v.allestimentoReq.Serie_Civile__c}"
+                                                          multiPicklist="true" required="true" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Funzioni da Eliminare -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <lightning:textarea aura:id="inputSection3" name="func2delete" label="{!v.labels.RA_FunzEliminare}" value="{!v.allestimentoReq.Funzioni_da_Eliminare__c}"
+                                                            required="false" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Funzioni da Aggiungere -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <lightning:textarea aura:id="inputSection3" name="func2add" label="{!v.labels.RA_FunzAggiungere}" value="{!v.allestimentoReq.Funzioni_da_Aggiungere__c}"
+                                                            required="false" />
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Altezza -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <ui:inputNumber aura:id="uiValueSection3" label="{!v.labels.RA_Altezza}" value="{!v.allestimentoReq.Altezza__c}" format=".00" maxLength="16"
+                                                    required="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtCartello}" />
+                                    <!--    13/03/2020 Utilizzato ui:inputNumber causa problema con mobile sulla possibilità di usare i decimali
+                                    <lightning:input aura:id="inputSection3" name="heigh" type="number" label="{!v.labels.RA_Altezza}" value="{!v.allestimentoReq.Altezza__c}"
+                                                     step="0.01" maxlength="16" required="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtCartello}" /> -->
+                                </lightning:layoutItem>
+
+                                <!-- Lunghezza -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <ui:inputNumber aura:id="uiValueSection3" label="{!v.labels.RA_Lunghezza}" value="{!v.allestimentoReq.Lunghezza__c}" format=".00" maxLength="16"
+                                                    required="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtCartello}" />
+                                    <!--    13/03/2020 Utilizzato ui:inputNumber causa problema con mobile sulla possibilità di usare i decimali
+                                    <lightning:input aura:id="inputSection3" name="wide" type="number" label="{!v.labels.RA_Lunghezza}" value="{!v.allestimentoReq.Lunghezza__c}"
+                                                     step="0.01" maxlength="16" required="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtCartello}" /> -->
+                                </lightning:layoutItem>
+
+                                <!-- Profondità -->
+                                <aura:if isTrue="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtPannello}" >
+                                    <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                        <ui:inputNumber aura:id="uiValueSection3" label="{!v.labels.RA_Profondita}" value="{!v.allestimentoReq.Profondita__c}" format=".00"
+                                                        maxLength="16" required="false" />
+                                        <!--    13/03/2020 Utilizzato ui:inputNumber causa problema con mobile sulla possibilità di usare i decimali
+                                        <lightning:input aura:id="inputSection3" name="depth" type="number" label="{!v.labels.RA_Profondita}" value="{!v.allestimentoReq.Profondita__c}"
+                                                         step="0.01" maxlength="16" required="false" /> -->
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <!-- Note di Realizzazione -->
+                                <lightning:layoutItem  size="12" largeDeviceSize="10">
+                                    <lightning:textarea aura:id="inputSection3" name="realizationNotes" label="{!v.labels.RA_NoteRealizzaz}" value="{!v.allestimentoReq.Note_di_Realizzazione__c}"
+                                                        required="{!v.allestimentoReq.RecordTypeId == v.defaultValuesObj.rtCartello}" />
+                                </lightning:layoutItem>
+
+                            </lightning:layout>
+                        </aura:if>
+
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <lightning:buttonGroup class="slds-align_absolute-center stepButtonGroup">
+                        <lightning:button label="{!$Label.c.BackLabel}" onclick="{!c.backSection}" />
+                        <aura:if isTrue="{!or(v.currentSection > v.lastSection, and(v.currentSection == v.lastSection, v.allestimentoReq.Versione__c == v.defaultValuesObj.version))}" >
+                            <lightning:button label="{!$Label.c.SubmitLabel}" variant="brand" onclick="{!c.submitForm}" />
+                            <aura:set attribute="else">
+                                <lightning:button label="{!$Label.c.NextLabel}" onclick="{!c.nextSection}" />
+                            </aura:set>
+                        </aura:if>
+                    </lightning:buttonGroup>
+
+                </lightning:card>
+            </lightning:layoutItem>
+        </lightning:layout>
+    </aura:if>
+
+</aura:component>

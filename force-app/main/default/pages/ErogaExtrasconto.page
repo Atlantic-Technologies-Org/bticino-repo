@@ -1,0 +1,442 @@
+<apex:page standardController="Trattativa__c" extensions="ErogaExtrasconto" id="thePage" lightningStylesheets="true" docType="html-5.0">
+    <style>
+        div[id$='pbExtra'] .pbSubheader {
+            background-color: {!coloreTrattativaScuro} !important;
+            color: white;
+            font-weight: bold;
+        }
+        div[id$='theBlock'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+        #salesFroceSource_StatusBox {
+            z-index: 991;
+        }
+        #salesforceSource_blurybackground {
+            z-index: 990;
+        }
+
+        .errorRow {
+            background-color:antiquewhite
+        }
+          #loadingDiv{
+            position:fixed;
+            top:0px;
+            left:0px;
+            width:100%;
+            height:100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/d/de/Ajax-loader.gif') 50% 50% no-repeat #666; /* You can adjust the color */
+            z-index:99999;
+            opacity: 0.4; /* You can adjust the opacity */
+            filter: alpha(opacity=40); /* For IE8 and earlier */
+        }
+
+       .fontsize {
+           font-size:12px !important
+       }
+       .fontsize10 {
+           font-size:10px !important
+       }
+
+    </style>
+    
+
+    <apex:sectionHeader title="Erogazione Extrasconto" subtitle="Selezione trattative"/>
+
+    <!--apex:pageMessages id="theMsg"/-->
+
+    <apex:form id="theForm" styleClass="fontsize">
+
+        <apex:actionRegion >
+            <apex:pageBlock title="Elenco trattative da cumulare" mode="detail" id="theBlock">
+                <apex:pageMessages ></apex:pageMessages>
+                <!--apex:actionStatus id="statusElab" >
+                    <apex:facet name="start">
+                        <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+                                                Message="Elaborazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+                    </apex:facet>
+                </apex:actionStatus-->
+
+                <apex:pageBlockButtons id="pbbt" location="top">
+                    <apex:commandButton action="{!cancel}" value="Esci" immediate="true" />
+                </apex:pageBlockButtons>
+                <apex:pageBlockButtons id="pbb" location="bottom">
+                    <apex:commandButton action="{!calcolaImporto}" id="calcola" value="Visualizza Macrofamiglie" rendered="{!canErogazione}"
+                                        status="statusElab" reRender="thePage:theForm:theBlock:sectionTot,thePage:theForm:macroFamiglie" disabled="{!trattativeErogate.size>0}" />
+                </apex:pageBlockButtons>
+
+                <apex:pageBlockSection columns="2" id="sectionTot"><!--BICSWITCHON-->
+                    <apex:pageBlockSectionItem ><!--BICSWITCHON-->
+                        <apex:outputLabel value="Sede erogazione"/>
+                        <apex:outputText escape="false" value="{!sedeErogazione}"/>
+                    </apex:pageBlockSectionItem>
+                    <!--apex:pageBlockSectionItem >
+                        <apex:outputLabel value="Importo totale" for="tot"/>
+
+                        <apex:outputText escape="false" value="&euro; {!ROUND(importoTotale, 2)}" id="tot"/>
+                    </apex:pageBlockSectionItem-->
+                </apex:pageBlockSection>
+ 
+                <apex:pageBlockTable value="{!listTratt}" var="trat" rendered="{!canErogazione}">
++
+                    <apex:column ><!--BICSWITCHON-->
+                        <apex:facet name="header">
+                            <apex:inputCheckbox value="{!checkAllValue}" id="theAllCheckbox">
+                                <apex:actionSupport event="onchange" rerender="theCheckbox,thePage:theForm:macroFamiglie" action="{!processCheckAllChange}"/>
+                            </apex:inputCheckbox>
+                        </apex:facet>
+                        <apex:inputCheckBox value="{!trat.selected}" id="theCheckbox">
+                            <apex:actionSupport rerender="theMsg,pbExtra" status="statusElab" />
+                            <apex:actionSupport event="onchange" rerender="theAllCheckbox,thePage:theForm:macroFamiglie" action="{!processCheckChange}"/>
+                        </apex:inputCheckBox>
+                    </apex:column>
+                    <apex:column styleClass="fontsize">
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                            ID
+                            </div>
+                        </apex:facet>
+                        <apex:outputLink value="{!'/'+trat.opp.Id}" target="_blank">
+                            {!trat.opp.Name}
+                        </apex:outputLink>
+                       <!-- <apex:inputCheckBox value="{!trat.selected}">
+                            <apex:actionSupport rerender="theMsg,pbExtra" status="statusElab" />
+                        </apex:inputCheckBox> BICSWITCHON-->
+
+                    </apex:column>
+
+                   <apex:column >
+                       <apex:facet name="header" >
+                           <div class="fontsize10">
+                               {!$ObjectType.Trattativa__c.Label}
+                           </div>
+                       </apex:facet>
+
+                        <apex:outputField value="{!trat.opp.Descrizione__c}" />
+
+                    </apex:column>
+
+                    <apex:column >
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                                Titolare
+                            </div>
+                        </apex:facet>
+                        <apex:outputField value="{!trat.opp.Owner.Name}" />
+                    </apex:column>
+
+                    <apex:column >
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                                Date validità
+                            </div>
+                        </apex:facet>
+                        Dal&nbsp; <apex:outputField value="{!trat.opp.Periodo_Dal__c}" /><br/>
+                        Al&nbsp; <apex:outputField value="{!trat.opp.Periodo_Al__c}" />
+                    </apex:column>
+                    <!--BICSWT-991-->
+                    <apex:column >
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                                {!$ObjectType.Trattativa__c.Fields.Canale__c.Label}
+                            </div>
+                        </apex:facet>
+
+                        <apex:outputText escape="false" value="{!trat.opp.Canale__c}" />
+
+
+                    </apex:column>
+                    <!--BICSWT-991-->
+
+                    <apex:column >
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                               Cliente
+                            </div>
+                        </apex:facet>
+                        <apex:outputLink value="{!'/'+trat.opp.Cliente__c}" target="_blank">
+                            {!trat.opp.Cliente__r.Name}
+                        </apex:outputLink>
+                    </apex:column>
+
+                    <apex:column >
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                                {!$ObjectType.Trattativa__c.Fields.GG_Punto_Vendita__c.Label}
+                            </div>
+                        </apex:facet>
+
+                        <apex:outputText escape="false" value="{!trat.opp.PuntoVendita_Full__c}" />
+
+
+                    </apex:column>
+
+                    <!--apex:column headerValue="{!$ObjectType.Account.Fields.Z_IDCliente__c.Label & ' ' & $ObjectType.Trattativa__c.Fields.GG_Punto_Vendita__c.Label}">
+                        <apex:outputField value="{!trat.opp.GG_Punto_Vendita__r.Z_IDCliente__c}" />
+                    </apex:column-->
+
+                    <apex:column >
+
+                        <apex:facet name="header" >
+                            <div class="fontsize10">
+                                {!$ObjectType.Account.Fields.Z_MacroArea__c.Label}
+                            </div>
+                        </apex:facet>
+
+                        <apex:outputField value="{!trat.opp.Cliente__r.Z_MacroArea__c}"/>
+                    </apex:column>
+
+                    <!--<apex:column headerValue="{!$ObjectType.Trattativa__c.Fields.Tipo_Trattativa__c.Label}">
+                        <apex:outputField value="{!trat.opp.Z_Tipo_MDN__c}"/>
+                    </apex:column>-->
+                    <apex:column >
+                        <apex:facet name="header">
+                            <div class="fontsize10">
+                                Motivo <br/> spesa
+                            </div>
+
+                        </apex:facet>
+                        <apex:outputField value="{!trat.opp.Motivo_Spesa__c}"/>
+                    </apex:column>
+
+
+                    <apex:column >
+                        <apex:facet name="header">
+                            <div class="fontsize10">
+                                Recupero<br/>Stimato
+                            </div>
+
+                        </apex:facet>
+                        {!ROUND(trat.opp.Recupero_Stimato__c, 2)} €
+
+                    </apex:column>
+
+                    <apex:column >
+                        <apex:facet name="header">
+                            <div class="fontsize10">
+                                Tutte le<br/>sedi
+                            </div>
+
+                        </apex:facet>
+                        <apex:outputField value="{!trat.opp.Valida_Sedi__c}"/>
+                    </apex:column>
+
+                    <apex:column style="min-width:280px !important">
+                        <apex:facet name="header">
+                            <div class="fontsize10">
+                                Dettaglio Righe
+                            </div>
+
+                        </apex:facet>
+
+                        <apex:outputField value="{!trat.opp.DettaglioRighe__c}"/>
+                    </apex:column>
+
+
+                </apex:pageBlockTable>
+
+                <br/>
+                <br/>
+            </apex:pageBlock>
+        </apex:actionRegion>
+
+
+
+        <apex:outputPanel id="macroFamiglie" layout="block">
+            <script>
+                window.scrollTo(0,document.body.scrollHeight);
+            </script>
+
+            <apex:pageBlock title="Macrofamiglie generate" mode="detail" rendered="{!MacroWrapperList.size>0}">
+                <apex:pageBlockTable value="{!MacroWrapperList}" var="macro" rendered="{!MacroWrapperList.size>0}">
+                    <apex:column headerValue="Nome" styleClass="{!IF(macro.errorRow,'errorRow','')}">
+                        <apex:outputText value="{!macro.Name}" />
+                    </apex:column>
+                    <apex:column styleClass="{!IF(macro.errorRow,'errorRow','')}"><!-- BICSWITCHON tolto header ed inserito sotto headerValue="Fatturato di acquisto </br> al prezzo GG"-->
+                        <apex:facet name="header"><!-- BICSWITCHON per sostituire header-->
+                            <apex:outputPanel >Fatturato di acquisto<br/>al prezzo GG</apex:outputPanel>
+                        </apex:facet>
+                        <apex:outputText >
+                            €
+                            {!IF(macro.fatturatoTarget < 0,
+                            "-",
+                            " ") &
+                            IF(ABS(macro.fatturatoTarget) >= 1000000,
+                            TEXT(FLOOR(ABS(macro.fatturatoTarget) / 1000000)) & ".",
+                            "") &
+                            IF(ABS(macro.fatturatoTarget) >= 1000,
+                            RIGHT(TEXT(FLOOR(ABS(macro.fatturatoTarget) / 1000)), 3) & ".",
+                            "") &
+                            RIGHT(TEXT(FLOOR(ABS(macro.fatturatoTarget))), 3) & "," &
+                            IF(MOD(ABS(macro.fatturatoTarget) , 1) * 100 < 10,
+                            "0" & TEXT(ROUND(MOD(ABS(macro.fatturatoTarget), 1), 2) * 100),
+                            TEXT(MIN(ROUND(MOD(ABS(macro.fatturatoTarget) , 1), 2) * 100, 99))
+                            )}
+                        </apex:outputText>
+                        <apex:facet name="footer">
+                            €
+                            {!IF(fatturatoTotale < 0,
+                            "-",
+                            " ") &
+                            IF(ABS(fatturatoTotale) >= 1000000,
+                            TEXT(FLOOR(ABS(fatturatoTotale) / 1000000)) & ".",
+                            "") &
+                            IF(ABS(fatturatoTotale) >= 1000,
+                            RIGHT(TEXT(FLOOR(ABS(fatturatoTotale) / 1000)), 3) & ".",
+                            "") &
+                            RIGHT(TEXT(FLOOR(ABS(fatturatoTotale))), 3) & "," &
+                            IF(MOD(ABS(fatturatoTotale) , 1) * 100 < 10,
+                            "0" & TEXT(ROUND(MOD(ABS(fatturatoTotale), 1), 2) * 100),
+                            TEXT(MIN(ROUND(MOD(ABS(fatturatoTotale) , 1), 2) * 100, 99))
+                            )}
+                        </apex:facet>
+                    </apex:column>
+                    <apex:column headerValue="ExtraSconto" styleClass="{!IF(macro.errorRow,'errorRow','')}">
+                        <apex:input value="{!macro.extraSconto}" />&nbsp;
+                        <apex:outputText value="{!macro.extraScontoMassimo} %" style="color:red" />&nbsp;
+                        <apex:image height="20px"  style="vertical-align: baseline; background-color:black; border-radius: 2rem; width: 0.7rem; height: 0.7rem;" url="/apexpages/slds/latest/assets/icons/utility/question.svg" title="{!$Label.InfoExtrasconto}"/>
+                    </apex:column>
+                    <apex:column styleClass="{!IF(macro.errorRow,'errorRow','')}"><!--BICSWITCHON rimosso header e sostituito sotto headerValue="Recupero Stimato"-->
+                        <apex:facet name="header"><!-- BICSWITCHON per sostituire header-->
+                            <apex:outputPanel >Valore da<br/>recuperare</apex:outputPanel>
+                        </apex:facet>
+                        <apex:outputText >
+                            €
+                            {!IF(macro.recuperoStimato < 0,
+                            "-",
+                            " ") &
+                            IF(ABS(macro.recuperoStimato) >= 1000000,
+                            TEXT(FLOOR(ABS(macro.recuperoStimato) / 1000000)) & ".",
+                            "") &
+                            IF(ABS(macro.recuperoStimato) >= 1000,
+                            RIGHT(TEXT(FLOOR(ABS(macro.recuperoStimato) / 1000)), 3) & ".",
+                            "") &
+                            RIGHT(TEXT(FLOOR(ABS(macro.recuperoStimato))), 3) & "," &
+                            IF(MOD(ABS(macro.recuperoStimato) , 1) * 100 < 10,
+                            "0" & TEXT(ROUND(MOD(ABS(macro.recuperoStimato), 1), 2) * 100),
+                            TEXT(MIN(ROUND(MOD(ABS(macro.recuperoStimato) , 1), 2) * 100, 99))
+                            )}
+                        </apex:outputText>
+                        <apex:facet name="footer">
+                            €
+                            {!IF(recuperoTotale < 0,
+                            "-",
+                            " ") &
+                            IF(ABS(recuperoTotale) >= 1000000,
+                            TEXT(FLOOR(ABS(recuperoTotale) / 1000000)) & ".",
+                            "") &
+                            IF(ABS(recuperoTotale) >= 1000,
+                            RIGHT(TEXT(FLOOR(ABS(recuperoTotale) / 1000)), 3) & ".",
+                            "") &
+                            RIGHT(TEXT(FLOOR(ABS(recuperoTotale))), 3) & "," &
+                            IF(MOD(ABS(recuperoTotale) , 1) * 100 < 10,
+                            "0" & TEXT(ROUND(MOD(ABS(recuperoTotale), 1), 2) * 100),
+                            TEXT(MIN(ROUND(MOD(ABS(recuperoTotale) , 1), 2) * 100, 99))
+                            )}
+                        </apex:facet>
+                    </apex:column>
+
+
+
+                </apex:pageBlockTable>
+
+
+                <div align="Center">
+                    <apex:pageMessages ></apex:pageMessages>
+                    <apex:outputPanel >
+                        <apex:commandButton action="{!calcolaFatturato}" id="calcolaFatturato" value="Calcola"
+                                            status="statusElab" reRender="thePage:theForm:theBlock:sectionTot,thePage:theForm:macroFamiglie" disabled="{!or(trattativeErogate.size>0,refreshMacro)}" />
+                        <apex:commandButton action="{!eroga}" id="eroga" value="Eroga" rendered="{!canErogazione}"
+                                      reRender="theForm,theMsg,thePage:theForm:macroFamiglie" status="statusElab" disabled="{!or(disableSave,trattativeErogate.size>0)}" />
+                    </apex:outputPanel>
+                </div>
+
+                <div align="center" draggable="false" >
+
+                </div>
+            </apex:pageBlock>
+
+        </apex:outputPanel>
+
+        <apex:pageBlock title="Trattative in extrasconto generate" mode="detail" id="pbExtra" rendered="{!trattativeErogate.size>0}">
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton action="{!cancel}" value="Esci" immediate="true" />
+            </apex:pageBlockButtons>
+            <apex:pageBlockTable value="{!trattativeErogate}" var="trat" rendered="{!trattativeErogate.size>0}">
+
+
+                <apex:column headerValue="Nome">
+                    <apex:outputLink value="{!'/'+trat.Id}" target="_blank">
+                        {!trat.Name}
+                    </apex:outputLink>
+
+                </apex:column>
+
+
+                <apex:column headerValue="Descrizione">
+                    <apex:outputField value="{!trat.Descrizione__c}" />
+
+                </apex:column>
+
+                <apex:column headerValue="Codice Cumulo">
+                    <apex:outputField value="{!trat.CodiceCumulo__c}" />
+
+                </apex:column>
+
+
+                <apex:column headerValue="Periodo Dal">
+                    <apex:outputField value="{!trat.Periodo_Dal__c}" />
+                </apex:column>
+
+                <apex:column headerValue="Periodo Al">
+                    <apex:outputField value="{!trat.Periodo_Al__c}" />
+                </apex:column>
+            </apex:pageBlockTable>
+
+            <br/>
+            <br/>
+        </apex:pageBlock>
+        <!--apex:pageBlock id="pbExtra" >
+
+            <apex:pageBlockButtons id="pbb" location="bottom">
+                <apex:commandButton action="{!eroga}" id="eroga" value="Erogazione" rendered="{!canErogazione}"
+                                    reRender="theForm,theMsg" status="statusElab"/>
+            </apex:pageBlockButtons>
+
+            <apex:pageBlockSection title="Compilazione nuova trattativa extrasconto">
+
+                <apex:inputField value="{!oppExtra.Descrizione__c}" />
+                <apex:pageBlockSectionItem />
+                <apex:outputField value="{!oppExtra.Cliente__c}" />
+                <apex:pageBlockSectionItem />
+                <apex:outputField value="{!oppExtra.GG_Punto_Vendita__c}" />
+                <apex:pageBlockSectionItem />
+                <apex:inputField value="{!oppExtra.Tipo_Trattativa__c}"  html-disabled="true" />
+                <apex:inputField value="{!oppExtra.Motivo_Spesa__c}" required="true" />
+                <apex:outputField value="{!oppExtra.Modalita_Recupero__c}" />
+
+                <apex:outputField value="{!oppExtra.Canale__c}" />
+
+
+
+                <apex:outputField value="{!oppExtra.Famiglia_Articolo__c}" />
+                <apex:outputField value="{!oppExtra.Valida_Sedi__c}" />
+                <apex:inputField value="{!oppExtra.Periodo_Dal__c}" required="true" />
+                <apex:inputField value="{!oppExtra.Periodo_Al__c}" required="true" />
+            </apex:pageBlockSection>
+        </apex:pageBlock-->
+    </apex:form>
+    <apex:actionStatus id="statusElab">
+        <apex:facet name="start">
+            <div id="loadingDiv"/>
+        </apex:facet>
+    </apex:actionStatus>
+
+
+    <!--apex:actionStatus id="statusElab" >
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+                                    Message="Elaborazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus-->
+
+</apex:page>

@@ -1,0 +1,6 @@
+<apex:page >
+<!-- Begin Default Content REMOVE THIS -->
+<h1>This is a TEST page for SSL check</h1>
+You can delete this page!
+<!-- End Default Content REMOVE THIS -->
+</apex:page>

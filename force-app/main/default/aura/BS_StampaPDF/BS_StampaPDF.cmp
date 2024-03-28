@@ -1,0 +1,28 @@
+<aura:component controller="BS_StampaPDF" implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId" access="global">
+    <!-- handlers-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="allElenchiCorrelati" type="Object[]"/>
+    <aura:attribute name="selectedElenchiCorrelati" type="Object[]"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="linkStampaPDF" type="String"/>
+    <aura:attribute name="recordId" type="Id" />
+
+    <aura:if isTrue="{!v.allElenchiCorrelati.length>0}">
+        <lightning:datatable data="{!v.allElenchiCorrelati}"
+                             columns="{!v.columns}"
+                             keyField="Id"
+                             onrowselection="{!c.updateLinkParameters}"
+                             aura:id="allElenchiCorrelati"
+                             class="slds-max-medium-table_stacked-horizontal"/>
+
+
+         <lightning:button label="Stampa"
+                         onclick="{!c.goToSTampaPDF}"
+                         variant="brand"
+                         class="slds-m-top_small"
+                         />
+
+
+    </aura:if>
+
+</aura:component>

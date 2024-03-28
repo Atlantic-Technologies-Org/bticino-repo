@@ -1,0 +1,837 @@
+<apex:page standardController="Opportunity" extensions="RichiestaPrev_StampaQDR" renderAs="PDF"
+            applyBodyTag="false" applyHtmlTag="false" showHeader="false">
+<html>
+        <head>
+
+            <style type="text/css" >
+
+            @page {
+
+                size: landscape;
+
+                @top-center {
+                    content: element(header);
+                    /*margin-top:20px;*/
+                }
+
+                @bottom-right {
+                    content: element(footer_pagenumber);
+
+                }
+
+                @bottom-center {
+                    content: element(footer);
+                }
+
+                margin-top: 90px;
+                margin-bottom:70px;
+            }
+
+            table.myTable {-fs-table-paginate: paginate;}
+
+            div.header {
+                /*border:1px solid #FF0000;*/
+                display: block;
+                position: running(header);
+                margin:0;
+            }
+
+            div.footer {
+                /*border:1px solid #0000FF;*/
+                display: block;
+                position: running(footer);
+                margin:0;
+            }
+
+            div.content {
+                /*border:1px solid #000000;*/
+                display: block;
+                position: relative;
+                margin-top:0px;
+                top:0px;
+            }
+
+            .pagenumber:before {
+                content: counter(page);
+            }
+
+            .pagecount:before {
+                content: counter(pages);
+
+            }
+
+            td.rightColumn{text-align:left; padding:0px 2px 0px 2px;}
+            td.leftColumn{text-align:right; padding-right:2px; font-weight:bold;}
+            tr.RP {
+                 background-color:#FF9933;
+            }
+            .word_wrap
+            {
+                white-space: pre-wrap; /* css-3 */
+                 white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+                 white-space: -pre-wrap; /* Opera 4-6 */
+                 white-space: -o-pre-wrap; /* Opera 7 */
+                 word-wrap: break-word; /* Internet Explorer 5.5+ */
+            }
+
+            .draft{
+                background-image:url('{!$Resource.Draft}');
+                background-position:center center;
+                background-repeat:repeat-y;
+            }
+
+            td.dettaglio{
+                border-bottom-style:solid;
+                border-color:#000000;
+                border-bottom-width : 1px;
+                padding-left:5px;
+                padding:5px;
+                word-wrap:break-word;
+                font-size:8pt;
+                font-family:arial;
+                background-color:#FFFFFF;
+            }
+            td.dettArticolo{
+                border-bottom-style:solid;
+                border-bottom-width : 1px;
+                border-color:#000000;
+                padding-left:5px;
+                padding:5px;
+                word-wrap:break-word;
+                font-size:8pt;
+                font-family:arial;
+                background-color:#E4E4E4;
+            }
+
+            th.intestazione{
+                border:0;
+                padding:4px;
+                font-family:arial;
+                font-size:8pt;
+                align:left;
+                background-color:#E4E4E4;
+            }
+            td.intestazione{
+                border:0;
+                padding:2px;
+                font-family:arial;
+                font-size:8pt;
+                align:center;
+                background-color:#E4E4E4;
+            }
+            td.altriCampi{
+                border-bottom-style:solid;
+                border-bottom-width : 1px;
+                border-color:#000000;
+                padding:2px;
+                font-family:arial;
+                font-size:8pt;
+                align:center;
+            }
+            h3.offerta{
+                border-top-style:solid;
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:12pt;
+                font-family:arial;
+            }
+            h3.gruppo{
+                border-top-style:solid;
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:11pt;
+                margin-left:20px;
+                font-family:arial;
+            }
+            .gruppo{
+                text-align:left; padding:0px 2px 0px 2px;
+                border-top-style:solid;
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:11pt;
+                font-family:arial;
+            }
+            h3.riepilogo{
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:12pt;
+                font-family:arial;
+            }
+
+
+            html,
+            body {
+                padding:0;
+                margin:0;
+                height:100%;
+            }
+
+            .tdHead{
+                text-decoration: none;
+                vertical-align: bottom;
+                white-space: nowrap;
+            }
+
+            .x181{
+
+                color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+            }
+
+            .x182{
+                color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+            }
+
+            .x184
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:center;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;}
+
+            .x188
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;}
+
+            .x189
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:right;}
+
+            .x190
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+                padding-left:12px;}
+
+            .x191{
+                border-style: none none solid;
+                border-width: medium medium 0.5pt;
+                color: #333f4f;
+                font-family: Arial,sans-serif;
+                font-size: 12pt;
+                font-style: italic;
+                font-weight: 700;
+            }
+
+            .x192{
+
+                border-style: none none solid;
+                border-width: medium medium 0.5pt;
+                color: #333f4f;
+                font-family: Arial,sans-serif;
+                font-size: 10pt;
+                font-style: italic;
+                font-weight: 700;
+                text-align: left;
+            }
+
+            .x196
+                {
+                color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;}
+
+            .x197
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+            }
+
+            .x198
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+                padding-left:12px;
+            }
+
+            .x1102
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;}
+
+            .x1103
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:right;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;}
+
+            .x1105
+                {color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+            }
+
+            .x1106
+                {color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+                padding-left:12px;}
+
+            .x1107
+                {color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;}
+
+            .x1108
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+                padding-left:12px;}
+            .x1109
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-family:Arial, sans-serif;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;}
+
+            .x1111
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border:none;
+            }
+
+            .x1112
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-family:Arial, sans-serif;
+                text-align:right;}
+
+            .x1113
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+                padding-left:12px;}
+            .x1114
+                {color:#333F4F;
+                font-size:8.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:center;
+                vertical-align:top;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:none;
+                border-left:.5pt solid;}
+
+            .x1115
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                vertical-align:top;
+                padding-left:12px;
+            }
+
+            .x1118
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:right;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;}
+            .x1119
+                {color:#ACB9CA;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:right;
+                border-top:.5pt solid
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+            }
+
+            .x1129
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:center;
+                border-top:.5pt solid;
+                border-right:none;
+                border-bottom:.5pt solid;
+                border-left:none;
+            }
+
+            .x1164
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border-top:.5pt solid #333F4F;
+                border-bottom:.5pt solid #333F4F;
+                text-align:center;
+                border-left:.5pt solid #333F4F;
+                border-right:none;}
+
+            .x1165
+                {color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border-top:.5pt solid #333F4F;
+                border-left:.5pt solid #333F4F;
+                border-right:none;
+                border-bottom:.5pt solid #333F4F;
+                text-align:center;}
+
+            .x1167
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                border-top:.5pt solid #333F4F;
+                border-bottom:.5pt solid #333F4F;
+                text-align:center;
+                border-left:.5pt solid #333F4F;
+                border-right:none;}
+
+            .x1171
+                {color:#333F4F;
+                font-size:12.0pt;
+                font-weight:700;
+                font-style:italic;
+                font-family:Arial, sans-serif;
+                text-align:center;
+                border-top:none;
+                border-right:none;
+                border-bottom:.5pt solid #333F4F;
+                border-left:none;}
+
+            .x1183
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-family:Arial, sans-serif;
+                text-align:left;
+                border-left:.5pt solid #333F4F;}
+
+            .x1184
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-family:Arial, sans-serif;
+                /* text-align:right; */
+                border-left:.5pt solid #333F4F;}
+
+            .x1190
+                {border-style: none none solid;
+                border-width: medium medium 0.5pt;
+                color: #333f4f;
+                font-family: Arial,sans-serif;
+                font-size: 10pt;}
+
+            .x1201
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-family:Arial, sans-serif;
+                text-align:center;
+                border-top:.5pt solid #333F4F;
+                border-bottom:.5pt solid #333F4F;
+                border-left:.5pt solid #333F4F;}
+
+            .x1202
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-family:Arial, sans-serif;
+                border-top:.5pt solid #333F4F;
+                border-bottom:.5pt solid #333F4F;
+                border-left:.5pt solid #333F4F;}
+
+            .x1203
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-family:Arial, sans-serif;
+                text-align:right;
+                border-top:.5pt solid #333F4F;
+                border-bottom:.5pt solid #333F4F;
+                border-left:.5pt solid #333F4F;}
+
+            .x1204
+                {color:#333F4F;
+                font-size:10.0pt;
+                font-weight:700;
+                font-family:Arial, sans-serif;
+                text-align:right;
+                border-top:.5pt solid #333F4F;
+                border-bottom:.5pt solid #333F4F;}
+
+            .borderLeft{
+                border-left:.5pt solid #333F4F;
+            }
+
+            .borderRight{
+                border-right:.5pt solid #333F4F;
+            }
+
+        </style>
+    </head>
+    <body>
+
+
+    <!-- Inizio DIV Header Pagina -->
+        <div class="header" width="100%">
+            <table cellpadding="10" cellspacing="0" width="100%">
+                <tr>
+                    <td valign="middle" width="300px">
+                        <img src="{!$Resource.Logo_BT_stampa}" height="25px"  />
+                    </td>
+                    <td>&nbsp;</td>
+                    <td style="font-size:8pt;font-family:arial;text-align:right;padding-right:5px;">
+                        <span>{!off.Opportunity__r.Name}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <!-- Fine DIV Header Pagina -->
+
+        <!-- Inizio DIV Footer Pagina -->
+        <div class="footer" width="100%">
+            <hr />
+            <table width="100%" border="0" padding="0" spacing="0">
+                <tr width="100%">
+                    <td style="width:50%;text-align:left;font-size:8pt;font-family:arial;"></td>
+                    <td style="width:50%;text-align:right;font-size:8pt;font-family:arial;">Pag. <span class="pagenumber"/> di <span class="pagecount"/></td>
+                </tr>
+            </table>
+        </div>
+        <!-- Fine DIV Footer Pagina -->
+
+        <!-- Inizio DIV Content Pagina-->
+        <div class="content" >
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="page-break-after:avoid;">
+                <tr>
+                    <td style="border-color:#FF6600;text-align:center;">
+                        <span style="font-family: Arial,Helvetica,sans-serif;"></span>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="page-break-after:avoid;table-layout:fixed;"><!--  -->
+                <tr>
+                    <td class="x181 tdHead">REGION</td>
+                    <td class="x182 tdHead">{!IF(!ISBLANK(prevRegion), prevRegion, '')}</td>
+                    <td class="x182 tdHead"></td>
+                    <td class="tdHead"></td>
+                    <td class="x181 tdHead">Lavoro</td>
+                    <td class="x181 tdHead"></td>
+                    <td class="x181 tdHead"></td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td class="x189 tdHead">Denominazione</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Opportunity__r.Name}"/></td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                <tr>
+                    <td class="x196 tdHead">FTC</td>
+                    <td class="x182 tdHead">{!IF(!ISBLANK(ftcLastName), ftcLastName,'')}</td>
+                    <td class="x197 tdHead">{!IF(!ISBLANK(ftcFirstName), ftcFirstName,'')}</td>
+                    <td>&nbsp;</td>
+                    <td class="x189 tdHead">INDIRIZZO</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Opportunity__r.Cantiere_via__c}"/></td>
+                </tr>
+                <tr>
+                    <td class="x188 tdHead">{!IF(!ISBLANK(ftcCodice), ftcCodice,'')}</td>
+                    <td class="x188 tdHead" colspan="2">{!IF(!ISBLANK(ftcEmail), ftcEmail,'')}</td>
+                    <td>&nbsp;</td>
+                    <td class="x189 tdHead">Città</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_CittaCantiere__c}"/></td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                 <tr style="height:15pt;">
+                    <td colspan="8" class="tdHead" />
+                </tr>
+                <tr>
+                    <td class="x196 tdHead">QDR</td>
+                    <td class="x182 tdHead">{!IF(!ISBLANK(custGrp.fornName), custGrp.fornName, '')}</td>
+                    <td class="x1103 tdHead">&nbsp;</td>
+                    <td> </td>
+                    <td class="x1105 tdHead">Consegnare a:</td>
+                    <td class="x1106 tdHead" style="border-top:none;">&nbsp;</td>
+                    <td class="x1107 tdHead" style="border-top:none;">&nbsp;</td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="x1102 tdHead" colspan="2"></td>
+                    <td></td>
+                    <td class="x189 tdHead">Presso</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_ConsegnaPresso__c}"/></td>
+
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="x1102 tdHead" colspan="2">{!IF(!ISBLANK(custGrp.fornBillStreet),custGrp.fornBillStreet,'')}</td>
+                    <td></td>
+                    <td class="x189 tdHead">Indirizzo</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_TrasportoIndirizzo__c}"/></td>
+
+                </tr>
+                <tr>
+                    <td class="188"></td>
+                    <td class="x1102 tdHead" colspan="2">{!IF(!ISBLANK(custGrp.fornBillCityState),custGrp.fornBillCityState,'')}</td>
+                    <td></td>
+                    <td class="x189 tdHead">Città</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_TrasportoCitta__c}"/></td>
+                    <td class="x198" style="border-top:none;text-align:right;">CAP</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_TrasportoCAP__c}"/></td>
+                </tr>
+                <tr>
+                    <td class="x189"></td>
+                    <td class="x1111 tdHead" colspan="2">{!IF(!ISBLANK(custGrp.fornEmail),custGrp.fornEmail,'')}</td>
+                    <td></td>
+                    <td class="x1112 tdHead">Data</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_DataConsegna__c}"/></td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="x1115">(gg/mm/aaaa)</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <!-- <td class="x181 tdHead" colspan="3">Condizioni commerciali QDR</td>
+                    <td></td> -->
+                    <td class="x196 tdHead">Commessa</td>
+                    <td class="x182 tdHead">{!IF(!ISBLANK(commessa), commessa, '')}</td>
+                    <td class="x1103 tdHead">&nbsp;</td>
+                    <td> </td>
+                    <td class="x1105 tdHead" colspan="2">Riferimenti per consegna</td>
+                </tr>
+                <tr>
+                    <!-- <td class="x1102"></td>
+                    <td class="x189 tdHead">Retribuzione oraria</td>
+                    <td class="x1118 tdHead"  style="border-top:none;">€ {!IF(!ISBLANK(sManOraria),sManOraria,'')}</td>
+                    <td></td> -->
+                    <td colspan="4"></td>
+                    <td class="x189 tdHead">Persona</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_PersonaContatto__c}"/></td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                <tr>
+                    <!-- <td class="x1102"></td>
+                    <td class="x189 tdHead">Sconto su listino RR</td>
+                    <td class="xl1119" style="border-top:none;font-size:10.0pt;color:#333F4F;
+                      font-style:italic;font-weight:700;text-decoration:none;text-underline-style:
+                      none;text-line-through:none;font-family:Arial;
+                      border-right:none;border-bottom:.5pt solid;border-left:none;text-align:right;
+                      ">{!IF(!ISBLANK(sSconto), sSconto, '')& ' %'}</td>
+                    <td></td> -->
+                    <td colspan="4" />
+                    <td class="x189 tdHead">Telefono</td>
+                    <td class="x198" style="border-top:none"><apex:outputField value="{!off.Z_TrasportoTelefono__c}"/></td>
+                    <td class="x181 tdHead"></td>
+                </tr>
+                <tr>
+                    <td class="x1102"></td>
+                    <td class="x189"></td>
+                    <td class="xl1119"></td>
+                    <td></td>
+                    <td class="x189 tdHead">email</td>
+                    <td class="x181" colspan="2" style="font-weight:normal;">&nbsp;<apex:outputText value="{!IF(!ISBLANK(emailCertSchemi),emailCertSchemi,'')}" /></td>
+                </tr>
+                <tr>
+                    <td colspan="4">&nbsp;</td>
+                    <td class="x189" style="text-align:right;" >{!$ObjectType.Z_Offerta__c.Fields.Z_TrasportoTipo__c.Label}</td>
+                    <!-- <td class="x181 tdHead"></td> -->
+                    <td class="x1129" style="border-top:none" colspan="2">{!IF(!ISBLANK(tipoTrasp),tipoTrasp,'')}</td>
+                </tr>
+            </table>
+            <br/>
+            <!-- <div style="page-break-after:always;" /> -->
+
+            <!--  Inizio tabella dei QDR -->
+            <table class="myTable" style="border:0px;width:100%;" cellpadding="0" cellspacing="0">
+                <thead>
+                    <tr style="page-break-inside:avoid;">
+                        <td class="x1165" colspan="2" width="30%">Elenco Quadri Elettrici</td>
+                        <td class="x1165">ODL</td>
+                        <td class="x1164" width="5%">Quantità</td>
+                        <td class="x1167" width="11.5%">Listino RR</td>
+                        <td class="x1167" width="11.5%">Netto Materiale QDR</td><!-- style="width:120px;" -->
+                        <td class="x1167" width="11.5%">Costo di trasformazione</td>
+                        <td class="x1167" width="11.5%">Prezzo di vendita a BT (unitario)</td>
+                        <td class="x1167 borderRight" width="12.5%">Prezzo di vendita a BT (totale)</td>
+                    </tr>
+            </thead>
+
+            <apex:repeat value="{!listCustGrp}" var="cGrp">
+                <tr style="page-break-inside:avoid;">
+                    <td class="x1183" width="5%" style="margin-left:2pt;">{!cGrp.sPos}</td>
+                    <td class="x1183" style="margin-left:2pt;">{!cGrp.descr}</td>
+                    <td class="x1184" style="text-align:right;margin-left:2pt;"><span style="margin-right:2pt;">{!cGrp.sNumODL}</span></td>
+                    <td class="x1184" style="text-align:right;"><span style="margin-right:2pt;">{!cGrp.sQty}</span></td>
+                    <td class="x1184">
+                        <div>
+                            <div style="float:left;text-align:left;margin-left:2pt;">€</div>
+                            <div style="float:right;text-align:right;margin-right:2pt;">{!cGrp.sPrezzoRR}</div>
+                        </div>
+                    </td>
+                    <td class="x1184">
+                        <div>
+                            <div style="float:left;text-align:left;margin-left:2pt;">€</div>
+                            <div style="float:right;text-align:right;margin-right:2pt;">{!cGrp.sNettoMatQDR}</div>
+                        </div>
+                    </td>
+                    <td class="x1184">
+                        <div>
+                            <div style="float:left;text-align:left;margin-left:2pt;">€</div>
+                            <div style="float:right;text-align:right;margin-right:2pt;">{!cGrp.sCostoTrasf}</div>
+                        </div>
+                    </td>
+                    <td class="x1184">
+                        <div>
+                            <div style="float:left;text-align:left;margin-left:2pt;">€</div>
+                            <div style="float:right;text-align:right;margin-right:2pt;">{!cGrp.sPrezzoVendUnit}</div>
+                        </div>
+                    </td>
+                    <td class="x1184 borderRight">
+                        <div>
+                            <div style="float:left;text-align:left;margin-left:2pt;">€</div>
+                            <div style="float:right;text-align:right;margin-right:2pt;">{!cGrp.sPrezzoVendTot}</div>
+                        </div>
+                    </td>
+                </tr>
+            </apex:repeat>
+
+            <tr style="page-break-inside:avoid;">
+                <td class="x1202">Tot. Posizioni</td>
+                <td class="x1201">{!IF(!ISBLANK(sTotPos), sTotPos, '')}</td>
+                <td class="x1201"></td>
+                <td class="x1203"><span style="margin-right:2pt;">{!IF(!ISBLANK(sTotQty), sTotQty, '')}</span></td>
+                <td class="x1204 borderLeft"></td>
+                <td class="x1204"></td>
+                <td class="x1204"></td>
+                <td class="x1204"></td>
+                <td class="x1204 borderLeft borderRight">
+                    <div>
+                        <div style="float:left;text-align:left;margin-left:2pt;">€</div>
+                        <div style="float:right;text-align:right;margin-right:2pt;">{!IF(!ISBLANK(sTotPrezzoVendTot), sTotPrezzoVendTot, '')}</div>
+                    </div>
+                </td>
+            </tr>
+
+
+        </table>
+        <!--  Fine tabella dei Quadri -->
+
+        </div>
+        <!-- Fine DIV Content Pagina-->
+</body>
+</html>
+</apex:page>

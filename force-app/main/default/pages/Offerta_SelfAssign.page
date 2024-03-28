@@ -1,0 +1,7 @@
+<apex:page controller="Offerta_SelfAssign" action="{!editOfferta}">
+	
+	Assegnazione in corso...
+
+	<apex:pageMessages />
+
+</apex:page>

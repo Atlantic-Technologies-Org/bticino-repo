@@ -1,0 +1,21 @@
+<apex:page standardController="Case" extensions="LockTicket" id="thePage">
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    
+    <apex:form >
+        <apex:actionFunction name="LockTicket" action="{!ChiudiCaso}" rerender="thePage:theMessage" status="statusSalvataggio"/>
+    </apex:form>
+   
+    <apex:outputPanel id="out">
+        <apex:actionStatus id="statusSalvataggio">
+            <apex:facet name="start">
+               <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Oprerazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>                                 
+            </apex:facet>
+            <apex:facet name="stop">
+                    Operazione terminata. 
+            </apex:facet>
+
+        </apex:actionStatus>
+    </apex:outputPanel>
+
+    <script>window.setTimeout(LockTicket,10)</script>
+</apex:page>

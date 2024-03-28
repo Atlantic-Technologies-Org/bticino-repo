@@ -1,0 +1,13 @@
+<apex:page >
+    <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrollamount="10" bgcolor="#ffffff">
+    <table rules="none" border="0">
+        <tr>
+            <td>
+                <font color="#1B94BF" face="Arial" size="6">
+                    <b>{!$Label.HomePageMessage}</b>
+                </font>
+            </td>
+        </tr>
+    </table>
+    </marquee>
+</apex:page>

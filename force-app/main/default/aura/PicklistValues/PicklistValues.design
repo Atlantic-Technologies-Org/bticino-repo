@@ -1,0 +1,21 @@
+<design:component >
+    <design:attribute name="multiPicklist" label="Multipicklist" description="Boolean. Pass true to show multipicklist"/>
+    <design:attribute name="isMobile" label="Alternative" description="Boolean. Pass true to show alternative version"/>
+
+    <design:attribute name="sObjectName" label="sObject Name" description="API Name of the Salesforce Object" />
+    <design:attribute name="fieldName" label="Picklist Field Name" description="API Name of the Picklist Field" />
+    <design:attribute name="label" label="Field Label" description="Field Label to Show"/>
+    <design:attribute name="value" label="Value"  description="Value of the field"/>
+    <design:attribute name="disabled" label="Disabled" description="Boolean. Disables the field"/>
+    <design:attribute name="required" label="Required" description="Boolean. Set fields as Required"/>
+    <design:attribute name="size" label="Values to show" default="Integer. Number of values to show"/>
+    <design:attribute name="variant" label="Variant" default="" description="To hide label, add 'label-hidden'" />
+
+    <design:attribute name="ParentAPIName" label="Parent Picklist Field Name" description="[Dependent Picklist] API Name of the Parent Field"/>
+    <design:attribute name="parentValue" label="Parent Value" description="[Dependent Picklist] Value of the Parent Field"/>
+
+    <design:attribute name="excludedValuesStr" label="Valori da escludere" description="separati da ;"/>
+
+
+
+</design:component>

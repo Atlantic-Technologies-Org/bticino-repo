@@ -1,0 +1,21 @@
+<apex:page standardController="Z_AccordoMHR__c" extensions="AccordoMHR_previewStampa" tabStyle="Z_AccordoMHR__c">
+
+    <apex:sectionHeader title="Documento {!$ObjectType.Z_AccordoMHR__c.Label}" />
+    
+    <apex:pageMessages />
+    
+    <apex:form id="theForm">
+    
+        <apex:pageBlock id="theBlock">
+        
+	        <apex:pageBlockButtons >
+	            <apex:commandButton value="Indietro" action="{!cancel}"/>
+	        </apex:pageBlockButtons>
+	        
+			<center>	           
+	           	<apex:iframe src="{!urlStampa}" height="700px" frameborder="true" rendered="true" width="100%" />
+			</center>
+
+        </apex:pageBlock>        
+    </apex:form>
+</apex:page>

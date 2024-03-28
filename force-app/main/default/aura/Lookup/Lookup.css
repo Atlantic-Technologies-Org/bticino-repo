@@ -1,0 +1,8 @@
+.THIS {
+	position:relative;
+    min-height:500pt;
+}
+
+.THIS #searchKey{
+    line-height:50%;
+}

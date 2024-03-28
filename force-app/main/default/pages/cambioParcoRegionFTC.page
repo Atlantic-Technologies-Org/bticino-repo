@@ -1,0 +1,212 @@
+<apex:page controller="gestioneParcoUtenti" id="page" sidebar="true" lightningStylesheets="true">
+    <style type="text/css">
+    .buttons { width: 250px;  } 
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+    body .detailList .dataCol input[type="text"] { min-width : 14rem}
+    .labelCol2 { min-width : 7rem}
+    .col4 { min-width : 14rem}
+
+
+    </style>
+    
+    <apex:sectionHeader title="Gestione Parco Clienti" id="section_header" subtitle="Trasferimento da AREA a FTC"/>
+    <apex:form id="theForm">
+        <apex:pageblock title="{!info}" id="block">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!changeFtc}" value="Cambia Ftc" id="cerca" status="statusSalvataggio" rendered="{!isChangeFtc}"/>
+                <apex:commandButton action="{!pageBackRegFTC}" value="Indietro" id="back" status="statusSalvataggio" rendered="true"/>
+            </apex:pageBlockButtons>
+            <apex:pageBlockSection title="Selezionare l'FTC a cui assegnare i clienti selezionati" collapsible="true">
+            <!--apex:pageMessage title="Selezionare l'utente della Region a cui deve essere aggiornato il parco" severity="info" strength="2" rendered="{!isNotFTC}"/-->
+            <apex:panelGrid columns="6" id="firstGrid" cellpadding="10" cellspacing="10" columnClasses="col1,col2,col3,col4">
+                <apex:outputLabel value="Area Titolare" styleClass="labelCol2" for="campoRegion"/>
+                <apex:selectList value="{!selectedRegion}"  multiselect="false" size="1" disabled="true" id="campoRegion">
+                     <apex:selectOptions value="{!lRegion}"/>
+                </apex:selectList>
+                <apex:outputLabel value="Regional Manager" styleClass="labelCol2" for="campoRM"/>
+                <apex:outputText value="{!userRM.Name}"  id="campoRM"/>
+                <apex:outputLabel value="FTC Destinatario" styleClass="labelCol2" for="campoFTC"/>
+                <apex:selectList value="{!selectedFTC}"  multiselect="false" size="1" disabled="{!IF(isNotFTC,IF(isSelectedFtc,true,false),false)}"  id="campoFTC">
+                     <apex:selectOptions value="{!selFtc}"/>
+                </apex:selectList>
+            </apex:panelGrid>
+            </apex:pageBlockSection> 
+        </apex:pageBlock>
+        <apex:pageblock title="Ricerca Clienti da riassegnare" id="block2">
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!find}" value="Cerca" id="cerca" status="statusSalvataggio" rendered="true" />
+            </apex:pageBlockButtons>
+            <apex:pageBlockSection title="Impostare i filtri di ricerca" collapsible="true">
+            <!--apex:pageMessage title="Effettuare la ricerca dei Clienti utilizzando i filtri" severity="info" strength="2" rendered="{!isNotFTC}"/-->
+            <apex:panelGrid columns="10" id="firstGrid2" cellpadding="10" cellspacing="5" >
+                <apex:outputLabel value="Ragione sociale" styleClass="labelCol2" for="campoRicercaRagSociale"/>
+                <apex:inputText value="{!ragSociale}" id="campoRicercaRagSociale"/>
+                <apex:outputLabel value="Macrocategoria" styleClass="labelCol" for="campoRicercaMacrocategoria"/>
+                <!--  <apex:inputText value="{!macrocategoria}" id="campoRicercaMacrocategoria"/> -->
+                <apex:selectList value="{!macrocategoria}" id="campoRicercaMacrocategoria" size="1" multiselect="false">
+               		<apex:selectoptions value="{!listMacrocat}" />
+                </apex:selectList> 
+                <apex:outputLabel value="Città" styleClass="labelCol" for="campoRicercaCitta"/>
+                <apex:inputText value="{!city}" id="campoRicercaCitta"/>
+                <apex:outputLabel value="Provincia" styleClass="labelCol" for="campoRicercaProvincia"/>
+                <apex:inputText value="{!prov}" id="campoRicercaProvincia" />
+                <apex:outputLabel value="CAP" styleClass="labelCol" for="campoRicercaCAP"/>
+                <apex:inputText value="{!cap}" id="campoRicercaCAP"/>
+
+
+            </apex:panelGrid>
+            </apex:pageBlockSection>
+            <apex:pageMessage title="{!m}" severity="WARNING" strength="2" rendered="{!isRagSoc}"/>
+        </apex:pageBlock>
+        <apex:pageblock title="Clienti a parco di {!selectedRegion}" id="block3" rendered="{!isFindCli}">
+        
+        <apex:actionFunction name="searchAcc" action="{!SearchAcc}" rerender="theForm" status="statusNavigazione">
+             <apex:param name="firstParam" assignTo="{!accFilter}" value="" />
+             <apex:param name="secondParam" assignTo="{!prevNextAcc}" value="" />
+        </apex:actionFunction>
+        <apex:actionStatus id="statusNavigazione">
+            <apex:facet name="start">                   
+                <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Attendere prego..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+            </apex:facet>
+        </apex:actionStatus>
+        <apex:pageMessages rendered="true" id="theMessage"/>
+
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!seleziona}" value="Seleziona Tutto" reRender="theForm" status="statusNavigazione"/>
+            <apex:commandButton action="{!deseleziona}" value="Deseleziona Tutto" style="" reRender="theForm" status="statusNavigazione"/>
+            <apex:commandButton action="{!sposta}" value="Sposta" rendered="true" reRender="theForm" status="statusNavigazione"/>
+        </apex:pageBlockButtons>
+
+        <apex:pageblockSection columns="1">
+            <div class="bNext">
+                <div class="withFilter"> 
+                    <div class="next" style="padding-top: 0px;text-align:right;">
+                        <span class="greyedLink" style="{!IF(showPrevAcc,'display:none','')}">&lt;Pagina precedente</span>
+                        <a onclick="searchAcc('{!accFilter}','prev')" style="cursor:pointer;{!IF(showPrevAcc,'','display:none')}" >&lt;Pagina precedente</a> |
+                        <span class="greyedLink" style="{!IF(showNextAcc,'display:none','')}" >Pagina successiva&gt;</span>
+                        <a onclick="searchAcc('{!accFilter}','next')" style="cursor:pointer;{!IF(showNextAcc,'','display:none')}">Pagina successiva&gt;</a>                             
+                    </div>
+                    <div class="clearingBox"></div>
+                </div>
+            </div>      
+            <div class="topNav">
+                <div class="linkBar">
+                    <div class="rolodex" style="text-align:center">
+                        <a class="listItem" onclick="searchAcc('A')" style="{!if(accFilter='A','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">A</span></a>
+                        <a class="listItem" onclick="searchAcc('B')" style="{!if(accFilter='B','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">B</span></a>
+                        <a class="listItem" onclick="searchAcc('C')" style="{!if(accFilter='C','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">C</span></a>
+                        <a class="listItem" onclick="searchAcc('D')" style="{!if(accFilter='D','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">D</span></a>
+                        <a class="listItem" onclick="searchAcc('E')" style="{!if(accFilter='E','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">E</span></a>
+                        <a class="listItem" onclick="searchAcc('F')" style="{!if(accFilter='F','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">F</span></a>
+                        <a class="listItem" onclick="searchAcc('G')" style="{!if(accFilter='G','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">G</span></a>
+                        <a class="listItem" onclick="searchAcc('H')" style="{!if(accFilter='H','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">H</span></a>
+                        <a class="listItem" onclick="searchAcc('I')" style="{!if(accFilter='I','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">I</span></a>
+                        <a class="listItem" onclick="searchAcc('J')" style="{!if(accFilter='J','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">J</span></a>
+                        <a class="listItem" onclick="searchAcc('K')" style="{!if(accFilter='K','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">K</span></a>
+                        <a class="listItem" onclick="searchAcc('L')" style="{!if(accFilter='L','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">L</span></a>                      
+                        <a class="listItem" onclick="searchAcc('M')" style="{!if(accFilter='M','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">M</span></a>
+                        <a class="listItem" onclick="searchAcc('N')" style="{!if(accFilter='N','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">N</span></a>
+                        <a class="listItem" onclick="searchAcc('O')" style="{!if(accFilter='O','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">O</span></a>
+                        <a class="listItem" onclick="searchAcc('P')" style="{!if(accFilter='P','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">P</span></a>
+                        <a class="listItem" onclick="searchAcc('Q')" style="{!if(accFilter='Q','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">Q</span></a>
+                        <a class="listItem" onclick="searchAcc('R')" style="{!if(accFilter='R','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">R</span></a>
+                        <a class="listItem" onclick="searchAcc('S')" style="{!if(accFilter='S','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">S</span></a>
+                        <a class="listItem" onclick="searchAcc('T')" style="{!if(accFilter='T','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">T</span></a>
+                        <a class="listItem" onclick="searchAcc('U')" style="{!if(accFilter='U','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">U</span></a>
+                        <a class="listItem" onclick="searchAcc('V')" style="{!if(accFilter='V','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">V</span></a>
+                        <a class="listItem" onclick="searchAcc('W')" style="{!if(accFilter='W','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">W</span></a>
+                        <a class="listItem" onclick="searchAcc('X')" style="{!if(accFilter='X','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">X</span></a>
+                        <a class="listItem" onclick="searchAcc('Y')" style="{!if(accFilter='Y','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">Y</span></a>
+                        <a class="listItem" onclick="searchAcc('Z')" style="{!if(accFilter='Z','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">Z</span></a>
+                        <a class="listItem" onclick="searchAcc('Tutto')" style="{!if(accFilter='Tutto','cursor:pointer;padding:0 5px 0 2px;font-weight:bold;background-color:#ADD8E6','cursor:pointer;padding:0 5px 0 2px;font-weight:normal;background-color:transparent')}"><span class="listItem">Tutto</span></a>                             
+                    </div>
+                </div>
+            </div>
+
+            <apex:pageblockTable rows="{!tableSize}" value="{!customClientiTrovati}" var="c">
+                <apex:column headerValue="Clienti">
+                    <apex:inputCheckbox value="{!c.sel}" id="theCheckbox"/>
+                    <apex:outputText value="{!c.cliente.Name}" id="Cli" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Cliente">
+                    <apex:outputText value="{!c.cliente.Z_IDCliente__c}" id="IDc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Macrocategoria">
+                    <apex:outputText value="{!c.cliente.Z_MacroCat__c}" id="Cat" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Località">
+                    <apex:outputText value="{!c.cliente.BillingCity}" id="Loc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Provincia">
+                    <apex:outputText value="{!c.cliente.BillingState}" id="Prv" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Indirizzo">
+                    <apex:outputText value="{!c.cliente.BillingStreet}" id="Ind" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Cap">
+                    <apex:outputText value="{!c.cliente.BillingPostalCode}" id="Cap" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nazione">
+                    <apex:outputText value="{!c.cliente.BillingCountry}" id="Naz" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Stato">
+                    <apex:outputText value="{!c.stato}" id="Sta" style="width:65px;"/>
+                </apex:column>
+            </apex:pageblockTable>
+            
+        </apex:pageblockSection>
+        <apex:pageMessage title="{!msg}" severity="WARNING" strength="2" rendered="{!isNotCliActive}"/>
+        </apex:pageBlock>
+        <apex:pageblock title="Clienti selezionati per l'FTC {!selectedFTC}" id="block4" rendered="{!isFindCli}">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!salvaDaRegionAFtc}" value="Salva Selezionati" reRender="theForm" status="statusNavigazione"/>
+            <apex:commandButton action="{!svuota}" value="Svuota Tutto" style="" reRender="theForm" status="statusNavigazione"/>
+        </apex:pageBlockButtons>
+
+        <apex:pageblockSection columns="1">
+            
+            <!--apex:panelGrid columns="8" id="selGrid" cellpadding="0" cellspacing="10">                
+                <apex:inputCheckbox value="{!riassegnaTutteTrattative}" id="campoSelTutteTratt"/>
+                <apex:outputLabel value="Riassegna Tutte le Trattative" styleClass="labelCol" for="campoSelTutteTratt"/>
+                <apex:inputCheckbox value="{!riassegnaTrattCliSel}" id="campoSelTrattCliSel"/>
+                <apex:outputLabel value="Riassegna le Trattative dei Clienti Selezionati" styleClass="labelCol" for="campoSelTrattCliSel"/>
+                <apex:inputCheckbox value="{!riassegnaTuttiProgetti}" id="campoSelTuttiProgetti"/>
+                <apex:outputLabel value="Riassegna Tutti i Progetti" styleClass="labelCol" for="campoSelTuttiProgetti"/>
+                <apex:inputCheckbox value="{!riassegnaPrgCliSel}" id="campoSelPrgCliSel"/>                
+                <apex:outputLabel value="Riassegna i Progetti dei Clienti Selezionati" styleClass="labelCol" for="campoSelPrgCliSel"/>
+            </apex:panelGrid-->
+            
+            <apex:pageblockTable value="{!customClientiSelezionati}" var="c">
+                <apex:column headerValue="Clienti">
+                    <apex:inputCheckbox value="{!c.sel}" id="theCheckbox"/>
+                    <apex:outputText value="{!c.cliente.Name}" id="Cli" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="ID Cliente">
+                    <apex:outputText value="{!c.cliente.Z_IDCliente__c}" id="IDc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Macrocategoria">
+                    <apex:outputText value="{!c.cliente.Z_MacroCat__c}" id="Cat" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Località">
+                    <apex:outputText value="{!c.cliente.BillingCity}" id="Loc" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Provincia">
+                    <apex:outputText value="{!c.cliente.BillingState}" id="Prv" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Indirizzo">
+                    <apex:outputText value="{!c.cliente.BillingStreet}" id="Ind" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Cap">
+                    <apex:outputText value="{!c.cliente.BillingPostalCode}" id="Cap" style="width:65px;"/>
+                </apex:column>
+                <apex:column headerValue="Nazione">
+                    <apex:outputText value="{!c.cliente.BillingCountry}" id="Naz" style="width:65px;"/>
+                </apex:column>        
+            </apex:pageblockTable>
+        
+        </apex:pageblockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

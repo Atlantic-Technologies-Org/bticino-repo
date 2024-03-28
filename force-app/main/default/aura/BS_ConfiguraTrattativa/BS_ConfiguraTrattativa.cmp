@@ -1,0 +1,93 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="BS_GeneraTrattativa" >
+	<!--START ATTRIBUTi-->
+	<aura:attribute name="recordId" type="Id" />
+	<aura:attribute name="ggId" type="Id" />
+	<aura:attribute name="opty" type="Opportunity" />
+	<aura:attribute name="isPN" type="Boolean" default="true" />
+	<aura:attribute name="is08" type="Boolean" default="false" />
+	<aura:attribute name="is12" type="Boolean" default="false" />
+
+	<aura:attribute name="righeListPN" type="SObject[]" />
+	<aura:attribute name="righeListNPN" type="SObject[]" />
+	<aura:attribute name="righeList" type="SObject[]" />
+	<aura:attribute name="selectedRigheList" type="SObject[]" /> <!--lista righe wrapper selezionate per la modifica massiva-->
+	<aura:attribute name="isPNView" type="Boolean"  />
+
+	<aura:attribute name="tipiTrattativaMap" type="List" />
+	<aura:attribute name="modalitaRecuperoMap" type="List" />
+
+	<aura:attribute name="selectedAccountFromConf" type = "Account" />
+	<aura:attribute name="selectedCampaignFromConf" type="Campaign"/>
+
+	<aura:attribute name="tipoTrattativa" type="String" />
+	<aura:attribute name="modalitaRecupero" type="String" />
+	<aura:attribute name="scontoBase" type="Decimal"/>
+	<aura:attribute name="margineGG" type="Decimal"/>
+
+	<aura:attribute name="ttAndMrList" type="List" />
+	<aura:attribute name="ttList" type="List" />
+	<aura:attribute name="mrList" type="List" />
+	<aura:attribute name="isVD" type="Boolean" default="false" />
+	<aura:attribute name="isMobile" type="Boolean" />
+	<aura:attribute name="atLeast1NegArt" type="Boolean" />
+
+	<!--END ATTRIBUTI-->
+	<!--START HANDLER-->
+	<aura:handler name="change" value="{!v.isPNView}" action="{!c.changePicklit}"/>
+	<aura:handler name="change" value="{!v.selectedAccountFromConf}" action="{!c.resetCampaign}"/>
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+	<!--END HANDLER-->
+		<table class="slds-table slds-table_bordered slds-max-medium-table_stacked-horizontal" style="width:100%" aria-label="responsiveTableConfTrat">
+		<tr><!--<aura:if isTrue="{!!v.isVD}">  BICSWITCHON aggiungere HW -->
+			<!--BICSWITCHON POC4 vendita al banco e Promo-->
+			<aura:if isTrue="{!and(v.opty.RecordTypeDevName__c!='Vendita_al_banco',v.opty.RecordTypeDevName__c!='Promo')}">
+				<td style="{!if(v.isMobile,'','width:15%;min-width:15%')}">
+					<c:BS_InputLookupComponent isMobile ="{!v.isMobile}" labelString="GG" objectType="Account" selectedAccount="{!v.selectedAccountFromConf}" isRequired="false" accountMacrocatFilters="GG"/>
+					<!--aura:if isTrue="{!v.is08}">
+						<lightning:input type="search" class="slds-lookup labelRed" disabled="true" label="GG (non disponibile per questo tipo trattativa)" style=""  />
+					</aura:if>
+					<aura:if isTrue="{!!v.is08}">
+						<c:BS_InputLookupComponent labelString="GG" objectType="Account" selectedAccount="{!v.selectedAccountFromConf}" isRequired="false" accountMacrocatFilters="GG"/>
+					</aura:if-->
+				</td>
+			</aura:if>
+			<aura:if isTrue="{!v.opty.RecordTypeDevName__c!='Promo'}">
+				<td style="{!if(v.isMobile,'','width:15%;min-width:15%')}">
+					<c:BS_InputLookupComponent isMobile ="{!v.isMobile}" labelString="Promozione/Campagna" objectType="Campaign" selectedCampaign="{!v.selectedCampaignFromConf}" isRequired="false" idAccount="{!v.opty.AccountId}" />
+				</td>
+			</aura:if>
+			<!--</aura:if>-->
+			<!--BICSWITCHON POC4 vendita al banco e Promo-->
+			<aura:if isTrue="{!and(v.opty.RecordTypeDevName__c!='Vendita_al_banco',v.opty.RecordTypeDevName__c!='Promo')}">
+				<td style="{!if(v.isMobile,'','width:15%;min-width:15%')}">
+					<lightning:input aura:id="scontoBase" type="number" step="0.01" formatter="decimal" label="Sconto Base" maximumFractionDigits="2" minimumFractionDigits="2" value="{!v.scontoBase}" />
+				</td>
+			</aura:if>
+			<!--BICSWITCHON POC4 vendita al banco e Promo-->
+
+			<td style="{!if(v.isMobile,'','width:15%;min-width:15%')}">
+
+				<lightning:select name="selectTipoTrattativa"  aura:id="selectTipoTrattativa" label="Tipo trattativa" value="{!v.tipoTrattativa}" onchange="{!c.ricaricaModalitaRecupero}">
+					<aura:iteration items="{!v.tipiTrattativaMap}" var="item" indexVar="key">
+						<option text="{!item.key}" value="{!item.value}" />
+					</aura:iteration>
+				</lightning:select>
+			</td>
+			<td style="{!if(v.isMobile,'','width:15%;min-width:15%')}">
+				<lightning:select name="selectModalitaRecupero"  aura:id="selectModalitaRecupero" label="Modalità Recupero" value="{!v.modalitaRecupero}">
+					<aura:iteration items="{!v.modalitaRecuperoMap}" var="item" indexVar="key">
+						<option text="{!item.key}" value="{!item.value}" />
+					</aura:iteration>
+				</lightning:select>
+			</td>
+			<aura:if isTrue="{!and(v.isPNView,v.opty.RecordTypeDevName__c!='Promo' )}">
+				<lightning:input aura:id="margineGG" type="number" step="0.01" formatter="decimal" label="Margine GG" maximumFractionDigits="2" minimumFractionDigits="2" value="{!v.margineGG}" />
+			</aura:if>
+			<td style="padding-top:20px; text-align:left; text-align:left">
+				<lightning:button variant="brand" label="Applica" title="Applica" onclick="{!c.configuraRow}" disabled="{!or(v.selectedRigheList.length==0,and(v.selectedRigheList.length>0, and(v.tipoTrattativa=='noVal',and(v.modalitaRecupero=='noVal',and(v.selectedAccountFromConf==null,or(v.scontoBase==null,v.scontoBase==''))))))}" />
+			</td>
+		</tr>
+	</table>
+
+</aura:component>

@@ -1,0 +1,1818 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="960"
+   height="960"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.48.4 r9939"
+   sodipodi:docname="nearby_accounts-logo.svg"
+   inkscape:export-filename="/media/data/tglab/projects/frontend/SF1_Commons/src/img/nearby_accounts/marker-home.png"
+   inkscape:export-xdpi="46.080002"
+   inkscape:export-ydpi="46.080002">
+  <defs
+     id="defs4">
+    <linearGradient
+       id="linearGradient4162">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop4164" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="1"
+         id="stop4166" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient20199">
+      <stop
+         id="stop20201"
+         offset="0"
+         style="stop-color:#d2d2d2;stop-opacity:1;" />
+      <stop
+         id="stop20203"
+         offset="1"
+         style="stop-color:#959595;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient19946">
+      <stop
+         style="stop-color:#00d0ff;stop-opacity:1;"
+         offset="0"
+         id="stop19948" />
+      <stop
+         style="stop-color:#0089ff;stop-opacity:1;"
+         offset="1"
+         id="stop19950" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20238-8"
+       id="linearGradient3960"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       y2="468.99924"
+       x2="546.05908"
+       y1="227.04221"
+       x1="546.05908"
+       gradientUnits="userSpaceOnUse"
+       id="linearGradient3315"
+       xlink:href="#linearGradient19946"
+       inkscape:collect="always" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4162"
+       id="linearGradient4168"
+       x1="156.02742"
+       y1="38.903839"
+       x2="156.02742"
+       y2="135.84857"
+       gradientUnits="userSpaceOnUse" />
+    <filter
+       inkscape:collect="always"
+       id="filter4260"
+       x="-0.29461068"
+       width="1.5892214"
+       y="-0.19640712"
+       height="1.3928142"
+       color-interpolation-filters="sRGB">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="19.500581"
+         id="feGaussianBlur4262" />
+    </filter>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3950-3"
+       id="linearGradient3948-4"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-226.76148,-48.795999)"
+       x1="629.38623"
+       y1="252.28273"
+       x2="629.38623"
+       y2="222.53644" />
+    <linearGradient
+       id="linearGradient3950-3">
+      <stop
+         id="stop3952-4"
+         offset="0"
+         style="stop-color:#af0ff1;stop-opacity:1;" />
+      <stop
+         id="stop3954-2"
+         offset="1"
+         style="stop-color:#6e01ff;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20199"
+       id="linearGradient20230-6"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-270.70311,-8.7959986)"
+       x1="629.38623"
+       y1="252.28273"
+       x2="629.38623"
+       y2="222.53644" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20238-8"
+       id="linearGradient20133-7"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-270.70311,-48.795999)"
+       x1="629.38623"
+       y1="252.28273"
+       x2="629.38623"
+       y2="222.53644" />
+    <linearGradient
+       id="linearGradient20238-8">
+      <stop
+         style="stop-color:#ff000c;stop-opacity:1;"
+         offset="0"
+         id="stop20240-5" />
+      <stop
+         style="stop-color:#ff0052;stop-opacity:1;"
+         offset="1"
+         id="stop20242-0" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20191-8"
+       id="linearGradient20129-8"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-270.70311,-88.795999)"
+       x1="629.38623"
+       y1="252.28273"
+       x2="629.38623"
+       y2="222.53644" />
+    <linearGradient
+       id="linearGradient20191-8">
+      <stop
+         id="stop20193-6"
+         offset="0"
+         style="stop-color:#fbff00;stop-opacity:1;" />
+      <stop
+         id="stop20195-0"
+         offset="1"
+         style="stop-color:#ffb100;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient20125-6"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-270.70311,-128.796)"
+       x1="629.38623"
+       y1="252.28273"
+       x2="629.38623"
+       y2="222.53644" />
+    <linearGradient
+       id="linearGradient20158-4">
+      <stop
+         id="stop20160-2"
+         offset="0"
+         style="stop-color:#9ff100;stop-opacity:1;" />
+      <stop
+         id="stop20162-1"
+         offset="1"
+         style="stop-color:#51d800;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       gradientTransform="translate(-270.70311,-208.796)"
+       inkscape:collect="always"
+       xlink:href="#linearGradient20020-5"
+       id="linearGradient20018-1"
+       gradientUnits="userSpaceOnUse"
+       x1="629.38623"
+       y1="252.28273"
+       x2="629.38623"
+       y2="222.53644" />
+    <linearGradient
+       id="linearGradient20020-5">
+      <stop
+         id="stop20022-4"
+         offset="0"
+         style="stop-color:#000000;stop-opacity:0.50196081;" />
+      <stop
+         id="stop20024-6"
+         offset="1"
+         style="stop-color:#000000;stop-opacity:0.50196081;" />
+    </linearGradient>
+    <linearGradient
+       y2="222.53644"
+       x2="629.38623"
+       y1="252.28273"
+       x1="629.38623"
+       gradientTransform="translate(-270.70311,-168.796)"
+       gradientUnits="userSpaceOnUse"
+       id="linearGradient3964"
+       xlink:href="#linearGradient19946"
+       inkscape:collect="always" />
+    <linearGradient
+       y2="468.99924"
+       x2="546.05908"
+       y1="227.04221"
+       x1="546.05908"
+       gradientUnits="userSpaceOnUse"
+       id="linearGradient4062"
+       xlink:href="#linearGradient19946"
+       inkscape:collect="always" />
+    <linearGradient
+       y2="468.99924"
+       x2="546.05908"
+       y1="227.04221"
+       x1="546.05908"
+       gradientUnits="userSpaceOnUse"
+       id="linearGradient4149"
+       xlink:href="#linearGradient3950-3"
+       inkscape:collect="always" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4261"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4263"
+       gradientUnits="userSpaceOnUse"
+       x1="541.60815"
+       y1="450.19522"
+       x2="541.60815"
+       y2="283.95859" />
+    <linearGradient
+       gradientTransform="translate(-317.32587,-222.48044)"
+       y2="468.99924"
+       x2="546.05908"
+       y1="227.04221"
+       x1="546.05908"
+       gradientUnits="userSpaceOnUse"
+       id="linearGradient4438"
+       xlink:href="#linearGradient20191-8"
+       inkscape:collect="always" />
+    <linearGradient
+       gradientTransform="translate(-317.22403,-222.48044)"
+       y2="468.99924"
+       x2="546.05908"
+       y1="227.04221"
+       x1="546.05908"
+       gradientUnits="userSpaceOnUse"
+       id="linearGradient3858"
+       xlink:href="#linearGradient20199"
+       inkscape:collect="always" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient3286"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient3322"
+       gradientUnits="userSpaceOnUse"
+       x1="541.60815"
+       y1="450.19522"
+       x2="541.60815"
+       y2="283.95859" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient3324"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient3384"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20191-8"
+       id="linearGradient3437"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-317.32587,-222.48044)"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3950-3"
+       id="linearGradient3494"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20238-8"
+       id="linearGradient3574"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient19946"
+       id="linearGradient3665"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient19946"
+       id="linearGradient3667"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4162"
+       id="linearGradient3669"
+       gradientUnits="userSpaceOnUse"
+       x1="156.02742"
+       y1="38.903839"
+       x2="156.02742"
+       y2="135.84857" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient3675"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient3783"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4649"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient19946"
+       id="linearGradient4651"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient19946"
+       id="linearGradient4653"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4162"
+       id="linearGradient4655"
+       gradientUnits="userSpaceOnUse"
+       x1="156.02742"
+       y1="38.903839"
+       x2="156.02742"
+       y2="135.84857" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4657"
+       gradientUnits="userSpaceOnUse"
+       x1="541.60815"
+       y1="450.19522"
+       x2="541.60815"
+       y2="283.95859" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4659"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20191-8"
+       id="linearGradient4661"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-317.32587,-222.48044)"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20238-8"
+       id="linearGradient4663"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3950-3"
+       id="linearGradient4665"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient19946"
+       id="linearGradient4781"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient19946"
+       id="linearGradient4783"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4162"
+       id="linearGradient4785"
+       gradientUnits="userSpaceOnUse"
+       x1="156.02742"
+       y1="38.903839"
+       x2="156.02742"
+       y2="135.84857" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4787"
+       gradientUnits="userSpaceOnUse"
+       x1="541.60815"
+       y1="450.19522"
+       x2="541.60815"
+       y2="283.95859" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20158-4"
+       id="linearGradient4789"
+       gradientUnits="userSpaceOnUse"
+       x1="521.65326"
+       y1="446.67575"
+       x2="521.65326"
+       y2="240.39438" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20191-8"
+       id="linearGradient4791"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-317.32587,-222.48044)"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient20238-8"
+       id="linearGradient4793"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3950-3"
+       id="linearGradient4795"
+       gradientUnits="userSpaceOnUse"
+       x1="546.05908"
+       y1="227.04221"
+       x2="546.05908"
+       y2="468.99924" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.18969948"
+     inkscape:cx="535.79556"
+     inkscape:cy="342.84462"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer8"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:window-width="1879"
+     inkscape:window-height="1056"
+     inkscape:window-x="41"
+     inkscape:window-y="24"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:groupmode="layer"
+     id="layer3"
+     inkscape:label="Background"
+     style="display:none"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       transform="translate(-317.22403,-222.48044)"
+       id="g3956-0-6"
+       style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none">
+      <path
+         d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         id="path19971-0-2"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-ydpi="46.080002" />
+    </g>
+    <g
+       style="opacity:0.5;fill:#000000;stroke:none;filter:url(#filter4260)"
+       id="g4252"
+       transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+      <path
+         inkscape:export-ydpi="46.080002"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:connector-curvature="0"
+         id="path4254"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+    </g>
+    <rect
+       style="fill:url(#linearGradient3964);fill-opacity:1;stroke:none;display:inline"
+       id="rect19168"
+       width="29.7995"
+       height="29.7995"
+       x="320.27231"
+       y="53.671673" />
+    <rect
+       y="13.671675"
+       x="320.27231"
+       height="29.7995"
+       width="29.7995"
+       id="rect20016"
+       style="fill:url(#linearGradient20018-1);fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       y="93.671677"
+       x="320.27231"
+       height="29.7995"
+       width="29.7995"
+       id="rect20123"
+       style="fill:url(#linearGradient20125-6);fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       style="fill:url(#linearGradient20129-8);fill-opacity:1;stroke:none;display:inline"
+       id="rect20127"
+       width="29.7995"
+       height="29.7995"
+       x="320.27231"
+       y="133.67168" />
+    <rect
+       y="173.67168"
+       x="320.27231"
+       height="29.7995"
+       width="29.7995"
+       id="rect20131"
+       style="fill:url(#linearGradient20133-7);fill-opacity:1;stroke:none;display:inline" />
+    <rect
+       style="fill:url(#linearGradient20230-6);fill-opacity:1;stroke:none;display:inline"
+       id="rect20228"
+       width="29.7995"
+       height="29.7995"
+       x="320.27231"
+       y="213.67168" />
+    <rect
+       style="fill:url(#linearGradient3948-4);fill-opacity:1;stroke:none;display:inline"
+       id="rect3946"
+       width="29.7995"
+       height="29.7995"
+       x="364.21396"
+       y="173.67168" />
+  </g>
+  <g
+     style="display:none"
+     inkscape:label="bg"
+     id="g3099"
+     inkscape:groupmode="layer"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none"
+       id="g3101"
+       transform="translate(-317.22403,-222.48044)">
+      <path
+         inkscape:export-ydpi="46.080002"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:connector-curvature="0"
+         id="path3103"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+    </g>
+    <g
+       transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+       id="g3105"
+       style="opacity:0.5;fill:#000000;stroke:none;filter:url(#filter4260)">
+      <path
+         d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         id="path3107"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-ydpi="46.080002" />
+    </g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer7"
+     inkscape:label="Generic"
+     style="display:none"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       transform="translate(-317.22403,-222.48044)"
+       id="g3179"
+       style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline">
+      <path
+         d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         id="path3181"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-ydpi="46.080002" />
+    </g>
+    <g
+       style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+       id="g3183"
+       transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+      <path
+         inkscape:export-ydpi="46.080002"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:connector-curvature="0"
+         id="path3185"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+    </g>
+    <path
+       d="m 45.57077,85.285378 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.158938 C 84.35453,13.61313 103.07416,5.85638 125,5.85616 c 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.513698 23.27012,34.233328 23.27028,56.158938 -1.6e-4,11.27329 -1.70664,20.529682 -5.11946,27.769212 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 50.69023,113.05459 C 47.27726,105.81506 45.57077,96.558668 45.57077,85.285378"
+       style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3858);fill-opacity:1;fill-rule:nonzero;stroke:none;display:inline;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+       id="path19971-0-3-4"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="csccccccccccc"
+       inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+       inkscape:export-xdpi="46.080002"
+       inkscape:export-ydpi="46.080002" />
+    <path
+       transform="translate(-9.6428578,-15.214285)"
+       d="m 170.71428,98.214287 c 0,19.921703 -16.14973,36.071433 -36.07143,36.071433 -19.9217,0 -36.071427,-16.14973 -36.071427,-36.071433 0,-19.921701 16.149727,-36.07143 36.071427,-36.07143 19.9217,0 36.07143,16.149729 36.07143,36.07143 z"
+       sodipodi:ry="36.07143"
+       sodipodi:rx="36.07143"
+       sodipodi:cy="98.214287"
+       sodipodi:cx="134.64285"
+       id="path3885"
+       style="opacity:0.5;fill:#000000;fill-opacity:1;stroke:none"
+       sodipodi:type="arc" />
+    <path
+       sodipodi:type="arc"
+       style="fill:#ffffff;fill-opacity:1;stroke:none"
+       id="path3879"
+       sodipodi:cx="134.64285"
+       sodipodi:cy="98.214287"
+       sodipodi:rx="36.07143"
+       sodipodi:ry="36.07143"
+       d="m 170.71428,98.214287 c 0,19.921703 -16.14973,36.071433 -36.07143,36.071433 -19.9217,0 -36.071427,-16.14973 -36.071427,-36.071433 0,-19.921701 16.149727,-36.07143 36.071427,-36.07143 19.9217,0 36.07143,16.149729 36.07143,36.07143 z"
+       transform="translate(-9.6428578,-13.214285)" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Google"
+     style="display:none"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       id="g3576">
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         id="g3191"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3193"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         style="stroke:none"
+         id="g3956-0"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path19971-0"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3315);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+         id="g3195"
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3197"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         style="stroke:none;display:inline"
+         id="g3956-0-0"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path19971-0-3"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4062);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <path
+         style="opacity:0.5;fill:#000000"
+         inkscape:connector-curvature="0"
+         d="m 127.22038,30.715127 c -19.17939,0 -29.555135,12.142976 -29.555135,25.700826 0,10.321528 7.394205,21.96577 22.648825,21.96577 l 3.85973,0 c 0,0 -1.05167,2.553278 -1.05708,5.019818 0,3.637485 1.30645,5.681186 4.08198,8.825357 -26.24835,1.599182 -36.797559,12.186332 -36.797559,23.564962 0,9.96374 9.540916,19.77028 29.593079,19.77028 23.73845,0 36.0332,-13.17838 36.0332,-26.11282 0,-9.11809 -4.54277,-14.11621 -16.04607,-22.735562 -3.38268,-2.629169 -4.03863,-4.30425 -4.03863,-6.272061 0,-2.818912 1.68593,-4.683718 2.30391,-5.388446 1.08963,-1.149248 2.97612,-2.461124 3.68085,-3.089953 3.86515,-3.274262 9.32407,-8.120611 9.32407,-17.791628 0,-6.635269 -2.75927,-12.343551 -9.0476,-17.688629 l 7.67609,0 5.76792,-5.767914 -28.42214,0 z m -5.29086,4.315093 c 3.48026,0 6.3859,1.23056 9.45417,3.783839 3.40437,3.06827 8.8416,11.313567 8.8416,21.515837 0,11.009989 -8.55429,14.024051 -13.18379,14.024051 -2.26598,0 -4.98189,-0.634253 -7.28037,-2.206339 -5.10656,-3.312208 -10.17516,-12.126706 -10.17516,-22.61629 0,-9.465016 5.6378,-14.501098 12.34355,-14.501098 z m 7.59478,61.37623 c 1.46366,0 2.51532,0.11926 2.51532,0.11926 0,0 3.45316,2.46655 5.8655,4.30967 5.61613,4.43979 9.11808,7.83331 9.11808,13.87771 0,8.31035 -7.70862,14.82634 -20.19312,14.82634 -13.70422,0 -24.17754,-6.38048 -24.17754,-16.79958 0,-8.63018 7.17737,-16.05692 26.87176,-16.3334 z"
+         id="path4160" />
+      <path
+         id="path4429"
+         d="m 127.22038,33.957513 c -19.17939,0 -29.555135,12.142976 -29.555135,25.700826 0,10.321528 7.394205,21.96577 22.648825,21.96577 l 3.85973,0 c 0,0 -1.05167,2.553278 -1.05708,5.019818 0,3.637485 1.30645,5.681186 4.08198,8.825357 -26.24835,1.599182 -36.797559,12.186336 -36.797559,23.564966 0,9.96374 9.540916,19.77028 29.593079,19.77028 23.73845,0 36.0332,-13.17838 36.0332,-26.11282 0,-9.11809 -4.54277,-14.116218 -16.04607,-22.735566 -3.38268,-2.629169 -4.03863,-4.30425 -4.03863,-6.272061 0,-2.818912 1.68593,-4.683718 2.30391,-5.388446 1.08963,-1.149248 2.97612,-2.461124 3.68085,-3.089953 3.86515,-3.274262 9.32407,-8.120611 9.32407,-17.791628 0,-6.635269 -2.75927,-12.343551 -9.0476,-17.688629 l 7.67609,0 5.76792,-5.767914 -28.42214,0 z m -5.29086,4.315093 c 3.48026,0 6.3859,1.23056 9.45417,3.783839 3.40437,3.06827 8.8416,11.313567 8.8416,21.515837 0,11.009989 -8.55429,14.024051 -13.18379,14.024051 -2.26598,0 -4.98189,-0.634253 -7.28037,-2.206339 -5.10656,-3.312208 -10.17516,-12.126706 -10.17516,-22.61629 0,-9.465016 5.6378,-14.501098 12.34355,-14.501098 z m 7.59478,61.37623 c 1.46366,0 2.51532,0.11926 2.51532,0.11926 0,0 3.45316,2.466554 5.8655,4.309674 5.61613,4.43979 9.11808,7.83331 9.11808,13.87771 0,8.31035 -7.70862,14.82634 -20.19312,14.82634 -13.70422,0 -24.17754,-6.38048 -24.17754,-16.79958 0,-8.63018 7.17737,-16.056924 26.87176,-16.333404 z"
+         inkscape:connector-curvature="0"
+         style="fill:url(#linearGradient4168);fill-opacity:1" />
+    </g>
+  </g>
+  <g
+     inkscape:label="HCP"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-881.78516,-1017.1223)"
+     style="display:none">
+    <g
+       id="g25491"
+       transform="matrix(28.985094,0,0,28.985094,-24270.029,-25190.34)"
+       style="fill:#ffffff" />
+    <g
+       id="g3496">
+      <g
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         id="g3203">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3205"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         transform="matrix(1.0224869,0,0,0.04868355,-9.94425,447.39661)"
+         id="g3207"
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3209"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         style="stroke:none"
+         id="g3956">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path19971"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3960);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <text
+         id="text4129"
+         x="393.19464"
+         y="335.52203"
+         style="font-size:84.99170685px;opacity:0.5;fill:#000000">
+        <tspan
+           style="font-size:99.15699768px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           x="393.19464"
+           y="335.52203"
+           id="tspan4131"></tspan>
+      </text>
+      <text
+         style="font-size:84.99170685px;fill:#ffffff"
+         y="337.52203"
+         x="393.19464"
+         id="text15057">
+        <tspan
+           id="tspan15059"
+           y="337.52203"
+           x="393.19464"
+           style="font-size:99.15699768px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+      </text>
+    </g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer4"
+     inkscape:label="Clubs"
+     style="display:none"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       id="g3439">
+      <g
+         id="g3215"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3217"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+         id="g3219"
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3221"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         style="stroke:none;display:inline"
+         id="g3956-7"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path19971-2"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4149);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <path
+         style="opacity:0.5;fill:#000000;fill-opacity:1;stroke:none;display:inline"
+         d="m 92.891902,44.862499 c -2.879436,0 -5.197539,2.3181 -5.197539,5.197535 l 0,68.631116 c 0,2.87943 2.318103,5.19753 5.197539,5.19753 l 8.401698,0 c 2.87945,0 5.19755,-2.3181 5.19755,-5.19753 l 0,-27.287066 36.95862,0 0,27.250156 c 0,2.89811 2.32894,5.23444 5.22707,5.23444 l 8.34265,0 c 2.89808,0 5.22706,-2.33632 5.22706,-5.23444 l 0,-68.557303 c 0,-2.898098 -2.32898,-5.234438 -5.22706,-5.234438 l -8.34265,0 c -2.89813,0 -5.22707,2.33634 -5.22707,5.234438 l 0,27.250168 -36.95862,0 0,-27.287071 c 0,-2.879435 -2.3181,-5.197535 -5.19755,-5.197535 l -8.401698,0 z m -13.99053,9.398375 c -2.879436,0 -5.197539,2.318127 -5.197539,5.197537 l 0,17.888694 -4.008893,0 c -2.879435,0 -5.197538,2.318103 -5.197538,5.197539 l 0,3.6619 c 0,2.879435 2.318103,5.19754 5.197538,5.19754 l 4.008893,0 0,17.888686 c 0,2.87942 2.318103,5.19752 5.197539,5.19755 l 3.935068,0 c 0.105517,-6e-5 0.213542,-0.008 0.317462,-0.0147 l 0,-60.19986 c -0.103919,-0.0062 -0.211946,-0.0148 -0.317462,-0.0148 l -3.935068,0 z m 88.203088,0 c -0.10545,0 -0.21353,0.0086 -0.31748,0.0148 l 0,60.199856 c 0.10397,0.007 0.21198,0.0147 0.31748,0.0147 l 3.93504,0 c 2.87946,0 5.19756,-2.31812 5.19756,-5.19753 l 0,-17.888698 4.06797,0 c 2.87944,0 5.19756,-2.318102 5.19756,-5.197538 l 0,-3.661899 c 0,-2.879436 -2.31812,-5.197539 -5.19756,-5.197539 l -4.06797,0 0,-17.88869 c 0,-2.879417 -2.3181,-5.197542 -5.19756,-5.197542 l -3.93504,0 z"
+         id="path4200"
+         inkscape:connector-curvature="0" />
+      <path
+         inkscape:connector-curvature="0"
+         id="rect16799"
+         d="m 92.891902,46.862499 c -2.879436,0 -5.197539,2.3181 -5.197539,5.197535 l 0,68.631116 c 0,2.87943 2.318103,5.19753 5.197539,5.19753 l 8.401698,0 c 2.87945,0 5.19755,-2.3181 5.19755,-5.19753 l 0,-27.287066 36.95862,0 0,27.250156 c 0,2.89811 2.32894,5.23444 5.22707,5.23444 l 8.34265,0 c 2.89808,0 5.22706,-2.33632 5.22706,-5.23444 l 0,-68.557303 c 0,-2.898098 -2.32898,-5.234438 -5.22706,-5.234438 l -8.34265,0 c -2.89813,0 -5.22707,2.33634 -5.22707,5.234438 l 0,27.250168 -36.95862,0 0,-27.287071 c 0,-2.879435 -2.3181,-5.197535 -5.19755,-5.197535 l -8.401698,0 z m -13.99053,9.398375 c -2.879436,0 -5.197539,2.318127 -5.197539,5.197537 l 0,17.888694 -4.008893,0 c -2.879435,0 -5.197538,2.318103 -5.197538,5.197539 l 0,3.6619 c 0,2.879435 2.318103,5.19754 5.197538,5.19754 l 4.008893,0 0,17.888686 c 0,2.87942 2.318103,5.19752 5.197539,5.19755 l 3.935068,0 c 0.105517,-6e-5 0.213542,-0.008 0.317462,-0.0147 l 0,-60.19986 c -0.103919,-0.0062 -0.211946,-0.0148 -0.317462,-0.0148 l -3.935068,0 z m 88.203088,0 c -0.10545,0 -0.21353,0.0086 -0.31748,0.0148 l 0,60.199856 c 0.10397,0.007 0.21198,0.0147 0.31748,0.0147 l 3.93504,0 c 2.87946,0 5.19756,-2.31812 5.19756,-5.19753 l 0,-17.888698 4.06797,0 c 2.87944,0 5.19756,-2.318102 5.19756,-5.197538 l 0,-3.661899 c 0,-2.879436 -2.31812,-5.197539 -5.19756,-5.197539 l -4.06797,0 0,-17.88869 c 0,-2.879417 -2.3181,-5.197542 -5.19756,-5.197542 l -3.93504,0 z"
+         style="fill:#ffffff;fill-opacity:1;stroke:none;display:inline" />
+    </g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer5"
+     inkscape:label="Hospitality"
+     style="display:none"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       id="g3386">
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         id="g3227">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3229"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+         id="g3231"
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3233"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <path
+         inkscape:export-ydpi="46.080002"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:connector-curvature="0"
+         id="path19971-0-3-2"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4438);fill-opacity:1;fill-rule:nonzero;stroke:none;display:inline;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         d="m 45.468923,85.285378 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.233117,-23.27006 56.158957,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.529682 -5.11946,27.769212 L 142.7387,233.12923 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 50.588383,113.05459 c -3.41297,-7.23953 -5.11946,-16.495922 -5.11946,-27.769212" />
+      <text
+         id="text4478"
+         x="87.387199"
+         y="116.48463"
+         style="font-size:81.84208679px;opacity:0.5;fill:#000000;fill-opacity:1;display:inline">
+        <tspan
+           style="font-size:95.4824295px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           x="87.387199"
+           y="116.48463"
+           id="tspan4480"></tspan>
+      </text>
+      <text
+         style="font-size:81.84208679px;fill:#ffffff;display:inline"
+         y="118.71266"
+         x="87.387199"
+         id="text10553">
+        <tspan
+           id="tspan10555"
+           y="118.71266"
+           x="87.387199"
+           style="font-size:95.4824295px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+      </text>
+    </g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer6"
+     inkscape:label="Home"
+     style="display:none"
+     sodipodi:insensitive="true"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       id="g3337">
+      <g
+         id="g3239"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3241"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+         id="g3243"
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3245"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         style="fill:url(#linearGradient4649);fill-opacity:1;stroke:none;display:inline"
+         id="g3956-7-7"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path19971-2-8"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4263);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <text
+         id="text4307"
+         x="71.771027"
+         y="115.2458"
+         style="font-size:98.26885986px;opacity:0.5;fill:#000000;display:inline">
+        <tspan
+           style="font-size:114.6470108px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           x="71.771027"
+           y="115.2458"
+           id="tspan4309"></tspan>
+      </text>
+      <text
+         style="font-size:98.26885986px;fill:#ffffff;display:inline"
+         y="117.2458"
+         x="71.771027"
+         id="text25493">
+        <tspan
+           id="tspan25495"
+           y="117.2458"
+           x="71.771027"
+           style="font-size:114.6470108px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+      </text>
+    </g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer8"
+     inkscape:label="Logo"
+     style="display:inline"
+     transform="translate(-564.56113,-794.6419)">
+    <g
+       style="display:inline"
+       id="g3272"
+       transform="translate(837.85719,-1.633857)">
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         id="g3252">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3254"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+         id="g3256"
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3258"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         id="g3260"
+         style="fill:url(#linearGradient3675);fill-opacity:1;stroke:none;display:inline">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3322);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3262"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <text
+         style="font-size:98.26885986px;opacity:0.5;fill:#000000;display:inline"
+         y="115.2458"
+         x="71.771027"
+         id="text3264">
+        <tspan
+           id="tspan3266"
+           y="115.2458"
+           x="71.771027"
+           style="font-size:114.6470108px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+      </text>
+      <text
+         id="text3268"
+         x="71.771027"
+         y="117.2458"
+         style="font-size:98.26885986px;fill:#ffffff;display:inline">
+        <tspan
+           style="font-size:114.6470108px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           x="71.771027"
+           y="117.2458"
+           id="tspan3270"></tspan>
+      </text>
+    </g>
+    <g
+       style="display:inline"
+       id="g3397"
+       transform="translate(355.71429,-1.633857)">
+      <g
+         id="g3399"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3401"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+         id="g3403"
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3405"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <path
+         d="m 45.468923,85.285378 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.233117,-23.27006 56.158957,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.529682 -5.11946,27.769212 L 142.7387,233.12923 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 50.588383,113.05459 c -3.41297,-7.23953 -5.11946,-16.495922 -5.11946,-27.769212"
+         style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3437);fill-opacity:1;fill-rule:nonzero;stroke:none;display:inline;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+         id="path3407"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="csccccccccccc"
+         inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+         inkscape:export-xdpi="46.080002"
+         inkscape:export-ydpi="46.080002" />
+      <text
+         style="font-size:81.84208679px;opacity:0.5;fill:#000000;fill-opacity:1;display:inline"
+         y="116.48463"
+         x="87.387199"
+         id="text3409">
+        <tspan
+           id="tspan3411"
+           y="116.48463"
+           x="87.387199"
+           style="font-size:95.4824295px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+      </text>
+      <text
+         id="text3413"
+         x="87.387199"
+         y="118.71266"
+         style="font-size:81.84208679px;fill:#ffffff;display:inline">
+        <tspan
+           style="font-size:95.4824295px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           x="87.387199"
+           y="118.71266"
+           id="tspan3415"></tspan>
+      </text>
+    </g>
+    <g
+       style="display:inline"
+       id="g3449"
+       transform="translate(1320,-1.633857)">
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         id="g3451">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3453"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+         id="g3455"
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3457"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         id="g3459"
+         style="stroke:none;display:inline">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3494);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3461"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <path
+         inkscape:connector-curvature="0"
+         id="path3463"
+         d="m 92.891902,44.862499 c -2.879436,0 -5.197539,2.3181 -5.197539,5.197535 l 0,68.631116 c 0,2.87943 2.318103,5.19753 5.197539,5.19753 l 8.401698,0 c 2.87945,0 5.19755,-2.3181 5.19755,-5.19753 l 0,-27.287066 36.95862,0 0,27.250156 c 0,2.89811 2.32894,5.23444 5.22707,5.23444 l 8.34265,0 c 2.89808,0 5.22706,-2.33632 5.22706,-5.23444 l 0,-68.557303 c 0,-2.898098 -2.32898,-5.234438 -5.22706,-5.234438 l -8.34265,0 c -2.89813,0 -5.22707,2.33634 -5.22707,5.234438 l 0,27.250168 -36.95862,0 0,-27.287071 c 0,-2.879435 -2.3181,-5.197535 -5.19755,-5.197535 l -8.401698,0 z m -13.99053,9.398375 c -2.879436,0 -5.197539,2.318127 -5.197539,5.197537 l 0,17.888694 -4.008893,0 c -2.879435,0 -5.197538,2.318103 -5.197538,5.197539 l 0,3.6619 c 0,2.879435 2.318103,5.19754 5.197538,5.19754 l 4.008893,0 0,17.888686 c 0,2.87942 2.318103,5.19752 5.197539,5.19755 l 3.935068,0 c 0.105517,-6e-5 0.213542,-0.008 0.317462,-0.0147 l 0,-60.19986 c -0.103919,-0.0062 -0.211946,-0.0148 -0.317462,-0.0148 l -3.935068,0 z m 88.203088,0 c -0.10545,0 -0.21353,0.0086 -0.31748,0.0148 l 0,60.199856 c 0.10397,0.007 0.21198,0.0147 0.31748,0.0147 l 3.93504,0 c 2.87946,0 5.19756,-2.31812 5.19756,-5.19753 l 0,-17.888698 4.06797,0 c 2.87944,0 5.19756,-2.318102 5.19756,-5.197538 l 0,-3.661899 c 0,-2.879436 -2.31812,-5.197539 -5.19756,-5.197539 l -4.06797,0 0,-17.88869 c 0,-2.879417 -2.3181,-5.197542 -5.19756,-5.197542 l -3.93504,0 z"
+         style="opacity:0.5;fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+      <path
+         style="fill:#ffffff;fill-opacity:1;stroke:none;display:inline"
+         d="m 92.891902,46.862499 c -2.879436,0 -5.197539,2.3181 -5.197539,5.197535 l 0,68.631116 c 0,2.87943 2.318103,5.19753 5.197539,5.19753 l 8.401698,0 c 2.87945,0 5.19755,-2.3181 5.19755,-5.19753 l 0,-27.287066 36.95862,0 0,27.250156 c 0,2.89811 2.32894,5.23444 5.22707,5.23444 l 8.34265,0 c 2.89808,0 5.22706,-2.33632 5.22706,-5.23444 l 0,-68.557303 c 0,-2.898098 -2.32898,-5.234438 -5.22706,-5.234438 l -8.34265,0 c -2.89813,0 -5.22707,2.33634 -5.22707,5.234438 l 0,27.250168 -36.95862,0 0,-27.287071 c 0,-2.879435 -2.3181,-5.197535 -5.19755,-5.197535 l -8.401698,0 z m -13.99053,9.398375 c -2.879436,0 -5.197539,2.318127 -5.197539,5.197537 l 0,17.888694 -4.008893,0 c -2.879435,0 -5.197538,2.318103 -5.197538,5.197539 l 0,3.6619 c 0,2.879435 2.318103,5.19754 5.197538,5.19754 l 4.008893,0 0,17.888686 c 0,2.87942 2.318103,5.19752 5.197539,5.19755 l 3.935068,0 c 0.105517,-6e-5 0.213542,-0.008 0.317462,-0.0147 l 0,-60.19986 c -0.103919,-0.0062 -0.211946,-0.0148 -0.317462,-0.0148 l -3.935068,0 z m 88.203088,0 c -0.10545,0 -0.21353,0.0086 -0.31748,0.0148 l 0,60.199856 c 0.10397,0.007 0.21198,0.0147 0.31748,0.0147 l 3.93504,0 c 2.87946,0 5.19756,-2.31812 5.19756,-5.19753 l 0,-17.888698 4.06797,0 c 2.87944,0 5.19756,-2.318102 5.19756,-5.197538 l 0,-3.661899 c 0,-2.879436 -2.31812,-5.197539 -5.19756,-5.197539 l -4.06797,0 0,-17.88869 c 0,-2.879417 -2.3181,-5.197542 -5.19756,-5.197542 l -3.93504,0 z"
+         id="path3465"
+         inkscape:connector-curvature="0" />
+    </g>
+    <g
+       transform="translate(279.56169,-224.1143)"
+       style="display:inline"
+       id="g3508">
+      <g
+         id="g3510"
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3512"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+         id="g3514"
+         transform="matrix(1.0224869,0,0,0.04868355,-9.94425,447.39661)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3516"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         id="g3518"
+         style="stroke:none">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3574);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3520"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <text
+         style="font-size:84.99170685px;opacity:0.5;fill:#000000"
+         y="335.52203"
+         x="393.19464"
+         id="text3522">
+        <tspan
+           id="tspan3524"
+           y="335.52203"
+           x="393.19464"
+           style="font-size:99.15699768px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+      </text>
+      <text
+         id="text3526"
+         x="393.19464"
+         y="337.52203"
+         style="font-size:84.99170685px;fill:#ffffff">
+        <tspan
+           style="font-size:99.15699768px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           x="393.19464"
+           y="337.52203"
+           id="tspan3528"></tspan>
+      </text>
+    </g>
+    <g
+       style="display:inline"
+       id="g3588"
+       transform="translate(1078.9286,-1.633857)">
+      <g
+         style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+         id="g3590"
+         transform="translate(-317.22403,-222.48044)">
+        <path
+           inkscape:export-ydpi="46.080002"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:connector-curvature="0"
+           id="path3592"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+      </g>
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         id="g3594"
+         style="stroke:none">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3665);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3596"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+         id="g3598"
+         style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3600"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <g
+         transform="translate(-317.22403,-222.48044)"
+         id="g3602"
+         style="stroke:none;display:inline">
+        <path
+           d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient3667);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3604"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+      </g>
+      <path
+         id="path3606"
+         d="m 127.22038,30.715127 c -19.17939,0 -29.555135,12.142976 -29.555135,25.700826 0,10.321528 7.394205,21.96577 22.648825,21.96577 l 3.85973,0 c 0,0 -1.05167,2.553278 -1.05708,5.019818 0,3.637485 1.30645,5.681186 4.08198,8.825357 -26.24835,1.599182 -36.797559,12.186332 -36.797559,23.564962 0,9.96374 9.540916,19.77028 29.593079,19.77028 23.73845,0 36.0332,-13.17838 36.0332,-26.11282 0,-9.11809 -4.54277,-14.11621 -16.04607,-22.735562 -3.38268,-2.629169 -4.03863,-4.30425 -4.03863,-6.272061 0,-2.818912 1.68593,-4.683718 2.30391,-5.388446 1.08963,-1.149248 2.97612,-2.461124 3.68085,-3.089953 3.86515,-3.274262 9.32407,-8.120611 9.32407,-17.791628 0,-6.635269 -2.75927,-12.343551 -9.0476,-17.688629 l 7.67609,0 5.76792,-5.767914 -28.42214,0 z m -5.29086,4.315093 c 3.48026,0 6.3859,1.23056 9.45417,3.783839 3.40437,3.06827 8.8416,11.313567 8.8416,21.515837 0,11.009989 -8.55429,14.024051 -13.18379,14.024051 -2.26598,0 -4.98189,-0.634253 -7.28037,-2.206339 -5.10656,-3.312208 -10.17516,-12.126706 -10.17516,-22.61629 0,-9.465016 5.6378,-14.501098 12.34355,-14.501098 z m 7.59478,61.37623 c 1.46366,0 2.51532,0.11926 2.51532,0.11926 0,0 3.45316,2.46655 5.8655,4.30967 5.61613,4.43979 9.11808,7.83331 9.11808,13.87771 0,8.31035 -7.70862,14.82634 -20.19312,14.82634 -13.70422,0 -24.17754,-6.38048 -24.17754,-16.79958 0,-8.63018 7.17737,-16.05692 26.87176,-16.3334 z"
+         inkscape:connector-curvature="0"
+         style="opacity:0.5;fill:#000000" />
+      <path
+         style="fill:url(#linearGradient3669);fill-opacity:1"
+         inkscape:connector-curvature="0"
+         d="m 127.22038,33.957513 c -19.17939,0 -29.555135,12.142976 -29.555135,25.700826 0,10.321528 7.394205,21.96577 22.648825,21.96577 l 3.85973,0 c 0,0 -1.05167,2.553278 -1.05708,5.019818 0,3.637485 1.30645,5.681186 4.08198,8.825357 -26.24835,1.599182 -36.797559,12.186336 -36.797559,23.564966 0,9.96374 9.540916,19.77028 29.593079,19.77028 23.73845,0 36.0332,-13.17838 36.0332,-26.11282 0,-9.11809 -4.54277,-14.116218 -16.04607,-22.735566 -3.38268,-2.629169 -4.03863,-4.30425 -4.03863,-6.272061 0,-2.818912 1.68593,-4.683718 2.30391,-5.388446 1.08963,-1.149248 2.97612,-2.461124 3.68085,-3.089953 3.86515,-3.274262 9.32407,-8.120611 9.32407,-17.791628 0,-6.635269 -2.75927,-12.343551 -9.0476,-17.688629 l 7.67609,0 5.76792,-5.767914 -28.42214,0 z m -5.29086,4.315093 c 3.48026,0 6.3859,1.23056 9.45417,3.783839 3.40437,3.06827 8.8416,11.313567 8.8416,21.515837 0,11.009989 -8.55429,14.024051 -13.18379,14.024051 -2.26598,0 -4.98189,-0.634253 -7.28037,-2.206339 -5.10656,-3.312208 -10.17516,-12.126706 -10.17516,-22.61629 0,-9.465016 5.6378,-14.501098 12.34355,-14.501098 z m 7.59478,61.37623 c 1.46366,0 2.51532,0.11926 2.51532,0.11926 0,0 3.45316,2.466554 5.8655,4.309674 5.61613,4.43979 9.11808,7.83331 9.11808,13.87771 0,8.31035 -7.70862,14.82634 -20.19312,14.82634 -13.70422,0 -24.17754,-6.38048 -24.17754,-16.79958 0,-8.63018 7.17737,-16.056924 26.87176,-16.333404 z"
+         id="path3608" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-style:normal;font-weight:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="1362.8571"
+       y="1.428573"
+       id="text3671"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan3673"
+         x="1362.8571"
+         y="1.428573" /></text>
+    <g
+       id="g4723"
+       transform="matrix(0.92753551,0,0,0.92753551,75.693596,99.089336)">
+      <g
+         style="display:inline"
+         id="g3759"
+         transform="matrix(0.62651816,0,0,0.62651816,1126.307,1043.6827)">
+        <g
+           style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+           id="g3761"
+           transform="translate(-317.22403,-222.48044)">
+          <path
+             inkscape:export-ydpi="46.080002"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:connector-curvature="0"
+             id="path3763"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+        </g>
+        <g
+           transform="translate(-317.22403,-222.48044)"
+           id="g3765"
+           style="stroke:none">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4781);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3767"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <g
+           transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+           id="g3769"
+           style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3771"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <g
+           transform="translate(-317.22403,-222.48044)"
+           id="g3773"
+           style="stroke:none;display:inline">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4783);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3775"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <path
+           id="path3777"
+           d="m 127.22038,30.715127 c -19.17939,0 -29.555135,12.142976 -29.555135,25.700826 0,10.321528 7.394205,21.96577 22.648825,21.96577 l 3.85973,0 c 0,0 -1.05167,2.553278 -1.05708,5.019818 0,3.637485 1.30645,5.681186 4.08198,8.825357 -26.24835,1.599182 -36.797559,12.186332 -36.797559,23.564962 0,9.96374 9.540916,19.77028 29.593079,19.77028 23.73845,0 36.0332,-13.17838 36.0332,-26.11282 0,-9.11809 -4.54277,-14.11621 -16.04607,-22.735562 -3.38268,-2.629169 -4.03863,-4.30425 -4.03863,-6.272061 0,-2.818912 1.68593,-4.683718 2.30391,-5.388446 1.08963,-1.149248 2.97612,-2.461124 3.68085,-3.089953 3.86515,-3.274262 9.32407,-8.120611 9.32407,-17.791628 0,-6.635269 -2.75927,-12.343551 -9.0476,-17.688629 l 7.67609,0 5.76792,-5.767914 -28.42214,0 z m -5.29086,4.315093 c 3.48026,0 6.3859,1.23056 9.45417,3.783839 3.40437,3.06827 8.8416,11.313567 8.8416,21.515837 0,11.009989 -8.55429,14.024051 -13.18379,14.024051 -2.26598,0 -4.98189,-0.634253 -7.28037,-2.206339 -5.10656,-3.312208 -10.17516,-12.126706 -10.17516,-22.61629 0,-9.465016 5.6378,-14.501098 12.34355,-14.501098 z m 7.59478,61.37623 c 1.46366,0 2.51532,0.11926 2.51532,0.11926 0,0 3.45316,2.46655 5.8655,4.30967 5.61613,4.43979 9.11808,7.83331 9.11808,13.87771 0,8.31035 -7.70862,14.82634 -20.19312,14.82634 -13.70422,0 -24.17754,-6.38048 -24.17754,-16.79958 0,-8.63018 7.17737,-16.05692 26.87176,-16.3334 z"
+           inkscape:connector-curvature="0"
+           style="opacity:0.5;fill:#000000" />
+        <path
+           style="fill:url(#linearGradient4785);fill-opacity:1"
+           inkscape:connector-curvature="0"
+           d="m 127.22038,33.957513 c -19.17939,0 -29.555135,12.142976 -29.555135,25.700826 0,10.321528 7.394205,21.96577 22.648825,21.96577 l 3.85973,0 c 0,0 -1.05167,2.553278 -1.05708,5.019818 0,3.637485 1.30645,5.681186 4.08198,8.825357 -26.24835,1.599182 -36.797559,12.186336 -36.797559,23.564966 0,9.96374 9.540916,19.77028 29.593079,19.77028 23.73845,0 36.0332,-13.17838 36.0332,-26.11282 0,-9.11809 -4.54277,-14.116218 -16.04607,-22.735566 -3.38268,-2.629169 -4.03863,-4.30425 -4.03863,-6.272061 0,-2.818912 1.68593,-4.683718 2.30391,-5.388446 1.08963,-1.149248 2.97612,-2.461124 3.68085,-3.089953 3.86515,-3.274262 9.32407,-8.120611 9.32407,-17.791628 0,-6.635269 -2.75927,-12.343551 -9.0476,-17.688629 l 7.67609,0 5.76792,-5.767914 -28.42214,0 z m -5.29086,4.315093 c 3.48026,0 6.3859,1.23056 9.45417,3.783839 3.40437,3.06827 8.8416,11.313567 8.8416,21.515837 0,11.009989 -8.55429,14.024051 -13.18379,14.024051 -2.26598,0 -4.98189,-0.634253 -7.28037,-2.206339 -5.10656,-3.312208 -10.17516,-12.126706 -10.17516,-22.61629 0,-9.465016 5.6378,-14.501098 12.34355,-14.501098 z m 7.59478,61.37623 c 1.46366,0 2.51532,0.11926 2.51532,0.11926 0,0 3.45316,2.466554 5.8655,4.309674 5.61613,4.43979 9.11808,7.83331 9.11808,13.87771 0,8.31035 -7.70862,14.82634 -20.19312,14.82634 -13.70422,0 -24.17754,-6.38048 -24.17754,-16.79958 0,-8.63018 7.17737,-16.056924 26.87176,-16.333404 z"
+           id="path3779" />
+      </g>
+      <g
+         style="display:inline"
+         id="g3677"
+         transform="matrix(0.83937446,0,0,0.83937446,1019.4089,1007.7599)">
+        <g
+           transform="translate(-317.22403,-222.48044)"
+           style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+           id="g3679">
+          <path
+             inkscape:export-ydpi="46.080002"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:connector-curvature="0"
+             id="path3681"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+        </g>
+        <g
+           transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+           id="g3683"
+           style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3685"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <g
+           transform="translate(-317.22403,-222.48044)"
+           id="g3687"
+           style="fill:url(#linearGradient4789);fill-opacity:1;stroke:none;display:inline">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4787);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3689"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <text
+           style="font-size:98.26885986px;opacity:0.5;fill:#000000;display:inline"
+           y="115.2458"
+           x="71.771027"
+           id="text3691">
+          <tspan
+             id="tspan3693"
+             y="115.2458"
+             x="71.771027"
+             style="font-size:114.6470108px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+        </text>
+        <text
+           id="text3695"
+           x="71.771027"
+           y="117.2458"
+           style="font-size:98.26885986px;fill:#ffffff;display:inline">
+          <tspan
+             style="font-size:114.6470108px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             x="71.771027"
+             y="117.2458"
+             id="tspan3697"></tspan>
+        </text>
+      </g>
+      <g
+         style="display:inline"
+         id="g3699"
+         transform="matrix(0.62651816,0,0,0.62651816,776.13855,1043.6827)">
+        <g
+           id="g3701"
+           style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+           transform="translate(-317.22403,-222.48044)">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3703"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <g
+           style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+           id="g3705"
+           transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)">
+          <path
+             inkscape:export-ydpi="46.080002"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:connector-curvature="0"
+             id="path3707"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+        </g>
+        <path
+           d="m 45.468923,85.285378 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.233117,-23.27006 56.158957,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.529682 -5.11946,27.769212 L 142.7387,233.12923 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 50.588383,113.05459 c -3.41297,-7.23953 -5.11946,-16.495922 -5.11946,-27.769212"
+           style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4791);fill-opacity:1;fill-rule:nonzero;stroke:none;display:inline;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+           id="path3709"
+           inkscape:connector-curvature="0"
+           sodipodi:nodetypes="csccccccccccc"
+           inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+           inkscape:export-xdpi="46.080002"
+           inkscape:export-ydpi="46.080002" />
+        <text
+           style="font-size:81.84208679px;opacity:0.5;fill:#000000;fill-opacity:1;display:inline"
+           y="116.48463"
+           x="87.387199"
+           id="text3711">
+          <tspan
+             id="tspan3713"
+             y="116.48463"
+             x="87.387199"
+             style="font-size:95.4824295px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+        </text>
+        <text
+           id="text3715"
+           x="87.387199"
+           y="118.71266"
+           style="font-size:81.84208679px;fill:#ffffff;display:inline">
+          <tspan
+             style="font-size:95.4824295px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             x="87.387199"
+             y="118.71266"
+             id="tspan3717"></tspan>
+        </text>
+      </g>
+      <g
+         transform="matrix(0.83937446,0,0,0.83937446,563.5529,821.01548)"
+         style="display:inline"
+         id="g3737">
+        <g
+           id="g3739"
+           style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3741"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <g
+           style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)"
+           id="g3743"
+           transform="matrix(1.0224869,0,0,0.04868355,-9.94425,447.39661)">
+          <path
+             inkscape:export-ydpi="46.080002"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:connector-curvature="0"
+             id="path3745"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+        </g>
+        <g
+           id="g3747"
+           style="stroke:none">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4793);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3749"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <text
+           style="font-size:84.99170685px;opacity:0.5;fill:#000000"
+           y="335.52203"
+           x="393.19464"
+           id="text3751">
+          <tspan
+             id="tspan3753"
+             y="335.52203"
+             x="393.19464"
+             style="font-size:99.15699768px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"></tspan>
+        </text>
+        <text
+           id="text3755"
+           x="393.19464"
+           y="337.52203"
+           style="font-size:84.99170685px;fill:#ffffff">
+          <tspan
+             style="font-size:99.15699768px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             x="393.19464"
+             y="337.52203"
+             id="tspan3757"></tspan>
+        </text>
+      </g>
+      <g
+         style="display:inline"
+         id="g3719"
+         transform="matrix(1.427116,0,0,1.427116,851.148,899.75692)">
+        <g
+           transform="translate(-317.22403,-222.48044)"
+           style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;display:inline"
+           id="g3721">
+          <path
+             inkscape:export-ydpi="46.080002"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:connector-curvature="0"
+             id="path3723"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:4;stroke-opacity:0.50196078;stroke-dasharray:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921" />
+        </g>
+        <g
+           transform="matrix(1.0224869,0,0,0.04868355,-327.16828,224.91617)"
+           id="g3725"
+           style="opacity:0.5;fill:#000000;stroke:none;display:inline;filter:url(#filter4260)">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:#000000;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3727"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <g
+           transform="translate(-317.22403,-222.48044)"
+           id="g3729"
+           style="stroke:none;display:inline">
+          <path
+             d="m 362.7948,307.76582 c 0,-21.92561 7.75675,-40.64524 23.27028,-56.15894 15.51348,-15.51331 34.23311,-23.27006 56.15895,-23.27028 21.92567,2.2e-4 40.6453,7.75697 56.15894,23.27028 15.51337,15.5137 23.27012,34.23333 23.27028,56.15894 -1.6e-4,11.27329 -1.70664,20.52968 -5.11946,27.76921 l -56.46922,120.07464 c -1.65487,3.41297 -4.13703,6.10197 -7.44649,8.06704 -3.20621,1.96502 -6.67089,2.94754 -10.39405,2.94756 -3.72333,-2e-5 -7.23972,-0.98254 -10.5492,-2.94756 -3.20619,-1.96507 -5.58493,-4.65407 -7.13622,-8.06704 L 367.91426,335.53503 c -3.41297,-7.23953 -5.11946,-16.49592 -5.11946,-27.76921"
+             style="font-size:278.00228882px;font-variant:normal;font-weight:normal;writing-mode:lr-tb;fill:url(#linearGradient4795);fill-opacity:1;fill-rule:nonzero;stroke:none;font-family:FontAwesome;-inkscape-font-specification:FontAwesome"
+             id="path3731"
+             inkscape:connector-curvature="0"
+             sodipodi:nodetypes="csccccccccccc"
+             inkscape:export-filename="/media/data/tglab/projects/codeigniter/fusion/assets/img/nearby_accounts/marker-gray.png"
+             inkscape:export-xdpi="46.080002"
+             inkscape:export-ydpi="46.080002" />
+        </g>
+        <path
+           inkscape:connector-curvature="0"
+           id="path3733"
+           d="m 92.891902,44.862499 c -2.879436,0 -5.197539,2.3181 -5.197539,5.197535 l 0,68.631116 c 0,2.87943 2.318103,5.19753 5.197539,5.19753 l 8.401698,0 c 2.87945,0 5.19755,-2.3181 5.19755,-5.19753 l 0,-27.287066 36.95862,0 0,27.250156 c 0,2.89811 2.32894,5.23444 5.22707,5.23444 l 8.34265,0 c 2.89808,0 5.22706,-2.33632 5.22706,-5.23444 l 0,-68.557303 c 0,-2.898098 -2.32898,-5.234438 -5.22706,-5.234438 l -8.34265,0 c -2.89813,0 -5.22707,2.33634 -5.22707,5.234438 l 0,27.250168 -36.95862,0 0,-27.287071 c 0,-2.879435 -2.3181,-5.197535 -5.19755,-5.197535 l -8.401698,0 z m -13.99053,9.398375 c -2.879436,0 -5.197539,2.318127 -5.197539,5.197537 l 0,17.888694 -4.008893,0 c -2.879435,0 -5.197538,2.318103 -5.197538,5.197539 l 0,3.6619 c 0,2.879435 2.318103,5.19754 5.197538,5.19754 l 4.008893,0 0,17.888686 c 0,2.87942 2.318103,5.19752 5.197539,5.19755 l 3.935068,0 c 0.105517,-6e-5 0.213542,-0.008 0.317462,-0.0147 l 0,-60.19986 c -0.103919,-0.0062 -0.211946,-0.0148 -0.317462,-0.0148 l -3.935068,0 z m 88.203088,0 c -0.10545,0 -0.21353,0.0086 -0.31748,0.0148 l 0,60.199856 c 0.10397,0.007 0.21198,0.0147 0.31748,0.0147 l 3.93504,0 c 2.87946,0 5.19756,-2.31812 5.19756,-5.19753 l 0,-17.888698 4.06797,0 c 2.87944,0 5.19756,-2.318102 5.19756,-5.197538 l 0,-3.661899 c 0,-2.879436 -2.31812,-5.197539 -5.19756,-5.197539 l -4.06797,0 0,-17.88869 c 0,-2.879417 -2.3181,-5.197542 -5.19756,-5.197542 l -3.93504,0 z"
+           style="opacity:0.5;fill:#000000;fill-opacity:1;stroke:none;display:inline" />
+        <path
+           style="fill:#ffffff;fill-opacity:1;stroke:none;display:inline"
+           d="m 92.891902,46.862499 c -2.879436,0 -5.197539,2.3181 -5.197539,5.197535 l 0,68.631116 c 0,2.87943 2.318103,5.19753 5.197539,5.19753 l 8.401698,0 c 2.87945,0 5.19755,-2.3181 5.19755,-5.19753 l 0,-27.287066 36.95862,0 0,27.250156 c 0,2.89811 2.32894,5.23444 5.22707,5.23444 l 8.34265,0 c 2.89808,0 5.22706,-2.33632 5.22706,-5.23444 l 0,-68.557303 c 0,-2.898098 -2.32898,-5.234438 -5.22706,-5.234438 l -8.34265,0 c -2.89813,0 -5.22707,2.33634 -5.22707,5.234438 l 0,27.250168 -36.95862,0 0,-27.287071 c 0,-2.879435 -2.3181,-5.197535 -5.19755,-5.197535 l -8.401698,0 z m -13.99053,9.398375 c -2.879436,0 -5.197539,2.318127 -5.197539,5.197537 l 0,17.888694 -4.008893,0 c -2.879435,0 -5.197538,2.318103 -5.197538,5.197539 l 0,3.6619 c 0,2.879435 2.318103,5.19754 5.197538,5.19754 l 4.008893,0 0,17.888686 c 0,2.87942 2.318103,5.19752 5.197539,5.19755 l 3.935068,0 c 0.105517,-6e-5 0.213542,-0.008 0.317462,-0.0147 l 0,-60.19986 c -0.103919,-0.0062 -0.211946,-0.0148 -0.317462,-0.0148 l -3.935068,0 z m 88.203088,0 c -0.10545,0 -0.21353,0.0086 -0.31748,0.0148 l 0,60.199856 c 0.10397,0.007 0.21198,0.0147 0.31748,0.0147 l 3.93504,0 c 2.87946,0 5.19756,-2.31812 5.19756,-5.19753 l 0,-17.888698 4.06797,0 c 2.87944,0 5.19756,-2.318102 5.19756,-5.197538 l 0,-3.661899 c 0,-2.879436 -2.31812,-5.197539 -5.19756,-5.197539 l -4.06797,0 0,-17.88869 c 0,-2.879417 -2.3181,-5.197542 -5.19756,-5.197542 l -3.93504,0 z"
+           id="path3735"
+           inkscape:connector-curvature="0" />
+      </g>
+      <text
+         sodipodi:linespacing="125%"
+         id="text3797"
+         y="1466.9281"
+         x="1043.0454"
+         style="font-size:242.82807922px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Conduit ITC Light;-inkscape-font-specification:'Conduit ITC Light,'"
+         xml:space="preserve"><tspan
+           y="1466.9281"
+           x="1043.0454"
+           id="tspan3799"
+           sodipodi:role="line">Nearby</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:182.45057678px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:125%;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;font-family:Conduit ITC Light;-inkscape-font-specification:'Conduit ITC Light,'"
+         x="1048.0734"
+         y="1628.4161"
+         id="text3801"
+         sodipodi:linespacing="125%"><tspan
+           sodipodi:role="line"
+           id="tspan3803"
+           x="1048.0734"
+           y="1628.4161">Accounts</tspan></text>
+    </g>
+  </g>
+</svg>

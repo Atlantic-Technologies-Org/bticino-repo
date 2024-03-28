@@ -1,0 +1,92 @@
+<apex:page standardController="Account" extensions="ModificaProprietarioImpiantoController" id="thisPage">
+    
+    <apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+    <apex:sectionHeader title="Gestione Proprietario" subtitle="Modifica Proprietario dell'impianto"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+    
+    <apex:form id="theForm">
+    <apex:pageBlock title="" mode="edit" id="block">
+    
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva"/>
+            <apex:commandButton action="{!deleteCli}" value="Elimina"/>
+            <apex:commandButton action="{!cancel}" value="Annulla"/>
+        </apex:pageBlockButtons>
+        
+        <apex:pageBlockSection id="pbsCliFin" title="Proprietario" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem >
+                <span id="project_help" class="helpButton">
+                    Cliente a CRM
+                    <img class="helpOrb" style="margin-right:5px" title="E'possibile selezionare il Proprietario nella categoria Clienti Finali a CRM, in questo caso verranno riportati in automatico tutti i campi di dettaglio presenti a sistema." src="/s.gif"/>
+                </span>
+                <apex:inputField value="{!assetOrig.Z_Cliente_Finale__c}" required="false">
+                </apex:inputField>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiCliFin" >
+                <apex:outputLabel value="Titolare Contratto"/>
+                <apex:inputCheckBox onclick="selChkBoxClFin()" value="{!assetOrig.Z_Flag_Titolare_Cliente_Finale__c}" id="chkBoxTitClFin" required="false" disabled="true"/>
+            </apex:pageBlockSectionItem>    
+            <apex:pageBlockSectionItem >
+                <span id="project_help" class="helpButton">
+                    Cliente non Fatturabile
+                    <img class="helpOrb" style="margin-right:5px" title="Ragione Sociale del Proprietario nel caso in cui non occorra che sia fatturabile." src="/s.gif"/>
+                </span>
+                <apex:inputField value="{!assetOrig.Z_Ragione_Sociale_Proprietario__c}" required="false">
+                </apex:inputField>
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value=""/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Cognome"/>
+                <apex:inputField value="{!assetOrig.Z_Cognome_Cliente_Finale__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Nome"/>
+                <apex:inputField value="{!assetOrig.Z_Nome_Cliente_Finale__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Via/Piazza"/>
+                <apex:inputField value="{!assetOrig.Z_Indirizzo_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="CAP"/>
+                <apex:inputField value="{!assetOrig.Z_CAP_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Località"/>
+                <apex:inputField value="{!assetOrig.Z_Localita_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Provincia"/>
+                <apex:inputField value="{!assetOrig.Z_Provincia_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Telefono"/>
+                <apex:inputField value="{!assetOrig.Z_Telefono_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Fax"/>
+                <apex:inputField value="{!assetOrig.Z_Fax_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Codice Fiscale"/>
+                <apex:inputField value="{!assetOrig.Z_Codice_Fiscale_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Email"/>
+                <apex:inputField value="{!assetOrig.Z_Email_Proprietario__c}" required="false"/>
+            </apex:pageBlockSectionItem>
+                       
+       </apex:pageBlockSection>  
+    </apex:pageBlock>
+    </apex:form> 
+</apex:page>

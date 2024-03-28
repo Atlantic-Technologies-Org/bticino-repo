@@ -1,0 +1,3 @@
+<aura:event type="COMPONENT" description="DELETE ROW IN OPP LINE ITEM WR">
+    <aura:attribute name="elementToEdit" type="String"/>
+</aura:event>

@@ -1,0 +1,77 @@
+<apex:page controller="SelezionePrdServizio" tabStyle="Product2" id="thePage" showHeader="false" sidebar="false">
+    <script>
+        function DisableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=true;
+        }
+        
+        function EnableButton()
+        {
+            document.getElementById({!$Component.seleziona}).disabled=false;
+        }        
+    </script>
+    
+    <div style="height:480px;overflow:scroll;">
+    
+    	<apex:sectionHeader title="Selezionare il Prodotto/Servizio da inserire" subtitle="Selezione Prodotto/Servizio"/>
+   		<apex:form id="theForm">
+
+	        <apex:pageBlock title="Elenco Prodotti/Servizi" mode="edit" id="theBlock">
+	        
+	            <apex:actionStatus id="statusSalvataggio" onstart="DisableButton()" onstop="EnableButton()">
+	                <apex:facet name="start">                   
+	                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+	                </apex:facet>
+	            </apex:actionStatus>
+	
+	            <!--apex:pageBlockButtons >
+	                <apex:commandButton action="{!save}" value="Inserisci" id="inserisci"  reRender="thePage:theForm:theBlock:panelRisultati, thePage:theForm:theBlock:theMessage" status="statusSalvataggio"/>
+	                <apex:commandButton action="{!cancel}" value="Annulla"/>
+	            </apex:pageBlockButtons-->
+	            
+	            <apex:pageMessages rendered="true" id="theMessage"/>
+	
+				
+		            <apex:pageblockSection columns="1">
+		                <apex:pageblockTable value="{!PrdServ}" var="ps">
+		                   
+		                    <apex:column headerValue="Prodotto/Servizio">
+		                    <apex:outputLink onclick="top.window.opener.lookupPick2('thisPage:theForm','thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd_lkid','thisPage:theForm:block:pbsInfoContr:pbsiPrdServ:itCodPrd','{!ps.Id}','{!ps.Name}',false)">
+		                    {!ps.Name}                           
+		                    </apex:outputLink>
+		
+		                    </apex:column>
+		                    
+		                    <apex:column >
+		                        <apex:facet name="header">Codice</apex:facet>
+		                        <apex:outputText value="{!ps.ProductCode}" id="prdCode" style="width:65px;"/>
+		                    </apex:column>
+		
+		                    <!--apex:column >
+		                        <apex:facet name="header">Macrofamiglia</apex:facet>
+		                        <apex:outputText value="{!ps.Z_Macrofamiglia__r.Name}" id="Macrofam" style="width:65px;"/>
+		                    </apex:column>
+		
+		                    <apex:column >
+		                        <apex:facet name="header">Squadra</apex:facet>
+		                        <apex:outputText value="{!ps.Z_Squadra__r.Name}" id="Squadra" style="width:65px;"/>
+		                    </apex:column>
+		
+		                    <apex:column >
+		                        <apex:facet name="header">Gruppo</apex:facet>
+		                        <apex:outputText value="{!ps.Z_Gruppo__r.Name}" id="Gruppo" style="width:65px;"/>
+		                    </apex:column-->
+		
+		                    <apex:column >
+		                        <apex:facet name="header">SottoGruppo</apex:facet>
+		                        <apex:outputText value="{!ps.Z_Sottogruppo__r.Name}" id="SottoGruppo" style="width:65px;"/>
+		                    </apex:column>
+		                   
+		                </apex:pageblockTable>
+		            </apex:pageblockSection>
+	
+	        </apex:pageBlock>
+
+   		</apex:form>
+    </div>
+</apex:page>

@@ -1,0 +1,52 @@
+<apex:page controller="gestioneParcoUtenti" sidebar="true" id="page" lightningStylesheets="true">
+    <style type="text/css">
+    .buttons { width: 250px;  } 
+    .header { font-weight: bold; }
+    .desc { font-style: italic; }
+    </style>
+    
+    <apex:sectionHeader title="Gestione Parco Clienti" id="section_header" subtitle="{!region}" />
+    <apex:form id="form">
+        <apex:pageblock title="{!info}" id="block">
+            <apex:pageMessage title="{!infoMSG}" severity="info" strength="2"/>                       
+            <apex:panelGrid columns="4" id="secondGrid" cellpadding="10" cellspacing="10">
+                            
+                <apex:outputLabel value="Area" styleClass="labelCol" for="campoRegion"/>
+                <apex:selectList value="{!selectedRegion}"  multiselect="false" size="1">
+                     <apex:selectOptions value="{!lRegion}"/>   
+                </apex:selectList>
+                <!--apex:commandButton styleClass="buttons" value="Verifica Coinvolgimenti e Titolarità" action="{!pageVerifiche}" style="color:#E42217"/-->
+                <apex:commandButton styleClass="buttons" value="Gestione Coinvolgimenti e Titolarità" rendered="{!isRMoSEGoDIY}" action="{!pageDimissionario}" style="color:#00B100"/>
+                <span id="project_help" class="helpButton" style="{!IF(isRMoSEGoDIY,'','visibility:hidden')}">
+                    <img class="helpOrb" title="Consente di aggiornare il titolare di Progetti e Trattative nel caso di utenti dimissionari e non, Team Clienti e Team Vendite in cui è coinvolto, Clienti Coinvolti e Team Azione di progetti di cui non è titolare" src="/s.gif"/>
+                </span>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <!--apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/-->
+                <apex:commandButton styleClass="buttons" value="Trasferisci da Area a FTC" action="{!pageRegion_FTC}"/>
+                <span id="project_help" class="helpButton">
+                    <img class="helpOrb" title="Consente di aggiornare l'utente titolare di Clienti e Nominativi, il titolare ed il venditore associato di Clienti Coinvolti e l'utente in Team Azione" src="/s.gif"/>
+                </span>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <!--apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/-->
+                <apex:commandButton styleClass="buttons" value="Trasferisci da FTC a Area" action="{!pageFTC_Region}"/>
+                <span id="project_help" class="helpButton">
+                    <img class="helpOrb" title="Consente di assegnare all'area Clienti, Nominativi e Clienti Coinvolti, sostituendo il venditore associato con il titolare del progetto e cancellando l'utente in Team Azione" src="/s.gif"/>
+                </span>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <!--apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/-->
+                <apex:commandButton styleClass="buttons" value="Trasferisci da FTC a FTC" rendered="{!isRMoSEGoDIY}" action="{!pageFTC_FTC}"/>
+                <span id="project_help" class="helpButton" style="{!IF(isRMoSEGoDIY,'','visibility:hidden')}">
+                    <img class="helpOrb" title="Consente di cambiare l'utente titolare di Clienti e Nominativi, il titolare ed il venditore associato di Clienti Coinvolti e l'utente in Team Azione" src="/s.gif"/>
+                </span>
+                 
+                <!--apex:outputLabel value="" styleClass="labelNull" for="campoVuoto"/>
+                <apex:outputLabel value="Clienti Grande Distribuzione" style="text-align:right" styleClass="labelDIY" for="campoFlagDIY"/>
+                <apex:inputcheckbox value="{!isDIY}" disabled="{!isDIY}" style="text-align:left"/-->
+            </apex:panelGrid>
+  
+        </apex:pageBlock>    
+    </apex:form>
+</apex:page>

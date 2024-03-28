@@ -1,0 +1,72 @@
+<aura:component controller="IscrizioneCorsi"
+	implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+	access="global">
+	<!--<aura:handler name="init" action="{!c.init}" value="{!this}" />-->
+	<aura:attribute name="item" type="Object" />
+	<aura:attribute name="recordId" type="String" />
+	<aura:attribute name="objType" type="String" />
+	<aura:attribute name="contactEmail" type="String" />
+    <aura:attribute name="contactCell" type="String" />
+
+	<div class="slds-tile slds-media ">
+		<div class="slds-media__figure" onclick="{!c.sendInv}">
+			<!--<c:svgIcon svgPath="/resource/slds213/assets/icons/standard-sprite/svg/symbols.svg#campaign" size="medium" category="standard" name="campaign" assistiveText="Corso" />-->
+			<aura:if isTrue="{!v.item.invitato}">
+				<lightning:icon iconName="action:approval" size="medium"
+					alternativeText="Invited" />
+				<!--<c:svgIcon svgPath="/resource/slds213/assets/icons/action-sprite/svg/symbols.svg#approval" size="medium" category="action" name="approval" assistiveText="Selezionato" />-->
+				<aura:set attribute="else">
+					<lightning:icon iconName="action:email" size="medium"
+						alternativeText="Send Invitation" />
+					<!--<c:svgIcon svgPath="/resource/slds213/assets/icons/action-sprite/svg/symbols.svg#email" size="medium" category="action" name="email" assistiveText="Corso" />-->
+				</aura:set>
+			</aura:if>
+		</div>
+		<div class="slds-media__body">
+			<h3 class="slds-truncate" title="Salesforce UX">
+				<a href="javascript:void(0);"><ui:outputText value="{!v.item.corso.Name}" /></a>
+			</h3>
+			<div class="slds-list--horizontal slds-wrap">
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Località">Località:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.Z_CF_Localita__c}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">Provincia:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.Z_CF_Provincia__c}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">N° Giorni:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.Z_CF_Durata_Corso__c}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">Dal:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.StartDate}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">Al:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.EndDate}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">Inizio Iscrizione:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.Z_CF_DataInizioIscri__c}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">Termine Iscrizione:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.Z_CF_DataFineIscr__c}</div>
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Provincia">Posti disponibili:</div>
+				<div class="slds-item--detail slds-truncate">{!v.item.corso.Z_CF_Posti_Disponibili__c}</div>
+				<!--<div class="slds-item- -label slds-text-color- -weak slds-truncate" title="Pranzo">Pranzo:</div>
+              <div class="slds-item- -detail slds-truncate">{! ((v.item.pranzo==true) ? 'Si' : 'No')}</div>-->
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="invitato">Invitato:</div>
+				<div class="slds-item--detail slds-truncate">{!
+					((v.item.invitato==true) ? 'Si' : 'No')}</div>
+				<!--<div class="slds-item- -label slds-text-color- -weak slds-truncate" title="selezionato">Selezionato:</div>
+              <div class="slds-item- -detail slds-truncate">{! ((v.item.selezionato==true) ? 'Si' : 'No')}</div>-->
+				<div class="slds-item--label slds-text-color--weak slds-truncate"
+					title="Completo">Completo:</div>
+				<div class="slds-item--detail slds-truncate">{!
+					((v.item.corso.NumberOfContacts==v.item.corso.Z_CF_MaxPart__c) ?
+					'Completo' : (v.item.corso.Z_CF_Chiusura_Forzata__c) ? 'Chiuso' :
+					'No')}</div>
+			</div>
+		</div>
+	</div>
+
+</aura:component>

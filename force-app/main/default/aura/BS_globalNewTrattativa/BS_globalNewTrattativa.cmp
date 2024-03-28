@@ -1,0 +1,11 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="originAttribute" type="String" default="globalButton" />
+	<aura:attribute name="step" type="Integer" default="1" />
+	<aura:attribute name="trattativa4Opty" type="Trattativa__c" />
+	<aura:if isTrue="{!v.step==1}">
+		<c:BS_OverrideNewTrattativa originAttribute="{!v.originAttribute}" step="{!v.step}" trattativa4Opty="{!v.trattativa4Opty}" />
+	</aura:if>
+	<aura:if isTrue="{!v.step==2}">
+		<c:BS_newOptyFromTrattativa trattativa4Opty="{!v.trattativa4Opty}" step="{!v.step}" />
+	</aura:if>
+</aura:component>

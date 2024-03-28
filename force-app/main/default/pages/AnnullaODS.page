@@ -1,0 +1,11 @@
+<!--
+ - Created by Gabriele Vitanza on 22/10/2020.
+ -->
+
+<apex:page id="AnnullaODS" standardController="Z_OrdineServizio__c" extensions="AnnullaODSExtension" recordSetVar="ods" lightningStylesheets="true" action="{!callAnnullaODSMethod}">
+    <apex:sectionHeader title="Annulla ODS" />
+    <apex:form >
+        <apex:pageMessages />
+        <apex:commandButton value="Indietro" action="{!cancel}"/>
+    </apex:form>
+</apex:page>

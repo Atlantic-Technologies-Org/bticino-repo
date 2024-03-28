@@ -1,0 +1,70 @@
+<apex:page standardController="Z_Offerta__c" extensions="UploadContentRichPrev">
+    
+    <apex:sectionHeader title="Carica contenuto" 
+                        subtitle="{!$ObjectType.Z_Offerta__c.Label & ' ' &
+                                    Z_Offerta__c.Name &' - ' &
+                                   Z_Offerta__c.Z_Lavoro__r.Name}" />
+
+    
+    <apex:form >
+        <apex:pageBlock >
+            
+            <apex:pageMessage strength="2" severity="info" 
+            					summary="Selezionare un file dal proprio PC e premere il pulsante + per salvarlo subito nell'Area di Lavoro {!wspace.Name}"/>
+            				
+            <apex:pageMessage strength="2" severity="warning" summary="ATTENZIONE: Il file selezionato è già stato inserito" rendered="{!dupError}" />
+            <apex:pageMessages />
+            
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!addFileOver10m}" value="Carica File > 10m"/>
+                <apex:commandButton value="{!'Torna a ' & $ObjectType.Z_Offerta__c.Label}" action="{!URLFOR($Action.Z_Offerta__c.View, Z_Offerta__c.Id)}" />
+                <apex:commandButton value="Documenti Riservati" action="{!addFileRiservato}" rendered="{!showDocRiservati}" />
+            </apex:pageBlockButtons>
+                        
+            <apex:pageBlockSection id="contentSection" columns="2" collapsible="false">            
+                <apex:pageBlockSectionItem rendered="{!!isError}" >
+                    <apex:outputLabel for="fileUpload" value="Seleziona file:"/>
+                    <apex:inputFile id="fileUpload" value="{!content.VersionData}" filename="{!content.PathOnClient}" style="font: 100% 'helvetica',helvetica,sans-serif;"/>
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                	<apex:outputPanel >
+                		<apex:outputLabel value="{!$ObjectType.ContentVersion.Fields.Z_UltimaVersione__c.Label}" />
+                		<apex:inputField value="{!content.Z_UltimaVersione__c}" />
+                	</apex:outputPanel>
+                	<apex:commandLink rendered="{!!isError}" action="{!addContent}">
+	                    <apex:image value="{!$Resource.add}" height="25" title="Inserisci contenuto"/>
+	                </apex:commandLink>
+                </apex:pageBlockSectionItem>
+                
+                <apex:dataTable id="filesTable" value="{!files}" var="f" cellpadding="5" cellspacing="2">
+                <apex:column >
+                        <apex:commandLink action="{!removeContent}">
+                        <apex:image value="{!$Resource.del}" height="25" title="Rimuovi contenuto"/>
+                        <apex:param name="docId" value="{!f}" assignTo="{!toRemove}"/>
+                        </apex:commandLink>
+                    </apex:column>
+                <apex:column >
+                    <apex:image value="{!$Resource.content}" height="56"/>
+                </apex:column>
+                <apex:column >
+                    <apex:outputText value="Nome file: [{!f}]" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none"/>
+                </apex:column>
+                <apex:column >
+                    <apex:image value="{!$Resource.update}" height="20" title="Salvato con successo"/>
+                </apex:column>
+                </apex:dataTable>
+            </apex:pageBlockSection>
+            <apex:outputPanel rendered="{!flagFileFittizio}">
+                <script language="javascript">
+                    window.location.href="{!urlForFileFittizio}"+"sfc/#version/"+"{!cvID}";
+                </script>
+            </apex:outputPanel>
+            
+            <!--center>
+                <apex:commandButton value="{!'Torna a ' & $ObjectType.Z_RichiestaPreventivo__c.Label}" action="{!URLFOR($Action.Z_Offerta__c.View, Z_Offerta__c.Id)}" />
+            </center-->
+            
+        </apex:pageBlock>
+    </apex:form>    
+    
+</apex:page>

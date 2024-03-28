@@ -1,0 +1,66 @@
+<apex:page controller="ContrattiInScadenzaReport" tabStyle="Contract" lightningStylesheets="true" id="thePage">
+    <apex:sectionHeader title="{!titolo}" subtitle="{!sottoTitolo}">
+    <apex:pageBlock >
+        <apex:pageMessages rendered="{!rendered}" id="theMessage"/>
+
+        <apex:form id="theForm">
+        <apex:pageBlockTable value="{!listContract}" var="item" rendered="{!rendered}">
+
+            <apex:column headerValue="N° Contratto">
+                <apex:outputLink value="{!UrlFor($Action.Contract.View,item.Id)}" target="_blank">
+                    {!item.ContractNumber}
+                </apex:outputLink>
+            </apex:column>
+            <apex:column headerValue="Codice">
+                <apex:outputLink value="{!UrlFor($Action.Contract.View,item.Id)}" target="_blank">
+                    {!item.Name}
+                </apex:outputLink>
+            </apex:column>
+            <apex:column headerValue="Tipo">
+                <apex:outputField value="{!item.Z_Tipologia__c}" />
+            </apex:column>           
+            <apex:column headerValue="Stato">
+                <apex:outputField value="{!item.Status}" />
+            </apex:column>
+            <apex:column headerValue="Titolare">
+                <apex:outputField value="{!item.OwnerId}" />
+            </apex:column>            
+            <apex:column headerValue="Data Inizio">
+                <apex:outputField value="{!item.StartDate}" />
+            </apex:column>
+            <apex:column headerValue="Data Scadenza">
+                <apex:outputField value="{!item.Z_Data_Scadenza__c}" />
+            </apex:column>
+            <apex:column headerValue="Intervallo di Alert">
+                <apex:outputField value="{!item.Z_Intervallo_di_Allert__c}" />
+            </apex:column>              
+            <apex:column headerValue="">
+                <apex:outputField value="{!item.Z_Led_Scadenza__c}" />
+            </apex:column> 
+            <apex:column headerValue="Fax Inviato">
+                <apex:outputField value="{!item.Z_Fax_Inviato__c}" />
+            </apex:column>
+            <apex:column headerValue="Cliente Proprietario">
+                <apex:outputField value="{!item.AccountId}" />
+            </apex:column>   
+            <apex:column headerValue="Impianto">                
+                <apex:outputLink value="{!UrlFor($Action.Asset.View,item.Z_Impianto__c)}" target="_blank" rendered="{!!IsBlank(item.Z_Impianto__c)}">
+                    {!item.Z_Impianto__r.Name}
+                </apex:outputLink>               
+            </apex:column>
+            <apex:column headerValue="CAP">
+                <apex:outputField value="{!item.Z_CAP_Impianto__c}" />
+            </apex:column>
+            <apex:column headerValue="Località">
+                <apex:outputField value="{!item.Z_Localita_Impianto__c}" />
+            </apex:column>
+            <apex:column headerValue="Provincia">
+                <apex:outputField value="{!item.Z_Provincia_Impianto__c}" />
+            </apex:column>
+                                                                                      
+        </apex:pageBlockTable> 
+        </apex:form>
+        
+    </apex:pageBlock>
+    </apex:sectionHeader>
+</apex:page>

@@ -1,0 +1,112 @@
+<apex:page standardController="Contract" extensions="GestioneModelloUPS" id="thisPage">
+
+    <script type="text/javascript">
+        function resetModUPS() {
+            //var descrModUpsId = document.getElementById("thisPage:theForm:block:pbsInfoContr:j_id54:descrModUps");          
+            //descrModUpsId.disabled = false;
+            //descrModUpsId.value = '';
+            var modUpsId = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiModUps:itModUps_lkid");          
+            modUpsId.value = '000000000000000';
+            var modUpsIdOld = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiModUps:itModUps_lkold");
+            modUpsIdOld.value = '';                   
+        }
+    </script>
+    <script type="text/javascript">   
+        function openLookup(baseURL, width, modified, searchParam){
+        var originalbaseURL = baseURL;
+        var originalwidth = width;
+        var originalmodified = modified;
+        var originalsearchParam = searchParam;
+     
+        var lookupType = baseURL.substr(baseURL.length-3, 3);
+        if (modified == '1') baseURL = baseURL + searchParam;
+     
+        var isCustomLookup = false;
+
+        // Following "01t" is the lookup type for Product object so change this as per your standard or custom object
+        if(lookupType == "a2V"){
+
+          var urlArr = baseURL.split("&");
+          var txtId = '';
+          if(urlArr.length > 2) {
+            urlArr = urlArr[1].split('=');
+            txtId = urlArr[1];
+          }
+          
+          var serNum = document.getElementById("thisPage:theForm:block:pbsInfoContr:pbsiTipo:serNum").innerHTML;          
+          baseURL = "/apex/SelezioneModelloUPS?txt=" + txtId + "&serNum=" + serNum;
+   
+          // Following is the id of apex:form control "theForm". You need to change that accordingly
+          baseURL = baseURL + "&frm=" + escapeUTF("{!$Component.theForm}");
+          if (modified == '1') {
+            baseURL = baseURL + "&lksearch=" + searchParam;
+          }
+          
+          // Following is the ID of inputField that is the lookup to be customized as custom lookup
+          if(txtId.indexOf('itModUps') > -1 ){
+            isCustomLookup = true;
+          }
+        
+        }
+ 
+        if(isCustomLookup == true){
+          openPopup(baseURL, "lookup", 350, 480, "width="+width+",height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=yes,scrollable=yes", true);
+        }
+        else {
+          if (modified == '1') originalbaseURL = originalbaseURL + originalsearchParam;
+          openPopup(originalbaseURL, "lookup", 350, 480, "width="+originalwidth+",height=480,toolbar=no,status=no,directories=no,menubar=no,resizable=yes,scrollable=yes", true);
+        } 
+      }
+    </script>
+
+    <apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+
+    <apex:sectionHeader title="Contratto: {!c_Orig.Name}" subtitle="Inserimento Modello UPS"/>
+    
+    <apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+    </apex:actionStatus>
+    <apex:outputPanel id="errorPanel">
+        <apex:pageMessage strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+    </apex:outputPanel> 
+
+    <apex:form id="theForm">
+    <apex:pageBlock title="" mode="edit" id="block">
+        
+        <apex:pageBlockButtons >
+            <apex:commandButton action="{!save}" value="Salva"/>
+            <apex:commandButton action="{!cancel}" value="Annulla"/>
+        </apex:pageBlockButtons>
+       
+        <apex:pageBlockSection id="pbsInfoContr" title="Dettagli Prodotto" columns="2" showHeader="true">
+            <apex:pageBlockSectionItem id="pbsiTipo">
+                <apex:outputLabel value="Serial Number UM" />
+                <apex:outputField value="{!c_Orig.Z_Serial_Number_UM__c}" id="serNum"/>
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem id="pbsiModUps">
+                <apex:outputLabel value="Modello UPS"/>
+                <apex:outputPanel >
+                <apex:inputField id="itModUps" value="{!c_Orig.Z_Modello_UPS__c}"/>
+                <script>document.getElementById('{!$Component.itModUps}').disabled = true; </script>
+                <apex:commandLink onclick="resetModUPS()" value="" id="reset" style="border-width:24px" title="Cancella Modello UPS e Prodotto BT">
+                <apex:image value="{!$Resource.cestino}"/>
+                </apex:commandlink>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+            <!--apex:pageBlockSectionItem >
+                <apex:outputLabel value="" />
+            </apex:pageBlockSectionItem> 
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Descrizione Modello UPS"/>
+                <apex:outputPanel >
+                <apex:inputField id="descrModUps" value="{!c_Orig.Z_Descrizione_Modello_UPS__c}"/>
+                <script>document.getElementById('{!$Component.descrModUps}').disabled = true; </script>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem-->                  
+        </apex:pageBlockSection>
+        
+    </apex:pageBlock>
+    </apex:form>      
+</apex:page>

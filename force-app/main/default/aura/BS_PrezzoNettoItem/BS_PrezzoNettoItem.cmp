@@ -1,0 +1,25 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global" 
+                controller="BS_PrezzoNettoController">
+    
+    <aura:attribute name="bChoice" type="Boolean" default="true"/>
+    <aura:attribute name="riga" type="Z_RigaOfferta__c"/>
+    
+    <aura:handler name="change" value="{!v.bChoice}" action="{!c.verifyCheck}"/>
+
+    <tr >
+        <th data-label="ProductCode" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Prodotto__r.ProductCode}">{!v.riga.Z_Prodotto__r.ProductCode}</div>
+        </th>
+        <th data-label="ProductName" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_Prodotto__r.Name}">{!v.riga.Z_Prodotto__r.Name}</div>
+        </th>
+        <th data-label="GroupName" scope="row">
+            <div aria-label="dynamicTruncate" title="{!v.riga.Z_GruppOfferta__r.Name}">{!v.riga.Z_GruppOfferta__r.Name}</div>
+        </th>
+        <th data-label="PrezzoNetto" scope="row">
+            <lightning:input type="checkbox" name="PrezzoNetto" checked="{!v.bChoice}" disabled="true"/>
+            <!--<lightning:input type="checkbox" name="aaPrezzoNetto" checked="{!v.bChoice}" disabled="true"/>-->
+        </th>
+    </tr>
+</aura:component>

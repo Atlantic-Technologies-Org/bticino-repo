@@ -1,0 +1,7 @@
+<!--
+ - Created by dgagliardi on 18/09/2020.
+ -->
+
+<aura:component description="RedirectToRecord" implements="force:lightningQuickAction,lightning:availableForFlowActions">
+    <aura:attribute name="recordId" type="String" />
+</aura:component>

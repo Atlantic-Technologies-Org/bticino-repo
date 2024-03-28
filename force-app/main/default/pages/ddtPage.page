@@ -1,0 +1,83 @@
+<apex:page controller="DDTController" tabstyle="Z_Intervento__c">
+	
+	<apex:actionStatus id="status">
+	    <apex:facet name="start">
+	        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0"
+	        				height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+	    </apex:facet>
+	</apex:actionStatus>
+	
+	<apex:form id="theForm">
+	
+		<apex:pageMessages />
+		
+		<apex:pageBlock title="SELEZIONE MODULI" >
+			<apex:panelGrid cellpadding="2" cellspacing="2" columns="2" width="100%" bgcolor="#e3e3d7">
+		        <apex:outputPanel >
+		        
+			        <apex:commandLink action="{!saveAll}" title="SALVA" rendered="{!!readOnly}">
+		        		<apex:image value="{!$Resource.icon_save}" width="35"/>
+		        	</apex:commandLink>
+		        	
+		        	<apex:image value="{!$Resource.icon_invalid}" width="35" rendered="{!readOnly}"/>
+		        	
+			        <apex:outputText value="Salva selezione"
+			        				style="position:absolute;margin-top:6px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"
+			        				rendered="{!!readOnly}"/>
+			        				
+					<apex:outputText value="Stato: {!mainDDT.Z_Stato__c} - Modifica disabilitata"
+									style="position:absolute;margin-top:6px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"
+									rendered="{!readOnly}"/>
+				</apex:outputPanel>
+				
+				<apex:commandLink action="{!closePage}" title="CHIUDI">
+	        		<apex:image value="{!$Resource.icon_close}" width="35" style="float:right;"/>
+	        	</apex:commandLink>
+			</apex:panelGrid>
+			
+			<br/>
+			<br/>
+			
+			<apex:repeat value="{!listModGr}" var="m">
+			
+				<apex:panelGrid cellpadding="2" cellspacing="2" columns="3" width="100%" bgcolor="{!IF(m.isLinked,'#e3e3d7','#afdc98')}">
+			        <apex:outputPanel >
+				        <apex:inputCheckbox value="{!m.selected}" disabled="{!readOnly}"/>
+				        <apex:outputText value="Numero Intervento: {!m.mod.Z_Num_Intervento_Man__c }"
+				        				style="margin-left:20px;font-size:14px;font-weight:bold;text-align:center;{!IF(m.isLinked,'color:grey','color:black')}"/>
+			        </apex:outputPanel>
+				</apex:panelGrid>
+				
+				<apex:pageBlockTable value="{!m.art}" var="a">
+				
+					<apex:column width="30">
+						<apex:image value="{!$Resource.icon_deposit}" width="25"/>
+					</apex:column>
+					
+					<apex:column headerValue="Articolo">
+						<apex:outputField value="{!a.Z_Installato__r.Name}" style="{!IF(m.isLinked, 'color:grey','color:black')}"/>
+					</apex:column>
+					
+					<apex:column headerValue="Codice">
+						<apex:outputField value="{!a.Z_Cod_Installato__c}" style="{!IF(m.isLinked, 'color:grey','color:black')}"/>
+					</apex:column>
+					
+					<apex:column headerValue="Non Reintegrabile">
+						<apex:outputField value="{!a.Z_NonReintegrabile__c}"  style="{!IF(m.isLinked, 'color:grey','color:black')}" />
+					</apex:column>
+					
+					<apex:column headerValue="Quantità">
+						<apex:outputField value="{!a.Z_Quantita__c}" style="{!IF(m.isLinked, 'color:grey','color:black')}"/>
+					</apex:column>
+					
+				</apex:pageBlockTable>
+				
+				<br/>
+			</apex:repeat>
+	
+		</apex:pageBlock>
+
+
+	</apex:form>
+	
+</apex:page>

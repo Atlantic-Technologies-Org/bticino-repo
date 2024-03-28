@@ -1,0 +1,28 @@
+<!--
+ - Created by Gabriele Vitanza on 20/11/2020.
+ -->
+
+<aura:component description="scaricaPDFContratto" controller="ScaricaPDFContrattoController" implements="force:hasRecordId,flexipage:availableForAllPageTypes,force:lightningQuickAction">
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="codiceContratto" type="Id" />
+    <aura:attribute name="iframeUrl" type="String" />
+    <aura:attribute name="error" type="String" />
+    <aura:attribute name="bError" type="Boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <!--<iframe src="{!'/apex/ContrattoUPSforAttachment?Id='+v.recordId}" width="100%" height="700px;" frameBorder="0"/>-->
+    <!--<iframe src="{!'/apex/PrintContractPdf?contrId='+v.recordId + '&codContrattoId=' + v.codiceContratto}" width="100%" height="700px;" frameBorder="0"/>-->
+
+    <aura:if isTrue="{!!v.bError}">
+        <iFrame id="theVFframe" src="{!v.iframeUrl}" width="100%" height="700px;" frameBorder="0" />
+    </aura:if>
+    <aura:if isTrue="{!v.bError}">
+        <ui:message title="Error" severity="error" closable="false">
+            {!v.error}
+        </ui:message>
+    </aura:if>
+
+
+</aura:component>

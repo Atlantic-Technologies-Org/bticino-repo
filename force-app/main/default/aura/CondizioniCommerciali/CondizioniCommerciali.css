@@ -1,0 +1,10 @@
+/**
+ * Created by Mattia on 05/02/2021.
+ */
+
+.THIS {
+}
+
+.THIS .slds-th__action .slds-truncate {
+    white-space: pre-wrap !important;
+}

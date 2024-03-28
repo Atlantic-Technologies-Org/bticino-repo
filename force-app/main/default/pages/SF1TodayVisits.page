@@ -1,0 +1,1022 @@
+<apex:page id="thePage" cache="false" docType="html-5.0" showHeader="false" sidebar="false" standardStylesheets="false" controller="SF1TodayVisits" >
+
+    <head>
+
+        <!-- /apex/Sf1ManifestFile -->
+        <!-- Include scripts for jQuery and jQuery Mobile -->
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <apex:stylesheet value="{!URLFOR($Resource.JQueryMobile,'jquery.mobile-1.4.0.min.css')}"/>
+        <apex:stylesheet value="{!URLFOR($Resource.jQueryMobileDatepickerWrapper, 'jquery.mobile.datepicker.css')}" />
+
+        <apex:includeScript value="{!URLFOR($Resource.JQueryLib,'jquery-1.10.2.min.js')}"/>
+        <apex:includeScript value="{!URLFOR($Resource.JQueryMobile,'jquery.mobile-1.4.0.min.js')}"/>
+        <apex:includeScript value="{!URLFOR($Resource.JQueryUI,'/jquery-ui-1.10.3/development-bundle/ui/jquery.ui.datepicker.js')}"/>
+        <apex:includeScript value="{!URLFOR($Resource.jQueryMobileDatepickerWrapper, 'jquery.mobile.datepicker.js')}" />
+        <script type="text/javascript"
+            src="{!'https://maps.googleapis.com/maps/api/js?key=AIzaSyASeneEKnOd01praBQ7r9Kdys2oiiZkIpo'}">
+        </script>
+
+        <script>
+        //Wait Cursor Script
+
+        jQuery.noConflict();
+
+        var overlay = jQuery('<div></div>');
+
+        jQuery(document).ready(function() {
+            var height = jQuery(window).height();
+            var width = jQuery(window).width();
+            var img_top = height/2 - 15;
+            var img_left = width/2 - 15;
+
+            overlay.css({
+                'height':height,
+                'width':width,
+                'background': '#F0F1F2',
+                'position':'fixed',
+                'top':'0px',
+                'left':'0px',
+                'z-index': '5555'
+            });
+
+            // for Salesforce use a row like this
+            //var image = jQuery('<img src="/resource/1390817556000/JSWaitCursor/img/wait-image.gif" />');
+            var image = jQuery('<img src="{!$Resource.loadinggray}" alt="loading" class="sq-20 dib" />');
+            //var image = jQuery('<img src="img/wait-image.gif" />');
+            image.css({
+                'z-index':'9999',
+                'width':'30px',
+                'height':'30px',
+                'position':'fixed',
+                'left': img_left + 'px',
+                'top': img_top + 'px'
+            });
+            var waiting = jQuery('<div>Waiting...</div>');
+            waiting.css({
+                'z-index':'9999',
+                'width':'30px',
+                'height':'30px',
+                'position':'fixed',
+                'left': img_left + 'px',
+                'top': img_top + 'px'
+            });
+            overlay.append(waiting);
+            //overlay.append(image);
+            jQuery('body').append(overlay);
+            overlay.hide();
+
+        });
+
+        function startWaitCursor() {
+            overlay.show();
+        }
+
+        function stopWaitCursor() {
+            overlay.hide();
+        }
+
+        </script>
+        <style>
+
+            body {
+            /* Setting body margins to 0 to have proper positioning of #container div */
+            margin: 0;
+            }
+
+            .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            }
+
+            div.myLocationWin {
+            width: 150px;
+            height:100px;
+            }
+
+            .littleTxt{
+              font-size: 14px;
+            }
+            div.infoWin {
+            text-align: center;
+            width: 180px;
+            height:180px;
+            padding-left:20px;
+            }
+
+
+
+            div.title {
+            width: 100%;
+            height: 120px;
+            overflow: hidden;
+            }
+
+            div.title div {
+            width: 80%;
+            float:left;
+            }
+
+            img#mktg-status {
+            float:right;
+            width:100px;
+            height:100px;
+            margin:10px;
+            }
+
+            div#visit-panel {
+            display:none;
+            }
+
+            div#bottom-visit-panel {
+            display:block;
+            position: fixed;
+            left:0px;
+            z-index: 1000;
+            width:95%;
+            height: auto;
+            margin:10px;
+            }
+
+            div#bottom-visit-panel div {
+            height: auto;
+            margin: 0px;
+            padding: 0px;
+            width: 100%;
+            }
+
+            div#bottom-visit-panel div ul {
+            height: auto;
+            margin: 0px;
+            padding: 0px;
+            width: 100%;
+            }
+
+
+            .my-breakpoint div {
+            padding: 10px;
+            }
+
+            .checkbox-wrap > div {
+            display: none;
+            }
+
+            div[data-role="page"] {
+            background: #717ECD;
+            background-image: linear-gradient(rgb(42, 147, 213), rgb(16, 122, 187));
+            background-position-x: initial;
+            background-position-y: initial;
+            background-size: initial;
+            background-repeat-x: initial;
+            background-repeat-y: initial;
+            background-attachment: initial;
+            background-origin: initial;
+            background-clip: initial;
+            background-color: initial;
+            font-family: HelveticaNeue, Helvetica, Arial, sans-serif;
+            text-shadow:none;
+            }
+            div[data-role="content"]{
+            background-color:#FFF;
+            margin: 5px;
+            }
+
+            @media all and (max-width: 50em) {
+            .my-breakpoint .ui-block-a,
+            .my-breakpoint .ui-block-b,
+            .my-breakpoint .ui-block-c,
+            .my-breakpoint .ui-block-d,
+            .my-breakpoint .ui-block-e {
+            width: 100%;
+            float:none;
+            }
+
+            div.title div {
+            width: 50%;
+            float:left;
+            }
+            }
+
+            /* First breakpoint at 576px */
+            /* Inherits mobile styles, but floats containers to make columns */
+            @media all and (min-width: 800px){
+
+            div#visit-panel {
+            display:block;
+            position:fixed;
+            right:20px;
+            top:100px;
+            width: auto;
+            height:auto;
+            /*background: #ffffff;*/
+            z-index: 1000;
+            }
+
+
+
+            div#bottom-visit-panel {
+            display: none;
+            }
+
+            }
+
+
+            body {font-family: Arial, Helvetica, sans-serif;}
+
+
+        </style>
+
+        <script>
+
+
+
+        var timeArray = new Array(
+            '00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00','04:30','05:00','05:30','06:00',
+            '06:30','07:00','07:30','08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30',
+            '13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00',
+            '19:30','20:00','20:30','21:00','21:30','22:00','22:30','23:00','23:30'
+        );
+
+        var lat = 45.7817977;
+        var lon = 12.0608873;
+
+
+        //contains the correct VisitId when the user clicks on "Close Visit"
+        var STORED_VISIT;
+        var IS_LEAD = false;
+
+        //a key value list where key=VisitId value=Event (or visit) in JSON format
+        var visitList = {};
+
+        //a key value list where key=AccountId value=Account in JSON format
+        var accountList = {};
+
+        //a key value list where key=AccountId value=visit in JSON format
+        //var accountVisitMap = {};
+
+        var leadList = {};
+        var leadVisitMap = {};
+
+        /*
+        * a key value list where key=VisitId value=the google map InfoWindow object
+        * This is used on the left panel in order to open the correct info window when the
+        * user select the visit from the list
+        */
+    var visitInfoWindowMap = {};
+    var visitMarkerMap = {};
+
+    var map;
+    var mapBoundary = new google.maps.LatLngBounds();
+    //var mapBoundary = new google.maps.Map(document.getElementById("map-canvas"), mapOptions);
+    /*var mapBoundary = new google.maps.Map(document.getElementById('map-canvas'), {
+              center: {lat: 45.722039, lng: 9.038680},
+              zoom: 8
+            });*/
+    //var mapBoundary = new google.maps.Map.getBounds();
+
+    jQuery.noConflict();
+
+    /*
+       jQuery(document).bind("mobileinit", function(){
+            jQuery.mobile.touchOverflowEnabled = true;
+
+        });
+        */
+
+
+    function initialize() {
+        console.log("page loaded");
+        startWaitCursor();
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(setCurrentPosition);
+        } else {
+            createMap(lat,lon);
+        }
+    }
+
+
+    function setCurrentPosition(position) {
+        lat = position.coords.latitude;
+        lon = position.coords.longitude;
+        console.log(lat);
+        console.log(lon);
+        createMap(lat,lon);
+    }
+
+    function createMap(lat,lon) {
+        var mapOptions = {
+            center: new google.maps.LatLng(lat, lon),
+            zoom: 8
+        };
+
+        console.log("creating map with coords = " + lat + " - " + lon);
+        map = new google.maps.Map(document.getElementById("map-canvas"), mapOptions);
+        console.log("map created");
+
+        var myLatlng = new google.maps.LatLng(lat,lon);
+
+        var marker = new google.maps.Marker({
+            position: myLatlng,
+            map: map,
+        });
+        marker.setMap(map);
+        mapBoundary.extend(marker.getPosition());
+
+        var curLocDetail =
+            '<div class="myLocationWin">' +
+            'Your Current Location' +
+            '</div>';
+
+        var curlocwindow = new google.maps.InfoWindow({
+            content: curLocDetail
+        });
+
+        google.maps.event.addListener(marker, 'click', function(){
+            curlocwindow.open(map, marker);
+        });
+
+
+        //Get today visits
+
+
+        Visualforce.remoting.Manager.invokeAction('{!$RemoteAction.SF1TodayVisits.getTodayEvents}',
+                                                  function(result, event){
+                                                      if (event.status) {
+
+                                                          viewTodayVisits(result);
+                                                      } else if (event.type === 'exception') {
+                                                          //exception case code
+                                                      } else {}
+                                                  }, {escape: true}
+                                                 );
+
+        resizeMap();
+    }
+
+    function viewTodayVisits(events) {
+        var visit;
+        var visitListObj = jQuery('.visit-list');
+        visitListObj.empty();
+        visitListObj.append('<li data-role="list-divider">Today Agenda</li>');
+        visitListObj.listview('refresh');
+        console.log('viewTodayVisits is called');
+        for (var i=0; i<events.length; i++) {
+            visit = events[i].event;
+            var customEvent=events[i];
+            //console.log('EVENT: ' + visit.subject);
+            //console.log('ACCOUNT: ' + customEvent.account.Name);
+            /*
+                console.log(visit.Subject);
+                console.log(new Date(visit.StartDateTime));
+                console.log(visit.AccountId);
+                */
+
+
+                visitList[visit.Id] = visit;
+                //console.log(JSON.stringify(visitList));
+
+                if (customEvent.strObjectName) {
+                    console.log("Is an " + customEvent.strObjectName);
+                  //  accountVisitMap[visit.WhatId] = visit;
+
+                    //  function(result, event){
+                    //      if (event.status) {
+
+
+                    console.log('VISIT-CHECK ' + visit.Subject);
+                    console.log('name ' + customEvent.eventName);
+                    console.log(visit.Z_Latitudine__c);
+                    console.log(visit.Z_Longitudine__c);
+
+                    if (visit.Z_Latitudine__c && visit.Z_Longitudine__c) {
+
+
+                      //  console.log(account.AP_Priority__c);
+
+                        var img;
+
+                        if ('Opportunity' == customEvent.strObjectName)
+                            img = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_red_24px.png')}";
+                        else if ('Z_Progetto__c' == customEvent.strObjectName)
+                              img = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_yellow_24px.png')}";
+                        else if ('Account' == customEvent.strObjectName)
+                            img = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_green_24px.png')}";
+                        else
+                          img = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_blue_24px.png')}";
+
+                        var accLatlng = new google.maps.LatLng(visit.Z_Latitudine__c,visit.Z_Longitudine__c);
+                        var marker = new google.maps.Marker({
+                            position: accLatlng,
+                            map: map
+                        });
+                        var pinIcon = new google.maps.MarkerImage(
+                            img,
+                            null, // size is determined at runtime
+                            null, // origin is 0,0
+                            null, // anchor is bottom center of the scaled image
+                            new google.maps.Size(48, 48)
+                        );
+                        marker.setIcon(pinIcon);
+                        marker.setMap(map);
+                        mapBoundary.extend(marker.getPosition());
+                        map.fitBounds(mapBoundary);
+                        createInfoWindow(marker, visit,customEvent);
+
+                        var start_datetime = new Date(visit.StartDateTime);
+                        var end_datetime = new Date(visit.EndDateTime);
+                        var start_minutes = start_datetime.getMinutes();
+                        var end_minutes = end_datetime.getMinutes();
+                        if (start_datetime.getMinutes()==0) start_minutes += '0';
+                        if (end_datetime.getMinutes()==0) end_minutes += '0';
+                        var start_time = start_datetime.getHours() + ':' + start_minutes;
+                        var end_time = end_datetime.getHours() + ':' + end_minutes;
+
+                        var statusImage;
+                        if ('Opportunity' == customEvent.strObjectName)
+                            statusImage = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_red_24px.png')}";
+                        else if ('Z_Progetto__c' == customEvent.strObjectName)
+                            statusImage = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_yellow_24px.png')}";
+                        else if ('Account' == customEvent.strObjectName)
+                            statusImage = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_green_24px.png')}";
+                        else
+                            statusImage = "{!URLFOR($Resource.SF1_Commons, 'img/nearby_accounts/ic_place_blue_24px.png')}";
+
+                      //  if (!visit.MeetingResult__c) statusImage = '{!URLFOR($Resource.OpenCloseIcons,'closed.png')}';
+                      //  else statusImage = '{!URLFOR($Resource.OpenCloseIcons,'open.png')}';
+
+
+                        jQuery('.visit-list').append(
+                            '<li><a href="#" onClick="openInfoWindow(\'' + visit.Id + '\');">' +
+                            '<img src="' + statusImage + '" class="ui-li-icon" />' +
+                            start_time + ' - ' + end_time + '&nbsp; ' + '<b>' +  customEvent.eventName + '</b></a></li>'
+                        );
+
+                    }
+                    jQuery('.visit-list').listview('refresh');
+                    // } else if (event.type === 'exception') {
+                    //exception case code
+                    // } else {}
+                    //}, {escape: true}
+                    //);
+                } //if (event.AccountId)
+                /*else {
+                    //if the accountId is null maybe is a lead
+                    if (visit.WhoId) {
+                        console.log('Is a lead');
+                        var leadId = visit.WhoId;
+                        leadVisitMap[leadId] = visit;
+                    
+                        //function(result, event){
+                        //if (event.status) {
+                        var lead = customEvent.lead;
+                        var visit = leadVisitMap[lead.Id];
+                        console.log('VISIT-CHECK ' + visit.Subject);
+                        console.log('Lead: ' + lead.FirstName + ' ' + lead.LastName);
+                        console.log(lead.Latitude);
+                        console.log(lead.Longitude);
+                        leadList[lead.Id] = lead;
+                        if (lead.Latitude && lead.Longitude) {
+                            var img = '{!$Resource.leadMapIcon}';
+
+                            var leadLatlng = new google.maps.LatLng(lead.Latitude,lead.Longitude);
+                            var marker = new google.maps.Marker({
+                                position: leadLatlng,
+                                map: map
+                            });
+                            var pinIcon = new google.maps.MarkerImage(
+                                img,
+                                null, // size is determined at runtime
+                                null, // origin is 0,0
+                                null, // anchor is bottom center of the scaled image
+                                new google.maps.Size(48, 48)
+                            );
+                            marker.setIcon(pinIcon);
+                            marker.setMap(map);
+                            mapBoundary.extend(marker.getPosition());
+                            map.fitBounds(mapBoundary);
+                            createInfoWindow(marker, lead, visit, true);
+
+                            var start_datetime = new Date(visit.StartDateTime);
+                            var end_datetime = new Date(visit.EndDateTime);
+                            var start_minutes = start_datetime.getMinutes();
+                            var end_minutes = end_datetime.getMinutes();
+                            if (start_datetime.getMinutes()==0) start_minutes += '0';
+                            if (end_datetime.getMinutes()==0) end_minutes += '0';
+                            var start_time = start_datetime.getHours() + ':' + start_minutes;
+                            var end_time = end_datetime.getHours() + ':' + end_minutes;
+
+                            var statusImage;
+                            //if (!visit.MeetingResult__c) statusImage = '{!URLFOR($Resource.OpenCloseIcons,'open.png')}';
+                            //else statusImage = '{!URLFOR($Resource.OpenCloseIcons,'closed.png')}';
+
+
+                            jQuery('.visit-list').append(
+                                '<li><a href="#" onClick="openInfoWindow(\'' + visit.Id + '\');">' +
+                                '<img src="' + statusImage + '" class="ui-li-icon" />' +
+                                start_time + ' - ' + end_time + '&nbsp; ' + '<b>' + lead.FirstName + ' ' + lead.LastName + '</b></a></li>'
+                            );
+
+
+                        }
+                        jQuery('.visit-list').listview('refresh');
+                        //} else if (event.type === 'exception') {
+                        //exception case code
+                        //} else {}
+                        //}, {escape: true}
+                        //);
+                    } //if (visit.WhoId)
+                }*/ //if (event.AccountId) else
+
+            }
+
+            //jQuery.mobile.loading("hide");
+            stopWaitCursor();
+        }
+
+    function openInfoWindow(visitId) {
+        var infoWin = visitInfoWindowMap[visitId];
+        var marker = visitMarkerMap[visitId];
+
+        if (currentInfoWin) currentInfoWin.close();
+        infoWin.open(map, marker);
+        currentInfoWin = infoWin;
+
+        //check if the slider menu is visible
+        //if it is, close it
+        if (jQuery('#bottom-visit-panel').is(":visible")) closeMenu();
+    }
+
+    /**
+        * Creates an Info Window to be displayed when clicking on a map marker
+        * @param marker the google maps marker object
+        * @param object the JSONobject, actually, could be both an Account or a Lead
+        * @param isLead a boolean value which tells the function if the passed object is a lead or not
+        */
+    function createInfoWindow(marker, visit,customEvent) {
+        var visitNavUrl = 'javascript:sforce.one.navigateToSObject(\'' + visit.Id + '\')';
+
+        var myPos = lat + ',' + lon;
+
+        var status;
+        var color;
+        console.log(visit.Status__c);
+        /*if (!visit.MeetingResult__c) {
+            status = 'OPEN';
+            color= '#CC0000';
+        } else {
+            status = 'CLOSED';
+            color= '#669900';
+        }*/
+
+        var winDetail;
+
+        //if (!isLead) {
+            var accPos = visit.Z_Latitudine__c + ',' + visit.Z_Longitudine__c;
+
+            var noteToCreate = "Nota "+customEvent.eventName+"("+visit.Z_EvtType__c+")";
+            console.log('noteToCreate ' + noteToCreate);
+
+            winDetail =
+                '<div class="infoWin">' +
+                '<a href="' + visitNavUrl + '">' +
+                customEvent.eventName + ' (' + visit.Z_EvtType__c + ')</a><br/>' +
+                //'<strong style="color:' + color + '">' + status + '</strong><br/><br/>' +
+                //    '<a class="ui-btn ui-shadow" onClick="doCheckIn(\'' + visit.Id + '\',\'' + object.Id + '\',false);">Check-In</a>' +
+                '<a class="ui-btn ui-shadow" onClick="sforce.one.editRecord(\'' + visit.Id+ '\');" oncomplete="location.reload();">Check-Out</a>' +
+                '<a href="http://maps.google.com/?saddr=' + myPos + '&daddr=' + accPos + '" class="ui-btn ui-shadow littleTxt" >Distanza da posizione corrente</a>' +
+                '<a class="ui-btn ui-shadow littleTxt" onClick="openModal(\'' + visit.Id+ '\',\'' +noteToCreate+ '\');">Crea Nota</a>'+
+                '</div>';
+                //window.open(sforce.one.navigateToRelatedList(\'AttachedContentNotes\',\'' + visit.Id+ '\' ))
+            //'<a href="javascript:sforce.one.navigateToURL(\'/apex/SF1Event\')" class="ui-btn ui-shadow" >Test</a>' +
+        /*} else {
+            var leadPos = object.Latitude + ',' + object.Longitude;
+            winDetail =
+                '<div class="infoWin">' +
+                '<a href="' + visitNavUrl + '">' +
+                visit.Subject + '</a><br/>' +
+                object.FirstName + ' ' + object.LastName + '<br/>' +
+                '<strong style="color:' + color + '">' + status + '</strong><br/><br/>' +
+                '<a class="ui-btn ui-shadow" onClick="doCheckIn(\'' + visit.Id + '\',\'' + object.Id + '\',true);">Check-In</a>' +
+                '<a href="http://maps.google.com/?saddr=' + myPos + '&daddr=' + leadPos + '" class="ui-btn ui-shadow" >Path from my position</a>' +
+                '</div>';
+        }*/
+
+        //'<a class="ui-btn ui-shadow" onClick="goToStartVisit(\'' + visit.Id + '\');">Close Visit</a>' +
+        var infowindow = new google.maps.InfoWindow({
+            content: winDetail
+        });
+
+        visitInfoWindowMap[visit.Id] = infowindow;
+        visitMarkerMap[visit.Id] = marker;
+
+        google.maps.event.addListener(marker, 'click', function(){
+            if (currentInfoWin) currentInfoWin.close();
+            infowindow.open(map, marker);
+            currentInfoWin = infowindow;
+        });
+    }
+
+    var currentInfoWin;
+
+    /*
+        * the top position of the sliding menu at the start of application
+        * the initialization of this variable is inside the document.ready
+        */
+    var top_pos;
+    var opened;
+
+    function closeMenu() {
+        jQuery('#bottom-visit-panel').animate({
+            'top': top_pos
+        },500);
+        opened = false;
+    }
+
+
+    //google.maps.event.addDomListener(window, 'load', initialize);
+
+
+    /**
+        * A script used to size the map in the jquery mobile page
+        */
+    function resizeMap() {
+        $header = jQuery('.map_header');
+        //$footer = jQuery('#map_footer');
+        var device_width = jQuery(window).width();
+        var device_height = jQuery(window).height();
+
+        //default, if no header and footer
+        var w = device_width;
+        var h = device_height;
+
+        if ($header!=null)
+            h = h - $header.height();
+
+        /*
+            if ($footer!=null)
+                h = h - $footer.height();
+            */
+
+            var w_px = w + 'px';
+            var h_px = h + 'px';
+            jQuery('.map-content').css({
+                'margin':'0px',
+                'padding':'0px'
+            });
+            jQuery('.map').css({
+                'width':w_px,
+                'height':h_px,
+                'margin':'0px',
+                'padding':'0px',
+                'left':'0px',
+                'top': '0'
+            });
+        }
+
+
+
+
+
+    jQuery(document).ready(function() {
+        console.log("DOCUMENT READY");
+
+
+
+        jQuery.datepicker.setDefaults(
+            {
+                dateFormat: 'dd/mm/yy'
+            }
+        );
+
+
+            jQuery('#main').on('pageshow',function(){
+                console.log('EVENT beforeshow');
+                launchSearch();
+            });
+
+
+            function createTimePicker(pickerSelector) {
+                $picker = jQuery(pickerSelector);
+                $picker.empty();
+                for (var i=0; i<timeArray.length; i++) {
+                    $picker.append('<option value="' + timeArray[i] + '">' + timeArray[i] + '</option>');
+                }
+                $picker.selectmenu('refresh');
+                console.log(pickerSelector + ' append finished');
+            }
+
+            function populateData(data) {
+                console.log("Populating Page");
+                console.log(data.StartDateTime);
+                console.log(data.EndDateTime);
+                var startDate = new Date(data.StartDateTime);
+                var endDate = new Date(data.EndDateTime)
+                jQuery('#start-date-picker').datepicker("setDate", startDate);
+                jQuery('#end-date-picker').datepicker("setDate", endDate);
+
+
+                /*
+                * time must be in the correct format hh:mm so we have to normalize the time
+                */
+                var sminutes = (startDate.getMinutes()==0) ? startDate.getMinutes() + '0' : startDate.getMinutes();
+                var shours = (startDate.getHours()>=10) ? startDate.getHours() : '0' + startDate.getHours();
+                var startTime = shours + ':' + sminutes;
+
+                var eminutes = (endDate.getMinutes()==0) ? endDate.getMinutes() + '0' : endDate.getMinutes();
+                var ehours = (endDate.getHours()>=10) ? endDate.getHours() : '0' + endDate.getHours();
+                var endTime = ehours + ':' + eminutes;
+
+                console.log(startTime);
+                console.log(endTime);
+
+                jQuery('#select-start-time').val(startTime);
+                jQuery('#select-start-time').selectmenu('refresh');
+                jQuery('#select-end-time').val(endTime);
+                jQuery('#select-end-time').selectmenu('refresh');
+
+            }
+
+            function createPicklist(selector, data, firstEmptyValue) {
+                $picker = jQuery(selector);
+                $picker.empty();
+                console.log(data);
+                if (firstEmptyValue) $picker.append('<option value="">-- Select One --</option>')
+                for (var i=0; i<data.length; i++) {
+                    $picker.append('<option value="' + data[i] + '">' + data[i] + '</option>')
+                }
+                $picker.selectmenu('refresh');
+            }
+
+
+
+            /*
+            function setMktgImage(account) {
+
+                                                          function(result, event){
+                                                              if (event.status) {
+                                                                  console.log("Num Mark Attr:" + result);
+                                                                  $img = jQuery('#mktg-status');
+                                                                  switch (result) {
+                                                                      case 0:
+                                                                          $img.attr("src","{!$Resource.MarketingAttr_Red}");
+                                                                          break;
+                                                                      case 1:
+                                                                          $img.attr("src","{!$Resource.MarketingAttr_Yellow}");
+                                                                          break;
+                                                                      case 2:
+                                                                          $img.attr("src","{!$Resource.MarketingAttr_Green}");
+                                                                          break;
+                                                                      default:
+                                                                          $img.attr("src","{!$Resource.MarketingAttr_Blue}");
+                                                                          break;
+                                                                  }
+
+                                                              } else if (event.type === 'exception') {
+                                                                  //exception case code
+                                                              } else {}
+                                                          }, {escape: true}
+                                                         );
+            }
+
+            */
+            /**
+            * BUTTOM MENU ANIMATION HANDLER, ONLY FOR SMARTPHONE
+            */
+
+            var device_height = jQuery(window).height();
+            var btn_height = jQuery('#btn-menu').height();
+            top_pos = device_height - btn_height - 40;
+
+            var slide_height;
+
+            jQuery('#bottom-visit-panel').css({
+                'top':top_pos
+            });
+
+
+            opened = false;
+
+            jQuery('#btn-menu').click(function(){
+
+                if(!slide_height) {
+                    var div_height = jQuery('#bottom-visit-panel div').height();
+                    slide_height = top_pos - div_height - 10;
+                    console.log(top_pos);
+                    console.log(slide_height);
+                }
+                if (!opened) {
+                    jQuery('#bottom-visit-panel').animate({
+                        'top': slide_height
+                    },500);
+                    opened = true;
+                } else {
+                    closeMenu();
+                }
+
+            });
+
+
+
+            /****************************************/
+
+
+            initialize();
+        });
+
+
+
+        </script>
+
+    </head>
+
+
+
+    <!--  All content is rendered by the Google Maps code -->
+    <!--  This minimal HTML justs provide a target for GMaps to write to -->
+    <body style="border: 0 none;">
+            <apex:includeLightning />
+        <!-- MAIN PAGE -->
+        <div id="main" data-role="page">
+
+            <div data-role="header" data-position="fixed" class="map-header">
+                <h1>Today's Visits</h1>
+
+
+                <script>
+                    function openModal(eventId, eventName) {
+                        console.log('click 1 ' + eventId);
+                        var recordId = eventId;
+
+                        $Lightning.use("c:BS_LightningForClassic", function() {
+                            var comapp=$Lightning.createComponent("c:BS_createNote",
+                            {recordId: eventId, eventName : eventName},
+                            "lightningComponent",
+                            function(component) {
+                                console.log('Lightning out -->Component has been loaded.');
+                                //$A.eventService.addHandler({ "event": "c:lightningAppExternalEvent", "handler" : myFunctionFromVisualforce });
+                            });
+                        });
+                    }
+                </script>
+
+            </div>
+            <div data-role="content" class="map-content">
+                <div id="visit-panel">
+                    <ul data-role="listview" class="visit-list">
+                    </ul>
+                </div>
+                <div id="map-canvas" class="map"></div>
+                <div id="bottom-visit-panel">
+                    <button class="ui-btn ui-shadow ui-corner-all ui-btn-icon-right ui-icon-bullets" id="btn-menu">Today Agenda</button>
+                    <div>
+                        <ul data-role="listview" class="visit-list">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /MAIN PAGE -->
+        <!-- The Modal -->
+        <div id="content">
+            <div id="lightningComponent" />
+        </div>
+
+
+        <!--  CLOSE VISIT PAGE -->
+        <!--div id="startVisit" data-role="page">
+
+            <div data-role="header" data-position="fixed" >
+                <a href="#main" data-icon="carat-l" class="ui-btn-left" >Back</a>
+                <h1>Closing Information</h1>
+                <a href="#" data-icon="carat-r" onClick='remoteSaveEvent();' class="ui-btn-right">Next</a>
+            </div>
+            <div data-role="content" id="visit_content">
+                <h3 id="startVisit-title"></h3>
+                <apex:form >
+                    <apex:actionFunction name="loadEvent" action="{!loadEvent}" reRender="b" oncomplete="refreshStartVisitPage()" >
+                        <apex:param name="eventId" value="{!eventId}"></apex:param>
+                    </apex:actionFunction>
+
+
+                    <apex:outputPanel id="b">
+
+                        <apex:actionFunction name="saveEvent" action="{!saveEvent}" reRender="b" oncomplete="updateLocalEvent();">
+                            <apex:param name="startDate" value=""></apex:param>
+                            <apex:param name="startTime" value=""></apex:param>
+                            <apex:param name="endDate" value=""></apex:param>
+                            <apex:param name="endTime" value=""></apex:param>
+                        </apex:actionFunction>
+
+                        <label>{!$ObjectType.Event.fields.Description.Label}</label>
+                        <apex:inputField value="{!ev.Description}" />
+
+                        <div class="ui-grid-a my-breakpoint">
+                            <div class="ui-block-a">
+                                <label>{!$ObjectType.Event.fields.WhatId.Label}</label>
+                                <apex:outputField value="{!ev.WhatId}" /> <br/>
+                                <label>{!$ObjectType.Event.fields.WhoId.Label}</label>
+                                <apex:outputField value="{!ev.WhoId}" /> <br/>
+
+                                <apex:inputField value="{!ev.Type}" rendered="false"/>
+                            </div>
+
+                            <div class="ui-block-b">
+
+                                <label>{!$ObjectType.Event.fields.Subject.Label}</label>
+                                <apex:inputField value="{!ev.Subject}" />
+
+                            </div>
+                        </div>
+
+                    </apex:outputPanel>
+                </apex:form>
+                <div class="ui-grid-a my-breakpoint">
+                    <div class="ui-block-a">
+
+                        <label>{!$ObjectType.Event.fields.StartDateTime.Label}</label>
+                        <input type="text" data-role="date" data-inline="true" id="start-date-picker" />
+                        <select id="select-start-time"></select>
+                        <button class="ui-btn ui-shadow ui-corner-all ui-btn-icon-right ui-icon-clock" onclick="setNow('#select-start-time');">Set Now</button>
+                    </div>
+                    <div class="ui-block-b">
+                        <label>{!$ObjectType.Event.fields.EndDateTime.Label}</label>
+                        <input type="text" data-role="date" data-inline="true" id="end-date-picker" />
+                        <select id="select-end-time"></select>
+                        <button class="ui-btn ui-shadow ui-corner-all ui-btn-icon-right ui-icon-clock" onclick="setNow('#select-end-time');">Set Now</button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div-->
+        <!-- /CLOSE VISIT PAGE -->
+
+
+
+
+
+
+
+        <!-- MKTG PAGE -->
+        <!--div id="mktg" data-role="page">
+
+            <div data-role="header" data-position="fixed" >
+                <a href="#startVisit" data-icon="carat-l" class="ui-btn-left">Back</a>
+                <h1>MKTG Attributes</h1>
+                <a href="#" data-icon="lock" class="ui-btn-right" onClick="saveAll();">Check-out</a>
+            </div>
+            <div data-role="content" id="mktg_content">
+                <div class="title">
+                    <div>
+                        <h3 id="mktg-title"></h3>
+                    </div>
+                    <img id="mktg-status" />
+                </div><hr/>
+                <apex:form id="forma" >
+                    <apex:actionFunction name="loadFieldSet" action="{!loadFieldSet}" reRender="a" oncomplete="refreshMktgPage()">
+                        <apex:param name="param1" value="{!accountId}"></apex:param>
+                    </apex:actionFunction>
+
+                </apex:form>
+
+                <apex:outputPanel id="a">
+                    <apex:pageMessages />
+                    <apex:form >
+                        <apex:actionFunction name="saveMktgAttr" action="{!saveMktgAttr}" />
+                        <div class="ui-grid-a my-breakpoint">
+                            <div class="ui-block-a">
+                                <apex:repeat value="{!col1Mktg}" var="f1">
+                                    <apex:outputText rendered="{!f1.fieldPath!='Origin__c'}">{!f1.label}</apex:outputText>
+                                    <apex:inputField value="{!ac[f1.fieldPath]}" rendered="{!f1.fieldPath!='Origin__c'}"/>
+                                </apex:repeat>
+                            </div>
+                            <div class="ui-block-b">
+                                <apex:repeat value="{!col2Mktg}" var="f2">
+                                    <label>{!f2.label}</label>
+                                    <apex:inputField value="{!ac[f2.fieldPath]}"  />
+                                </apex:repeat>
+                            </div>
+                        </div>
+
+                        <apex:repeat value="{!multiPickFields}" var="f">
+                            <div class="checkbox-wrap">
+                                <a href="#" class="ui-btn ui-shadow ui-corner-all ui-btn-icon-right ui-icon-bullets" >{!f.label}</a>
+                                <div>
+
+                                    <apex:selectCheckboxes value="{!checkBoxMap[f.fieldPath]}" layout="pageDirection" required="{!f.Required}">
+                                        <apex:selectOptions value="{!multiPickMap[f.fieldPath]}" />
+                                    </apex:selectCheckboxes>
+                                </div>
+                            </div>
+                        </apex:repeat>
+
+                    </apex:form>
+                </apex:outputPanel>
+
+            </div>
+        </div-->
+        <!-- /MKTG PAGE -->
+
+    </body>
+</apex:page>

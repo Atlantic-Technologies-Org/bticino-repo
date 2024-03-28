@@ -1,0 +1,57 @@
+<apex:page controller="SelezioneArticoliMO" tabStyle="Trattativa__c" lightningStylesheets="true" id="thePage">
+	<style>
+		body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+			border-radius: .25rem;
+			background-color: {!coloreiconaTrattativa};
+			background-image: url({!iconaTrattativa});
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 2rem;
+			width: 2rem;
+			height: 2rem;
+			display: inline-block;
+		}
+		div[id$='theBlock'].secondaryPalette{
+			border-top: 3px solid {!coloreTrattativaScuro};
+		}
+		#salesFroceSource_StatusBox {
+			z-index: 991;
+		}
+		#salesforceSource_blurybackground {
+			z-index: 990;
+		}
+	</style>
+	<apex:sectionHeader title="Ricerca gerarchica prodotti" subtitle="Livello 3 - Gruppi prodotto"/>
+    	<apex:form id="theForm">
+    		
+    		<apex:commandLink action="{!previusMacrofamiglie}" value="Macrofamiglie"/> - 
+			<apex:commandLink action="{!previusFamiglie}" value="Famiglie {!nomeMacrofamiglia}"/>
+            
+            <apex:pageBlock title="Gruppi" mode="edit" id="theBlock">
+            	<apex:actionStatus id="statusSalvataggio">
+                	<apex:facet name="start">
+                    	<c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+                	</apex:facet>
+	            </apex:actionStatus>
+            	
+            	<apex:pageBlockButtons >
+		            <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+	            </apex:pageBlockButtons>
+	        	
+	        	<apex:pageMessages rendered="true" id="theMessage"/>
+            	
+                <apex:pageblockSection columns="1">
+                    <apex:pageblockTable value="{!gruppi}" var="g">
+                        <apex:column headerValue="{!nomeFamiglia}" >
+                            
+                            <apex:commandLink action="{!findSottogruppi}" status="StatusFindSottogruppi" value="{!g.Name}">
+                            	<apex:param name="idGruppo" value="{!g.Id}"></apex:param>
+                            	<apex:param name="nomeGruppo" value="{!g.Name}"></apex:param>
+                        	</apex:commandLink>
+                            
+                        </apex:column>
+                    </apex:pageblockTable>
+                </apex:pageblockSection>
+            </apex:pageBlock>
+        </apex:form>
+</apex:page>

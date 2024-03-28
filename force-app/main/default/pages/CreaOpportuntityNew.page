@@ -1,0 +1,119 @@
+<!--BICSWITCHON 24/07/2020-->
+<apex:page standardController="Opportunity"  tabStyle="Opportunity" id="thePage" >
+  <!--extensions="CreaOpportunityNew" action="{!gotoPage2}"
+  	<apex:sectionheader title="Nuova trattativa" subtitle="Seleziona il tipo di trattativa" rendered="{!!erroreTO}"/>
+	
+	<apex:form id="theForm">
+        
+        &lt;!&ndash; 19/03/2018:ABorsani:aggiunto per CRM-983:Azione  Creazione TO semplificato su SF1 &ndash;&gt;
+        <apex:pageBlock rendered="{!erroreTO}">
+        
+        	<apex:pageMessages />
+        	<apex:commandButton value="{!'Torna su ' & LOWER($ObjectType.Campaign.Label)}"
+        						action="{!URLFOR('/' & $CurrentPage.parameters.idcamp, $Action.Campaign.View)}" rendered="{!$CurrentPage.parameters.skip='2'}"
+        						 />
+        	<apex:commandButton value="{!'Torna su ' & LOWER($ObjectType.Account.Label)}"
+        						action="{!URLFOR('/' & $CurrentPage.parameters.idAccount, $Action.Account.View)}" rendered="{!$CurrentPage.parameters.skip='3'}"
+        						 />
+        </apex:pageBlock>
+        &lt;!&ndash;  &ndash;&gt;
+        
+        &lt;!&ndash; 19/03/2018:ABorsani:aggiunto erroreTO su rendered per CRM-983:Azione  Creazione TO semplificato su SF1 &ndash;&gt;
+		<apex:pageBlock title="Elenco trattative temporaneamente bloccate" rendered="{!viewBlocchi && !erroreTO}"> 
+			<table>
+		     	<thead>
+					<tr>
+						<th  ><apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_MDN__c.Label}"/> </th>
+						<th style="margin-left:10px;" >
+							<apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_ModalitaRecupero__c.Label}" style="margin-left:10px;"/>
+						</th>
+						<th  style="margin-left:10px;">
+							<apex:outputText value=" {!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneDa__c.Label}" style="margin-left:10px;"/>
+						</th>
+						<th style="margin-left:10px;" >
+							<apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneA__c.Label}" style="margin-left:10px;"/>
+						</th>
+						<th>
+							<apex:outputText value="{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_PermettiAnnoSuccessivo__c.Label}" style="margin-left:10px;" />
+						</th>
+					</tr>
+				</thead>
+				<apex:repeat value="{!listaBlocchi}" var="l">
+					<tr>
+			 			<td>
+			 				<apex:outputText value="{!mdnMap[l.Z_MDN__c]}"/>
+			 			</td>
+						<td>
+							<apex:outputText value="{!mdrMap[l.Z_ModalitaRecupero__c]}"  style="margin-left:10px;"/>
+						</td> 
+						<td>
+							<apex:outputText value="{!DAY(l.Z_BloccoCreazioneDa__c)}/{!MONTH(l.Z_BloccoCreazioneDa__c)}/{!YEAR(l.Z_BloccoCreazioneDa__c)}"
+											style="margin-left:10px;" />
+						</td>									
+						<td>
+							<apex:outputText value="{!DAY(l.Z_BloccoCreazioneA__c)}/{!MONTH(l.Z_BloccoCreazioneA__c)}/{!YEAR(l.Z_BloccoCreazioneA__c)}" 
+											style="margin-left:10px;" />
+						</td>
+						<td>
+							<center>
+								<apex:outputField value="{!l.Z_PermettiAnnoSuccessivo__c}"  style="margin-left:10px;"/>
+							</center>
+						</td>
+					</tr>
+				</apex:repeat>
+	     	</table>
+			     
+		</apex:pageBlock>
+		
+		&lt;!&ndash; 19/03/2018:ABorsani:aggiunto erroreTO su rendered per CRM-983:Azione  Creazione TO semplificato su SF1 &ndash;&gt;
+		<apex:pageBlock title="Seleziona tipo di trattativa" mode="edit" id="theBlock" rendered="{!!erroreTO}">
+			<apex:pageBlockButtons >
+				<apex:commandButton action="{!save}" value="Crea" reRender="thePage:theForm" rendered="{!viewSave}" status="myStatus"/>
+	        	<apex:commandButton action="{!Progetto}" value="Progetto" rendered="{!viewSave}"/>
+			</apex:pageBlockButtons>
+           
+			&lt;!&ndash; <apex:pageMessage detail="{!MessageErr}" summary="Errori:" severity="Warning" strength="3" rendered="{!viewErr}"/> &ndash;&gt;
+          
+          	<apex:pageMessages />
+          	
+			<apex:actionFunction name="refreshPage" action="{!refreshPage}" rerender="thePage:theForm" />
+			<apex:actionFunction name="initCodMdn" action="{!modRecuperoSel}" rerender="thePage:theForm" />
+			
+			<apex:panelGrid columns="2" cellspacing="5" id="theGrid">
+           
+				<apex:outputLabel value="Cliente" styleClass="labelCol" for="mdn"/>
+				<apex:outputfield value="{!Opty.AccountId}" styleClass="dataCol col02"/>                                                                      
+				<apex:outputLabel value="Tipo di trattativa" styleClass="labelCol" for="mdn"/>
+				<apex:selectList value="{!pickMDNSel}" multiselect="false" size="1" styleClass="requiredBlock" 
+						  		required="true" id="mdnA" onchange="initCodMdn()" rendered="{!!viewAdmin}"  >
+					<apex:selectOptions value="{!pickMDN}"/>
+				</apex:selectList>
+				
+				<apex:outputLabel value="Modalità di recupero" styleClass="labelCol" for="mdn"/>
+				<apex:selectList value="{!pickMDRSel}" multiselect="false" size="1" onchange="refreshPage()" styleClass="requiredBlock" id="mdr" >
+					<apex:selectOptions value="{!pickMDR}" />
+				</apex:selectList>  
+	                       
+				<apex:outputLabel value="ID Progetto" styleClass="labelCol" title="" for="projId">
+					<span id="project_help" class="helpButton">
+	                		<img class="helpOrb" title="Selezionare il progetto tramite l'apposito bottone"
+	                			alt="Selezionare il progetto tramite l'apposito bottone" src="/s.gif"/>
+					</span>
+				</apex:outputLabel>
+				<apex:inputText id="projId" value="{!projId}" styleClass="dataCol col02" disabled="{!tbxProjectIdDisabled}"/>   
+				
+			</apex:panelGrid>
+
+		</apex:pageBlock>
+        
+	</apex:form>
+   
+	<apex:actionStatus id="myStatus">
+        <apex:facet name="start">
+            <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+            						message="Creazione in corso..."
+            						messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+        </apex:facet>
+	</apex:actionStatus>
+    -->
+</apex:page>

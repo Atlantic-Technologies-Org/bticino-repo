@@ -1,0 +1,81 @@
+<apex:page controller="invioDocOrdiniDiServizioController" tabStyle="Z_OrdineServizio__c" id="thePage" action="{!addAttachmentMailOfferta}" lightningStylesheets="true">
+    <apex:sectionHeader title="Invio Documentazione" subtitle="Gestione Invio Documentazione per Ordine di Servizio" />
+    <apex:pageMessages rendered="true" id="theMessage" />
+    <apex:form id="theForm">
+    
+        <apex:pageBlock id="theBlock">
+        <apex:pageBlockButtons >
+            <apex:commandButton value="Indietro" action="{!cancel}"/>
+            <apex:commandButton value="Invia Email" action="{!sendEmail}" disabled="{!error}"/>
+        </apex:pageBlockButtons>
+        <apex:pageBlockSection id="theSectionContract" columns="2" title="Dettagli Ordine di Servizio" collapsible="false">
+            <apex:outputField value="{!ods.Name}"/>
+            <apex:outputField value="{!ods.Z_TipoServizio__c}"/>
+            <apex:outputField value="{!ods.Z_Cliente__c}"/>
+        </apex:pageBlockSection>
+        <apex:pageBlockSection id="theSection" columns="1" title="Impostazioni Email" collapsible="false">
+            <!-- MARINELLI BICSWT.1602 20230829 inizio -->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="Indirizzo from" />
+                <apex:selectList value="{!selectedAddress}" size="1"  > <!-- value="{!}" -->
+                    <apex:selectOptions value="{!addressOption}" /> <!-- value="{!accountOption}" -->
+                </apex:selectList>
+            </apex:pageBlockSectionItem>
+            <!-- MARINELLI BICSWT.1602 20230829 fine -->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="indiGen" value="Indirizzo to"/>
+                <apex:inputText id="to" value="{!destMail}" style="width:100%;" /><!-- style="width:600px" -->
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="indiCC" value="Indirizzi Cc"/>
+                <apex:inputText id="toCc" value="{!toCc}" style="width:100%;" /><!-- style="width:600px" -->
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem rendered="{!showBcc}">
+                <apex:outputLabel for="indiBCC" value="Indirizzi Bcc"/>
+                <apex:inputText id="toBcc" value="{!toBcc}" style="width:100%;" /><!-- style="width:600px" -->
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="object" value="Oggetto"/>
+                <apex:inputText id="obj" value="{!oggetto}" style="width:100%;" size="90" /> <!-- style="width:1000px" -->
+            </apex:pageBlockSectionItem>
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel for="body" value="Testo"/>
+                <apex:inputTextArea id="body" value="{!emailText}" cols="100" rows="5" style="width:100%" />
+            </apex:pageBlockSectionItem>            
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection id="attachDocSection" columns="2" title="Documenti per l'offerta allegati" collapsible="false">
+            <apex:pageBlockTable id="filesTable" value="{!listDocFiles}" var="f" cellpadding="5" cellspacing="2" width="400px" rendered="{!tblAttDocRender}">
+                <apex:column headerValue="Nome" >
+                    <apex:outputText value="{!f.Title}" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none"/>
+                </apex:column>
+            </apex:pageBlockTable>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection id="attachSection" columns="2" title="Altri allegati" collapsible="false">
+            <apex:repeat value="{!newAttachments}" var="newAtt">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Seleziona allegato:"/>                      
+                    <apex:inputFile value="{!newAtt.VersionData}" filename="{!newAtt.Title}" contentType="{!newAtt.FileType}" style="font: 100% 'helvetica',helvetica,sans-serif;"/>
+                </apex:pageBlockSectionItem>
+            </apex:repeat>        
+            <apex:pageBlockSectionItem >
+                <apex:outputText value="" />
+                <apex:outputText value="" />
+            </apex:pageBlockSectionItem>                        
+            <apex:commandButton value="Aggiungi allegati" action="{!addAttachment}" rendered="{!!error}"/>
+            <apex:commandButton value="Rimuovi selezionati" action="{!removeAttachment}" rendered="{!tblAttRender}"/>
+        </apex:pageBlockSection>
+
+        <apex:pageBlockTable id="filesTable" value="{!listCustFiles}" var="f" cellpadding="5" cellspacing="2" width="400px" rendered="{!tblAttRender}">
+            <apex:column >
+                <apex:inputCheckBox value="{!f.selected}" />
+            </apex:column>
+            <apex:column headerValue="Nome" >
+                <apex:outputText value="{!f.file.Title}" style="font-weight:bold;color:#333333;font-size:91%;text-decoration:none"/>
+            </apex:column>
+        </apex:pageBlockTable>
+        
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

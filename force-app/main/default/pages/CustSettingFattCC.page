@@ -1,0 +1,43 @@
+<apex:page Controller="CustSettingFattCC">
+	<apex:form >
+		<apex:pageMessages />
+		<apex:actionStatus id="statusWait">
+	        <apex:facet name="start">
+	            <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" 
+	            				borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+	        </apex:facet>
+	    </apex:actionStatus>
+
+		<apex:pageBlock >
+			<apex:pageBlockButtons >
+	    		<apex:commandButton action="{!save}" value="Salva" rendered="{!!error}" status="statusWait" />
+	    		<apex:commandButton action="{!cancel}" value="Annulla" />
+	    	</apex:pageBlockButtons>
+			<apex:pageBlockSection title="Fattura CC" collapsible="false">
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="{!$ObjectType.CostiCC__c.Fields.NumOrdine__c.Label}" />
+            		<apex:inputText value="{!fattNum}"  />
+            	</apex:pageBlockSectionItem>
+			</apex:pageBlockSection>
+			<apex:pageBlockSection >
+				<apex:outputField value="{!costiCC.RT_TariffaTicket__c}"  />
+			</apex:pageBlockSection>
+			<apex:pageBlockSection >
+				<apex:outputField value="{!costiCC.RT_VoceSpesa__c}" />
+			</apex:pageBlockSection>
+			<apex:pageBlockSection >
+				<apex:pageBlockTable value="{!listCostiWrappers}" var="costoWrapper" >
+					<apex:column headerValue="Setup Owner">
+						<apex:outputLink value="/{!costoWrapper.costoId}">
+							{!costoWrapper.nameCosto}
+						</apex:outputLink>
+					</apex:column>
+					<apex:column headerValue="Location" value="{!costoWrapper.typeCosto}"/>
+					<apex:column headerValue="Back Office">
+						<apex:inputCheckbox value="{!costoWrapper.isBackOffice}" disabled="true"/>
+					</apex:column>
+				</apex:pageBlockTable>
+	    	</apex:pageBlockSection>
+		</apex:pageBlock>
+	</apex:form>
+</apex:page>

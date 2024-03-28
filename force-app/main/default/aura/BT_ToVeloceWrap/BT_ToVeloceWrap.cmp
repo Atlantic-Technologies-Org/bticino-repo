@@ -1,0 +1,13 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader" 
+                access="global" >
+   <aura:handler event="c:navigateToView" action="{!c.navigateToView}"/>
+<!--   <aura:handler name="init" value="{!this}" action="{!c.doInit}" />-->
+     <aura:attribute name="recordId" type="Id" default="001D000001QX7ag"/>
+
+		<div aura:id="content"  >  
+        <!-- <c:Lookup />-->
+          <!-- <c:BT_Trattativa />  -->
+       	<c:BT_ToVeloce recordId="{!v.recordId}"/>   
+    </div>
+       		      
+</aura:component>

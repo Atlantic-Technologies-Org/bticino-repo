@@ -1,0 +1,92 @@
+<apex:page standardController="Trattativa__c" extensions="PreventiviToArticoliMO" id="thePage" lightningStylesheets="true">
+    <style>
+		body .bPageTitle .pageTitleIcon, .slds-vf-scope .bPageTitle .pageTitleIcon{
+			border-radius: .25rem;
+			background-color: {!coloreiconaTrattativa};
+			background-image: url({!iconaTrattativa});
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 2rem;
+			width: 2rem;
+			height: 2rem;
+			display: inline-block;
+		}
+        div[id$='theBlock'].secondaryPalette, div[id$='theBlock2'].secondaryPalette{
+            border-top: 3px solid {!coloreTrattativaScuro};
+        }
+		#salesFroceSource_StatusBox {
+			z-index: 991;
+		}
+		#salesforceSource_blurybackground {
+			z-index: 990;
+		}
+    </style>
+
+    <apex:sectionHeader title="Caricamento prodotti da preventivo" subtitle="Preventivi"/>
+    
+    <apex:form id="theForm">
+        <script type="text/javascript">
+            function checkClick(e){
+                if(window.event){
+                    key = window.event.keyCode; //IE
+                } else{
+                    key = e.which; //Firefox
+                }
+                if(key == 13) {
+                    var ele=document.querySelectorAll("[id$='btnFindPreventivi']");
+                    ele[0].click();
+                    return false;
+                } else{
+                    return true;
+                }
+            }
+        </script>
+        <apex:pageBlock title="Criteri di ricerca" mode="edit" id="theBlock" rendered="{!numTot=null}">
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton id="btnFindPreventivi" action="{!findPreventivi}" value="Cerca" reRender="thePage:panelRisultati" status="statusRicerca"/>
+                <apex:commandButton action="{!findAll}" value="Cerca tutti" reRender="thePage:panelRisultati" status="statusRicerca"/>
+                <apex:commandButton action="{!cancel}" value="Torna a trattativa"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Criteri" columns="2" showHeader="false">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Codice preventivo/cliente Tipre"/>
+                    <apex:inputText value="{!codPrev_codCliente}" onkeypress="return checkClick(event)"/>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+    
+    <apex:outputPanel id="panelRisultati">
+        
+        <apex:actionStatus startText="Ricerca in corso..." stopText="" id="statusRicerca"/>
+        <apex:actionStatus id="statusSalvataggio">
+            <apex:facet name="start">
+                <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+            </apex:facet>
+        </apex:actionStatus>
+        
+       <apex:form id="theForm2">
+            <apex:pageBlock title="Risultati ricerca" mode="edit" id="theBlock2" rendered="{!numTot=null}">
+                    <apex:pageMessages rendered="true" id="theMessage"/>
+                    
+                    <apex:pageblockTable value="{!prevTrovati}" var="ris">
+                        <apex:column headerValue="Azione" styleClass="actionColumn">
+                            <apex:commandLink action="{!aggiungiPreventivo}" value="Aggiungi" id="aggiungi" status="statusSalvataggio" styleClass="actionLink" reRender="thePage:panelRisultati, thePage:theForm:theBlock">
+                                <apex:param name="idPreventivo" value="{!ris.Id}"/>
+                            </apex:commandLink>
+                        </apex:column>
+                        <apex:column headerValue="Codice preventivo"><apex:outputField value="{!ris.Name}"/></apex:column>
+                        <apex:column headerValue="Titolare"><apex:outputField value="{!ris.OwnerId}"/></apex:column>
+                        <apex:column headerValue="Data"><apex:outputField value="{!ris.Z_Data_Prev__c}"/></apex:column>
+                        <apex:column headerValue="Descrizione"><apex:outputField value="{!ris.Z_Descr_Prev__c}"/></apex:column>
+                        <apex:column headerValue="Codice cliente"><apex:outputField value="{!ris.Z_Cod_Cliente__c}"/></apex:column>
+                        <apex:column headerValue="Ragione Sociale"><apex:outputField value="{!ris.Z_Account__c}"/></apex:column>
+                        <apex:column headerValue="Totale"><apex:outputField value="{!ris.Z_Totale__c}"/></apex:column>
+                        
+                    </apex:pageblockTable>
+            </apex:pageBlock>
+        </apex:form>
+        
+    </apex:outputPanel>
+</apex:page>

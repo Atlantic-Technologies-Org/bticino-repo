@@ -1,0 +1,79 @@
+<aura:component controller="BS_ProjectsDuplicates" implements="force:appHostable,flexipage:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId" access="global" >
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="duplicatedProjects" type="Object[]" />
+    <aura:attribute name="Message" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <lightning:card title="{!v.Message}" class="slds-m-bottom_small slds-p-around_x-small">
+        <aura:set attribute="actions">
+            <aura:if isTrue="{!v.duplicatedProjects.length>0}">
+                <lightning:button variant="base" label="View Duplicates" title="Base action" onclick="{! c.openModal }"/>
+            </aura:if>
+        </aura:set>
+
+        <div role="dialog" tabindex="-1" aria-labelledby="header43" aura:id="Modalbox" class="slds-modal slds-modal_large">
+            <div class="slds-modal__container" style="width: 65%;">
+                <div class="slds-modal__header slds-text-heading_medium">
+                    Potential Duplicate Records
+                </div>
+                <div class="slds-modal__content slds-p-around--medium">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                      <thead>
+                        <tr class="slds-line-height_reset">
+                          <th class="slds-text-title_caps" scope="col">
+                            <div class="slds-truncate" title="Nome">Nome</div>
+                          </th>
+                          <th class="slds-text-title_caps" scope="col">
+                            <div class="slds-truncate" title="Indirizzo">Indirizzo</div>
+                          </th>
+                          <th class="slds-text-title_caps" scope="col">
+                            <div class="slds-truncate" title="Owner">Owner</div>
+                          </th>
+                          <th class="slds-text-title_caps" scope="col">
+                            <div class="slds-truncate" title="Tipo Lavoro">Tipo Lavoro</div>
+                          </th>
+                          <th class="slds-text-title_caps" scope="col">
+                            <div class="slds-truncate" title="Mercato">Mercato</div>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                     <aura:iteration items="{!v.duplicatedProjects}" var="DP">
+                         <tr class="slds-hint-parent">
+                              <th data-label="Name" scope="row">
+                                <div class="slds-truncate" title="vedi"><a href="{!'/'+DP.idWr}" tabindex="-1" target="_blank">{!DP.nameWr}</a></div>
+                              </th>
+                              <td data-label="{!DP.Name}">
+                                <div class="slds-truncate" title="{!DP.Name}">{!DP.indirizzoWr}</div>
+                              </td>
+                              <td data-label="{!DP.Name}">
+                                <div class="slds-truncate" title="{!DP.Name}">{!DP.ownerWr}</div>
+                              </td>
+                              <td data-label="{!DP.Name}">
+                                <div class="slds-truncate" title="{!DP.Name}">{!DP.tipoLavoroWr}</div>
+                              </td>
+                              <td data-label="{!DP.Name}">
+                                <div class="slds-truncate" title="{!DP.Name}">{!DP.mercatoWr}</div>
+                              </td>
+                          </tr>
+                      </aura:iteration>
+                  </tbody>
+                </table>
+
+
+
+
+
+
+
+                </div>
+                <div class="slds-modal__footer">
+                    <ui:button label="Chiudi" press="{!c.closeModal}"  />
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop " aura:id="Modalbackdrop"></div>
+    </lightning:card>
+
+</aura:component>

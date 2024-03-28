@@ -1,0 +1,9 @@
+.THIS.hiddenDiv {
+    visibility: hidden;
+    display: none;
+}
+
+.THIS .showDiv{
+    visibility:visible;
+    display:block;
+}

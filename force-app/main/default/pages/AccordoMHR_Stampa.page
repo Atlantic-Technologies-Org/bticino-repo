@@ -1,0 +1,703 @@
+<apex:page standardController="Z_AccordoMHR__c" extensions="AccordoMHR_Stampa" renderas="Pdf" applyHtmlTag="false" showHeader="false">
+    <HTML>
+    <HEAD>
+        <TITLE>Stampa {!$ObjectType.Z_AccordoMHR__c.Label}</TITLE>
+        <STYLE TYPE="text/css" media="all">
+
+    body {font-family:Arial,sans-serif;font-size:1em; }
+    h3 { text-align: center }
+    tr.lineUp td, td.lineUp { border-top: 2px #000000 solid; }
+    tr.lineDown td, td.lineDown { border-bottom: 2px #000000 solid; padding:0px; margin:0px;}
+    table.standard { font-size: 1em; width: 100%; }
+    .box { border:1px solid #999999; text-align:center; }
+    .boxLeft { border:1px solid #999999; text-align:left; }
+    .boxRight { border:1px solid #999999; text-align:right; }
+    tr.bold td, td.bold { font-weight: bold; }
+    tr.spaceAfter5 td, td.spaceAfter5     { padding-bottom: 5px; }
+    tr.spaceAfter10 td, td.spaceAfter10   { padding-bottom: 10px; }
+    tr.spaceAfter20 td, td.spaceAfter20   { padding-bottom: 20px; }
+    tr.spaceAfter30 td, td.spaceAfter30   { padding-bottom: 30px; }
+    tr.spaceAfter40 td, td.spaceAfter40   { padding-bottom: 40px; }
+    tr.spaceAfter50 td, td.spaceAfter50   { padding-bottom: 50px; }
+    tr.spaceAfter100 td, td.spaceAfter100 { padding-bottom: 100px; }
+
+    td.footer { font-size:0.6em; }
+
+    @page { size: a4;
+            margin: 5mm;
+
+                @top-center {
+                    content: element(header);
+                    margin-top:20px;
+                }
+
+                @bottom-right {
+                    content: element(footer_pagenumber);
+
+                }
+
+                @bottom-center {
+                    content: element(footer);
+                }
+
+                margin-top: 100px;
+                margin-bottom:150px;
+            }
+
+    .pagenumber:before {
+         content: counter(page);
+     }
+
+     .pagecount:before {
+         content: counter(pages);
+
+     }
+
+    div.header{
+                /* margin-top:100px;
+                margin-left:380px;
+                margin-right:5px; */
+
+                font-size:14px;
+                display: block;
+                position: running(header);
+                /* 15/01/2015 Roberto rimosso bordo nero
+                border:1px solid black;*/
+            }
+
+    div.content {
+
+                height:800px;
+                font-family:arial,sans-serif;
+                font-size:13px;
+                display: block;
+                position:relative;
+                /* 15/01/2015 Roberto rimosso bordo rosso
+                border:1px solid red;*/
+
+            }
+
+    div.footer{
+                /*21/10/2014:ABorsani rimossa height
+                height:120px; */
+                font-family:arial,sans-serif;
+                font-size:13px;
+                display: block;
+                position: running(footer);
+                /* 15/01/2015 Roberto rimosso bordo
+                border:1px solid blue; */
+            }
+
+    ul  {   list-style-type: none;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+    th.intestazione{
+                border:0;
+                padding:4px;
+                align:left;
+                background-color:#E4E4E4;
+    }
+
+    td.dettaglio{
+        border-bottom-style:solid;
+        border-color:#000000;
+        border-bottom-width : 1px;
+        padding-left:5px;
+        padding:5px;
+        word-wrap:break-word;
+        background-color:#FFFFFF;
+    }
+    td.dettArticolo{
+        border-bottom-style:solid;
+        border-bottom-width : 1px;
+        border-color:#000000;
+        padding-left:5px;
+        padding:5px;
+        word-wrap:break-word;
+        background-color:#E4E4E4;
+    }
+
+</STYLE>
+    </HEAD>
+    <body>
+    <!-- sezione header con nome e indirizzo -->
+    <div class="header" width="100%">
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter5">
+                <td valign="baseline" width="100px"  align="left">
+                    <apex:image id="myimg1" value="{!$Resource.Logo_RealEstateBt}"  width="200" rendered="{!!Z_AccordoMHR__c.Z_In_Trattativa__c}"/>
+                </td>
+                <td valign="baseline" width="100px"  align="center">
+                    <apex:image id="myimg" value="{!$Resource.Logo_Bt_MHR}" width="50%" height="50%"  rendered="{!!Z_AccordoMHR__c.Z_In_Trattativa__c}"/>
+                </td>
+            </tr>
+            <!-- <tr class="spaceAfter5">
+                <td width="100px" align="right" style="font-size:0.8em;">
+                    Varese,
+                </td>
+            </tr> -->
+        </table>
+    </div>
+
+    <!-- sezione centrale -->
+    <div class="content" width="100%">
+
+        <!-- <div style="display:inline; width:100%;">
+            <div align="left" style="width:80%;" /> -->
+
+        <div align="right" style="padding-right:0%;"><!-- border:1px solid gray; -->
+            <table cellpadding="1" cellspacing="0" style="padding-left:65%;" width="100%" ><!-- border:1px solid green; -->
+                <tr>
+                    <td style="text-align: left; white-space:pre-line;" >Spett.le {!ragSocCli}</td>
+
+                </tr>
+                <!-- <tr >
+                    <td>{!m.cm.Contact.Name}</td>
+                </tr> -->
+                <tr >
+                    <td style="text-align: left;  white-space:pre-line;">{!streetCli}</td>
+
+                </tr>
+                <tr >
+                    <td style="text-align: left;  white-space:pre-line;">{!locaCli}</td>
+                </tr>
+            </table>
+        </div>
+        <!-- </div> -->
+
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr class="spaceAfter30"><td>Varese, {!dataAcquisizione}</td></tr>
+            <tr class="spaceAfter10">
+                <!--  <td><b>OGGETTO: Accordo di partnership Immobiliare</b></td> -->
+                <td><b>{!titoloStampa}</b></td>
+            </tr>
+            <tr class="spaceAfter10">
+                <td><b>(prot. {!accMHR.Z_Codice__c})</b></td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td align="justify" style="font-size:1.0em;">
+                    Con il presente accordo BTicino SpA e la società <b>{!ragSocCli}</b> (di seguito "Società Immobiliare")
+                    intendono disciplinare le condizioni generali per offrire alla clientela del settore immobiliare
+                    un’offerta integrata in grado di aumentare il valore e differenziare l’iniziativa immobiliare nel campo
+                    delle soluzioni di automazione domestica, parti comuni e Private.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td align="center" style="font-size:18px;">
+                    <b>CONDIZIONI GENERALI</b>
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <!--   <td align="justify" style="font-size:1.0em;">
+                    1. <b>OGGETTO</b> della presente lettera di intenti è l’insieme delle attività volte all’inserimento dei prodotti BTicino nel complesso
+                    residenziale {!accMHR.Z_Progetto__r.Name} sito a {!streetlav} {!localLav} , di seguito per comodità “il Complesso immobiliare”.
+                </td> -->
+                <td align="justify" style="font-size:1.0em;">
+                    1. <b>OGGETTO</b> del presente accordo è l’insieme delle attività volte all’inserimento dei prodotti BTicino nel complesso
+                    residenziale {!accMHR.Z_Descrizione__c} sito in {!streetlav} {!localLav} oggetto di costruzione da parte della Società Immobiliare,
+                    di seguito per comodità “il Complesso immobiliare”.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    2. <b>SERVIZI OFFERTI DA BTICINO:</b><br/>
+                    BTicino fornirà alla società immobiliare:<br/>
+
+                    <apex:repeat value="{!ListObbBtPrn}" var="custContrib">
+                        <apex:outputText value="{!custContrib}" id="theValue"/><br/>
+                    </apex:repeat>
+
+                    <!-- Roberto 20/4/2018 <ul style="errorlist">
+                        <li>a) Supporto alla preventivazione per le soluzioni scelte;</li>
+                        <li>b) Supporto tecnico alla progettazione;</li>
+                        <li>c) Collaborazione nella promozione dell’immobile con attività di co-marketing, per la quale si veda l’articolo 5;</li>
+                        <li>d) Formazione commerciale ai venditori dell’immobiliare;</li>
+                        <li>e) Messa in servizio gratuita per il primo appartamento;</li>
+                        <li>f) Estensione garanzia a {!anniGaranzia} (per le condizioni fare riferimento all’allegato A);</li>
+                        <li>g) Inserimento nel sito web di BTicino, nella sezione Partnership Immobiliari, dell’intervento in oggetto con immagini, logo e riferimenti dell’immobiliare.</li>
+                        <li>h) Disponibilità dei loghi BTicino e MyHOME_Ready per utilizzo in attività di marketing e comunicazione</li>
+                    </ul>  -->
+
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    3. <b>IMPEGNI DI {!ragSocCli}:</b><br/>
+                    Con riferimento alle unità immobiliari indicate nel punto 1, <b>{!ragSocCli}</b>  si impegna a:<br/>
+                    <!-- <ul> -->
+                    <span>{!obbImm_3A}</span><br/>
+                    <span style="{!if(predisp,'','display:none')}"> b) proporre alla clientela soluzioni  BTicino nel quadro delle predisposizioni previste.</span>
+                    <!--  /ul-->
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    4. <b>PROPRIETÀ INDUSTRIALE ED INTELLETTUALE:</b><br/>
+                    <b>{!ragSocCli}</b> riconosce che i marchi di BTicino sono di esclusiva proprietà della stessa. Essi dovranno essere rappresentati rispettando le
+                    caratteristiche grafiche indicate di volta in volta da BTicino.<br/>
+                    <b>{!ragSocCli}</b> è tenuta a fare riferimento in modo appropriato e veritiero ai prodotti e alla tecnologia BTicino nella propria documentazione
+                    (cataloghi, pubblicità, ecc.). In ogni caso, <b>{!ragSocCli}</b> potrà utilizzare i marchi BTicino esclusivamente per le unità immobiliari indicate nel punto 1.
+                    Ogni variazione e/o modifica che <b>{!ragSocCli}</b> intenda realizzare dovrà essere preventivamente autorizzata da BTicino.<br/>
+                    <b>{!ragSocCli}</b> si impegna a comunicare tempestivamente a BTicino ogni contraffazione di brevetto o altro diritto di proprietà industriale di cui venga a conoscenza.
+                    BTicino è l’unico soggetto legittimato ad agire per la tutela di qualsiasi brevetto o altro diritto di proprietà industriale relativo al sistema My Home
+                    ed ai propri prodotti.
+                </td>
+            </tr>
+            <tr class="spaceAfter30" style="{!if(noCoMKT,'display:none','')}">
+                <td style="font-size:1.0em;">
+                    5. <b>CO-MARKETING:</b><br/>
+                    In aggiunta ai servizi di BTicino elencati in paragrafo 2, previo accordo tra le parti, BTicino contribuirà alle attività svolte da <b>{!ragSocCli}</b> (vedasi impegni evidenziati in paragrafo 3) come segue:
+                    <!-- <ul>
+                        <li>- contributo di co-marketing alla promozione dei prodotti BTicino pari ad Euro _____ che sarà corrisposto entro
+                        la data _______, ed Euro ____ entro la data, ecc....</li>
+                        <li>- contributo di Euro ____ all'iniziativa "open day" prevista in data ____</li>
+                        <li>- altro (inserire voci specifiche, con importo e data prevista di emissione fattura)</li>
+                    </ul> -->
+                    <br/><br/>
+                    <table cellspacing="0" cellpadding="2px" class="standard" border="0" style="{!if(!accMHR.ContributiMHR__r.Empty,'page-break-inside:avoid;','display:none')}">
+                        <thead>
+                        <tr class="lineDown" valign="bottom">
+                            <td width="20%" align="left" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Tipo__c.Label}</td>
+                            <td width="15%" align="right" style="margin:0;padding:2px;font-weight:bold;{!if(!txtImporto,'display:none','')}" class="intestazione">{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Importo__c.Label
+                                                                                                                                        & ' ('& currencyCode &')'}</td>
+                            <td width="15%" align="center" style="margin:0;padding:2px;;font-weight:bold;{!if(!txtData,'display:none','')}" class="intestazione">{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Data__c.Label}</td>
+                            <td width="50%" align="left" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_ContributoMHR__c.Fields.Z_Note__c.Label}</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <!-- <apex:repeat value="{!accMHR.ContributiMHR__r}" var="contrib"> -->
+                        <apex:repeat value="{!listContrib}" var="custContrib">
+                            <tr style="page-break-inside:avoid;margin:0px;padding:2px;border-bottom: 1px #000000 solid;">
+                                <td width="20%" align="left" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettArticolo"><apex:outputText value="{!custContrib.contrib.Z_Tipo__c}" /></td>
+                                <td width="15%" align="right" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;{!if(!txtImporto,'display:none','')}" class="dettaglio"><apex:outputText value="{!custContrib.sImporto}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;{!if(!txtData,'display:none','')}" class="dettaglio"><apex:outputText value="{!custContrib.sData}" /></td>
+                                <td width="50%" align="left" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettaglio"><apex:outputText value="{!custContrib.contrib.Z_Note__c}" escape="false" /></td>
+
+
+                                <!-- <td width="20%" align="left" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:outputText value="{!contrib.Z_Tipo__c}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:outputText value="{!TEXT(contrib.Z_Importo__c)}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:outputText value="{!TEXT(contrib.Z_Data__c)}" /></td>
+                                <td width="50%" align="left" style="margin:0;padding:0;border-bottom: 1px #000000 solid;">{!contrib.Z_Note__c}</td> -->
+                            </tr>
+                        </apex:repeat>
+                        </tbody>
+                        <tr class="spaceAfter10">
+                            <td></td>
+                        </tr>
+                    </table>
+                    <apex:outputPanel rendered="{!txtCoMkt}">
+                        (*) La fattura relativa all'importo di co-marketing dovrà essere emessa entro la data indicata.<br/>
+                        Tutti gli importi sopra indicati sono da intendersi come corrispettivo imponibile a cui si dovrà sommare la relativa IVA di legge e saranno fatturati
+                        da <b>{!ragSocCli}</b> a BTicino entro la data di decorrenza delle attività e che saranno liquidati a 90 giorni dffm.<br/>
+                        Tali contributi si riferiscono ad attività da svolgersi nel primo anno di validità del presente accordo.
+                    </apex:outputPanel>
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    {!CapRiservatezza}<b>RISERVATEZZA:</b><br/>
+                    Ciascuna delle parti si impegna a non divulgare e a non rivelare a terzi le informazioni riservate ricevute dall’altra parte in relazione al presente accordo.<br/>
+                    <b>{!ragSocCli}</b> si impegna a mantenere segreti e riservati, anche successivamente alla cessazione del rapporto, il know-how e tutte le informazioni ricevute in costanza del presente accordo.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    {!CapDurata}<b>DURATA:</b><br/>
+                    Il presente accordo sarà valido a partire dalla data di sottoscrizione e per tutta la durata di realizzazione
+                    del Complesso Immobiliare.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    {!CapRisoluzione}<b>RISOLUZIONE:</b><br/>
+                    Le parti potranno risolvere il presente accordo in qualunque momento, ove siano stati violati rispettivamente gli obblighi di cui agli artt.2, 3 e 5. La parte che intende
+                    avvalersi della facoltà di risoluzione dovrà intimare all’altra parte di adempiere nel termine di 30 giorni, decorso inutilmente il quale, il contratto si intenderà
+                    risolto.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    {!CapDLGS}<b>D.Lgs 231/2001:</b><br/>
+                    <b>{!ragSocCli}</b> prende atto che BTicino, in applicazione di quanto previsto dal Decreto Legislativo 8 giugno 2001 n. 231, recante la <i>“Disciplina della responsabilità amministrativa
+                        delle persone giuridiche, delle società e delle associazioni anche prive di personalità giuridica, a norma dell’articolo 11 della Legge 29 settembre 2000,
+                        n. 300”</i> (nel seguito, per brevità, denominato se,plicemente “D. Lgs. n. 231/01”) ha adottato un proprio Modello Organizzativo (nel seguito, per brevità, denominato semplicemente "Modello").<br/>
+
+                    <b>{!ragSocCli}</b>, pertanto, si impegna a prendere visione (sul sito istituzionale www.bticino.it, sezione "Per la tua casa", sottosezione "Corporate") del citato Modello e della Carta
+                    dei Principi Fondamentali allo stesso allegata, documenti che costituiscono il fondamento di tutte le politiche azinedali
+                    e commerciali di BTicino.<br/>
+
+                    <b>{!ragSocCli}</b> si impegna, sin da ora, a non porre in essere (e a fare in modo che i propri dipendenti o consulenti non pongano
+                    in essere) alcuno dei reati previsti nel D.Lgs. n. 231/01, a rispettare (e a fare in modo che i propri dipendenti e/o consulenti rispettino) le previsioni contenute nei citati
+                    documenti, nonché ad informare prontamente per iscritto BTicino (all’attenzione dell’Organismo di Vigilanza e Controllo istituito ai sensi del D.Lgs. n. 231/01 il cui indirizzo
+                    di posta elettronica é <i>"it-mil-231-odv@bticino.it"</i>) di qualsivoglia violazione del D. Lgs. n. 231/01 e/o delle previsioni contenute nei documenti
+                    sopraccitati, di cui sia venuta a conoscenza (in proprio o tramite i propri dipendenti o consulenti) nell’ambito dell’esecuzione del rapporto di cui al presente Accordo e da cui
+                    possa derivare, anche solo in via potenziale, un coinvolgimento di BTicino.<br/>
+                    <b>{!ragSocCli}</b> riconosce espressamente, sin da ora, che il mancato o inesatto rispetto da parte sua (e/o da parte dei propri dipendenti e/o consulenti) anche di uno solo
+                    degli obblighi previsti dai precedenti paragrafi del Punto 9, costituisce grave ed inescusabile inadempimento
+                    di tale malaugurata ipotesi, il presente Accordo dovrà ritenersi risolto di diritto, per fatto e colpa di <b>{!ragSocCli}</b>, ai sensi e per gli effetti dell’articolo 1456 Codice Civile, fatto in ogni caso salvo il diritto
+                    di BTicino di agire per il risarcimento di tutti i danni eventualmente subiti.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    {!CapIntegrazioni}<b>MODIFICAZIONI ED INTEGRAZIONI:</b><br/>
+                    Ogni modifica, deroga o integrazione del presente accordo dovrà essere preventivamente concordata ed effettuata per iscritto.
+                </td>
+            </tr>
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">
+                    {!CapForo}<b>FORO COMPETENTE:</b><br/>
+                    Foro competente per qualunque controversia dovesse insorgere in merito all’interpretazione, esecuzione o risoluzione del presente accordo è il Tribunale di Milano.
+                </td>
+            </tr>
+            <tr class="spaceAfter30" />
+            <tr class="spaceAfter30" />
+            <tr class="spaceAfter30">
+                <td style="font-size:1.0em;">Varese, {!dataAcquisizione}</td>
+            </tr>
+        </table>
+        <table cellspacing="0" cellpadding="0" class="standard" border="0" style="page-break-after:always;">
+            <tr class="spaceAfter20" valign="top">
+                <td class="bold"></td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td width="45%" align="center">{!ragSocCli}</td>
+                <td width="5%"></td>
+                <td width="45%" align="center">BTICINO SpA</td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td width="45%" align="center"> </td>
+                <td width="5%"></td>
+                <td width="45%" align="center">Consigliere Delegato</td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td width="45%" align="center"> </td>
+                <td width="5%"></td>
+                <td width="45%" align="center">Ing. Franco Villani</td>
+            </tr>
+            <tr>
+                <td width="45%" align="center">_____________________________________</td>
+                <td width="5%"></td>
+                <td width="45%" align="center">_____________________________________</td>
+            </tr>
+        </table>
+
+        <!-- Inizio Allegato A - Roberto 17/01/2019 Si stampa solo se garanzia = true -->
+        <!-- <table cellpadding="0" cellspacing="0" width="100%" style="/*border:2px solid red;*/ page-break-after:avoid;">-->
+        <table cellpadding="0" cellspacing="0" width="100%" style="{!IF(garanzia,'/*border:2px solid red;*/ page-break-after:avoid;','display:none')}">
+            <tr class="spaceAfter20">
+                <td align="center" style="font-size:18px;">
+                    <b>ALLEGATO A - ESTENSIONI GARANZIA</b><br/>
+                </td>
+            </tr>
+            <!-- <tr class="spaceAfter20">
+                <td align="center" style="font-size:18px;">
+                   <b>ESTENSIONI GARANZIA</b>
+                </td>
+            </tr> -->
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">
+                    <!-- 1. <b>L’estensione di garanzia</b> viene applicata a tutti i dispositivi del sistema My Home e Videocitofonia installati nelle
+                    singole unità immobiliari. L’estensione di garanzia non copre le parti comuni. -->
+                    <!-- 1. <b>L’estensione di garanzia</b> viene applicata a tutti i dispositivi del sistema {!estGar} e Videocitofonia installati nelle
+                    singole unità immobiliari. L’estensione di garanzia non copre le parti comuni.-->
+                    <!-- 1. <b>L’estensione di garanzia</b> viene applicata a tutti i dispositivi connessi del sistema Smart LivingNOW with Netatmo installati
+                    nelle singole unità immobiliari. L’estensione di garanzia non copre le parti comuni.-->
+                    1. <b>L’estensione di garanzia</b> viene applicata a tutti i dispositivi del sistema {!estGar}
+                    installati nelle singole unità immobiliari. L’estensione di garanzia non copre le parti comuni.
+                </td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">
+                    2. <b>Decorrenza:</b> la garanzia decorrerà dal momento della stipula del rogito delle singole unità abitative da parte dei Clienti dell’immobiliare.
+                </td>
+            </tr>
+            <!--  >tr class="spaceAfter20">
+                <td style="font-size:1.0em;">
+                   3. <b>Validità:</b> la garanzia estesa dovrà essere attivata dal proprietario dell’unità abitativa mediante l’invio a BTicino SpA dell’apposito
+                   modulo di attivazione, debitamente compilato in tutte le sue parti. Sarà cura di BTicino Spa fornirvi, alla sottoscrizione del presente accordo,
+                   un adeguato numero di moduli di attivazione che consegnerete ai titolari delle unità immobiliari all’atto del rogito;
+                   <ul>
+                        <li style="font-style: italic;">a.  La garanzia estesa ha validità su tutto il territorio italiano (inclusi Repubblica di San Marino e Città del Vaticano). Non si applica alle apparecchiature
+                        vendute o utilizzate in un paese estero.</li>
+                        <li style="font-style: italic;">b.  La garanzia è inoltre valida solo se l’impianto risulta realizzato a Regola d’Arte, rispettando le indicazioni fornite dal produttore.</li>
+                   </ul>
+                </td>
+            </tr-->
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">
+                    <!-- 3. <b>Validità:</b> la garanzia estesa dovrà essere attivata dal proprietario dell’unità abitativa mediante l’invio a BTicino SpA dell’apposito
+                    modulo di attivazione, debitamente compilato in tutte le sue parti. Sarà cura di BTicino Spa fornirvi, alla sottoscrizione del presente accordo,
+                    un adeguato numero di moduli di attivazione che consegnerete ai titolari delle unità immobiliari all’atto del rogito; -->
+                    3. <b>Validità:</b>
+                    <ul>
+                        <li style="font-style: italic;">a.  La garanzia estesa ha validità su tutto il territorio italiano (inclusi Repubblica di San Marino e Città del Vaticano). Non si applica alle apparecchiature
+                            vendute o utilizzate in un paese estero.</li>
+                        <li style="font-style: italic;">b.  La garanzia è inoltre valida solo se l’impianto risulta realizzato a Regola d’Arte, rispettando le indicazioni fornite dal produttore.</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">
+                    4. <b>Attivazione:</b> Bticino consegnerà a {!ragSocCli} un numero di buste pari al numero delle unità abitative realizzate,
+                    che {!ragSocCli} consegnerà ai propri clienti al momento del rogito.
+                    Ciascun utente troverà all’interno della busta un codice univoco di attivazione della propria estensione di garanzia e le istruzioni per completare
+                    la procedura di registrazione della stessa; l’utente avrà 12 mesi di tempo dalla data del rogito per completare la procedura di attivazione,
+                    dopo di che non avrà più diritto all’estensione di garanzia.
+                </td>
+            </tr>
+            <tr class="spaceAfter20" style="{!IF(tipoAccordo == 'M','display:none','')}">
+                <td style="font-size:1.0em">
+                    5. <b>Caratteristiche:</b> La garanzia estesa fornita da Bticino consentirà la sostituzione dei prodotti non funzionanti con ricambi originali
+                    per {!anniGaranzia} a partire dall'attivazione, con la sola esclusione delle batterie, per le quali viene riconosciuta una
+                    garanzia di 1 anno.<br/>
+                    <b>Intervento:</b> I costi di intervento saranno totalmente a carico del cliente.<br/>
+                </td>
+            </tr>
+            <tr class="spaceAfter20" style="{!IF(tipoAccordo == 'M','display:none','')}">
+                <td style="font-size:1.0em">
+                    6. <b>Garanzia Scaduta:</b> Trascorsi i {!anniGaranzia} i prodotti non saranno più coperti da garanzia e tutte le spese di sostituzione saranno a totale carico dell'utente.<br/>
+                </td>
+            </tr>
+            <!--
+            <tr class="spaceAfter20" style="{!IF(tipoAccordo == 'M','display:none','')}">
+              5. <b>Garanzia scaduta:</b><br/>
+              Trascorsi i {!anniGaranzia}, i prodotti non sono più coperti da garanzia e tutte le spese di sostituzione saranno a totale carico dell'utente.
+            </tr>
+          -->
+            <tr class="spaceAfter20" style="{!IF(tipoAccordo =='S','display:none','')}">
+                <td style="font-size:1.0em">
+                    5. <b>Caratteristiche:</b><br/>
+                    <b>Copertura completa sui pezzi di ricambio:</b> La garanzia estesa fornita da BTicino consentirà la sostituzione, tramite il centro assistenza tecnica autorizzato BTicino di zona, e
+                    senza onere di spesa a carico del proprietario, dei pezzi non funzionanti con ricambi originali per {!anniGaranzia}, con la sola esclusione delle batterie,
+                    per le quali viene riconosciuta una garanzia di 1 anno.<br />
+                    <b>Intervento:</b> L’intervento dei Centri Assistenza Tecnica (CAT) di BTicino sarà fornito senza oneri di spesa per i primi 2 anni. <br />
+                    A partire dal terzo anno di garanzia, i prodotti non funzionanti saranno sostituiti a titolo gratuito, ma restano a carico del Cliente 
+                    i costi di intervento, che verranno fatturati secondo il tariffario in vigore al momento della richiesta.<br />
+                    Il tariffario può essere richiesto al numero verde 800.837.035 oppure consultato e scaricato dal sito 
+                    https://www.bticino.it/ garanzia-bticino/garanzia-prodotto-installato, alla voce “Condizioni di Assistenza Garanzia”. 
+                    Sui costi di intervento (“diritto fisso di chiamata” e “manodopera” di cui al paragrafo B.3 del tariffario) il CAT riserverà al Cliente 
+                    uno sconto del 15%.
+                    <!--  
+                        Per i successivi {!anniGaranzia} verrà richiesto un contributo fisso di € 75,00 + I.V.A. 
+                    -->
+                    In caso d'intervento su Sirene Esterne posizionate ad altezze elevate, sarà a discrezione del CAT valutare se effettuare l'intervento
+                    o meno in considerazione delle condizioni di sicurezza esistenti.<br/>
+                    <b>Ripristino delle funzionalità e personalizzazioni:</b> Il ripristino delle funzionalità e personalizzazioni verrà effettuato dal CAT a condizione che il cliente metta a disposizione
+                    i file di configurazione. Se non disponibili devono essere richiesti all'installatore, unitamente alla documentazione riportante la configurazione del proprio impianto.
+                    In assenza dei suddetti file non sarà garantito il ripristino delle funzionalità originarie e delle personalizzazioni; in tal caso il ripristino sarà a carico del Cliente<br/>
+                    <b>Intervento fuori garanzia (durante i {!anniGaranzia}):</b> Per interventi fuori garanzia s'intendono tutti gli interventi non dovuti a difettosità del prodotto.
+                    A titolo esplicativo, ma non esaustivo:
+                    <ul>
+                        <li style="font-style: italic;">-   manomissione (l’apertura di un prodotto equivale a manomissione);</li>
+                        <li style="font-style: italic;">-   guasti provocati da incuria e/o imperizia di installazione (montaggio/ cablaggio/ configurazione, errati, parziali o assenti);</li>
+                        <li style="font-style: italic;">-   scariche elettrostatiche, scariche elettriche condotte/indotte provocate da fulmini o altri fenomeni esterni al prodotto, disturbi elettromagnetici irradiati, fornitura di energia intermittente o non continuativa;</li>
+                        <li style="font-style: italic;">-   difetti o danni provocati da caduta, rottura, infiltrazioni di liquidi o normale deperimento d’uso;</li>
+                        <li style="font-style: italic;">-   riparazioni eseguite da persone non autorizzate;</li>
+                        <li style="font-style: italic;">-   prodotto non a catalogo BTicino;</li>
+                        <li style="font-style: italic;">-   programmazione telecomandi, combinatori telefonici, centralini, ecc.;</li>
+                        <li style="font-style: italic;">-   materiale mancante (accessori, configuratori e apparecchi);</li>
+                        <li style="font-style: italic;">-   impianto non realizzato a Regola d’Arte e seguendo le prescrizioni del costruttore.</li>
+                    </ul>
+                    L’intervento sull’impianto può prevedere, a seconda del problema riscontrato: <br/>
+                    -   la riparazione del dispositivo guasto;<br/> 
+                    -   la permuta del dispositivo guasto con un prodotto funzionante di valore equivalente a quello guasto, 
+                        con addebito del relativo costo di riparazione; in tal caso, il prodotto guasto verrà ritirato dal CAT;<br/> 
+                    -   la sostituzione del dispositivo guasto con un prodotto nuovo, con addebito del relativo prezzo di 
+                        listino; in tal caso, il prodotto guasto non verrà ritirato dal CAT.<br/> 
+                    
+                    Per quanto concerne riparazioni e permute, i costi sono regolati da un listino consultabile online sul sito 
+                    https://www.bticino.it/garanzia-bticino/garanzia-prodotto-installato, alla voce “Listino Riparazioni Articoli”. 
+                    Per quanto riguarda la sostituzione con un prodotto nuovo (quindi senza ritiro del prodotto guasto), il Cliente 
+                    potrà godere di uno sconto del 20% sul listino corrente.
+                    
+                    I costi di intervento verranno fatturati al Cliente dal Centro Assistenza Tecnica secondo il tariffario al momento della richiesta. 
+                    Il tariffario può essere richiesto al numero verde 800.837.035 oppure consultato e scaricato dal sito 
+                    https://www.bticino.it/garanzia-bticino/garanzia-prodotto-installato, alla voce “Condizioni di Assistenza Garanzia”. 
+                    Sui costi di intervento (“diritto fisso di chiamata” e “manodopera” di cui al paragrafo 3 del tariffario) il CAT riserverà al Cliente  
+                    uno sconto del 15%. Sono esclusi da queste tariffe i costi per ridurre al minimo i rischi in materia di salute e sicurezza sul lavoro 
+                    di cui al DLgs 81/2008, che sono comunque da intendersi a carico del Cliente richiedente. Detti costi saranno comunicati al cliente 
+                    preventivamente l’avvio dell’intervento.<br/>
+                                        
+                    <!--  Il costo fisso dell’intervento è di € 75,00 + I.V.A. Sull’acquisto di materiale verrà praticato uno sconto del 25% sul prezzo di listino.<br/>-->
+                    <b>Condizioni e tempi d’intervento -</b> Le condizioni di intervento sono riportate sul documento “Condizioni di Fornitura del Servizio di Assistenza Tecnica” tramite Centri di Assistenza Tecnica BTicino.
+                    Tale documento  unitamente al nominativo del CAT di competenza potrà può essere richiesto al Numero Verde BTicino 800.837.035, oppure scaricato dal sito <u>www.bticino.it</u>.
+                    In conformità a tale documento il CAT interverrà sull’impianto entro 2 giorni lavorativi dalla segnalazione.<br/>
+                    <b>Garanzia scaduta -</b> Trascorsi i {!anniGaranzia}, i prodotti non sono più coperti da garanzia e tutte le spese di assistenza tecnica saranno a totale carico dell’utente secondo le tariffe vigenti in quel momento.
+                    <p style="height:3px"></p>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Fine Allegato A -->
+
+        <!-- Inizio Allegato B -->
+        <table cellpadding="0" cellspacing="0" width="100%" style="page-break-before:always">
+            <tr>
+                <td align="center" style="font-size:18px;">
+                    <b>ALLEGATO B - FUNZIONI DELL’INSTALLAZIONE</b>
+                </td>
+            </tr>
+            <!--<tr class="spaceAfter10">
+                <td align="center" style="font-size:18px;">
+                   <b>FUNZIONI DELL’INSTALLAZIONE</b>
+                </td>
+            </tr> -->
+            <tr class="spaceAfter30" style="page-break-inside:avoid;">
+                <td style="font-size:1.0em;">
+                    <br/><br/>
+                    <table cellspacing="0" cellpadding="2px" class="standard" border="0" style="{!if(!listDotaz.Empty,'page-break-inside:avoid;','display:none')}">
+                        <thead>
+                        <tr class="lineDown" valign="bottom">
+                            <td width="20%" align="center" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Funzione__c.Label}</td>
+                            <td width="15%" align="center" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Capitolato__c.Label}</td>
+                            <td width="15%" align="center" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Predisp__c.Label}</td>
+                            <td width="15%" align="center" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_OpzioneFunz__c.Label}</td>
+                            <td width="35%" align="center" style="margin:0;padding:2px;font-weight:bold;" class="intestazione">{!$ObjectType.Z_DotazAccordoMHR__c.Fields.Z_Note__c.Label}</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <!-- <apex:repeat value="{!accMHR.DotazAccordoMHR__r}" var="dotaz"> -->
+                        <apex:repeat value="{!listDotaz}" var="custDotaz">
+                            <tr style="page-break-inside:avoid;border-bottom: 1px #000000 solid; padding:0px; margin:0px;">
+                                <td width="20%" align="left" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettArticolo"><apex:outputText value="{!custDotaz.sName}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettaglio"><apex:image value="{!'/img/checkbox_' & IF(custDotaz.dotaz.Z_Capitolato__c, '', 'un')& 'checked.gif'}"
+                                                                                                                                                            style="{!IF(custDotaz.dotaz.Z_Capitolato__c,'','display:none;')}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettaglio"><apex:image value="{!'/img/checkbox_' & IF(custDotaz.dotaz.Z_Predisp__c, '', 'un')& 'checked.gif'}"
+                                                                                                                                                            style="{!IF(custDotaz.dotaz.Z_Predisp__c,'','display:none;')}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettaglio">{!custDotaz.dotaz.Z_OpzioneFunz__c}</td>
+                                <td width="35%" align="center" style="margin:0;padding:2px;border-bottom: 1px #000000 solid;" class="dettaglio"><apex:outputText value="{!custDotaz.dotaz.Z_Note__c}" escape="false" /></td>
+
+                                <!-- <td width="20%" align="left" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:outputText value="{!dotaz.Z_Funzione__c}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:image value="{!'/img/checkbox_' & IF(dotaz.Z_Capitolato__c, '', 'un')& 'checked.gif'}"
+                                                                style="{!IF(dotaz.Z_Capitolato__c,'','display:none;')}" /></td>
+                                <td width="15%" align="center" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:image value="{!'/img/checkbox_' & IF(dotaz.Z_Predisp__c, '', 'un')& 'checked.gif'}"
+                                                                style="{!IF(dotaz.Z_Predisp__c,'','display:none;')}" /></td>
+                                <td width="15%" align="left" style="margin:0;padding:0;border-bottom: 1px #000000 solid;">{!dotaz.Z_OpzioneFunz__c}</td>
+                                <td width="35%" align="left" style="margin:0;padding:0;border-bottom: 1px #000000 solid;"><apex:outputText value="{!dotaz.Z_Note__c}" escape="false" /></td> -->
+                            </tr>
+                        </apex:repeat>
+                        </tbody>
+                        <tr class="spaceAfter10">
+                            <td></td>
+                        </tr>
+                    </table>
+
+                </td>
+            </tr>
+        </table>
+        <!-- Fine Allegato B -->
+
+        <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:100px;page-break-inside:avoid;">
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">Numero di unità abitative previste:&nbsp;<apex:outputText value="{!numAbitaz}" /></td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">Serie Civile a capitolato:&nbsp;<apex:outputText value="{!SerieCivile}" /> </td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td style="font-size:1.0em;">Data prevista di consegna delle abitazioni:&nbsp;<apex:outputText value="{!dataConsAbitaz}" /></td>
+            </tr>
+        </table>
+        <table cellspacing="0" cellpadding="0" class="standard" border="0" style="page-break-inside:avoid;">
+            <tr class="spaceAfter20" valign="top">
+                <td class="bold"></td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td width="45%" align="center">{!ragSocCli}</td>
+                <td width="5%"></td>
+                <td width="45%" align="center">BTICINO SpA</td>
+            </tr>
+            <tr class="spaceAfter5">
+                <td width="45%" align="center"> </td>
+                <td width="5%"></td>
+                <td width="45%" align="center">Consigliere Delegato</td>
+            </tr>
+            <tr class="spaceAfter20">
+                <td width="45%" align="center"> </td>
+                <td width="5%"></td>
+                <td width="45%" align="center">Ing. Franco Villani</td>
+            </tr>
+            <tr>
+                <td width="45%" align="center">_____________________________________</td>
+                <td width="5%"></td>
+                <td width="45%" align="center">_____________________________________</td>
+            </tr>
+        </table>
+
+        <!-- sezione centrale FINE -->
+    </div>
+
+    <!-- sezione finale FOOTER -->
+    <div class="footer">
+        <hr/>
+        <div style="width:100%;">
+            <div style="width:50%;float:left; display:inline;">
+                <table style="{!if ( !Z_AccordoMHR__c.Z_In_Trattativa__c, '','display:none')}">
+                    <tr>
+                        <!-- <th rowspan = "6" width="250px">
+                                <img id="imgF" src="{!$Resource.LogoMarchiGruppo}" width="180px" />
+                            </th> -->
+                        <td width="150px" align="left" class="footer">
+                            <strong>BTicino SpA</strong>
+                        </td>
+                        <td width="250px" align="left" class="footer">
+                            Capitale Sociale euro 98.800.000 i.v.
+                        </td>
+                        <td style="align:right" class="footer">
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="150px" align="left" class="footer">
+                            Viale Borri, 231
+                        </td>
+                        <td width="250px" align="left" class="footer" colspan="2">
+                            R.I. Varese e C.F. 10991860155
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="150px" align="left" class="footer">
+                            21100 Varese - Italia
+                        </td>
+                        <td width="250px" align="left" class="footer" colspan="2">
+                            R.E.A. Varese 237038
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="150px" align="left" class="footer">
+                            Tel. +39 0332 272111
+                        </td>
+                        <td width="250px" align="left" class="footer" colspan="2">
+                            P.IVA IT10991860155
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="150px" align="left" class="footer">
+                            Fax +39 0332 423675
+                        </td>
+                        <td width="250px" align="left" class="footer" colspan="2">
+                            S.p.A. a socio unico
+                        </td>
+                    </tr>
+                    <tr>
+                        <td width="150px" align="left" class="footer">
+                            www.bticino.it
+                        </td>
+                        <td width="250px" align="left" class="footer" colspan="2">
+                            Gruppo Legrand
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div style="width:50%;float:right;display:inline;margin-right:0;text-align:right;">
+                <span class="pagenumber"/> / <span class="pagecount"/>
+            </div>
+        </div>
+
+    </div>
+    </body>
+    </HTML>
+</apex:page>

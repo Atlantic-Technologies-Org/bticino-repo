@@ -1,0 +1,85 @@
+<aura:component controller="BS_CalcolaPrescrittoNegoziato" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<!-- attributi -->
+	<aura:attribute name="recordId" type="Id"/>
+	<aura:attribute name="optyType" type="String" default="negoziato"/>
+	<aura:attribute name="optyList" type="Opportunity[]"/>
+	<aura:attribute name="selectedOptyList" type="Opportunity[]"/>
+	<aura:attribute name="columns" type="List"/>
+
+	<!-- handlers-->
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+
+	<div class="slds-text-heading_medium">Seleziona opportunità</div>
+	<aura:if isTrue="{!v.optyList.length>0}">
+		<table aria-label="responsiveTableOpty">
+			<thead>
+				<tr class="slds-p-vertical_small">
+					<th class="slds-text-title_caps" scope="col" width="5%" >
+
+					</th>
+
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Nome">Nome</div>
+					</th>
+                    <th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Ammontare">Ammontare €</div>
+					</th>
+                    <th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Stage">Stage</div>
+					</th>
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Stage">Titolare</div>
+					</th>
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Stage">Sincronizzato</div>
+					</th>
+
+				</tr>
+			</thead>
+            <tbody>
+                <aura:iteration items="{!v.optyList}" var="objectItem">
+					<tr class="slds-p-vertical_large">
+						<th data-label="Nome" scope="row" >
+							<ui:inputCheckbox aura:id="checkboxOpty"
+									 value="{!objectItem.Sincronizzato__c}"
+									 text=""
+									 name="{!objectItem}"
+									 change="{!c.updateSelectedOptyList}"
+									 />
+						</th>
+						<th data-label="Nome" scope="row" >
+							<div aria-label="dynamicTruncate" title="{!objectItem.Name}">{!objectItem.Name}</div>
+						</th>
+						<th data-label="Ammontare" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.TotaleIQ__c}"><lightning:formattedNumber value="{!objectItem.TotaleIQ__c}" minimumFractionDigits="4" maximumFractionDigits="4"/></div>
+						</th>
+						<th data-label="Stage" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.StageName}">{!objectItem.StageName}</div>
+						</th>
+						<th data-label="Titolare" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.AccountNameFormula__c}">{!objectItem.AccountNameFormula__c}</div>
+						</th>
+						<th data-label="Sincronizzato" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.SincronizzataIcon__c}"><ui:outputRichText class="slds-text-longform" value="{!objectItem.SincronizzataIcon__c}"/></div>
+						</th>
+					</tr>
+			    </aura:iteration>
+			</tbody>
+        </table>
+
+
+
+
+		<!--lightning:datatable
+							columns="{!v.columns}"
+							data="{!v.optyList}"
+							keyField="Id"
+							onrowselection="{!c.updateSelectedOptyList}"
+							aura:id="optyListDT"
+							class="slds-max-medium-table_stacked-horizontal"/-->
+	</aura:if>
+		<aura:if isTrue="{!v.optyList.length==0}">
+			<div class="slds-text-heading_medium slds-text-color_error">Nessuna opportunità presente</div>
+		</aura:if>
+</aura:component>

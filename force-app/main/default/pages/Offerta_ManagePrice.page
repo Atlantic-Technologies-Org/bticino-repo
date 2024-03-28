@@ -1,0 +1,3028 @@
+<apex:page controller="Offerta_ManagePrice" id="thePage" sidebar="false" tabStyle="Z_Offerta__c" lightningStylesheets="true">
+    <apex:includeScript value="{!$Resource.jQuery_Tools}" /> 
+    <apex:stylesheet value="{!$Resource.CSS_Tab}" />
+    
+    <style>
+        .noUnderline{
+            text-decoration:none;
+        }
+        .prodTable{
+            width: 100%;
+            font-size: 0.9em;
+        }
+        .prodTable input{
+            font-size: 0.9em;
+        }
+        .prodTable, .prodTable tbody tr td, .prodTable tHead tr th{
+            padding: 0.18em;
+        }
+        .prodTable tHead{
+            text-decoration: none;
+        }
+        .smallWidth30{/* MRigamonti change to min-width */
+            min-width: 40px;
+            word-wrap: break-word;
+            white-space: normal;
+            padding: 0 .3rem !important;
+            width: 100%;
+        }
+        .smallWidth50{
+            min-width: 50px;
+            word-wrap:break-word;
+            white-space:normal;
+            padding: 0 0 0 .3rem !important;
+            width: 100%;
+        }
+        .longTextWidth{
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding: 0 .3rem !important;
+            display: block;
+        }
+        .smallWidthPrice{
+            min-width: 90px;
+            padding: 0 0 0 .3rem !important;
+            width: 100%;
+        }
+        .smallWidthDiscount{
+            min-width: 60px;
+            padding: 0 .3rem !important;
+            width: 100%;
+        }/* MRigamonti change END */
+        .edited{
+            background-color: #E0F8E0;
+            border: 1px solid red;
+        }
+        .rich-table{border-top:solid 1px #C0C0C0;border-left:solid 1px #C0C0C0;background-color:#FFF;empty-cells:show;border-collapse:collapse;}
+        .rich-table-cell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;font-size:11px;color:#000;font-family:Arial,Verdana,sans-serif;}
+        .rich-subtable-cell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;font-size:11px;color:#000;font-family:Arial,Verdana,sans-serif;}
+        .rich-table-header{background-color:#005000;background-image:url(/faces/a4j/g/3_3_3.Finalorg.richfaces.renderkit.html.GradientA/DATB/eAEr2FXAEMDABAAKlQHt);background-position:top left;background-repeat:repeat-x;}
+        .rich-table-header-continue{background-color:#005000;}
+        .rich-table-headercell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;color:#FFF;text-align:center;font-weight:bold;font-size:11px;font-family:Arial,Verdana,sans-serif;}
+        .rich-table-subheader{background-color:#E2F6E2;}
+        .rich-table-thead{border-bottom:solid 1px #C0C0C0;}
+        .rich-table-subheadercell{border-right:solid 1px #C0C0C0;padding:4px 4px 4px 4px;text-align:center;font-size:11px;color:#000;font-family:Arial,Verdana,sans-serif;white-space:nowrap;}
+        .rich-table-sortable-header{background-position:right center;background-repeat:no-repeat;white-space:nowrap;}
+        .rich-table-cursor-pointer{cursor:pointer;}
+        .rich-inplace-edit,.rich-inplace-view{cursor:default;}
+        .rich-sort-icon{vertical-align:middle;}
+        .rich-table-footer{background-color:#ccc;}
+        .rich-table-footer-continue{background-color:#ccc;}
+        .rich-table-footercell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;color:#000;text-align:left;font-weight:bold;font-size:11px;font-family:Arial,Verdana,sans-serif;}
+        .rich-table-subfooter{background-color:#f1f1f1;}
+        .rich-table-subfootercell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;text-align:left;font-size:11px;color:#000;font-family:Arial,Verdana,sans-serif;}
+        .rich-subtable-header{background-color:#E2F6E2;}
+        .rich-subtable-headercell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;text-align:center;font-size:11px;color:#000;font-family:Arial,Verdana,sans-serif;}
+        .rich-subtable-footer{background-color:#f1f1f1;}
+        .rich-subtable-footercell{border-right:solid 1px #C0C0C0;border-bottom:solid 1px #C0C0C0;padding:4px 4px 4px 4px;text-align:left;}
+        .rich-sort-asc{background-image:url(/faces/a4j/g/3_3_3.Finalorg.richfaces.renderkit.html.iconimages.DataTableIconSortAsc/DATB/eAFjYGD4-PEjAAWsAtQ_);}
+        .rich-sort-desc{background-image:url(/faces/a4j/g/3_3_3.Finalorg.richfaces.renderkit.html.iconimages.DataTableIconSortDesc/DATB/eAFjYGD4-PEjAAWsAtQ_);}
+        
+        /* MRigamonti 26-03-19 */
+        div[id$='pbsGruppi'] .pbSubheader {
+            background-color: #7eb47e;
+            color: white;
+            font-weight: bold;
+        }
+        #thePanes .secondaryPalette{
+            border-top: 3px solid #319431;
+        }/* MRigamonti END */
+    </style>
+    
+    <script>
+    
+    //Parti degli id divise dagli indici
+    var primaParte = 'thePage:theForm:theBlock:theRepeat:';
+        
+    var secondaParteDisc;
+    if({!userPermission.ModificaScontoGrp__c && isActiveLevelGruppo})
+        secondaParteDisc = ':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupInput';
+    else
+        if({!!userPermission.ModificaScontoPrevSist__c || (userPermission.ModificaScontoPrevSist__c && !isActiveLevelOfferta)})
+            secondaParteDisc = ':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupOutput';
+    var secondaParteDiscHid = ':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupHid';
+    
+    
+    var groupMarginId;
+    if({!userPermission.ModificaScontoGrp__c && isActiveLevelGruppo})
+        groupMarginId = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupInput';
+    else
+        if({!!userPermission.ModificaScontoPrevSist__c || (userPermission.ModificaScontoPrevSist__c && !isActiveLevelOfferta)})
+            groupMarginId = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupOutput';
+    
+    //alert(secondaParteDisc);
+    //
+    //secondaParteDisc = {!userPermission.ModificaScontoGrp__c}?
+    //                      ':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupInput':
+    //                      ':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupOutput';
+    //
+            
+    //var secondaParteList = ':thePanelTotal:theSectionTotal:theItem:idTotListGroup';
+    var secondaParteList = ':thePanelTotal:idTotListGroupHid';
+
+    //var secondaParteVend = ':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroup';
+    var secondaParteVend = {!isActiveLevelGruppo}?':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput' :
+                                                  ':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupOutput';
+    
+    //var prefix1 ='thePage:theForm:theBlock:theRepeat:0:thePanel:theTable:';
+    var prefix1 ='thePage:theForm:theBlock:theRepeat:';
+    var prefix2 =':thePanel:theTable:';
+
+    var idPrVend = 'idPrVend';
+    var idCostoFix = 'idCostoFissoInput';
+    var idCostoVar = 'idCostoVarInput';
+    
+    var idMargine;
+    if({!fieldVisible.Z_MargineModifica__c && isActiveLevelProd})
+        idMargine = 'idMargineInput';
+    else
+        if({!!fieldVisible.Z_MargineModifica__c || !isActiveLevelProd})
+            idMargine = 'idMargineOutput';
+    
+    var idMargineGrp = 'idMargineGrp';
+    
+    var idCosto = 'idCosto';
+    var idCostoUnitTot = 'idCostUnitTot';
+    var idCostoTot = 'idTotCost';
+    var idCostoHid = 'idCostoTotHidden';
+    var idCostoGroupHid = 'idCostoGroupHid';
+    var idCostoOffHid = 'thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idCostoOffHid';
+
+    var idTotVend       = 'idTotVend';
+    var idTotVendHid    = 'idTotVendHid';
+     
+    var idTotList       = 'idTotList';
+    var idPrList        = 'idPrList';
+    var idSconto        = 'idSconto';
+    var idPrUniVar      = 'idPrUniVar';
+    var idPrUniVarInput = 'idPrUniVarInput';
+    var idPrUniVarOutput = 'idPrUniVarOutput';
+    var idPrFissoInput  = 'idPrFissoInput';
+    var idPrFissoOutput = 'idPrFissoOutput';
+    var idPrFisso       = 'idPrFisso';
+    var idQuant         = 'idQuant';
+    var idDimA          = 'idDimA';
+    var idDimB          = 'idDimB';
+    var idDimC          = 'idDimC';
+    var idDimU          = 'idDimU';
+
+
+    var idTotListOff = 'thePage:theForm:theBlock:theSectionOff:theItemListOff:idTotListOff';
+    var idTotListOffHid = 'thePage:theForm:theBlock:idTotListOffHid';
+                                                
+    var idTotVendOff = {!isActiveLevelOfferta}?'thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffInput':
+                                                'thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffOutput';
+    var idTotVendOffHid = 'thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffHid';
+    
+    
+    var idScontoOff = {!isActiveLevelOfferta}? 'thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffInput' :
+                                               'thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffOutput';
+    var idScontoOffHid = 'thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffHid';
+    
+    var idMargineOff = {!isActiveLevelOfferta}? 'thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffInput' :
+                                                'thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffOutput';
+    var idMargineOffHid = 'thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffHid';
+    
+    var idTabSel = 'thePage:theForm:theBlock:repeatTab:0:idTab';
+
+    //Dario Buitta 2023-09-11 Pulizia
+    //var isVenditaDiretta      = {offerta.off.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c};
+    var isVenditaDiretta        = false;
+
+    var idMrgMedGG              = 'idMrgMedGG';
+    var idMargMedGGGrpHid       = 'idMargMedGGGrpHid';
+    var idMargMedGGOffHid       = 'idMargMedGGOffHid';
+
+    var idListGGFissoInput      = 'idListGGFissoInput';
+    var idListGGFissoOutput     = 'idListGGFissoOutput';
+    var idListGGVarInput        = 'idListGGVarInput';
+    var idListGGVarOutput       = 'idListGGVarOutput';
+
+    var idTotScontoMarchioHid   = 'idTotScontoMarchioHid';
+    var idTotMontaggioHid       = 'idTotMontaggioHid';
+    var idTotNonBTHid           = 'idTotNonBTHid';
+
+    var idScontoMedGG           = 'idScontoMedGG';
+    var idScontoBase            = 'idScontoBase';
+    var idCostoMontaggioHid     = 'idCostoMontaggioHid';
+    
+    var idPrezzoGGFinale        = 'idPrezzoGGFinale';
+    
+    var idAumentoCostoNONBTHid  = 'idAumentoCostoNONBTHid';
+    var idCostoMontaggioSTCHid  = 'idCostoMontaggioSTCHid';
+    var idNONBTLGHid            = 'idNONBTLGHid';
+    var idQMCHid                = 'idQMCHid';
+    
+    var idCostPDBInput          = 'idCostPDBInput';
+    var idCostPDBOutput         = 'idCostPDBOutput';
+    var isCatEstero             = {!isEstero};
+    
+    function setIdTab(idTab){
+        idTabSel = idTab;
+        //alert(idTabSel);
+    }
+    
+    function focusTab(){
+    
+        //alert(idTabSel);
+        if(document.getElementById(idTabSel)!=null){
+            //alert('focusTab');
+            document.getElementById(idTabSel).click();
+        }
+    }
+    
+    function arrotonda(n){
+        return round(n,4);
+    }
+
+    function round(n,dec) {
+        n = parseFloat(n);
+        if(!isNaN(n)){
+            if(!dec) var dec= 0;
+            var factor= Math.pow(10,dec);
+            return Math.floor(n*factor+((n*factor*10)%10>=5?1:0))/factor;
+        }else{
+            return n;
+        }
+    }
+    
+    //****** NOTA BENE *****
+    //elemId = valore dell'attributo ID dell'elemento all'interno del documento (corrisponde a quello generato dal browser)
+    //devId  = valore dell'attributo ID specificato dallo sviluppatore
+    //**********************
+    
+    //Restituisce il numero di riga all'interno di una tabella
+    function returnIndiceTab(elemId, devId){
+        var indiceTmp = elemId.replace(prefix1,'');
+        var indice = indiceTmp.split(':')[0];
+        return indice;
+    }
+
+    //Restituisce l'id della tabella che contiene l'elemento da aggiornare
+    function returnPrefix(elemId,devId){
+        var indiceTab = returnIndiceTab(elemId,devId);
+        var prefisso = prefix1+indiceTab+prefix2;
+        return prefisso;
+    }
+
+    //Restituisce il valore all'interno di una casella di testo
+    function getValueInput(objId){
+    
+        var objDoc = document.getElementById(objId);
+        var retVal;
+        if(objDoc!=null){
+        
+            retVal = objDoc.value;
+            if(retVal!=null){
+            
+                retVal= retVal.trim();
+                //alert('retVal input '+retVal);
+                //retVal= retVal.replace(",",".");//.replace(currency,"");
+                objDoc.value = retVal;
+                //retVal= retVal.replace(",",".");
+                
+                //Verifico l'ultimo separatore a dx
+                var posPoint = retVal.lastIndexOf('.');
+                var posComma = retVal.lastIndexOf(',');
+                
+                if(posPoint>posComma){  //Considero il punto
+                
+                    if(posPoint>-1)
+                        retVal= retVal.substring(0,posPoint).replace(/,/g,"").replace(/\./g,"")
+                                +retVal.substring(posPoint);
+                }else
+                    if(posPoint<posComma){ //Considero la virgola
+                    
+                        if(posComma>-1){
+                            retVal= retVal.substring(0,posComma).replace(/,/g,"").replace(/\./g,"")
+                                    +retVal.substring(posComma);
+                             
+                            //alert(retVal);
+                            retVal= retVal.replace(",",".");
+                        }
+                    }
+                
+                
+                /*
+                if(lastPointPos>-1)
+                     retVal= retVal.substring(0,lastPointPos).replace(/,/g,"")+retVal.substring(lastPointPos);
+                     
+                alert('retVal '+retVal+' - lastPointPos '+lastPointPos);
+                */
+            }
+            
+            if(retVal==null || retVal==undefined || isNaN(retVal) ||
+                (retVal!=null && retVal=='')){
+            
+                    retVal = 0;
+                    objDoc.value = '0';
+            }
+        }else
+            retVal = 0;
+    
+        return parseFloat(retVal);
+    }
+    
+    //Restituisce il valore all'interno di un tag span/div
+    function getValueOutput(objId){
+    
+        var objDoc = document.getElementById(objId);
+        var retVal;
+        if(objDoc!=null){
+        
+            retVal = objDoc.innerHTML;
+            if(retVal!=null){
+            
+                retVal= retVal.trim();
+                //alert('objId '+ objId+' - retVal output '+retVal);
+                //.replace(currency,"");
+                objDoc.innerHTML = retVal;
+                retVal= retVal.replace(",",".");
+                
+                //Verifico la presenza di un solo punto
+                var lastPointPos = retVal.lastIndexOf('.');
+                //alert('lastPointPos '+lastPointPos);
+                if(lastPointPos>-1)
+                     retVal= retVal.substring(0,lastPointPos).replace(".","")+retVal.substring(lastPointPos);
+                     
+                //alert('objId '+ objId+' - retVal output fine '+retVal);
+            }
+            
+            if(retVal==null || retVal==undefined || isNaN(retVal) ||
+                (retVal!=null && retVal=='')){
+            
+                    retVal = 0;
+                    objDoc.innerHTML = '0';
+            }
+        }else
+            retVal = 0;
+    
+        return parseFloat(retVal);
+    }
+    
+    function formatValue(val){
+    
+        var value = ''+val;
+        //alert('formatValue '+value.replace(".",","));
+        return value.replace(".",",");
+    }
+
+    //Restituisce la somma delle dimensioni
+    function getTotDim(elemId,devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+                         
+        //Qualora sulle dimensioni il valore sia null, allora viene forzato a 0 il valore della singola cella
+        var dimA = getValueInput(prefisso+indice+':'+idDimA);
+        var dimB = getValueInput(prefisso+indice+':'+idDimB);
+        var dimC = getValueInput(prefisso+indice+':'+idDimC);
+        var dimU = getValueInput(prefisso+indice+':'+idDimU);
+        
+        var dimTot = dimA + dimB + dimC + dimU;
+        return dimTot;
+    }
+
+    //Funzione richiamata al variare di una delle dimensioni
+    function changeDim(elemId,devId,productEdit){
+    
+        updatePrUnitList(elemId,devId,productEdit);
+        ////updateTotList(elemId,devId);
+        //updateTotListGroup(elemId,devId);
+        
+        updatePrUnitVendita(elemId,devId);
+        updateTotVend(elemId,devId);
+        //updateTotVenditaGroup(elemId,devId);
+        
+        //updateScontoGroup(elemId,devId);
+        
+        updateCostoUnitTot(elemId,devId);
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,devId);
+        updatePrezzoFinaleGG(elemId, devId);
+        updateMargin(elemId,devId,productEdit);
+        //updateMargineGroup(elemId,devId);
+        
+        //updateTotListOff(elemId,devId);
+        //updateTotVenditaOff(elemId,devId);
+        //updateScontoOff(elemId,devId);
+        //updateMargineOff(elemId,devId);
+    }
+
+    //Funzione richiamata al variare dello sconto
+    function changeDiscount(elemId,productEdit){
+        updatePrUnitVendita(elemId,idSconto);
+        updateTotVend(elemId,idSconto);
+        //updateTotVenditaGroup(elemId,idSconto);
+        //updateScontoGroup(elemId,idSconto);
+        
+        updateCostoUnitTot(elemId,idSconto);
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,idSconto);
+        updatePrezzoFinaleGG(elemId, idSconto);
+        updateMargin(elemId,idSconto,productEdit);
+        //updateMargineGroup(elemId,idSconto);
+        
+        //updateTotListOff(elemId,idSconto);
+        //updateTotVenditaOff(elemId,idSconto);
+        //updateScontoOff(elemId,idSconto);
+        //updateMargineOff(elemId,idSconto);
+    }
+    
+    //Funzione richiamata al variare del prezzo unitario di vendita
+    function changePrVendita(elemId,productEdit){
+        
+        updateSconto(elemId,idPrVend);
+        updateTotVend(elemId,idPrVend);
+        
+        //06/02/2013:ABorsani:commentato per revisione calcoli
+        //updateTotVenditaGroup(elemId,idPrVend);
+        //updateScontoGroup(elemId,idPrVend);
+        
+        ////updateCostoUnitTot(elemId,idPrVend);
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,idPrVend);
+        updatePrezzoFinaleGG(elemId, idPrVend);
+        updateMargin(elemId,idPrVend,productEdit);
+        //updateMargineGroup(elemId,idPrVend);
+        
+        //updateTotListOff(elemId,idPrVend);
+        //updateTotVenditaOff(elemId,idPrVend);
+        //updateScontoOff(elemId,idPrVend);
+        //updateMargineOff(elemId,idPrVend);
+    }
+    
+    //Funzione richiamata al variare della quantita
+    function changeQuantity(elemId,productEdit){
+        
+        var objQty = document.getElementById(elemId);
+        if(objQty!=null && objQty.value!=null && objQty.value.trim()=='')
+            document.getElementById(elemId).value=1;
+        
+        ////updatePrUnitVendita(elemId,idQuant);
+        
+        updateTotVend(elemId,idQuant);
+        
+        ////updateTotList(elemId,idQuant);
+        
+        //06/02/2013:ABorsani: commentato
+        //updateTotListGroup(elemId,idQuant);
+        //updateTotVenditaGroup(elemId,idQuant);
+        //updateScontoGroup(elemId,idQuant);
+        
+        updateMargin(elemId,idQuant,productEdit);
+        //updateMargineGroup(elemId,idQuant);
+        
+        //updateTotListOff(elemId,idQuant);
+        //updateTotVenditaOff(elemId,idQuant);
+        //updateScontoOff(elemId,idQuant);
+        //updateMargineOff(elemId,idQuant);
+     
+    }
+    
+    //Funzione richiamata al variare del costo fisso
+    function changeCostoFisso(elemId,productEdit){
+    
+        //20/05/2016:ABorsani: per il catalogo estero, il riferimenti è il costo PDB
+        if(!isCatEstero){
+            updateCostoUnitTot(elemId,idCostoFix);
+            
+            //12/02/2013:ABorsani: calcolo margine medio GG
+            updateMargineMedioGG(elemId,idCostoFix);
+            updatePrezzoFinaleGG(elemId, idCostoFix);
+            updateMargin(elemId,idCostoFix,productEdit);
+            //updateMargineGroup(elemId,idCostoFix);
+            //updateMargineOff(elemId,idCostoFix);
+        }else
+            console.log('$$$ changeCostoFisso');
+    }
+    
+    //Funzione richiamata al variare del costo PDB
+    function changeCostoPDB(elemId,productEdit){
+    
+        //console.log('$$$ changeCostoPDB '+isCatEstero);
+        //20/05/2016:ABorsani: per il catalogo estero, il riferimenti è il costo PDB
+        if(isCatEstero){
+
+            //console.log('$$$ updateCostoUnitTot ');
+            updateCostoUnitTot(elemId,idCostPDBInput);
+            //console.log('$$$ updateMargineMedioGG ');
+            
+            //12/02/2013:ABorsani: calcolo margine medio GG
+            updateMargineMedioGG(elemId,idCostPDBInput);
+            updatePrezzoFinaleGG(elemId, idCostPDBInput);
+            updateMargin(elemId,idCostPDBInput,productEdit);
+            //updateMargineGroup(elemId,idCostoFix);
+            //updateMargineOff(elemId,idCostoFix);
+        }else
+            console.log('$$$ changeCostoPDB NOT Estero');
+    }
+
+    //Funzione richiamata al variare del costo variabile
+    function changeCostoVar(elemId,productEdit){
+        updateCostoUnitTot(elemId,idCostoVar);
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,idCostoVar);
+        updatePrezzoFinaleGG(elemId, idCostoVar);
+        updateMargin(elemId,idCostoVar,productEdit);
+        //updateMargineGroup(elemId,idCostoVar);
+        //updateMargineOff(elemId,idCostoVar);
+    }
+    
+    //Funzione richiamata al variare del prezzo fisso
+    function changePrezzoFisso(elemId,productEdit){
+    
+        idPrFisso = productEdit? 'idPrFissoInput' : 'idPrFissoOutput';
+        updatePrUnitList(elemId,idPrFisso,productEdit);
+        ////updateTotList(elemId,idPrFisso);
+        
+        //updateTotListGroup(elemId,idPrFisso);
+        updatePrUnitVendita(elemId,idPrFisso);
+        
+        updateTotVend(elemId,idPrFisso);
+        updateSconto(elemId,idPrFisso);
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,idPrFisso);
+        updatePrezzoFinaleGG(elemId,idPrFisso);
+        
+        //updateTotVenditaGroup(elemId,idPrFisso);
+        //updateScontoGroup(elemId,idPrFisso);
+        
+        updateMargin(elemId,idPrFisso,productEdit);
+        //updateMargineGroup(elemId,idPrFisso);
+        
+        //updateTotListOff(elemId,idPrFisso);
+        //updateTotVenditaOff(elemId,idPrFisso);
+        //updateScontoOff(elemId,idPrFisso);
+        //updateMargineOff(elemId,idPrFisso);
+    }
+    
+    //Funzione richiamata al variare del prezzo fisso GG
+    function changePrFissoGG(elemId, devId){
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,devId);
+        updatePrezzoFinaleGG(elemId,devId);
+        updateMargin(elemId,devId,null);    
+    }
+    
+    //Funzione richiamata al variare del prezzo variabile GG
+    function changePrVarGG(elemId, devId){
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,devId);
+        updatePrezzoFinaleGG(elemId,devId);
+        updateMargin(elemId,devId,null);    
+    }
+    
+    //Funzione richiamata al variare del prezzo variabile
+    function changePrezzoVar(elemId,productEdit){
+    
+        idPrUniVar = productEdit ? 'idPrUniVarInput':'idPrUniVarOutput';
+        updatePrUnitList(elemId,idPrUniVar,productEdit);
+        ////updateTotList(elemId,idPrUniVar);
+        
+        //updateTotListGroup(elemId,idPrUniVar);
+        updatePrUnitVendita(elemId,idPrUniVar);
+        
+        updateTotVend(elemId,idPrUniVar);
+        updateSconto(elemId,idPrUniVar);
+        
+        //updateTotVenditaGroup(elemId,idPrUniVar);
+        //updateScontoGroup(elemId,idPrUniVar);
+        
+        //12/02/2013:ABorsani: calcolo margine medio GG
+        updateMargineMedioGG(elemId,idPrUniVar);
+        updatePrezzoFinaleGG(elemId, idPrUniVar);
+        updateMargin(elemId,idPrUniVar,productEdit);
+        //updateMargineGroup(elemId,idPrUniVar);
+        
+        //updateTotListOff(elemId,idPrUniVar);
+        //updateTotVenditaOff(elemId,idPrUniVar);
+        //updateScontoOff(elemId,idPrUniVar);
+        //updateMargineOff(elemId,idPrUniVar);
+    }
+    
+    function changeMargine(elemId, productEdit){
+    
+        computePrVendRigaOff(elemId, idMargine);
+        updateTotVend(elemId,idMargine);
+        updatePrezzoFinaleGG(elemId, idMargine);
+        updateSconto(elemId,idMargine);
+    
+    /*  06/02/2013:ABorsani: commentato per evitare ricalcolo livelli successivi  
+        updateTotVenditaGroup(elemId,idMargine);
+        updateScontoGroup(elemId,idMargine);
+        updateMargineGroup(elemId,idMargine);
+        
+        updateTotVenditaOff(elemId,idMargine);
+        updateScontoOff(elemId,idMargine);
+        updateMargineOff(elemId,idMargine);
+      */  
+        //
+        //computePrUnitVendita(elemId,idMargine);
+    }
+    
+    //Calcola lo sconto ed eventualmente il margine, una volta modificato il prezzo di vendita del gruppo
+    function changeTotVendGroup(elemId){
+    
+        var devId   = 'idTotVenditaGroupInput';
+        calculateScontoGroup(elemId, devId);
+        calculateMarginGroup(elemId, devId);
+    }
+    
+    //Calcola il prezzo di vendita ed eventualmente il margine, una volta modificato lo sconto del gruppo
+    function changeTotDiscountGroup(elemId){
+    
+        var devId   = 'idDiscountGroupInput';
+        calculatePrVendGroup(elemId, devId);
+        calculateMarginGroup(elemId, devId);
+    }
+    
+    //Calcola il prezzo di vendita e lo sconto, una volta modificato il margine sul gruppo
+    function changeMargineGroup(elemId){
+    
+        var devId = 'idMarginGroupInput';
+        calculatePrVendGroupFromMargin(elemId, devId);
+        calculateScontoGroup(elemId, devId);
+    }
+    
+    //Calcola lo sconto ed eventualmente il margine, una volta modificato il prezzo di vendita dell'offerta
+    function changeTotVendOff(elemId){
+    
+        var devId   = 'idTotVendOffInput';
+        calculateScontoOff(elemId, devId);
+        calculateMarginOff(elemId, devId);
+    }
+    
+    //Calcola il prezzo di vendita ed eventualmente il margine, una volta modificato lo sconto dell'offerta
+    function changeTotDiscountOff(elemId){
+    
+        var devId   = 'idTotScontoOffInput';
+        calculatePrVendOff(elemId, devId);
+        calculateMarginOff(elemId, devId);
+    }
+    
+    //Calcola il prezzo di vendita e lo sconto, una volta modificato il margine sull'offerta
+    function changeMargineOff(elemId){
+    
+        var devId = 'idTotMargineOffInput';
+        calculatePrVendOffFromMargin(elemId, devId);
+        calculateScontoOff(elemId, devId);
+    }
+
+    //Calcola lo sconto sul gruppo una volta modificato il prezzo di vendita sul gruppo
+    function calculateScontoGroup(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        var primaParte      = 'thePage:theForm:theBlock:theRepeat:';
+        var secondaParte    = ':thePanelTotal:idTotListGroupHid'; //':thePanelTotal:theSectionTotal:theItem:idTotListGroup';
+        
+        //alert('prListGr :'+ primaParte+index+secondaParte);
+        //Recupero il prezzo di listino del gruppo
+        var prListGr = getValueInput(primaParte+index+secondaParte);//getValueOutput(primaParte+index+secondaParte);
+        
+        //Recupero il prezzo di vendita del gruppo
+        
+        var prVendGr = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+        //alert('prVendGr '+prVendGr+' - prListGr '+prListGr);
+        
+        var sconto;
+        if(prListGr==0)
+            sconto = 0;
+        else
+            if(prVendGr==0)
+                sconto = 100;   
+        else
+            sconto = round((prListGr-prVendGr)/prListGr*100,2);
+        
+        //Recupero il riferimento allo sconto del gruppo
+        var objScontoGr;
+        if(document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupInput')!=null){
+            objScontoGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupInput');
+            objScontoGr.value = formatValue(sconto);
+            
+        }else
+            if(document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupOutput')!=null){
+                objScontoGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupOutput');
+                objScontoGr.innerHTML = formatValue(sconto);
+            }
+        
+        objScontoGr.className += " edited";
+        
+    }
+    
+    //Calcola il margine sul gruppo qualora sul gruppo stesso
+    // sia stato modificato il prezzo di vendita o lo sconto
+    function calculateMarginGroup(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        var primaParte = 'thePage:theForm:theBlock:theRepeat:';
+        
+        //Verifico il prezzo di vendita del gruppo
+        
+        var objPrVendGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+        var prVendGr;
+        if(objPrVendGr!=null)
+            prVendGr = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+        else
+            prVendGr = getValueOutput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupOutput');
+        
+        //Recupero il costo del gruppo
+        var costoTotGr = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idCostoGroupHid');
+        
+        //Recupero il margine medio GG del gruppo
+        var margMedGGGrp = getValueInput(primaParte+index+':thePanelTotal:'+idMargMedGGGrpHid);
+        //alert('margMedGGGrp '+margMedGGGrp);
+        
+        //Calcolo il margine
+        var margineGr;
+        if(isVenditaDiretta){
+        
+            if(prVendGr==0 || costoTotGr==0)
+                margineGr = 0;
+            else
+                margineGr = arrotonda((1-(costoTotGr / prVendGr))*100,2);
+                
+        }else{
+        
+            var prezzoGG = arrotonda(prVendGr * (1- (margMedGGGrp/100)),4);
+            
+            if(prezzoGG ==0 || costoTotGr==0)
+                margineGr = 0;
+            else
+                margineGr = arrotonda(100 * (1 - (costoTotGr/prezzoGG)),2);
+        
+        } //else di if(isVenditaDiretta)
+        
+        /* 20/02/2013:ABorsani: commentato per sostituzione formula
+        if(costoTotGr==0 || prVendGr==0)
+            margineGr = 0; 
+        else
+            if(isVenditaDiretta)
+                margineGr = round(100 * (prVendGr - costoTotGr)/prVendGr,2);
+            else
+                margineGr = round(100 * ( ((prVendGr * (1-margMedGGGrp/100)) - costoTotGr)/(prVendGr * (1-margMedGGGrp/100))),2);
+        */
+        //alert('prVendGr '+prVendGr+' - costoTotGr '+costoTotGr+ ' - margineGr '+margineGr);       
+        
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupHid';
+        var objMargineGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupInput');
+        
+        if(objMargineGr!=null){
+            objMargineGr.value      = formatValue(margineGr);
+            objMargineGr.className += " edited";    
+        }else{
+        
+            objMargineGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupOutput');
+            
+            if(objMargineGr!=null){
+                objMargineGr.innerHTML = formatValue(margineGr);
+                objMargineGr.className += " edited";
+            }
+        }
+        
+        //Imposto il margine sul campo nascosto 
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupHid'; 
+        if(document.getElementById(primaParte+index+secondaParteHid)!=null)
+            document.getElementById(primaParte+index+secondaParteHid).value= margineGr;
+    }
+    
+    //Calcola il prezzo di vendita sul gruppo quando sul gruppo stesso
+    // viene modificato lo sconto
+    function calculatePrVendGroup(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        //Recupero il riferimento allo sconto del gruppo
+        var scontoGr = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemDiscount:idDiscountGroupInput');
+        
+        //Recupero il prezzo di listino del gruppo
+        var secondaParte    = ':thePanelTotal:idTotListGroupHid';//':thePanelTotal:theSectionTotal:theItem:idTotListGroup';
+        var prListGr = getValueInput(primaParte+index+secondaParte);//getValueOutput(primaParte+index+secondaParte);       
+        
+        //Calcolo il prezzo di vendita
+        var prVendGr= arrotonda(prListGr*(1- scontoGr/100),4);
+        var objPrVendGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+        if(objPrVendGr!=null){
+            objPrVendGr.value = formatValue(prVendGr);
+            objPrVendGr.className += " edited";
+        }
+    }
+    
+    //Calcola il prezzo di vendita sul gruppo, una volta modificato il margine
+    function calculatePrVendGroupFromMargin(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        //Recupero il margine sul gruppo appena modificato
+        var secondaParte;
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupHid';
+        var objMargineGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupInput');
+        var margineGr;
+        
+        if(objMargineGr!=null)
+            margineGr = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupInput');
+        else
+            margineGr = getValueOutput(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupOutput');
+        
+        //Imposto il margine sul campo nascosto 
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupHid';
+        if(document.getElementById(primaParte+index+secondaParteHid)!=null)
+            document.getElementById(primaParte+index+secondaParteHid).value= margineGr;
+        
+        //Recupero il costo del gruppo
+        var costoTotGr =  getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:idCostoGroupHid');
+        
+        //Recupero il prezzo di vendita del gruppo
+        var objPrVendGr = document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+        
+        //Recupero il margine Medio GG
+        var margMedGGHid = getValueInput(primaParte+index+':thePanelTotal:'+idMargMedGGGrpHid);
+
+        if(objPrVendGr!=null){
+        
+            //alert('costoTotGr '+costoTotGr+' - margineGr '+margineGr+' - margMedGGHid '+margMedGGHid);
+            var prVendGr;
+            
+            if(isVenditaDiretta)
+                prVendGr = arrotonda(costoTotGr/(1- margineGr/100),4);
+            else
+                prVendGr = arrotonda((costoTotGr/(1- margineGr/100))/(1-margMedGGHid/100),4);
+
+            objPrVendGr.value = formatValue(prVendGr);
+            objPrVendGr.className += " edited";
+        }
+        
+        /* 20/02/2013:ABorsani: commentato per sostituzione calcolo
+        if(objPrVendGr!=null){
+            if(costoTotGr !=0){
+                //Calcolo il prezzo di vendita
+                var prVendGr= arrotonda(costoTotGr/(1- margineGr/100),4);
+                //alert('costoTotGr '+costoTotGr+' - margineGr '+margineGr+' - prVendGr '+prVendGr);
+                
+                objPrVendGr.value = formatValue(prVendGr);
+            }
+            
+            objPrVendGr.className += " edited";
+        }
+        */
+    }
+    
+    //Calcola lo sconto sull'offerta una volta modificato il prezzo di vendita sull'offerta
+    function calculateScontoOff(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        //var objTot = document.getElementById(idScontoOff);
+        
+        //Recupero il prezzo di listino dell'offerta
+        var prListOff = getValueInput(idTotListOffHid);//getValueOutput(idTotListOff);
+
+        //Verifico il prezzo di vendita dell'offerta
+        var prVendOff =  getValueInput('thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffInput');
+        
+        var sconto;
+        if(prListOff==0)
+            sconto = 0;
+        //else
+        //  if(prVendOff==0)
+        //      sconto = 100;   
+        else
+            sconto = round((prListOff-prVendOff)/prListOff*100,2);
+
+        //alert('sconto '+sconto+' - prListOff '+prListOff+ ' - prVendOff '+prVendOff);
+        //alert('isActiveLevelGruppo '+{!isActiveLevelGruppo});
+        
+        //Recupero il riferimento allo sconto dell'offerta
+        var objScontoOff;
+        if(document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffInput')!=null){
+            objScontoOff        = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffInput');
+            objScontoOff.value  = formatValue(sconto);
+            
+        }else
+            if(document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffOutput')!=null){
+                objScontoOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffOutput');
+                objScontoOff.innerHTML = formatValue(sconto);
+            }
+        
+        if(objScontoOff!=null)
+            objScontoOff.className += " edited";
+        
+    }
+    
+    //Calcola il margine sull'offerta qualora sull'offerta stessa
+    // sia stato modificato il prezzo di vendita o lo sconto
+    function calculateMarginOff(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        //Verifico il prezzo di vendita dell'offerta
+        var objPrVendOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffInput');
+        var prVendOff;
+        if(objPrVendOff!=null)
+            prVendOff = getValueInput('thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffInput');
+        else
+            prVendOff = getValueOutput('thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffOutput');
+        
+        //Recupero il costo dell'offerta        
+        var objCostoOff     = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idCostoOffHid');
+        var costoTotOff     = getValueInput('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idCostoOffHid');
+        var margMedGGOffHid = getValueInput('thePage:theForm:theBlock:idMargMedGGOffHid');
+        
+        //Calcolo il margine
+        var margineOff;
+        if(isVenditaDiretta){
+        
+            if(prVendOff==0 || costoTotOff==0)
+                margineOff = 0;
+            else
+                margineOff = arrotonda((1-(costoTotOff / prVendOff))*100,2);
+                
+        }else{
+        
+            var prezzoGG = arrotonda(prVendOff * (1- (margMedGGOffHid/100)),4);
+            
+            if(prezzoGG ==0 || costoTotOff==0)
+                margineOff = 0;
+            else
+                margineOff = arrotonda(100 * (1 - (costoTotOff/prezzoGG)),2);
+        
+        } //else di if(isVenditaDiretta)
+       
+       /* 
+       //20/02/2013:ABorsani: commentato per sostituzione calcolo 
+       if(costoTotOff==0 || prVendOff==0){
+            margineOff = 0; 
+        }else
+            if(isVenditaDiretta)
+                margineOff = round(100 * (prVendOff - costoTotOff)/prVendOff,2);
+            else
+                margineOff = round(100* ((prVendOff * (1-margMedGGOffHid/100))- costoTotOff) / ((prVendOff * (1-margMedGGOffHid/100))),2); 
+        */
+        //alert('prVendOff '+prVendOff+' - costoTotOff '+costoTotOff+ ' - margineOff '+margineOff);
+        
+        var objMargineOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffInput');
+        if(objMargineOff!=null){
+            objMargineOff.value         = formatValue(margineOff);
+            objMargineOff.className     += " edited";   
+        }else{
+        
+            objMargineOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffOutput');
+            
+            if(objMargineOff!=null){
+                objMargineOff.innerHTML = formatValue(margineOff);
+                objMargineOff.className += " edited";
+            }
+        }
+        
+        //Imposto il margine sul campo nascosto 
+        if(document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffHid')!=null)
+            document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffHid').value= margineOff;
+        
+    }
+    
+    //Calcola il prezzo di vendita sull'offerta quando sull'offerta stessa
+    // viene modificato lo sconto
+    function calculatePrVendOff(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        //Recupero il riferimento allo sconto dell'offerta
+        var scontoOff = getValueInput('thePage:theForm:theBlock:theSectionOff:theItemDiscountOff:idTotScontoOffInput');
+        
+        //Recupero il prezzo di listino dell'offerta
+        var prListOff = getValueInput(idTotListOffHid);//getValueOutput(idTotListOff);
+        
+        //Calcolo il prezzo di vendita dell'offerta
+        var prVendOff= arrotonda(prListOff*(1- scontoOff/100),4);
+        var objPrVendOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffInput');
+        objPrVendOff.value = formatValue(prVendOff);
+        objPrVendOff.className += " edited";
+        
+    }
+    
+    //Calcola il prezzo di vendita sull'offerta, una volta modificato il margine dell'offerta
+    function calculatePrVendOffFromMargin(elemId, devId){
+    
+        var index       = returnIndiceTab(elemId,devId);
+        var prefisso    = returnPrefix(elemId,devId);
+        
+        //Recupero il margine sull'offerta appena modificato
+        var objMargineOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffInput');
+        var margineOff;
+        if(objMargineOff!=null)
+            margineOff = getValueInput('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffInput');
+        else
+            margineOff = getValueOutput('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffOutput');
+
+        //Imposto il margine sul campo nascosto dell'offerta
+        if(document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffHid')!=null)
+            document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffHid').value= margineOff;
+        
+        //Recupero il costo dell'offerta
+        var costoTotOff     = getValueInput('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idCostoOffHid');
+        var margMedGGHid    = getValueInput('thePage:theForm:theBlock:idMargMedGGOffHid'); 
+        
+        var objPrVendOff = document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemVendOff:idTotVendOffInput');
+        if(objPrVendOff!=null){
+            if(costoTotOff!=0){
+                //Calcolo il prezzo di vendita dell'offerta
+                var prVendOff;
+                
+                if(isVenditaDiretta)
+                    prVendOff = arrotonda(costoTotOff/(1- margineOff/100),4);
+                else
+                    prVendOff = arrotonda((costoTotOff/(1- margineOff/100))/(1-margMedGGHid/100),4);
+                
+                objPrVendOff.value = formatValue(prVendOff);
+            }else{
+            
+                //Forzo il margine a 0
+                if(document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffInput')!=null)
+                    document.getElementById('thePage:theForm:theBlock:theSectionOff:theItemMargineOff:idTotMargineOffInput').value = '0';
+            }
+            
+            objPrVendOff.className += " edited";
+        }
+        //alert('costoTotOff '+costoTotOff+' - margineOff '+margineOff);
+    }
+    
+    //Calcola il costo unitario sommando la componente fissa e variabile
+    function updateCostoUnitTot(elemId,devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var rowPrefix = prefisso+indice+':';
+        
+        var objUnitTot = document.getElementById(rowPrefix+idCostoUnitTot);
+        console.log('$$$ objUnitTot '+rowPrefix+idCostoUnitTot);
+        if(objUnitTot!=null){
+        
+            //20/05/2016:ABorsani:considero il costo PDB per il catalogo estero
+            console.log('$$$ isCatEstero '+isCatEstero);
+            var costoFisso = 0;
+            if(!isCatEstero){
+            
+                //Recupero il costo fisso
+                if(document.getElementById(rowPrefix+'idCostoFissoInput')!=null)
+                    costoFisso = getValueInput(rowPrefix+'idCostoFissoInput');
+                else
+                    if(document.getElementById(rowPrefix+'idCostoFissoOutput')!=null)
+                        costoFisso = getValueOutput(rowPrefix+'idCostoFissoOutput');
+            }else{
+            
+                if(document.getElementById(rowPrefix+idCostPDBInput)!=null)
+                    costoFisso = getValueInput(rowPrefix+idCostPDBInput);
+                else
+                    if(document.getElementById(rowPrefix+idCostPDBOutput)!=null)
+                        costoFisso = getValueOutput(rowPrefix+idCostPDBOutput);
+                        
+                console.log('$$$ costoPDB '+costoFisso);
+            }
+            
+            //Recupero il costo variabile
+            var costoVar = 0;
+            if(document.getElementById(rowPrefix+'idCostoVarInput')!=null)
+                costoVar = getValueInput(rowPrefix+'idCostoVarInput');
+            else
+                if(document.getElementById(rowPrefix+'idCostoVarOutput')!=null)
+                    costoVar = getValueOutput(rowPrefix+'idCostoVarOutput');
+            
+            var totDim = getTotDim(elemId,devId);
+    
+            var costoFinale = parseFloat(costoFisso)+ parseFloat(costoVar * totDim);
+            
+            var objNONBTLG  = document.getElementById(rowPrefix+idNONBTLGHid);
+            if(objNONBTLG!=null){
+                
+                var isNONBTLG = objNONBTLG.value;
+                if(isNONBTLG=='Si'){
+                
+                    var costoNonBT = getValueInput(rowPrefix+idAumentoCostoNONBTHid);
+                    //alert('costoFinale '+costoFinale+' - costoNonBT '+costoNonBT+' - parseFloat(costoFinale) + parseFloat(costoNonBT) ' +parseFloat(costoFinale) + parseFloat(costoNonBT));
+                    costoFinale     = parseFloat(costoFinale) + parseFloat(costoNonBT);
+                }
+                
+                //alert('isNONBTLG '+isNONBTLG);
+            } //if(objNONBTLG!=null)
+            
+            
+            var objQMC = document.getElementById(rowPrefix+idQMCHid);
+            if(objQMC!=null){
+            
+                var isQMC = objQMC.value;
+                if(isQMC=='Si'){
+                
+                    var costoMont = getValueInput(rowPrefix+idCostoMontaggioSTCHid);
+                    //alert('costoFinale '+costoFinale+' - costoMont '+costoMont+' - parseFloat(costoFinale) + parseFloat(costoMont) ' +parseFloat(costoFinale) + parseFloat(costoMont));
+                    costoFinale =  parseFloat(costoFinale) + parseFloat(costoMont);
+                }
+                //alert('isQMC '+isQMC);
+            } //if(objQMC!=null)
+            
+            
+            //Imposto il costo unitario totale
+            //objUnitTot.innerHTML = formatValue(arrotonda(parseFloat(costoFisso)+ parseFloat(costoVar * totDim),2));
+            
+            //alert('formatValue(arrotonda(costoFinale,4))'+formatValue(arrotonda(costoFinale,4)));
+            
+            objUnitTot.innerHTML = formatValue(arrotonda(costoFinale,4));
+            objUnitTot.className += " edited";
+        }
+    }
+    
+    //Calcola il margine medio GG
+    function updateMargineMedioGG(elemId,devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objMargMedGG = document.getElementById(prefisso+indice+':'+idMrgMedGG);
+        if(objMargMedGG!=null && !isVenditaDiretta){ //Vendita indiretta
+        
+            //Recupero il prezzo unitario listino selezionato
+            var prezzoUnitListSel   = 0;
+            var prezzoFissoListSel  = 0;
+            var prezzoVarListSel    = 0;
+            
+            //if(document.getElementById(prefisso +indice +':'+idPrList)!=null)     //Visibile il prezzo unitario totale 
+            //  prezzoUnitListSel = getValueOutput(prefisso +indice +':'+idPrList);
+            //else
+            
+            //Prezzo fisso
+            if(document.getElementById(prefisso+indice+':'+idPrFissoInput)!=null)
+                prezzoFissoListSel = getValueInput(prefisso+indice+':'+idPrFissoInput);
+            else
+                if(document.getElementById(prefisso+indice+':'+idPrFissoOutput)!=null)
+                    prezzoFissoListSel = getValueOutput(prefisso +indice +':'+idPrFissoOutput);
+           
+            //Prezzo variabile
+           
+            //Recupero le dimensioni
+            var totDim = getTotDim(elemId,devId);
+            
+            //Prezzo variabile
+            if(document.getElementById(prefisso+indice+':'+idPrUniVarOutput)!=null)
+                prezzoVarListSel = getValueOutput(prefisso+indice+':'+idPrUniVarOutput);
+            else
+                if(document.getElementById(prefisso+indice+':'+idPrUniVarInput)!=null)
+                    prezzoVarListSel = getValueInput(prefisso+indice+':'+idPrUniVarInput);
+            
+            prezzoUnitListSel = prezzoFissoListSel + (prezzoVarListSel * totDim);
+            
+            //alert('prezzoUnitListSel '+prezzoUnitListSel);
+            //Recupero il prezzo del grossista
+            var prezzoUnitGG;
+            var margMedGG;
+
+            //Recupero il prezzo fisso del GG
+            var prezzoGGFisso=0;
+            if(document.getElementById(prefisso+indice+':'+idListGGFissoInput)!=null)   //possibilità di modifica del listino GG fisso
+                prezzoGGFisso = getValueInput(prefisso+indice+':'+idListGGFissoInput);
+            else
+                if(document.getElementById(prefisso+indice+':'+idListGGFissoOutput)!=null)
+                    prezzoGGFisso = getValueOutput(prefisso+indice+':'+idListGGFissoOutput);
+            
+            //Recupero del prezzo variabile GG
+            var prezzoGGVar=0;
+            if(document.getElementById(prefisso+indice+':'+idListGGVarInput)!=null) //possibilità di modifica del listino GG variabile
+                prezzoGGVar = getValueInput(prefisso+indice+':'+idListGGVarInput);
+            else
+                if(document.getElementById(prefisso+indice+':'+idListGGVarOutput)!=null)
+                    prezzoGGVar = getValueOutput(prefisso+indice+':'+idListGGVarOutput);
+            
+            prezzoUnitGG = arrotonda(parseFloat(prezzoGGFisso) + parseFloat(prezzoGGVar) * parseFloat(totDim),4);
+            //alert('PrezzoUnitGG '+ prezzoUnitGG+' - prezzoGGFisso '+prezzoGGFisso+' - prezzoGGVar '+ prezzoGGVar+' - totDim '+totDim);    
+            
+            
+            //Recupero lo sconto medio GG
+            var scontoMedGG = getValueInput(prefisso+indice+':'+idScontoMedGG);
+            var scontoBase  = getValueInput(prefisso+indice+':'+idScontoBase);
+            
+            //alert('scontoMedGG '+scontoMedGG+' - scontoBase '+scontoBase);
+            
+            //Calcolo il margine medio GG
+            if((prezzoUnitListSel * (1 - (scontoBase/100)))<=0 || (prezzoUnitGG * (1- (scontoMedGG/100))<=0))
+                margMedGG = 0;
+            else{
+                
+                var scontoListSel = (1- (scontoBase/100));
+                var scontoGG      = (1- (scontoMedGG/100));
+                //alert('scontoGG'+scontoGG +' - scontoListSel '+scontoListSel);
+                var scontoPrezzoListSel = (prezzoUnitListSel * scontoListSel);
+                
+                if(scontoPrezzoListSel=0)
+                    margMedGG = 0;
+                else
+                    margMedGG = arrotonda((1 - ((prezzoUnitGG * scontoGG) / (prezzoUnitListSel * scontoListSel) ))*100 ,2);
+        
+            }
+            //console.log('$$$ prezzoUnitGG '+prezzoUnitGG+' - scontoGG '+scontoGG+' - prezzoUnitListSel '+prezzoUnitListSel+' - scontoListSel '+scontoListSel);
+            //console.log('margMedGG '+margMedGG +' - (prezzoUnitGG * scontoGG) '+(prezzoUnitGG * scontoGG)+' - (prezzoUnitListSel * scontoListSel) '+(prezzoUnitListSel * scontoListSel));
+            //alert('margMedGG '+margMedGG +' - (prezzoUnitGG * scontoGG) '+(prezzoUnitGG * scontoGG)+' - (prezzoUnitListSel * scontoListSel) '+(prezzoUnitListSel * scontoListSel));
+            
+            objMargMedGG.value= margMedGG;
+                
+        } //if(objMargMedGG!=null && !isVenditaDiretta)
+        
+    }
+    
+    //Calcola il prezzo finale del grossita a cui si applica la marginalità
+    function updatePrezzoFinaleGG(elemId, devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objPrezzoGGFinale = document.getElementById(prefisso+indice+':'+idPrezzoGGFinale);
+        if(objPrezzoGGFinale!=null){
+        
+            //Recupero la marginalità
+            var margMedGG = getValueInput(prefisso+indice+':'+idMrgMedGG);
+            
+            //Recupero il prezzo di vendita
+            var objPrVend = document.getElementById(prefisso+indice+':'+idPrVend);
+            if(objPrVend!=null){
+            
+                //alert(objPrVend.value);   
+                var prVend = getValueInput(prefisso+indice+':'+idPrVend);
+                
+                objPrezzoGGFinale.innerHTML = formatValue(arrotonda((prVend * (1- (margMedGG/100))),4));
+                objPrezzoGGFinale.className += "edited ";
+                //alert('prVend '+prVend+' - margMedGG '+margMedGG);
+            } //if(objPrVend!=null)
+        } //if(objPrezzoGGFinale!=null)
+    
+    }
+    
+    //Calcola il margine sul prodotto
+    function updateMargin(elemId,devId,productEdit){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var rowPrefix = prefisso+indice+':';
+        
+        var objMarg = document.getElementById(rowPrefix+idMargine);
+        if(objMarg!=null){
+        
+            var prVendit = getValueInput(rowPrefix+idPrVend);
+            var costoTot;
+
+            console.log('$$$ costoTot fisso id '+rowPrefix+idCostoUnitTot);
+            var objCostoUnitTot = document.getElementById(rowPrefix+idCostoUnitTot);
+            if(objCostoUnitTot==null){ //Qualora non sia visibile il costo unitario totale, considero il costo fisso
+            
+                //20/02/2016:ABorsani:per il catalogo estero si considera il costo PDB
+                if(!isCatEstero){
+                
+                    //PARTE COSTO FISSA
+                    if(document.getElementById(rowPrefix+'idCostoFissoInput')!=null)
+                        costoTot = getValueInput(rowPrefix+'idCostoFissoInput');
+                    else
+                        if(document.getElementById(rowPrefix+'idCostoFissoOutput')!=null)
+                            costoTot = getValueOutput(rowPrefix+':dCostoFissoOutput');
+                }else{
+                
+                    //Costo PDB modificabile
+                    if(document.getElementById(rowPrefix+idCostPDBInput)!=null)
+                        costoTot = getValueInput(rowPrefix+idCostPDBInput);
+                    else
+                        if(document.getElementById(rowPrefix+idCostPDBOutput)!=null)
+                            costoTot = getValueOutput(rowPrefix+idCostPDBOutput);
+                
+                }
+
+                console.log('$$$ costoTot fisso '+costoTot);
+            }else{
+            
+                costoTot = getValueOutput(rowPrefix+idCostoUnitTot);
+                console.log('$$$ costoTot '+costoTot);
+            }
+            
+            //alert('costoTot '+costoTot);
+            
+            /*
+            var objNONBTLG  = document.getElementById(prefisso+indice+':'+idNONBTLGHid);
+            if(objNONBTLG!=null){
+                
+                var isNONBTLG = objNONBTLG.value;
+                if(isNONBTLG=='Si'){
+                
+                    var costoNonBT = getValueInput(prefisso+indice+':'+idAumentoCostoNONBTHid);
+                    //alert(costoTot);
+                    costoTot        = parseFloat(costoTot) + parseFloat(costoNonBT);
+                }
+                
+                //alert('isNONBTLG '+isNONBTLG);
+            } //if(objNONBTLG!=null)
+            
+            
+            var objQMC = document.getElementById(prefisso+indice+':'+idQMCHid);
+            if(objQMC!=null){
+            
+                var isQMC = objQMC.value;
+                if(isQMC=='Si'){
+                
+                    var costoMont = getValueInput(prefisso+indice+':'+idCostoMontaggioSTCHid);
+                    costoTot =  parseFloat(costoTot) + parseFloat(costoMont);
+                }
+                //alert('isQMC '+isQMC);
+            } //if(objQMC!=null)
+            */
+           // //12/02/2013:ABorsani: recupero il costo di montaggio in caso di QMC
+           // var costoMontaggio = getValueInput(prefisso+indice+':'+idCostoMontaggioHid);
+           // costoTot = costoTot + costoMontaggio;
+            
+            //Aggiornamento campo nascosto
+            //if(document.getElementById(prefisso+indice+':idCostoTotHidden')!=null)
+            //    document.getElementById(prefisso+indice+':idCostoTotHidden').value = costoTot;
+            if(document.getElementById(rowPrefix+idCostoUnitTot)!=null)
+                document.getElementById(rowPrefix+idCostoUnitTot).value = costoTot;
+            
+            //var prezzoGG = getValueOutput(prefisso+indice+':'+idPrezzoGGFinale);
+            
+            var margMedGG = getValueInput(prefisso+indice+':'+idMrgMedGG);
+            
+            var margineRiga;
+            /*
+            //19/02/2013:ABorsani: sostituita formula
+            if(prVendit==0 || costoTot ==0)
+                margineRiga = 0;
+            else
+                if(isVenditaDiretta)
+                    margineRiga = round(100*(prVendit - costoTot)/prVendit,2);
+                else
+                    if(margMedGG==100)
+                        margineRiga=0;
+                    else
+                        margineRiga = round(100* ((prVendit * (1-(margMedGG/100)))-costoTot)/
+                                                  (prVendit * (1-(margMedGG/100))),2);
+            */
+            
+            if(isVenditaDiretta){
+            
+                if(prVendit==0 || costoTot==0)
+                    margineRiga = 0;
+                else
+                    margineRiga = arrotonda(100 * (1- (costoTot / prVendit)) ,2);
+                
+            }else{
+            
+                var prezzoGG = arrotonda(prVendit * (1- (margMedGG/100)),4);
+                console.log('$$$ prVendit '+prVendit+' - margMedGG '+margMedGG+' - prezzoGG '+prezzoGG);
+                
+                //alert('costoTot '+costoTot+' - prezzoGG '+prezzoGG+ ' - prVendit '+prVendit+' - margMedGG '+margMedGG);
+                if(prezzoGG==0 || costoTot==0)
+                    margineRiga = 0;
+                else
+                    margineRiga = arrotonda(100 * (1- (costoTot / prezzoGG)) ,2);
+            
+            }
+            
+            //19/02/2013:ABorsani: sostituita formula
+            //margineRiga = round(100*(prVendit - costoTot)/prVendit,2);
+            
+            //alert('margineRiga '+margineRiga+' - prVendit '+prVendit+' costoTot '+costoTot);
+            
+            if({!fieldVisible.Z_MargineModifica__c && isActiveLevelProd})
+                objMarg.value = formatValue(margineRiga);
+            else
+                if({!!fieldVisible.Z_MargineModifica__c || !isActiveLevelProd})
+                    objMarg.innerHTML = formatValue(margineRiga);
+            
+            objMarg.className += " edited";
+        
+        }
+
+    }
+
+    //Determina il prezzo unitario di listino sommando la componente
+    // fissa e variabile
+    function updatePrUnitList(elemId,devId,productEdit){
+
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objPrUnitList = document.getElementById(prefisso+indice+':'+idPrList);
+        if(objPrUnitList!=null){
+        
+            idPrFisso = productEdit? 'idPrFissoInput' : 'idPrFissoOutput';
+            var prListinoFisso = productEdit? getValueInput(prefisso+indice+':'+idPrFisso):
+                                              getValueOutput(prefisso+indice+':'+idPrFisso);
+    
+            idPrUniVar = productEdit? 'idPrUniVarInput':'idPrUniVarOutput';
+            var prUniVar = productEdit? getValueInput(prefisso+indice+':'+idPrUniVar): 
+                                        getValueOutput(prefisso+indice+':'+idPrUniVar);
+            
+            var totDim = getTotDim(elemId,devId);
+            
+            var totale = parseFloat(prListinoFisso) + parseFloat(prUniVar*totDim);
+            
+            var isQMC   = document.getElementById(prefisso+indice+':'+idQMCHid).value;
+            var isNONBT = document.getElementById(prefisso+indice+':'+idNONBTLGHid).value;
+            
+            //alert('isQMC '+isQMC+' - isNONBT '+isNONBT);
+            if(isQMC == 'Si'){
+            
+                //alert('getValueInput(idTotNonBTHid) '+getValueInput(prefisso+indice+':'+idTotNonBTHid)+
+                //' - getValueInput(idTotScontoMarchioHid) '+getValueInput(prefisso+indice+':'+idTotScontoMarchioHid)+
+                //' - getValueInput(idTotMontaggioHid) '+getValueInput(prefisso+indice+':'+idTotMontaggioHid));
+                
+                if(isNONBT=='Si'){
+                    //alert('totale '+ totale+ ' - getValueInput(idTotNonBTHid) '+getValueInput(prefisso+indice+':'+idTotNonBTHid));
+                    totale = totale * getValueInput(prefisso+indice+':'+idTotNonBTHid);
+                    
+                }else{
+                    //alert('totale '+ totale+ ' - getValueInput(idTotScontoMarchioHid) '+getValueInput(prefisso+indice+':'+idTotScontoMarchioHid));
+                    totale = totale * getValueInput(prefisso+indice+':'+idTotScontoMarchioHid);
+                }
+                
+                //alert('totale '+ totale+ ' - getValueInput(idTotMontaggioHid) '+getValueInput(prefisso+indice+':'+idTotMontaggioHid));
+                totale = totale + getValueInput(prefisso+indice+':'+idTotMontaggioHid);
+            }
+            
+            objPrUnitList.innerHTML = formatValue(arrotonda(totale,4));
+            //objPrUnitList.innerHTML = formatValue(arrotonda(parseFloat(prListinoFisso) + parseFloat(prUniVar*totDim),4));
+            objPrUnitList.className += " edited";
+            
+            //alert('totDim '+totDim+ ' - prListinoFisso '+prListinoFisso+' - prUniVar '+prUniVar);
+        }
+    }
+    
+    //Determina il prezzo totale di listino in base al prezzo unitario e alla quantità
+    function updateTotList(elemId,devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objTotListino = document.getElementById(prefisso+indice+':'+idTotList);
+        if(objTotListino!=null){
+        
+            var prListino               = getValueOutput(prefisso+indice+':'+idPrList);
+            var quantity                = getValueInput(prefisso+indice+':'+idQuant);
+            objTotListino.innerHTML     = formatValue(arrotonda(prListino*quantity));
+            objTotListino.className     += " edited";
+        }
+    }
+    
+    //Imposta il totale del prezzo di vendita in base alla quantità
+    function updateTotVend(elemId,devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objTotVend = document.getElementById(prefisso+indice+':'+idTotVend);
+        if(objTotVend!=null){
+        
+            var prVendita = getValueInput(prefisso+indice+':'+idPrVend);
+            var quantity = getValueInput(prefisso+indice+':'+idQuant);
+            objTotVend.innerHTML = formatValue(arrotonda(parseFloat(prVendita)*parseFloat(quantity)));
+            objTotVend.className += " edited";
+            
+            var objTotVendHid = document.getElementById(prefisso+indice+':'+idTotVendHid);
+            if(objTotVendHid)
+                objTotVendHid.value= arrotonda(parseFloat(prVendita)*parseFloat(quantity));
+        }
+    }
+    
+    //Prezzo unitario di vendita
+    function updatePrUnitVendita(elemId,devId){
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objPrVend = document.getElementById(prefisso+indice+':'+idPrVend);
+        if(objPrVend!=null){
+        
+            var prListino = getValueOutput(prefisso+indice+':'+idPrList);
+            var sconto = getValueInput(prefisso+indice+':'+idSconto);
+            objPrVend.value = formatValue(arrotonda(prListino-(prListino*sconto/100)));
+            objPrVend.className += " edited";
+        }
+    }
+
+    function updateSconto(elemId,devId){
+    
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objSconto = document.getElementById(prefisso+indice+':'+idSconto);
+        if(objSconto!=null){
+        
+            var prVend = getValueInput(prefisso+indice+':'+idPrVend);
+            var prListino = getValueOutput(prefisso+indice+':'+idPrList);
+            
+            //alert('prVend '+prVend+' - prListino '+prListino);
+            
+            if(prListino==0)
+                objSconto.value = 0;
+            else
+                objSconto.value = formatValue(round((prListino-prVend)/prListino*100,2));
+             
+            //alert('objSconto.value '+objSconto.value);   
+            objSconto.className += " edited";
+        }
+    }
+
+    function updateTotListGroup(elemId,devId){
+    
+        var index = returnIndiceTab(elemId,devId);
+        var prefisso = returnPrefix(elemId,devId);
+        
+        var primaParte      = 'thePage:theForm:theBlock:theRepeat:';
+        var secondaParte    = ':thePanelTotal:theSectionTotal:theItem:idTotListGroup';  
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItem:idTotListGroupHid';
+        
+        var objTotListGr = document.getElementById(primaParte+index+secondaParte);
+        if(objTotListGr!=null){
+        
+            var totale = 0;
+            var indice = 0;
+            var prFisso;
+            var prVar;
+            var prList;
+            var totDim;
+            var qty;
+            
+            //Recupero la quantità
+            var objQty = document.getElementById(prefisso+indice+':'+idQuant);
+            while(objQty!=null){
+            
+                prFisso = 0;
+                prVar   = 0;
+                prList  = 0;
+                totDim  = 0;
+            
+                qty = getValueInput(prefisso+indice+':'+idQuant);
+            
+                //Se è presente la componente variabile allora considero il prezzo unitario totale,
+                // altrimenti solamente il prezzo fisso 
+                if({!fieldVisible.Z_PrezzoUnitarioVariabile__c}){
+                    
+                    prList = getValueOutput(prefisso+indice+':'+idPrList);
+                    totale = parseFloat(totale)+ parseFloat(prList) * parseFloat(qty);
+                    
+                }else{
+                
+                    //PARTE PREZZO FISSA
+                    if(document.getElementById(prefisso+indice+':idPrFissoInput')!=null)
+                        prFisso = getValueInput(prefisso+indice+':idPrFissoInput'); 
+                    else
+                        if(document.getElementById(prefisso+indice+':idPrFissoOutput')!=null)
+                            prFisso = getValueOutput(prefisso+indice+':idPrFissoOutput');
+                    
+                    totale = parseFloat(totale)+ parseFloat(prFisso) * parseFloat(qty);
+                }
+    
+                //Scorro all'eventuale riga successiva
+                indice++;
+                objQty = document.getElementById(prefisso+indice+':'+idQuant);
+                
+            } //while(objQty!=null)
+                
+            if({!isActiveLevelGruppo})
+                objTotListGr.value = formatValue(arrotonda(totale));
+            else
+                objTotListGr.innerHTML = formatValue(arrotonda(totale));
+                
+            objTotListGr.className += " edited";
+            
+            var objTotListGrHid = document.getElementById(primaParte+index+secondaParteHid);
+            if(objTotListGrHid!=null)
+                objTotListGrHid.value = arrotonda(totale);
+        
+        }
+    }
+    
+    function updateTotListOff(elemId,devId){
+            
+        var primaParte      = 'thePage:theForm:theBlock:theRepeat:';
+        var secondaParte    = ':thePanelTotal:theSectionTotal:theItem:idTotListOff';    
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItem:idTotListOffHid';
+        
+        //Totale listino offerta
+        var objTotListOff = document.getElementById(idTotListOff);
+        if(objTotListOff!=null){
+
+            var totale = 0;
+            var indice = 0;
+            var totGrp = 0;
+            
+            //Recupero il totale di listino sul gruppo
+            var objTotListGr = document.getElementById(primaParte+indice+':thePanelTotal:theSectionTotal:theItem:idTotListGroup');
+            while(objTotListGr!=null){
+            
+                totGrp = getValueOutput(primaParte+indice+':thePanelTotal:theSectionTotal:theItem:idTotListGroup');             
+                totale = parseFloat(totale)+ parseFloat(totGrp);
+                
+                //Scorro all'eventuale riga successiva
+                indice++;
+                objTotListGr = document.getElementById(primaParte+indice+':thePanelTotal:theSectionTotal:theItem:idTotListGroup');
+            }
+            
+            objTotListOff.innerHTML = formatValue(arrotonda(totale,4));
+            objTotListOff.className += " edited";
+            
+            var objTotListOffHid = document.getElementById(idTotListOffHid);
+            if(objTotListOffHid!=null)
+                objTotListOffHid.value = arrotonda(totale,4);
+        }
+    }
+    
+    function updateTotVenditaGroup(elemId,devId){
+    
+        var index = returnIndiceTab(elemId,devId);
+        var prefisso = returnPrefix(elemId,devId);
+        var primaParte = 'thePage:theForm:theBlock:theRepeat:';
+        var secondaParte = {!isActiveLevelGruppo}?':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput' :
+                                                  ':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupOutput';
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupHid';
+                                                  
+        //Campo da aggiornare                                     
+        var objTotVendGr = document.getElementById(primaParte+index+secondaParte);
+        if(objTotVendGr!=null){
+        
+            var totale = 0;
+            var indice = 0;
+            
+            //Recupero il prezzo totale di vendita
+            var objPrVend = document.getElementById(prefisso+indice+':'+idTotVend);
+            while(objPrVend!=null){
+                    
+                totale = parseFloat(totale)+parseFloat(getValueOutput(prefisso+indice+':'+idTotVend));
+                indice++;
+                objPrVend = document.getElementById(prefisso+indice+':'+idTotVend);
+            }
+            
+            if({!isActiveLevelGruppo})
+                objTotVendGr.value = formatValue(arrotonda(totale,4));
+            else
+                objTotVendGr.innerHTML = formatValue(arrotonda(totale,4));   
+            objTotVendGr.className += " edited";
+            
+            var objTotVendGrHid = document.getElementById(primaParte+index+secondaParteHid);
+            if(objTotVendGrHid!=null)
+                objTotVendGrHid.value = arrotonda(totale,4);
+        }   
+    }
+
+    //Calcola il prezzo di vendita dell'offerta
+    function updateTotVenditaOff(elemId,devId){
+
+        var secondaParteHid = idTotVendOffHid;
+                                                  
+        //Campo da aggiornare                                     
+        var objTotVendOff = document.getElementById(idTotVendOff);
+        if(objTotVendOff!=null){
+        
+            var primaParte = 'thePage:theForm:theBlock:theRepeat:';
+            var secondaParte = {!isActiveLevelGruppo}?':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput' :
+                                                      ':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupOutput';
+            var totale = 0;
+            var indice = 0;
+            
+            //Recupero il prezzo totale di vendita del gruppo           
+            var objPrVend = document.getElementById(primaParte+indice+secondaParte);
+            while(objPrVend!=null){
+                    
+                totale = parseFloat(totale)+parseFloat( {!isActiveLevelGruppo}? getValueInput(primaParte+indice+secondaParte) : getValueOutput(primaParte+indice+secondaParte));
+                indice++;
+                objPrVend = document.getElementById(primaParte+indice+secondaParte);
+            }
+            
+            if({!isActiveLevelOfferta})
+                objTotVendOff.value = formatValue(arrotonda(totale,4));
+            else
+                objTotVendOff.innerHTML = formatValue(arrotonda(totale,4));  
+            objTotVendOff.className += " edited";
+            
+            var objTotVendOffHid = document.getElementById(idTotVendOffHid);
+            if(objTotVendOffHid!=null)
+                objTotVendOffHid.value = arrotonda(totale,4);
+
+        }
+    }
+
+    //Imposta lo sconto sul gruppo
+    function updateScontoGroup(elemId,devId){
+        
+        var index = returnIndiceTab(elemId,devId);
+        var prefisso = returnPrefix(elemId,devId);
+        
+        //Campo da aggiornare
+        var objScontoGr = document.getElementById(primaParte+index+secondaParteDisc);
+        if(objScontoGr!=null){
+        
+            var prVend;
+            if({!isActiveLevelGruppo})
+                prVend = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+            else
+                prVend = getValueOutput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupOutput');
+            
+            var prListinoGr = getValueOutput(primaParte+index+secondaParteList);
+            
+            //alert('prVend '+prVend+' - prListinoGr '+prListinoGr +' - isActiveLevelGruppo '+{!isActiveLevelGruppo});
+            
+            var scontoGrp;
+            if(prListinoGr==0)
+                scontoGrp=0;
+            else
+                scontoGrp = arrotonda((prListinoGr-prVend)/prListinoGr*100,2); //round((prListinoGr-prVend)/prListinoGr*100,2)
+                    
+            if({!userPermission.ModificaScontoGrp__c && isActiveLevelGruppo})
+                objScontoGr.value = formatValue(scontoGrp);      //Scrivo nel tag input
+            else
+                if({!!userPermission.ModificaScontoPrevSist__c || (userPermission.ModificaScontoPrevSist__c && !isActiveLevelOfferta)})
+                    objScontoGr.innerHTML = formatValue(scontoGrp);//round((prListinoGr-prVend)/prListinoGr*100,2);  //Scrivo sul tag span
+            objScontoGr.className += " edited";
+            
+            var objScontoGrHid = document.getElementById(primaParte+index+secondaParteDiscHid);
+            if(objScontoGrHid!=null)
+                objScontoGrHid.value = scontoGrp;//round((prListinoGr-prVend)/prListinoGr*100,2);
+        }
+    }
+    
+    //Imposta lo sconto sull'offerta
+    function updateScontoOff(elemId,devId){
+        
+        //Recupero l'elemento che contiene lo sconto dell'offerta
+        var objScontoOff = document.getElementById(idScontoOff);
+        if(objScontoOff!=null){
+        
+            var prListino = getValueInput(idTotListOffHid);//getValueOutput(idTotListOff);
+
+            var prVendObj = document.getElementById(idTotVendOff);
+            var prVend = 0;
+            if({!isActiveLevelOfferta})
+                prVend = getValueInput(idTotVendOff);
+            else
+                prVend = getValueOutput(idTotVendOff);
+            
+            
+            var totale;
+            if(prListino==0)
+                totale=0;
+            else
+                totale = round((prListino-prVend)/prListino*100,2);
+            
+            if({!isActiveLevelOfferta})
+                objScontoOff.value = formatValue(arrotonda(totale));
+            else
+                objScontoOff.innerHTML = formatValue(arrotonda(totale)); 
+            objScontoOff.className += " edited";
+            
+            var objScontoOffHid = document.getElementById(idScontoOffHid);
+            if(objScontoOffHid!=null)
+                objScontoOffHid.value = arrotonda(totale);
+        }
+    }
+
+    //Effettua il calcolo del prezzo di vendita una volta modificato il margine
+    function computePrVendRigaOff(elemId, devId){
+     
+        var prefisso = returnPrefix(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+    
+        //Recupero il riferimento al margine    
+        var margine = getValueInput(prefisso+indice+':'+idMargine);
+        
+        //Recupero la marginalità media GG
+        var margMedGG = getValueInput(prefisso+indice+':'+idMrgMedGG);
+        //alert('margMedGG '+margMedGG);
+        
+        //Recupero il costo unitario dal campo nascosto
+        var costo = getValueInput(prefisso+indice+':'+idCostoHid);
+        if(costo!=0){
+        
+            //alert('costo '+costo+' - margine '+margine);
+            var prVend;
+            
+            if(isVenditaDiretta)
+                prVend = arrotonda(costo/(1-margine/100),4);
+            else
+                prVend = arrotonda((costo/(1-margine/100))/(1-margMedGG/100),4);
+            
+            //alert('prVend '+prVend);  
+            //Recupero il riferimento al prezzo di vendita e lo ricalcolo
+            var objPrVend = document.getElementById(prefisso+indice+':'+idPrVend);
+            //alert('objPrVend '+objPrVend);
+            if(objPrVend!=null){
+            
+                //alert('formatValue(prVend) '+formatValue(prVend));
+                objPrVend.value     = formatValue(prVend);
+                objPrVend.className += " edited";
+            }
+        }else{
+        
+            //alert('costo nullo '+prefisso+indice+':'+idCostoHid);
+            //Forzo il margine a zero
+            if(document.getElementById(prefisso+indice+':'+idMargine)!=null)
+                document.getElementById(prefisso+indice+':'+idMargine).value='0';
+            
+        }
+
+    }
+
+    function updateMargineGroup(elemId, devId){
+    
+        //alert('margine group');
+        
+        var index = returnIndiceTab(elemId,devId);
+        var prefisso = returnPrefix(elemId,devId);
+        
+        var primaParte = 'thePage:theForm:theBlock:theRepeat:';
+        var secondaParte;
+            if({!userPermission.ModificaMargineGrp__c && isActiveLevelGruppo})
+                secondaParte = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupInput';
+            else
+                if({!!userPermission.ModificaMargineGrp__c || (userPermission.ModificaMargineGrp__c && !isActiveLevelGruppo)})  
+                    secondaParte = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupOutput';
+        var secondaParteHid = ':thePanelTotal:theSectionTotal:theItemMargine:idMarginGroupHid';
+
+        //Campo da aggiornare                                     
+        var objMargineGr = document.getElementById(primaParte+index+secondaParte);
+        if(objMargineGr!=null){
+        
+            //alert(primaParte+index+secondaParte);
+                
+            var totaleCosto = 0;
+            var prVend;
+            if({!isActiveLevelGruppo})
+                prVend = getValueInput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupInput');
+            else
+                prVend = getValueOutput(primaParte+index+':thePanelTotal:theSectionTotal:theItemVend:idTotVenditaGroupOutput');
+    
+            //alert('prVend '+prVend);
+            
+            var indice = 0;
+            
+            //Scorro la qta
+            var objQty = document.getElementById(prefisso+indice+':'+idQuant);
+            var qty;
+            var costoParz;
+            while(objQty!=null){
+
+                costoParz = getValueInput(prefisso+indice+':idCostoTotHidden');
+                qty = getValueInput(prefisso+indice+':'+idQuant);
+                //alert(' value '+document.getElementById(prefisso+indice+':idCostoTotHidden').value+ ' - costoParz '+costoParz );
+                    
+                totaleCosto = parseFloat(totaleCosto)+parseFloat(qty * costoParz);
+                
+                //Aggiorno il costo sul campo nascosto sul gruppo
+                if(document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:'+idCostoGroupHid)!=null)
+                    document.getElementById(primaParte+index+':thePanelTotal:theSectionTotal:theItemMargine:'+idCostoGroupHid).value = totaleCosto;
+                
+                //alert('totCosto '+totaleCosto);
+                indice++;
+                objQty = document.getElementById(prefisso+indice+':'+idQuant);
+            }
+            
+            //alert('objMargineGr '+objMargineGr+' - prVend '+ prVend+' - totaleCosto '+totaleCosto+' round(100 * (prVend - totaleCosto)/prVend,2) '+round(100 * (prVend - totaleCosto)/prVend,2));
+            
+            var margineGr;
+            
+            if(prVend==0 || totaleCosto==0)
+                margineGr = '0';
+            else
+                margineGr = arrotonda(100 * (prVend - totaleCosto)/prVend,2);
+            
+            //if(totaleCosto!=0)
+                if({!isActiveLevelGruppo})
+                    objMargineGr.value = formatValue(margineGr);
+                else
+                    objMargineGr.innerHTML = formatValue(margineGr); //round(100 * (prVend - totaleCosto)/prVend,2);
+            //else
+            //  //Forzo il margine a zero
+            //  if({!isActiveLevelGruppo})
+            //      objMargineGr.value = '0';
+            //  else
+            //      objMargineGr.innerHTML = '0';
+                
+            objMargineGr.className += " edited";
+            
+            var objMargineGrHid = document.getElementById(primaParte+index+secondaParteHid);
+            if(objMargineGrHid!=null)
+                objMargineGrHid.value = margineGr;  //round(100 * (prVend - totaleCosto)/prVend,2);
+        }
+
+    }
+
+    function updateMargineOff(elemId, devId){
+        
+        var prefisso    = returnPrefix(elemId,devId);
+        var primaParte  = 'thePage:theForm:theBlock:theRepeat:';
+        
+        var objMargineOff = document.getElementById(idMargineOff);
+        if(objMargineOff!=null){
+            
+            var margineTot;
+        
+            var totaleCosto = 0;
+            var indice = 0;
+            //Scorro i costi totali dei gruppi
+            var obj = document.getElementById(primaParte+indice+':thePanelTotal:theSectionTotal:theItemMargine:'+idCostoGroupHid);
+            var costoGr;
+            while(obj!=null){
+                //alert('costo group '+obj.value);
+                costoGr = getValueInput(primaParte+indice+':thePanelTotal:theSectionTotal:theItemMargine:'+idCostoGroupHid);
+                totaleCosto = parseFloat(totaleCosto)+parseFloat(costoGr);
+                indice++;
+                obj = document.getElementById(primaParte+indice+':thePanelTotal:theSectionTotal:theItemMargine:'+idCostoGroupHid);
+            }
+            
+            var prVendObj = document.getElementById(idTotVendOff);
+            var prVend = 0;
+            if({!isActiveLevelOfferta})
+                prVend = getValueInput(idTotVendOff);
+            else
+                prVend = getValueOutput(idTotVendOff);
+            
+            //alert(' prVend '+prVend+' - totaleCosto '+totaleCosto);
+            
+            if(totaleCosto==0 || prVend==0)
+                margineTot = '0';
+            else
+                margineTot = arrotonda(100 * (prVend - totaleCosto)/prVend,2);
+            
+            if({!isActiveLevelOfferta})
+                objMargineOff.value = formatValue(margineTot);
+            else
+                objMargineOff.innerHTML = formatValue(margineTot);   
+            
+            objMargineOff.className += " edited";
+            
+            var objMargineOffHid = document.getElementById(idMargineOffHid);
+            if(objMargineOffHid!=null)
+                objMargineOffHid.value = margineTot;
+            
+            var costoOffObj = document.getElementById(idCostoOffHid);
+            if(costoOffObj!=null)
+                costoOffObj.value = totaleCosto;            
+        }
+        
+    }
+
+    var primaParteComm      = 'thePage:theForm:theBlock';
+    var prefixRepeatComm    = primaParteComm+':repeatGrpComm:';
+    var prefixTableComm     = ':pbGrpComm:pbtComm:';
+    
+    //Colonne tabella commissioning
+    var idExclude       = "idExclude";
+    var idImportoComm   = "idImportoComm";
+    var idSaldo         = "idSaldo";
+    var idSaldoPerc     = "idSaldoPerc";
+    var idAccontoPerc   = "idAccontoPerc";
+    var idAcconto       = "idAcconto";
+    
+    var prefixTotComm   = 'pbsiTotComm:totComm';
+    var prefixTotAcc    = 'pbsiTotAcc:totAcconto';
+    var prefixTotSaldo  = 'pbsiTotSaldo:totSaldo';
+    
+    //Restituisce il numero di riga all'interno del repeat del commissioning
+    function returnIndiceTabComm(elemId, devId){
+        
+        var indiceTmp = elemId.replace(prefixRepeatComm,'');
+        var indice = indiceTmp.split(':')[0];
+        //alert('prefixRepeatComm '+prefixRepeatComm+'\nelemId '+elemId+
+        //    '\nindiceTmp '+indiceTmp+'\nindice '+indice);
+        return indice;
+    }
+    
+    //Restituisce l'id della tabella del commissioning che contiene l'elemento da aggiornare
+    function returnPrefixComm(elemId,devId){
+        var indiceTab = returnIndiceTabComm(elemId,devId);
+        var prefisso = prefixRepeatComm+indiceTab+prefixTableComm;
+        return prefisso;
+    }
+
+    function changeImporto(elemId,devId){
+        //alert('changeImporto');
+        
+        setAcconto(elemId, devId);
+        setSaldo(elemId, devId);
+        setTotali(elemId, devId);
+    }
+    
+    //Calcola l'acconto sul prodotto di commissioning
+    function setAcconto(elemId, devId){
+    
+        var prefisso = returnPrefixComm(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        //alert(prefisso+indice);
+        
+        var objAcconto = document.getElementById(prefisso+indice+':'+idAcconto);
+        if(objAcconto!=null){
+        
+            //alert(prefisso+indice+':'+idImportoComm);
+            var importoComm = getValueInput(prefisso+indice+':'+idImportoComm);
+            var accontoPerc = getValueInput(prefisso+indice+':'+idAccontoPerc);
+            var acconto = arrotonda(importoComm*accontoPerc/100,2);
+            
+            //alert('importoComm '+importoComm+' - accontoPerc '+accontoPerc+ '- acconto '+acconto);
+            objAcconto.innerHTML = formatValue(acconto);
+            objAcconto.className += " edited";
+        }
+            
+    }
+    
+    //Calcola l'acconto sul prodotto di commissioning
+    function setSaldo(elemId, devId){
+    
+        var prefisso = returnPrefixComm(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objSaldo = document.getElementById(prefisso+indice+':'+idSaldo);
+        if(objSaldo!=null){
+        
+            var importoComm = getValueInput(prefisso+indice+':'+idImportoComm);
+            var saldoPerc = getValueInput(prefisso+indice+':'+idSaldoPerc);
+            var saldo = arrotonda(importoComm*saldoPerc/100,2);
+            
+            objSaldo.innerHTML = formatValue(saldo);
+            objSaldo.className += " edited";
+        }
+    }
+    
+    //Calcola l'acconto a seguito della modifica della percentuale
+    function changeAccontoPerc(elemId, devId){
+    
+        setAccontoSaldo(elemId, devId, true);
+        setTotali(elemId, devId);
+    }
+    
+    //Calcola il saldo a seguito della modifica della percentuale
+    function changeSaldoPerc(elemId, devId){
+    
+        setAccontoSaldo(elemId, devId, false);
+        setTotali(elemId, devId);
+    }
+    
+    //In base alla variazione della percentuale, sono ricalcolati acconto e saldo
+    function setAccontoSaldo(elemId, devId, isChangedAcconto){
+    
+        var prefisso = returnPrefixComm(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var accontoPerc, saldoPerc;
+        if(isChangedAcconto){
+            
+            //Recupero la percentuale di acconto
+            accontoPerc = getValueInput(prefisso+indice+':'+idAccontoPerc);
+            accontoPerc = arrotonda(accontoPerc,2);
+            if(accontoPerc>100){
+            
+                accontoPerc = 0;
+                document.getElementById(prefisso+indice+':'+idAccontoPerc).value = formatValue(accontoPerc);
+                
+            }else
+                if(accontoPerc<0){
+                
+                    accontoPerc = 0;
+                    document.getElementById(prefisso+indice+':'+idAccontoPerc).value = formatValue(accontoPerc);
+                }
+            
+            //Ricalcolo l'importo dell'acconto
+            setAcconto(elemId, devId);
+            
+            //Calcolo la percentuale di saldo e il relativo importo
+            saldoPerc = 100 - accontoPerc;
+            var objSaldoPerc = document.getElementById(prefisso+indice+':'+idSaldoPerc);
+            if(objSaldoPerc!=null){
+            
+                objSaldoPerc.value = formatValue(arrotonda(saldoPerc,2));
+                objSaldoPerc.className += " edited"; 
+                setSaldo(elemId, devId);
+            }
+            
+        }else{ //E' cambiata la percentuale di saldo
+        
+            //Recupero la percentuale di saldo
+            saldoPerc = getValueInput(prefisso+indice+':'+idSaldoPerc);
+            saldoPerc = arrotonda(saldoPerc,2);
+            if(saldoPerc>100){
+            
+                saldoPerc = 0;
+                document.getElementById(prefisso+indice+':'+idSaldoPerc).value = formatValue(saldoPerc);
+                
+            }else
+                if(saldoPerc<0){
+                
+                    saldoPerc = 0;
+                    document.getElementById(prefisso+indice+':'+idSaldoPerc).value = formatValue(saldoPerc);
+                }
+            
+            //Ricalcolo l'importo di saldo
+            setSaldo(elemId, devId);
+            
+            //Calcolo la percentuale di acconto e il relativo importo
+            accontoPerc = 100 - saldoPerc;
+            var objAccontoPerc = document.getElementById(prefisso+indice+':'+idAccontoPerc);
+            if(objAccontoPerc!=null){
+            
+                objAccontoPerc.value = formatValue(arrotonda(accontoPerc,2));
+                objAccontoPerc.className += " edited"; 
+                setAcconto(elemId, devId);
+            }
+            
+        }
+        
+    }
+    
+    //Calcola i totali di commissioning, escludendo i prodotti rimossi
+    function setTotali(elemId, devId){
+    
+        var indiceTab = returnIndiceTabComm(elemId,devId);
+        var prefixTableTotComm = prefixRepeatComm+indiceTab+':pbGrpComm:pbsGrpComm:';
+        var prefisso = returnPrefixComm(elemId,devId);
+        
+        //Calcolo i 3 totali: importo, acconto e saldo
+        var totImporto  = 0;
+        var totAcconto  = 0;
+        var totSaldo    = 0;
+        var rowIndex    = 0;
+        
+        var importo, acconto, saldo;
+        
+        var objFlag = document.getElementById(prefisso+rowIndex+':'+idExclude);
+        while(objFlag!=null){
+        
+            if(!objFlag.checked){
+            
+                importo     = getValueInput(prefisso+rowIndex+':'+idImportoComm);
+                acconto     = getValueOutput(prefisso+rowIndex+':'+idAcconto);
+                saldo       = getValueOutput(prefisso+rowIndex+':'+idSaldo);
+                
+                totImporto  += importo;
+                totAcconto  += acconto;
+                totSaldo    += saldo;
+        
+            } //if(!objFlag.value)
+            
+            rowIndex++;
+            objFlag = document.getElementById(prefisso+rowIndex+':'+idExclude);
+            
+        } //while(objFlag!=null)
+        
+        //alert('totImporto '+totImporto+'\ntotAcconto '+totAcconto+
+        //    '\ntotSaldo '+totSaldo+'\nprefixTotComm '+prefixTotComm+
+        //    '\nprefixTableTotComm '+prefixTableTotComm);
+        
+        //alert(prefixTableTotComm+prefixTotComm);
+        var objTotImporto = document.getElementById(prefixTableTotComm+prefixTotComm);
+        if(objTotImporto!=null){
+        
+            objTotImporto.innerHTML = formatValue(arrotonda(totImporto,2));
+            objTotImporto.className += " edited";
+        }
+        
+        var objTotAcconto = document.getElementById(prefixTableTotComm+prefixTotAcc);
+        if(objTotAcconto!=null){
+        
+            objTotAcconto.innerHTML = formatValue(arrotonda(totAcconto,2));
+            objTotAcconto.className += " edited";
+        }
+        
+        var objTotSaldo = document.getElementById(prefixTableTotComm+prefixTotSaldo);
+        if(objTotSaldo!=null){
+        
+            objTotSaldo.innerHTML = formatValue(arrotonda(totSaldo,2));
+            objTotSaldo.className += " edited";
+        }
+        
+    }
+
+    //Gestisce il ricalcolo nel caso sia aggiunto o rimosso un flag
+    function changeEscludi(elemId,devId){
+    
+        showHideRowElements(elemId, devId);
+        setTotali(elemId, devId);
+    }
+    
+    //Mostra o nasconde gli elementi all'interno della riga 
+    //qualora il prodotto sia incluso o escluso
+    function showHideRowElements(elemId, devId){
+    
+        var prefisso = returnPrefixComm(elemId,devId);
+        var indiceTmp = elemId.replace(prefisso,'');
+        var indice = indiceTmp.replace(':'+devId,'');
+        
+        var objFlag = document.getElementById(prefisso+indice+':'+idExclude);
+        if(objFlag!=null){
+        
+            var objImportoComm = document.getElementById(prefisso+indice+':'+idImportoComm);
+            if(objImportoComm!=null)
+                objImportoComm.style.display = objFlag.checked? 'none' : '';
+        
+            var objAccontoPerc = document.getElementById(prefisso+indice+':'+idAccontoPerc);
+            if(objAccontoPerc!=null)
+                objAccontoPerc.style.display = objFlag.checked? 'none' : '';
+        
+            var objAcconto = document.getElementById(prefisso+indice+':'+idAcconto);
+            if(objAcconto!=null)
+                objAcconto.style.display = objFlag.checked? 'none' : '';
+        
+            var objSaldoPerc = document.getElementById(prefisso+indice+':'+idSaldoPerc);
+            if(objSaldoPerc!=null)
+                objSaldoPerc.style.display = objFlag.checked? 'none' : '';
+        
+            var objSaldo = document.getElementById(prefisso+indice+':'+idSaldo);
+            if(objSaldo!=null)
+                objSaldo.style.display = objFlag.checked? 'none' : '';
+                
+        
+        } //if(objFlag!=null)
+
+    }
+
+    function formatNumber(elemId){
+    
+        var value = document.getElementById(elemId).value;
+        if(value!=null){
+        
+            value = value.trim();
+            
+            var pos = value.indexOf('.');
+            
+            //alert('pos '+pos+ '- value.substring(pos) '+value.substring(pos));
+            if(pos>-1 && value.substring(pos)=='.0')
+                document.getElementById(elemId).value = value.substring(0,pos);
+        } 
+        
+    }
+    
+    </script>
+    
+    <apex:sectionHeader title="{!$Label.Title_PriceDefinition & ' ' & offerta.off.Name}" />
+    <!--Dario Buitta 2023-09-11 Pulizia
+    <apex:variable var="isVendDiretta" value="{!offerta.off.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c}" />-->
+    <apex:variable var="CostoOffField" value="{!$ObjectType.Z_Offerta__c.Fields.Z_Costo__c}" />
+    <apex:variable var="CostoGrpOffField" value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_TotaleCosto__c}" />
+    
+    <apex:form id="theForm">
+        
+        <apex:pageMessages id="theMessage" />
+        
+        <apex:actionFunction name="enableSection" action="{!EnableSection}" oncomplete="focusTab()" rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom" status="statusSalvataggio" />
+        
+        <apex:pageBlock id="theBlock">
+        
+            <apex:pageBlockButtons >
+                <apex:commandButton value="{!$Label.Btn_Save}" action="{!salva}" rendered="{!isValidOff}" rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom" oncomplete="focusTab()" status="statusSalvataggio" />
+                <apex:commandButton value="{!$Label.Btn_Exit}" action="{!esci}" immediate="true" />
+            </apex:pageBlockButtons>
+            
+            <apex:actionStatus id="statusSalvataggio" >
+                <apex:facet name="start">                   
+                    <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                </apex:facet>
+            </apex:actionStatus>
+            
+            <apex:panelGrid columns="3" rendered="{!!ISBLANK(offerta.off.Id)}" cellspacing="0" cellpadding="10px">
+                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_Listino__c.Label}" styleClass="labelCol" />
+                    <apex:outputLink value="{!URLFOR($Action.Z_Listino__c.View, offerta.off.Z_Listino__c)}" rendered="{!!ISBLANK(offerta.off.Z_Listino__c)}" target="_blank">
+                        {!offerta.off.Z_Listino__r.Name}
+                    </apex:outputLink>
+                    <apex:outputField value="{!offerta.off.Z_Listino__r.Z_Validita_Listino__c}" style="width:40px;height:40px" />
+                <!--Dario Buitta 2023-09-11 Pulizia                    <apex:outputLabel value="{!$ObjectType.Z_RichiestaPreventivo__c.Fields.Z_VenditaDiretta__c.Label}" styleClass="labelCol" />
+									<apex:outputField value="{!offerta.off.Z_Richiesta_Preventivo__r.Z_VenditaDiretta__c}" />-->
+            </apex:panelGrid>
+            <apex:outputPanel rendered="{!fieldVisible.Z_LivelloGrpPrevSist__c}">
+                <center>
+    
+                    <apex:outputLabel value="{!$Label.Lbl_ChangeLevel}" styleClass="labelCol" />
+                    
+                    <apex:selectRadio value="{!selectedVal}" onclick="enableSection()" >
+                        <apex:selectOptions value="{!listSelOpt}" />
+                    </apex:selectRadio>
+                </center>
+                <br/><br/>
+            </apex:outputPanel>
+            
+            <!-- Inizio FieldSet "Condizioni di Trasporto"/"Sistemi Terziari" title="{!IF(UPPER(offerta.off.Z_Tipo__c)='SISTEMI TERZIARI',offerta.off.Z_Tipo__c,$Label.TransportCondition)}" -->
+            <apex:pageBlockSection rendered="{!!ISBLANK(offerta.listFields)}">
+                <apex:repeat value="{!offerta.listFields}" var="field">
+                    
+                    <apex:pageBlockSectionItem rendered="{!!($ObjectType.Z_Offerta__c.fields[field].Updateable && $ObjectType.Z_Offerta__c.fields[field].Accessible)}">
+                        <apex:outputPanel >
+                            <span class="helpButton" >
+                                <apex:outputLabel value="{!field.Label}" />
+                                <img class="helpOrb" title="{!$ObjectType.Z_Offerta__c.Fields[field].InlineHelpText}" alt="" src="/s.gif"
+                                        style="{!IF(!ISBLANK($ObjectType.Z_Offerta__c.Fields[field].InlineHelpText),'','display:none')}" />
+                            </span>
+                        </apex:outputPanel>
+                        <apex:outputPanel >
+                            <apex:outputField value="{!offerta.off[field.fieldPath]}" />  
+                            <apex:image value="/img/msg_icons/warning16.png" rendered="{!CostoOffField==$ObjectType.Z_Offerta__c.Fields[field] && offerta.MissingCost && fieldVisible.Z_Margine__c}" 
+                                        title="Valore parziale per presenza di prodotti senza costo : margine non applicabile" style="margin-left:10px;" />
+                        </apex:outputPanel>              
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem rendered="{!$ObjectType.Z_Offerta__c.fields[field].Updateable && $ObjectType.Z_Offerta__c.fields[field].Accessible}">
+                        <apex:outputPanel >
+                            <span class="helpButton" >
+                                <apex:outputLabel value="{!field.Label}" />
+                                <img class="helpOrb" title="{!$ObjectType.Z_Offerta__c.Fields[field].InlineHelpText}" alt="" src="/s.gif"
+                                        style="{!IF(!ISBLANK($ObjectType.Z_Offerta__c.Fields[field].InlineHelpText),'','display:none')}" />
+                            </span>
+                        </apex:outputPanel>
+                        <apex:inputField value="{!offerta.off[field.fieldPath]}" required="{!OR(field.Required,CONTAINS(offerta.off.Z_Sistemi__c, 'Testaletto'))}" rendered="{!$ObjectType.Z_Offerta__c.fields[field]!=$ObjectType.Z_Offerta__c.fields.Z_MargMedGGFTC__c}" />
+                    </apex:pageBlockSectionItem>
+                    
+                </apex:repeat>
+                
+                <apex:pageBlockSectionItem rendered="{!offerta.MissingCost}">
+
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <br/>
+            <!-- Fine FieldSet "Condizioni di Trasporto"/"Sistemi Terziari" -->
+            
+            <apex:inputHidden id="idTotListOffHid" value="{!offerta.fakeObjTotList.Z_Num14Int4Dec__c}" />
+            <apex:inputHidden id="idMargMedGGOffHid" value="{!offerta.off.Z_MargineMedioGG__c}" />
+            
+            <apex:pageBlockSection columns="{!IF(!isActiveLevelOfferta,4,5)}" id="theSectionOff" rendered="{!isActiveLevelOfferta}">
+                
+                <apex:pageBlockSectionItem id="theItemDiscountOff" dataStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" >
+                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_Sconto__c.Label}" for="idTotScontoOff" />
+                    <apex:outputPanel >
+                        <apex:inputField id="idTotScontoOffInput" onChange="changeTotDiscountOff(this.id)" value="{!offerta.fakeObjSconto.Z_Num3Int2Dec__c}" rendered="{!userPermission.ModificaScontoPrevSist__c && isActiveLevelOfferta}" />
+                        <apex:outputField id="idTotScontoOffOutput" value="{!offerta.fakeObjSconto.Z_Num3Int2Dec__c}" rendered="{!!userPermission.ModificaScontoPrevSist__c || (userPermission.ModificaScontoPrevSist__c && !isActiveLevelOfferta)}"  />
+                        <apex:inputHidden id="idTotScontoOffHid" value="{!offerta.scontoHid}" />
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem id="theItemVendOff" dataStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" >
+                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotaleVendita__c.Label}" for="idTotVendOff" />
+                    <apex:outputPanel >
+                        <apex:inputField id="idTotVendOffInput" onChange="changeTotVendOff(this.id)" value="{!offerta.fakeObjTotVend.Z_Num14Int4Dec__c}" rendered="{!isActiveLevelOfferta}" />
+                        <apex:outputField id="idTotVendOffOutput" value="{!offerta.fakeObjTotVend.Z_Num14Int4Dec__c}" rendered="{!!isActiveLevelOfferta}" />
+                        <apex:inputHidden id="idTotVendOffHid" value="{!offerta.totVendHid}" />
+                    </apex:outputPanel> 
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem id="theItemMargineOff" rendered="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_Margine__c.Accessible && 
+                                                                            fieldVisible.Z_Margine__c && manageMargine}"
+                                        dataStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" >
+                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_Margine__c.Label}" for="idTotMargineOffInput" />
+                    <apex:outputPanel >
+                        <apex:inputField id="idTotMargineOffInput" onChange="changeMargineOff(this.id)" value="{!offerta.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!userPermission.ModificaMarginePrevSist__c && isActiveLevelOfferta}"  />
+                        <apex:outputField id="idTotMargineOffOutput" value="{!offerta.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!!userPermission.ModificaMarginePrevSist__c || 
+                                                                                                                                    (userPermission.ModificaMarginePrevSist__c && !isActiveLevelOfferta)}"  />
+                                                                                                                                     
+                        <!-- 17/10/2013:ABorsani: non si gestisce la mancanza del costo
+                            <apex:inputField id="idTotMargineOffInput" onChange="changeMargineOff(this.id)" value="{!offerta.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!userPermission.ModificaMarginePrevSist__c && isActiveLevelOfferta && !offerta.missingCost}"  />
+                        <apex:outputField id="idTotMargineOffOutput" value="{!offerta.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!!userPermission.ModificaMarginePrevSist__c || 
+                                                                                                                                    (userPermission.ModificaMarginePrevSist__c && !isActiveLevelOfferta) ||
+                                                                                                                                     offerta.missingCost}"  />
+                         -->
+                        <apex:inputHidden id="idTotMargineOffHid" value="{!offerta.margineHid}" />
+                        <apex:inputHidden id="idCostoOffHid" value="{!offerta.off.Z_Costo__c}" />
+                    </apex:outputPanel> 
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem datastyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}"
+                                           rendered="{!isActiveLevelOfferta && userPermission.ModificaScontoPrevSist__c && userPermission.ModificaMarginePrevSist__c}">
+                    
+                    <apex:outputLabel value="Applica valori in base a "  />
+                    <apex:selectList value="{!offerta.selProp}" multiselect="false" size="1" rendered="{!isActiveLevelOfferta && userPermission.ModificaScontoPrevSist__c && userPermission.ModificaMarginePrevSist__c}" >
+                        <apex:selectOptions value="{!offerta.listProp}" />
+                    </apex:selectList>
+                        
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem dataStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelOfferta,'width:12.5%','width:10%')}">
+                    <apex:commandButton value="{!$Label.Btn_PriceUpdate}" action="{!aggiornaPrezziDaTestata}" status="statusSalvataggio" rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom"
+                                        rendered="{!isActiveLevelOfferta && isValidOff}" oncomplete="focusTab()"/>
+                </apex:pageBlockSectionItem>
+                
+            </apex:pageBlockSection>
+            
+            <!-- Inizio tabella riassuntiva dei gruppi -->
+            <apex:pageBlockSection id="pbsGruppi" title="{!$ObjectType.Z_Gruppo_offerta__c.LabelPlural}"
+                                    rendered="{!!ISBLANK(gruppi) && !gruppi.empty && !ISBLANK(fsGrp)}" columns="1">
+            
+                <apex:pageBlockTable value="{!gruppi}" var="gruppo">
+                    <apex:column value="{!gruppo.grpOff.Name}" />
+                    <apex:repeat value="{!fsGrp.Fields}" var="field">
+                        <apex:column value="{!gruppo.grpOff[field.fieldPath]}" />
+                    </apex:repeat>
+               </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            <br style="{!IF(!ISBLANK(gruppi) && !gruppi.empty && !ISBLANK(fsGrp),'','display:none')}"/>
+            <!-- Fine tabella riassuntiva dei gruppi -->
+            
+            <!-- Schede dei gruppi -->
+            <ul class="tabs">
+                    <apex:repeat id="repeatTab" value="{!gruppi}" var="gruppo">
+                        <li><!-- <a href="#" id="idTab">{!gruppo.grpOff.name}</a>-->
+                            <apex:outputLink value="#" id="idTab" onclick="setIdTab(this.id)">{!gruppo.grpOff.name}</apex:outputLink>
+                        </li> 
+                    </apex:repeat>
+                    <!-- Gruppo commissioning -->
+                    <apex:repeat id="tabComm" value="{!listGrpComm}" var="grpComm">
+                        <li>
+                            <apex:outputLink value="#" id="idTab" onclick="setIdTab(this.id)">{!grpComm.grpOff.name}</apex:outputLink>
+                        </li>
+                    </apex:repeat>
+            </ul>
+
+            <!-- Contenuto delle schede -->
+             <div class="panes" id="thePanes">
+                 <apex:repeat id="theRepeat" value="{!gruppi}" var="gruppo">
+                     <div> 
+                     
+                        <apex:pageblock id="thePanelTotal">
+                        
+                             <apex:pageBlockSection showHeader="false" rendered="{!!ISBLANK(gruppo.fsGrpFields)}" columns="1">
+                                <apex:repeat value="{!gruppo.fsGrpFields}" var="field">
+                                    <apex:pageMessage severity="warning" strength="2" title="Attenzione:" summary="{!$Label.GrpOffFlagQMC}"
+                                            rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible && 
+                                                        $ObjectType.Z_Gruppo_offerta__c.fields[field]== $ObjectType.Z_Gruppo_offerta__c.Fields.Z_QuadroMontatoCablato__c}" />
+                                </apex:repeat>
+                             </apex:pageBlockSection>
+                             
+                            <!-- Inizio FieldSet Gruppo -->
+                            <apex:pageBlockSection showHeader="false" rendered="{!!ISBLANK(gruppo.fsGrpFields)}">
+                                <apex:repeat value="{!gruppo.fsGrpFields}" var="field">
+                                
+                                    <apex:pageBlockSectionItem rendered="{!!($ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible)}">
+                                        <apex:outputPanel >
+                                            <span class="helpButton" >
+                                                <apex:outputLabel value="{!field.Label}" />
+                                                <img class="helpOrb" title="{!$ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText}" alt="" src="/s.gif"
+                                                        style="{!IF(!ISBLANK($ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText),'','display:none')}" />
+                                            </span>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel >
+                                            <apex:outputField value="{!gruppo.grpOff[field.fieldPath]}" />
+                                            <apex:image value="/img/msg_icons/warning16.png" rendered="{!CostoGrpOffField==$ObjectType.Z_Gruppo_offerta__c.Fields[field] && gruppo.MissingCost && fieldVisible.Z_Margine__c}" 
+                                                        title="Valore parziale per presenza di prodotti senza costo: margine non applicabile" style="margin-left:10px;" />
+                                        </apex:outputPanel>
+                                    </apex:pageBlockSectionItem>
+                                    
+                                    <apex:pageBlockSectionItem rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible}">
+                                        <apex:outputPanel >
+                                            <span class="helpButton" >
+                                                <apex:outputLabel value="{!field.Label}" />
+                                                <img class="helpOrb" title="{!$ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText}" alt="" src="/s.gif"
+                                                        style="{!IF(!ISBLANK($ObjectType.Z_Gruppo_offerta__c.Fields[field].InlineHelpText),'','display:none')}" />
+                                            </span>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel >
+                                            <apex:inputField value="{!gruppo.grpOff[field.fieldPath]}" required="{!field.Required}"
+                                                                rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible &&
+                                                                !($ObjectType.Z_Gruppo_offerta__c.fields[field].HtmlFormatted && $ObjectType.Z_Gruppo_offerta__c.fields[field].Type='textarea')}" />
+                                            
+                                            <apex:inputTextArea value="{!gruppo.grpOff[field.fieldPath]}" required="{!field.Required}"  cols="100" rows="10"
+                                                    rendered="{!$ObjectType.Z_Gruppo_offerta__c.fields[field].Updateable && $ObjectType.Z_Gruppo_offerta__c.fields[field].Accessible &&
+                                                                ($ObjectType.Z_Gruppo_offerta__c.fields[field].HtmlFormatted && $ObjectType.Z_Gruppo_offerta__c.fields[field].Type='textarea')}"
+                                                    richtext="false" />
+                                        </apex:outputPanel>
+                                    </apex:pageBlockSectionItem>
+                                </apex:repeat>
+                                
+                            </apex:pageBlockSection>
+                            <br/>
+                            <!-- Fine FieldSet Gruppo -->
+                        
+                            <!-- Applica Manodopera -->
+                            <apex:panelGrid rendered="{!gruppo.grpOff.Z_QuadroMontatoCablato__c && isActiveLevelGruppo}" columns="3">
+                                <apex:outputLabel value="Manodopera STC ({!gruppo.grpOff.currencyIsoCode})" styleClass="labelCol">
+                                    <span id="project_help" class="helpButton" style="{!IF(gruppo.grpOff.Z_QuadroMontatoCablato__c && isActiveLevelGruppo,'','display:none;')}" >
+                                        <img class="helpOrb" title="Valore fisso da applicare su tutte le righe del gruppo" src="/s.gif" style="{!IF(gruppo.grpOff.Z_QuadroMontatoCablato__c && isActiveLevelGruppo,'','display:none;')}" />
+                                    </span>
+                                </apex:outputLabel>
+                                <apex:inputField value="{!gruppo.fakeObjCostoManQMC.Z_Num14Int4Dec__c}" />
+                                <apex:commandButton value="Applica valore" action="{!applicaManodopera}" rendered="{!isValidOff}" 
+                                                    rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom"
+                                                    status="statusSalvataggio" oncomplete="focusTab()">
+                                    <apex:param name="grpId" value="{!gruppo.grpOff.Id}" assignTo="{!selGrpId}" />
+                                </apex:commandButton>
+                            </apex:panelGrid>
+                        
+                            <!-- Applica Marginalità Media GG -->
+                            <apex:panelGrid rendered="{!isActiveLevelGruppo && (offerta.off.Z_Tipo__c=='Zucchini Italia' || offerta.off.Z_Tipo__c=='EDM Italia' ||
+                                                                                offerta.off.Z_Tipo__c=='Media Tensione' || offerta.off.Z_Tipo__c=='Ceb quadri speciali' ||
+                                                                                offerta.off.Z_Tipo__c=='GammaP speciale' || offerta.off.Z_Tipo__c=='Cablofil speciale' ||
+                                                                                offerta.off.Z_Tipo__c=='Quadri' || offerta.off.Z_Tipo__c=='Sistemi terziari') && $ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Accessible }" columns="3">
+                                <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_MargineMedioGG__c.Label}" styleClass="labelCol" />
+                                <apex:inputField value="{!gruppo.fakeObjMargGG.Z_Num3Int2Dec__c}" />
+                                <apex:commandButton value="Applica valore" action="{!applicaMargGG}" rendered="{!isValidOff}" 
+                                                    rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom"
+                                                    status="statusSalvataggio" oncomplete="focusTab()">
+                                    <apex:param name="grpId" value="{!gruppo.grpOff.Id}" assignTo="{!selGrpId}" />
+                                </apex:commandButton>
+                            </apex:panelGrid>
+                            
+                            <!-- Applica Sconto GG -->
+                            <apex:panelGrid rendered="{!isActiveLevelGruppo && (offerta.off.Z_Tipo__c=='Catalogo Estero') && $ObjectType.Z_Gruppo_offerta__c.Fields.Z_ScontoGG__c.Accessible}" columns="3">
+                                <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_ScontoGG__c.Label}" styleClass="labelCol" />
+                                <apex:inputField value="{!gruppo.fakeObjScontoGG.Z_Num3Int2Dec__c}" />
+                                <apex:commandButton value="Applica valore" action="{!applicaScontoGG}" rendered="{!isValidOff}" 
+                                                    rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom"
+                                                    status="statusSalvataggio" oncomplete="focusTab()">
+                                    <apex:param name="grpId" value="{!gruppo.grpOff.Id}" assignTo="{!selGrpId}" />
+                                </apex:commandButton>
+                            </apex:panelGrid>
+                            <br />
+                            
+                            <apex:inputHidden id="idTotListGroupHid" value="{!gruppo.fakeObjTotList.Z_Num14Int4Dec__c}" />
+                            <apex:inputHidden id="idMargMedGGGrpHid" value="{!gruppo.grpOff.Z_MargineMedioGG__c}" />
+                            
+                            <apex:pageBlockSection id="theSectionTotal" columns="{!IF(!isActiveLevelGruppo,4,5)}" rendered="{!isActiveLevelGruppo}">
+                            
+                                <apex:pageBlockSectionItem id="theItemDiscount" dataStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}">
+                                    <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Sconto__c.Label}" for="idDiscountGroup" />
+                                    <apex:outputPanel >
+                                        <apex:inputField id="idDiscountGroupInput" value="{!gruppo.fakeObjSconto.Z_Num3Int2Dec__c}" onChange="changeTotDiscountGroup(this.id)" rendered="{!userPermission.ModificaScontoGrp__c && isActiveLevelGruppo}"  />
+                                        <apex:outputField id="idDiscountGroupOutput" value="{!gruppo.fakeObjSconto.Z_Num3Int2Dec__c}" rendered="{!!userPermission.ModificaScontoGrp__c || (userPermission.ModificaScontoGrp__c && !isActiveLevelGruppo)}"  />
+                                        <apex:inputHidden id="idDiscountGroupHid" value="{!gruppo.scontoHid}" />
+                                    </apex:outputPanel>
+                                </apex:pageBlockSectionItem>
+                                
+                                <apex:pageBlockSectionItem id="theItemVend" dataStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}">
+                                    <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_TotaleVendita__c.Label}" for="idTotVenditaGroup" />
+                                    <apex:outputPanel >
+                                        <apex:inputField id="idTotVenditaGroupInput" onChange="changeTotVendGroup(this.id)" value="{!gruppo.fakeObjTotVend.Z_Num14Int4Dec__c}" rendered="{!isActiveLevelGruppo}" />
+                                        <apex:outputField id="idTotVenditaGroupOutput" value="{!gruppo.fakeObjTotVend.Z_Num14Int4Dec__c}" rendered="{!!isActiveLevelGruppo}" />
+                                        <apex:inputHidden id="idTotVenditaGroupHid" value="{!gruppo.totVendHid}" />
+                                        
+                                    </apex:outputPanel>
+                                </apex:pageBlockSectionItem>
+                                
+                                <apex:pageBlockSectionItem id="theItemMargine" rendered="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_Margine__c.Accessible && 
+                                                                                            fieldVisible.Z_Margine__c && manageMargine}"
+                                                                                dataStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}">
+                                    <apex:outputLabel value="{!$ObjectType.Z_Gruppo_offerta__c.Fields.Z_Margine__c.Label}" />
+                                    <apex:outputPanel >
+                                    
+                                        <apex:inputField id="idMarginGroupInput" onChange="changeMargineGroup(this.id)" value="{!gruppo.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!userPermission.ModificaMargineGrp__c && isActiveLevelGruppo}" />
+                                        <apex:outputField id="idMarginGroupOutput" value="{!gruppo.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!!userPermission.ModificaMargineGrp__c || 
+                                                                                                                                                (userPermission.ModificaMargineGrp__c && !isActiveLevelGruppo)
+                                                                                                                                                }" />
+                                        <!-- 17/10/2013:ABorsani: non considero mancanza dei costi
+                                        <apex:inputField id="idMarginGroupInput" onChange="changeMargineGroup(this.id)" value="{!gruppo.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!userPermission.ModificaMargineGrp__c && isActiveLevelGruppo && !gruppo.MissingCost}" />
+                                        <apex:outputField id="idMarginGroupOutput" value="{!gruppo.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!!userPermission.ModificaMargineGrp__c || 
+                                                                                                                                                (userPermission.ModificaMargineGrp__c && !isActiveLevelGruppo) ||
+                                                                                                                                                gruppo.MissingCost
+                                                                                                                                                }" />
+                                         -->
+                                         <apex:inputHidden id="idMarginGroupHid" value="{!gruppo.margineHid}" />
+                                        <apex:inputHidden id="idCostoGroupHid" value="{!gruppo.grpOff.Z_TotaleCosto__c}" />
+                                    </apex:outputPanel>
+                                    
+                                </apex:pageBlockSectionItem>
+                                
+                                <apex:pageBlockSectionItem datastyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}"
+                                                           rendered="{!isActiveLevelGruppo && userPermission.ModificaScontoGrp__c && userPermission.ModificaMargineGrp__c}">
+                                    
+                                    <apex:outputLabel value="Applica valori in base a "  />
+                                    <apex:selectList value="{!gruppo.selProp}" multiselect="false" size="1" >
+                                        <apex:selectOptions value="{!gruppo.listProp}" />
+                                    </apex:selectList>
+                                        
+                                </apex:pageBlockSectionItem>
+                                
+                                <apex:pageBlockSectionItem dataStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}" labelStyle="{!IF(!isActiveLevelGruppo,'width:12.5%','width:10%')}" >
+                                    <apex:commandButton value="{!$Label.Btn_PriceUpdate}" action="{!aggiornaPrezziDaGruppo}" 
+                                                      status="statusSalvataggio" rerender="theBlock,thePage:theForm:theMessage, thePage:theForm:theMessageBottom" styleClass="btn noUnderline" 
+                                                      rendered="{!isActiveLevelGruppo && isValidOff}" oncomplete="focusTab()">
+                                        <apex:param name="grpId" value="{!gruppo.grpOff.Id}" assignTo="{!selGrpId}" />
+                                    </apex:commandButton>
+                                </apex:pageBlockSectionItem>
+                                
+                            </apex:pageBlockSection>
+
+                        </apex:pageblock>
+                        
+                        <apex:pageblock id="thePanel">
+                            
+                            <table class="list " cellspacing="0" cellpadding="0" border="0">
+                                <thead class="rich-table-thead">
+                                    <tr class="headerRow ">
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_posizione__c.Accessible && fieldVisible.Z_Posizione__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$Label.Position}" styleClass="smallWidth30" style="width: 50px;"/>
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_CodiceProdotto__c.Accessible && fieldVisible.Z_CodProd__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$Label.ProductCode}" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Marchio__c.Accessible && fieldVisible.Z_CodProd__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_Marchio__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Descrizione__c.Accessible && fieldVisible.Z_Descrizione__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$Label.Description}" styleClass="longTextWidth"/>
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DescrTradotta__c.Accessible && fieldVisible.Z_DescrTradotta__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$Label.TranslatedDescription}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_QtaMinAcq__c.Accessible && fieldVisible.Z_QtaMinAcq__c ,'','display:none')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_QtaMinAcq__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Quantity__c.Accessible && fieldVisible.Z_Quantita__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$Label.Quantity}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimA__c.Accessible && fieldVisible.Z_DimA__c,'','display:none;')}">{!$Label.ADimension}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimB__c.Accessible && fieldVisible.Z_DimB__c,'','display:none;')}">{!$Label.BDimension}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimC__c.Accessible && fieldVisible.Z_DimC__c,'','display:none;')}">{!$Label.CDimension}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimU__c.Accessible && fieldVisible.Z_DimU__c,'','display:none;')}">{!$Label.UDimension}</th>
+                                        <!-- <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_NoteDim__c.Accessible && fieldVisible.Z_NoteDim__c,'','display:none;')}">{!$Label.DimensionNote}</th> -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Product2.Fields.Z_Dimensione__c.Accessible && fieldVisible.Z_NoteDim__c,'','display:none;')}">{!$Label.DimensionNote}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_NumFinestre__c.Accessible && fieldVisible.Z_NumFinestre__c,'','display:none;')}">{!$Label.WindowsNumber}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_NoteFinestre__c.Accessible && fieldVisible.Z_NoteFinestre__c,'','display:none;')}">{!$Label.WindowsNote}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoListinoFisso__c.Accessible && fieldVisible.Z_PrezzoListinoFisso__c ,'','display:none;')}">{!$Label.FixedPrice}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoUnitarioVariabile__c.Accessible && fieldVisible.Z_PrezzoUnitarioVariabile__c,'','display:none;')}">{!$Label.VariablePrice}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoListino__c.Accessible && fieldVisible.Z_PrezzoListino__c,'','display:none;')}">{!$Label.ListPrice}</th>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_ListinoGG_Fisso__c.Accessible && fieldVisible.Z_PrezzoGGFisso__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_ListinoGG_Fisso__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_ListinoGG_Var__c.Accessible && fieldVisible.Z_PrezzoGGVar__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_ListinoGG_Var__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Sconto__c.Accessible && fieldVisible.Z_Sconto__c,'','display:none;')}">{!$Label.Discount}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoVendita__c.Accessible && fieldVisible.Z_PrezzoVendita__c ,'','display:none;')}">{!$Label.SalesPrice}</th>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_ScontoGGForm__c.Accessible && fieldVisible.Z_ArtScontoGG__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_ScontoGGForm__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoGG__c.Accessible && fieldVisible.Z_PrezzoGGFinale__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoGG__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_TotaleVendita__c.Accessible && fieldVisible.Z_PrezzoVendita__c ,'','display:none;')}">{!$Label.SalesPriceTotal}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_TotalePrezzoGG__c.Accessible && fieldVisible.Z_TotalePrezzoGG__c ,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_TotalePrezzoGG__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Costo__c.Accessible && fieldVisible.Z_CostoFisso__c,'','display:none;')}">{!$Label.FixedCost}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_CostoUdM__c.Accessible && fieldVisible.Z_CostoUdM__c,'','display:none;')}">{!$Label.VariableCost}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_CostoUnitarioTotale__c.Accessible && fieldVisible.Z_CostoUnitarioTotale__c,'','display:none;')}">{!$Label.UnitCostTotal}</th>
+                                        <!--  14/10/2015 -RB: aggiunta campi Costo PDB e Costo PDB Group -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Costo_PDB__c.Accessible && fieldVisible.Z_TotaleCostoPDB__c,'','display:none;')}">{!$Label.PDBCost}</th>
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Costo_PDB_Group__c.Accessible && fieldVisible.Z_TotaleCostoPDBGroup__c,'','display:none;')}">{!$Label.PDBGroupCost}</th>
+                                        <!-- end -->
+                                        <th class="headerRow " style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Margine__c.Accessible && fieldVisible.Z_Margine__c && manageMargine,'','display:none;')}">{!$Label.Margin}</th>
+                                        <!-- 27/01/2016:ABorsani:aggiunto campo -->
+                                        <th style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_NonFornibile__c.Accessible && fieldVisible.Z_NonFornibile__c,'','display:none;')}">
+                                            <apex:outputLabel value="{!$ObjectType.Z_RigaOfferta__c.Fields.Z_NonFornibile__c.Label}" styleClass="smallWidth50" />
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <apex:repeat id="theTable" value="{!gruppo.listRigaOff}" var="prod">
+                                    <tr class="dataRow  ">
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Posizione__c.Accessible && fieldVisible.Z_Posizione__c ,'','display:none;')}">
+                                            <apex:inputField id="position" value="{!prod.rigaOff.Z_Posizione__c}" rendered="{!isActiveLevelProd}" styleClass="smallWidth30"/>
+                                            <span class="smallWidth30">
+                                                <apex:outputField value="{!prod.rigaOff.Z_Posizione__c}" rendered="{!!isActiveLevelProd}" />
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_CodiceProdotto__c.Accessible && fieldVisible.Z_CodProd__c,'','display:none;')}">
+                                            <apex:outputLink value="{!URLFOR($Action.Product2.View,prod.rigaOff.Z_Prodotto__c)}" target="_blank">
+                                                <apex:outputField value="{!prod.rigaOff.Z_CodiceProdotto__c}" />
+                                            </apex:outputLink>                                          
+                                        </td>
+                                        <td id="idMarchio" style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Marchio__c.Accessible && fieldVisible.Z_CodProd__c,'','display:none;')}">
+                                            <span class="smallWidth50">
+                                                <apex:outputField value="{!prod.rigaOff.Z_Marchio__c}" />
+                                            </span>
+                                            
+                                            <apex:inputHidden id="idMrgMedGG" value="{!prod.rigaOff.Z_MargineMedioGG__c}" />
+                                            <apex:inputHidden id="idScontoMedGG" value="{!prod.rigaOff.Z_ScontoMedioGG__c}" />
+                                            <apex:inputHidden id="idScontoBase" value="{!prod.rigaOff.Z_ScontoBase__c}" />
+                                            <apex:inputHidden id="idTotScontoMarchioHid" value="{!prod.totScontoMarchio}" />
+                                            <apex:inputHidden id="idTotMontaggioHid" value="{!prod.totMontaggio}" />
+                                            <apex:inputHidden id="idTotNonBTHid" value="{!prod.totNonBT}" />
+                                 
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Descrizione__c.Accessible && fieldVisible.Z_Descrizione__c,'','display:none;')}">
+                                            <apex:inputField value="{!prod.rigaOff.Z_Descrizione__c}" rendered="{!prod.prodFamEdit && isActiveLevelProd}"  styleClass="longTextWidth"/>
+                                            <span class="longTextWidth">
+                                                <apex:outputField value="{!prod.rigaOff.Z_Descrizione__c}" rendered="{!!prod.prodFamEdit || !isActiveLevelProd}" title="{!prod.rigaOff.Z_Descrizione__c}"/>
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DescrTradotta__c.Accessible && fieldVisible.Z_DescrTradotta__c,'','display:none;')}">
+                                            <apex:inputField value="{!prod.rigaOff.Z_DescrTradotta__c}" rendered="{!isActiveLevelProd}"  styleClass="longTextWidth"/>
+                                            <span class="longTextWidth">
+                                                <apex:outputField value="{!prod.rigaOff.Z_DescrTradotta__c}" rendered="{!!isActiveLevelProd}" />
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_QtaMinAcq__c.Accessible && fieldVisible.Z_QtaMinAcq__c ,'','display:none')}">
+                                            <apex:inputField value="{!prod.rigaOff.Z_QtaMinAcq__c}" rendered="{!isActiveLevelProd}" styleClass="smallWidth30"/>
+                                            <span class="smallWidth30">
+                                                <apex:outputField value="{!prod.rigaOff.Z_QtaMinAcq__c}" rendered="{!!isActiveLevelProd}" />
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Quantity__c.Accessible && fieldVisible.Z_Quantita__c,'','display:none;')}">
+                                            <apex:inputField onChange="changeQuantity(this.id,{!prod.prodFamEdit && isActiveLevelProd})" styleClass="smallWidth30" id="idQuant" value="{!prod.rigaOff.Z_Quantity__c}" rendered="{!isActiveLevelProd}" />
+                                            <span class="smallWidth30">
+                                                <apex:outputField value="{!prod.rigaOff.Z_Quantity__c}" rendered="{!!isActiveLevelProd}" />
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimA__c.Accessible && fieldVisible.Z_DimA__c,'','display:none;')}">
+                                            <apex:inputField onChange="changeDim(this.id,'idDimA',{!prod.prodFamEdit && isActiveLevelProd})" id="idDimA" styleClass="smallWidth30" value="{!prod.rigaOff.Z_DimA__c}" rendered="{!isActiveLevelProd}" />
+                                            <apex:outputField value="{!prod.rigaOff.Z_DimA__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimB__c.Accessible && fieldVisible.Z_DimB__c,'','display:none;')}">
+                                            <apex:inputField onChange="changeDim(this.id,'idDimB',{!prod.prodFamEdit && isActiveLevelProd})" id="idDimB" styleClass="smallWidth30" value="{!prod.rigaOff.Z_DimB__c}" rendered="{!isActiveLevelProd}" />
+                                            <apex:outputField value="{!prod.rigaOff.Z_DimB__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimC__c.Accessible && fieldVisible.Z_DimC__c,'','display:none;')}">
+                                            <apex:inputField onChange="changeDim(this.id,'idDimC',{!prod.prodFamEdit && isActiveLevelProd})" id="idDimC" styleClass="smallWidth30" value="{!prod.rigaOff.Z_DimC__c}" rendered="{!isActiveLevelProd}" />
+                                            <apex:outputField value="{!prod.rigaOff.Z_DimC__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_DimU__c.Accessible && fieldVisible.Z_DimU__c,'','display:none;')}">
+                                            <apex:inputField onChange="changeDim(this.id,'idDimU',{!prod.prodFamEdit && isActiveLevelProd})" id="idDimU" styleClass="smallWidth30" value="{!prod.rigaOff.Z_DimU__c}" rendered="{!isActiveLevelProd}" />
+                                            <apex:outputField value="{!prod.rigaOff.Z_DimU__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Product2.Fields.Z_Dimensione__c.Accessible && fieldVisible.Z_NoteDim__c,'','display:none;')}">
+                                            <span id="project_help" class="helpButton" style="{!IF(ISBLANK(prod.rigaOff.Z_Prodotto__r.Z_Dimensione__c),'display:none;','')}" >
+                                                <img class="helpOrb" title="{!prod.rigaOff.Z_Prodotto__r.Z_Dimensione__c}" src="/s.gif" style="{!IF(ISBLANK(prod.rigaOff.Z_Prodotto__r.Z_Dimensione__c),'display:none;','')}" />
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Product2.Fields.Z_NumFinestre__c.Accessible && fieldVisible.Z_NumFinestre__c,'','display:none;')}">
+                                            <apex:inputField styleClass="smallWidth50" value="{!prod.rigaOff.Z_NumFinestre__c}" rendered="{!isActiveLevelProd}" />
+                                            <apex:outputField styleClass="smallWidth50" value="{!prod.rigaOff.Z_NumFinestre__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_NoteFinestre__c.Accessible && fieldVisible.Z_NoteFinestre__c,'','display:none;')}">
+                                            <span class="helpButton" style="{!IF(ISBLANK(prod.rigaOff.Z_NoteFinestre__c),'display:none;','')}" >
+                                                <img class="helpOrb" title="{!prod.rigaOff.Z_NoteFinestre__c}" src="/s.gif" style="{!IF(ISBLANK(prod.rigaOff.Z_NoteFinestre__c),'display:none;','')}" />
+                                            </span>
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoListinoFisso__c.Accessible && fieldVisible.Z_PrezzoListinoFisso__c,'','display:none;')}">
+                                            <apex:inputField id="idPrFissoInput" onChange="changePrezzoFisso(this.id,{!(prod.prodFamEdit || prod.rigaOff.Z_NoPrezzoListino__c) && isActiveLevelProd})" styleClass="smallWidthPrice" value="{!prod.fakeObjListFisso.Z_Num14Int4Dec__c}" rendered="{!(prod.prodFamEdit || prod.rigaOff.Z_NoPrezzoListino__c) && isActiveLevelProd}" />  
+                                            <apex:outputField id="idPrFissoOutput" styleClass="smallWidthPrice" value="{!prod.fakeObjListFisso.Z_Num14Int4Dec__c}" rendered="{!(!prod.prodFamEdit && !prod.rigaOff.Z_NoPrezzoListino__c) || !isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoUnitarioVariabile__c.Accessible && fieldVisible.Z_PrezzoUnitarioVariabile__c,'','display:none;')}">
+                                            <apex:inputField id="idPrUniVarInput" onChange="changePrezzoVar(this.id,{!prod.prodFamEdit && isActiveLevelProd})" styleClass="smallWidthPrice" value="{!prod.fakeObjListVar.Z_Num14Int4Dec__c}" rendered="{!prod.prodFamEdit && isActiveLevelProd}" />
+                                            <apex:outputField id="idPrUniVarOutput" styleClass="smallWidthPrice" value="{!prod.fakeObjListVar.Z_Num14Int4Dec__c}" rendered="{!!prod.prodFamEdit || !isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoListino__c.Accessible && fieldVisible.Z_PrezzoListino__c,'','display:none;')}">
+                                            <apex:outputField id="idPrList" styleClass="smallWidthPrice" value="{!prod.fakeObjTotList.Z_Num14Int4Dec__c}" />
+                                        </td>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_ListinoGG_Fisso__c.Accessible && fieldVisible.Z_PrezzoGGFisso__c,'','display:none;')}">
+                                            <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                            <apex:inputField id="idListGGFissoInput" onChange="changePrFissoGG(this.id,idListGGFissoInput)" styleClass="smallWidthPrice" value="{!prod.fakeObjListGGFisso.Z_Num14Int4Dec__c}" rendered="{!(prod.prodFamEdit || (prod.rigaOff.Z_NoPrezzoListinoGG__c)) && isActiveLevelProd}" />
+                                            <!-- prod.rigaOff.Z_NoPrezzoListinoGG__c {!prod.rigaOff.Z_NoPrezzoListinoGG__c} - prod.prodFamEdit {!prod.prodFamEdit} -->
+                                            <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                            <apex:outputField id="idListGGFissoOutput" value="{!prod.fakeObjListGGFisso.Z_Num14Int4Dec__c}" rendered="{!(!(prod.prodFamEdit || prod.rigaOff.Z_NoPrezzoListinoGG__c)) || !isActiveLevelProd}" />
+                                        </td>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_ListinoGG_Var__c.Accessible && fieldVisible.Z_PrezzoGGVar__c,'','display:none;')}">
+                                            <apex:inputField id="idListGGVarInput" onChange="changePrVarGG(this.id,idListGGVarInput)" styleClass="smallWidthPrice" value="{!prod.fakeObjListGGVar.Z_Num14Int4Dec__c}" rendered="{!prod.prodFamEdit && isActiveLevelProd}" />
+                                            <!-- <apex:outputField id="idListGGVarOutput" value="{!prod.fakeObjListGGVar.Z_Num14Int4Dec__c}" rendered="{!!isVendDiretta && (!prod.prodFamEdit || !isActiveLevelProd)}" />  -->
+                                            <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                            <apex:outputField id="idListGGVarOutput" value="{!prod.fakeObjListGGVar.Z_Num14Int4Dec__c}" rendered="{!(!prod.prodFamEdit) || !isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Sconto__c.Accessible && fieldVisible.Z_Sconto__c,'','display:none;')}">
+                                            <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                            <apex:inputField id="idSconto" onChange="changeDiscount(this.id,{!prod.prodFamEdit && isActiveLevelProd})" styleClass="smallWidthDiscount" value="{!prod.fakeObjSconto.Z_Num3Int2Dec__c}"
+                                                            rendered="{!(isActiveLevelProd && ((!prod.MissingListPrice)  || (!prod.MissingListPrice && !prod.missingTotPriceGG)))}" />
+                                            <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                            <span class="helpButton" style="{!IF((prod.MissingListPrice || (prod.missingTotPriceGG)),'','display:none;')}" >
+                                                <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                                <img class="helpOrb" title="{!$Label.MissingListPrice}" src="/s.gif" style="{!IF((prod.MissingListPrice || (prod.missingTotPriceGG)),'','display:none;')}" />
+                                            </span>
+                                            <apex:outputField styleClass="smallWidthDiscount" value="{!prod.fakeObjSconto.Z_Num3Int2Dec__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoVendita__c.Accessible && fieldVisible.Z_PrezzoVendita__c,'','display:none;')}">
+                                            <apex:inputField onChange="changePrVendita(this.id,{!prod.prodFamEdit && isActiveLevelProd})" id="idPrVend" styleClass="smallWidthPrice" value="{!prod.fakeObjPrVendita.Z_Num14Int4Dec__c}" rendered="{!isActiveLevelProd}" /> <!--rendered="{!(isActiveLevelProd && (!prod.MissingListPrice || (!prod.MissingListPrice && !prod.missingTotPriceGG && !isVendDiretta)))}" -->
+                                            <!-- 
+                                            <span class="helpButton" style="{!IF((prod.MissingListPrice || (prod.missingTotPriceGG && !isVendDiretta)),'','display:none;')}" >
+                                                <img class="helpOrb" title="{!$Label.MissingListPrice}" src="/s.gif" style="{!IF((prod.MissingListPrice || (prod.missingTotPriceGG && !isVendDiretta)),'','display:none;')}" />
+                                            </span>
+                                             -->
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.fakeObjPrVendita.Z_Num14Int4Dec__c}" rendered="{!!isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_ScontoGGForm__c.Accessible && fieldVisible.Z_ArtScontoGG__c,'','display:none;')}">
+                                            <apex:outputField styleClass="smallWidthDiscount" value="{!prod.rigaOff.Z_ScontoGGForm__c}" />
+                                        </td>
+                                        <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_PrezzoGG__c.Accessible && fieldVisible.Z_PrezzoGGFinale__c,'','display:none;')}">
+                                            <apex:outputField id="idPrezzoGGFinale" styleClass="smallWidthPrice" value="{!prod.fakeObjPrezzoGGFinale.Z_Num14Int4Dec__c}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_TotaleVendita__c.Accessible && fieldVisible.Z_PrezzoVendita__c,'','display:none;')}">
+                                            <apex:outputField id="idTotVend" styleClass="smallWidthPrice" value="{!prod.fakeObjTotVend.Z_Num14Int4Dec__c}" />
+                                            <apex:inputHidden id="idTotVendHid" value="{!prod.fakeObjTotVend.Z_Num14Int4Dec__c}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_TotalePrezzoGG__c.Accessible && fieldVisible.Z_TotalePrezzoGG__c,'','display:none;')}">
+                                            <apex:outputField styleClass="smallWidthPrice" value="{!prod.rigaOff.Z_TotalePrezzoGG__c}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Costo__c.Accessible && fieldVisible.Z_CostoFisso__c,'','display:none;')}">
+                                            <apex:inputField id="idCostoFissoInput" onchange="changeCostoFisso(this.id,{!(prod.prodFamEdit || offerta.off.Z_Tipo__c='Media Tensione' || offerta.off.Z_Tipo__c='BMS') && isActiveLevelProd})"
+                                                            styleClass="smallWidthPrice" value="{!prod.fakeObjCostoFisso.Z_Num14Int4Dec__c}"
+                                                            rendered="{!(prod.prodFamEdit || offerta.off.Z_Tipo__c='Media Tensione' || offerta.off.Z_Tipo__c='BMS') && isActiveLevelProd}" />
+                                            <apex:outputField id="idCostoFissoOutput" styleClass="smallWidthPrice" value="{!prod.fakeObjCostoFisso.Z_Num14Int4Dec__c}" rendered="{! (!prod.prodFamEdit && offerta.off.Z_Tipo__c!='Media Tensione' && offerta.off.Z_Tipo__c!='BMS') || !isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_CostoUdM__c.Accessible && fieldVisible.Z_CostoUdM__c,'','display:none;')}">
+                                            <apex:inputField id="idCostoVarInput" onchange="changeCostoVar(this.id,{!prod.prodFamEdit && isActiveLevelProd})" styleClass="smallWidthPrice" value="{!prod.fakeObjCostoVar.Z_Num14Int4Dec__c}" rendered="{!prod.prodFamEdit && isActiveLevelProd}" />
+                                            <apex:outputField id="idCostoVarOutput" styleClass="smallWidthPrice" value="{!prod.fakeObjCostoVar.Z_Num14Int4Dec__c}" rendered="{!!prod.prodFamEdit || !isActiveLevelProd}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_CostoUnitarioTotale__c.Accessible && fieldVisible.Z_CostoUnitarioTotale__c,'','display:none;')}">
+                                            <apex:outputField id="idCostUnitTot" styleClass="smallWidthPrice" value="{!prod.fakeObjTotCosto.Z_Num14Int4Dec__c}" />
+                                            <apex:inputHidden id="idCostoMontaggioHid" value="{!prod.fakeObjCostoMontaggio.Z_Num14Int4Dec__c}" />
+                                        </td>
+                                        
+                                        <!-- 14/10/2015 -RB: aggiunti campi Costo PDB e Costo PDB Group -->
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Costo_PDB__c.Accessible && fieldVisible.Z_TotaleCostoPDB__c,'','display:none;')}">
+                                            <apex:inputField id="idCostPDBInput" onchange="changeCostoPDB(this.id,{!(prod.prodFamEdit || offerta.off.Z_Tipo__c='Media Tensione' || offerta.off.Z_Tipo__c='BMS') && isActiveLevelProd})" 
+                                                            styleClass="smallWidthPrice" value="{!prod.fakeObjCostoPDB.Z_Num14Int4Dec__c}" rendered="{!prod.prodFamEdit && isActiveLevelProd}" />
+                                            <apex:outputField id="idCostPDBOutput" styleClass="smallWidthPrice" value="{!prod.fakeObjCostoPDB.Z_Num14Int4Dec__c}" rendered="{!!(prod.prodFamEdit && isActiveLevelProd)}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Costo_PDB_Group__c.Accessible && fieldVisible.Z_TotaleCostoPDBGroup__c,'','display:none;')}">
+                                            <!-- <apex:outputText value="{!isActiveLevelProd}" />-
+                                            <apex:outputText value="{!prod.prodFamEdit}" />- 
+                                            <apex:outputText value="{!prod.fakeObjCostoPDBGroup.Z_Num14Int4Dec__c}" /> -->
+                                            <apex:inputField id="idCostPDBGroupInput" styleClass="smallWidthPrice" value="{!prod.fakeObjCostoPDBGroup.Z_Num14Int4Dec__c}" rendered="{!prod.prodFamEdit && isActiveLevelProd}" />
+                                            <apex:outputField id="idCostPDBGroupOutput" styleClass="smallWidthPrice" value="{!prod.fakeObjCostoPDBGroup.Z_Num14Int4Dec__c}" rendered="{!!(prod.prodFamEdit && isActiveLevelProd)}" />
+                                        </td>
+                                        <!-- end -->
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_Margine__c.Accessible && fieldVisible.Z_Margine__c && manageMargine,'','display:none;')}">
+                                            <!--Dario Buitta 2023-09-11 Pulizia && !isVendDiretta -->
+                                            <apex:inputField id="idMargineInput" onchange="changeMargine(this.id,{!prod.prodFamEdit && isActiveLevelProd})" 
+                                                            styleClass="smallWidthDiscount" value="{!prod.fakeObjMargine.Z_Num3Int2Dec__c}"
+                                                            rendered="{!fieldVisible.Z_MargineModifica__c && isActiveLevelProd && (!prod.missingTotPriceGG)}" />
+                                            <!-- 17/10/2013:ABorsani: consento la modifica del margine anche in mancanza del costo
+                                            <apex:inputField id="idMargineInput" onchange="changeMargine(this.id,{!prod.prodFamEdit && isActiveLevelProd})" styleClass="smallWidthDiscount" value="{!prod.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!fieldVisible.Z_MargineModifica__c && isActiveLevelProd && (!prod.MissingCost || (!prod.MissingCost && !prod.missingTotPriceGG && !isVendDiretta))}" />
+                                            <span class="helpButton" style="{!IF(prod.MissingCost,'','display:none;')}" >
+                                                <img class="helpOrb" title="{!$Label.MissingCost}" src="/s.gif" style="{!IF(prod.MissingCost,'','display:none;')}" />
+                                            </span>
+                                             -->
+                                            <apex:outputField id="idMargineOutput" styleClass="smallWidthDiscount" value="{!prod.fakeObjMargine.Z_Num3Int2Dec__c}" rendered="{!!fieldVisible.Z_MargineModifica__c || !isActiveLevelProd}" />
+                                            <apex:inputHidden id="idCostoTotHidden" value="{!prod.costUnitTot}" />
+                                            <apex:inputHidden id="idAumentoCostoNONBTHid" value="{!prod.aumCostBT}" />
+                                            <apex:inputHidden id="idCostoMontaggioSTCHid" value="{!prod.costMontSTC}" />
+                                            <apex:inputHidden id="idNONBTLGHid" value="{!prod.isNONBTLG}" />
+                                            <apex:inputHidden id="idQMCHid" value="{!prod.isQMC}" />
+                                        </td>
+                                        <td style="{!IF($ObjectType.Z_RigaOfferta__c.Fields.Z_NonFornibile__c.Accessible && fieldVisible.Z_NonFornibile__c,'','display:none;')}">
+                                            <apex:inputField value="{!prod.rigaOff.Z_NonFornibile__c}" />
+                                        </td>
+                                    </tr>
+                                
+                                </apex:repeat>
+                            
+                            </table>
+                            
+                            
+                            
+                        </apex:pageblock>
+                     </div>
+                 </apex:repeat>
+                 <!-- Inizio repeat per commissioning -->
+                 <apex:repeat id="repeatGrpComm" value="{!listGrpComm}" var="grpComm" >
+                     <div id="divGrpComm">
+
+
+
+                        <apex:pageBlock id="pbGrpComm">
+                            <!--Dario Buitta 2023-09-11 Pulizia
+                            <apex:pageBlockSection id="pbsGrpComm" columns="3" showHeader="false">
+
+                                <apex:pageBlockSectionItem id="pbsiTotComm" dataStyle="width:16.66%" labelStyle="width:16.66%">
+                                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotCommissioning__c.Label}" />
+                                    <apex:outputField id="totComm" value="{!offerta.off.Z_TotCommissioning__c}" />
+                                </apex:pageBlockSectionItem>
+
+
+                                <apex:pageBlockSectionItem id="pbsiTotAcc" dataStyle="width:16.66%" labelStyle="width:16.66%">
+                                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotaleAcconto__c.Label}" />
+                                    <apex:outputField id="totAcconto" value="{!offerta.off.Z_TotaleAcconto__c}" />
+                                </apex:pageBlockSectionItem>
+
+                                <apex:pageBlockSectionItem id="pbsiTotSaldo" dataStyle="width:16.66%" labelStyle="width:16.66%">
+                                    <apex:outputLabel value="{!$ObjectType.Z_Offerta__c.Fields.Z_TotaleSaldo__c.Label}" />
+                                    <apex:outputField id="totSaldo" value="{!offerta.off.Z_TotaleSaldo__c}" />
+                                </apex:pageBlockSectionItem>
+                            </apex:pageBlockSection>-->
+                            <br/>
+
+                            <!--Dario Buitta 2023-08-03 Pulizia
+                            <apex:pageBlockTable id="pbtComm" value="{!grpComm.listProdComm}" var="prodComm">
+                            
+                                <apex:column headerValue="Escludi">
+                                    <apex:inputCheckBox id="idExclude" onchange="changeEscludi(this.id,'idExclude')" value="{!prodComm.selected}" />
+                                </apex:column>
+                                
+                                <apex:column value="{!prodComm.prodServ.Name}" />
+                                
+                                <apex:column value="{!prodComm.prodServ.Z_Descrizione__c}" />
+
+                                <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_Importo__c.Label}">
+                                    <apex:inputField id="idImportoComm" onchange="changeImporto(this.id,'idImportoComm')" value="{!prodComm.prodServ.Z_Importo__c}"
+                                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                                </apex:column>
+                                
+                                <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_PercentualeAcconto__c.Label}">
+                                    <apex:inputField id="idAccontoPerc" onchange="changeAccontoPerc(this.id,'idAccontoPerc')" value="{!prodComm.prodServ.Z_PercentualeAcconto__c}"
+                                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                                </apex:column>
+                                
+                                <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_Acconto__c.Label}">
+                                    <apex:outputField id="idAcconto" value="{!prodComm.prodServ.Z_Acconto__c}"
+                                                     style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                                </apex:column>
+                                
+                                <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_PercentualeSaldo__c.Label}">
+                                    <apex:inputField id="idSaldoPerc" onchange="changeSaldoPerc(this.id,'idSaldoPerc')" value="{!prodComm.prodServ.Z_PercentualeSaldo__c}"
+                                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                                </apex:column>
+                                
+                                <apex:column headerValue="{!$ObjectType.Z_ProdottoServizio__c.Fields.Z_Saldo__c.Label}">
+                                    <apex:outputText id="idSaldo" value="{!prodComm.prodServ.Z_Saldo__c}"
+                                                    style="{!IF(prodComm.prodServ.Z_Attivo__c,'','display:none')}" />
+                                </apex:column>
+                            </apex:pageBlockTable>-->
+                            
+                        </apex:pageBlock>
+                    
+                         
+                        
+                     </div>
+                 </apex:repeat>
+                 <!-- Fine repeat per commissioning -->
+             </div>
+            
+            <!--  
+            <apex:pageBlockSection title="{!$ObjectType.Z_Offerta__c.Fields.Z_NoteCliente__c.Label}" columns="1">
+                <apex:pageBlockSectionItem >
+                    <apex:inputField value="{!offerta.off.Z_NoteCliente__c}" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+             -->
+             
+             <script>
+                        $(function() {
+                        $("ul.tabs").tabs("div.panes > div");
+                        }); 
+                        
+                        //Compressione di tutte le pageBlockSection di default
+                         $(document).ready(function ()
+                         {
+                               collapse();
+                         });
+                                    
+                         function collapse()
+                         {
+                               elements = $('.hideListButton');
+                                    
+                                elements.each(function()
+                                 {
+                                          twistSection(this);
+                                  });
+                        }
+                        
+                        //Prevent focus losses when pressing enter on textboxes, checboxes, radio buttons
+                        function stopEnterKey(evt) {
+                        
+                           var evt = (evt) ? evt : ((event) ? event : null);
+                           var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);
+                           
+                           if ((evt.keyCode == 13) && (node.type=="text" || node.type=="checkbox" || node.type=="radio")) {
+                           
+                                //alert('prevent enter key');
+                                return false;
+                           }
+                        }
+                        
+                        document.onkeypress = stopEnterKey;
+                        
+             </script>
+        
+        <apex:pageMessages id="theMessageBottom" />
+               
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

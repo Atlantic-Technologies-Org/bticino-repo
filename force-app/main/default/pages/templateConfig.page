@@ -1,0 +1,109 @@
+<apex:page controller="TemplateConfigController" >
+
+    <apex:sectionHeader title="Impostazioni di configurazione" subtitle="Dipendenze Template" />    
+    <apex:form >
+    
+	    <apex:actionFunction name="refresh" reRender="new" status="Status"/>
+	    
+	    <apex:pageBlock title="Crea o modifica una dipendenza">
+	    
+		    <apex:commandButton id="add" action="{!addCond}" value="Aggiungi" reRender="new,del,sav" style="margin: 5px;padding: 5px;color:#008C15"/>
+		    <apex:commandButton id="sav" action="{!saveCond}" value="Salva tutto" disabled="{!noNewCond}" reRender="new,del,sav,old" style="margin: 5px;padding: 5px;"/>    
+		    <apex:commandButton id="del" action="{!removeCond}" value="Rimuovi ultima" disabled="{!noNewCond}" reRender="new,del,sav" style="margin: 5px;padding: 5px;color:#CC4929"/>
+	        
+	        <apex:pageBlockSection id="new" title="Configurazioni nuove" columns="1">
+	        
+	            <apex:pageBlockTable value="{!newConfig}" var="n">
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Tipo_messaggio__c.Label}">
+	                	<apex:inputField value="{!n.param.Tipo_messaggio__c}"/>
+	                </apex:column>
+	                
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Oggetto_Ticket__c.Label}">
+	                    <apex:selectList value="{!n.param.Oggetto_Ticket__c}" multiselect="false" size="1">
+	                         <apex:selectOptions value="{!ObjectList}"/>                   
+	                    </apex:selectList> 
+	                <!--<apex:inputField value="{!n.param.Oggetto_Ticket__c}"/>-->
+	                </apex:column>
+	                
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Nome_Template__c.Label}"> 
+	                    <apex:selectList value="{!n.param.Nome_Template__c}" multiselect="false" size="1">
+	                         <apex:selectOptions value="{!TemplateList}"/>                   
+	                    </apex:selectList>
+	                <!--<apex:inputField value="{!n.param.Nome_Template__c}" />-->
+	                </apex:column>
+	                
+	                <!-- 07/09/2017:ABorsani:aggiunta per CRM-824 Gestione pre-iam per tkt preventivazione -->
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Z_NomeTemplateIAM__c.Label}"> 
+	                    <apex:selectList value="{!n.param.Z_NomeTemplateIAM__c}" multiselect="false" size="1">
+	                         <apex:selectOptions value="{!TemplateList}"/>                   
+	                    </apex:selectList>
+	                </apex:column>
+	                <!--  -->
+	                
+	                <apex:column headerValue="Gestione riga">
+	                    <apex:commandLink action="{!cloneCond}" reRender="new">
+	                        <apex:image value="{!$Resource.clone}" width="30" title="CLONA"/>
+	                        <apex:param value="{!n.id}" assignTo="{!cloneId}" name="index"/>
+	                        <!--<apex:param value="{!n.param.Tipo_messaggio__c}" name="condTyp"/>
+	                        <apex:param value="{!n.param.Nome_Template__c}" name="condTem"/>-->
+	                    </apex:commandLink>
+	                </apex:column>
+	                
+	            </apex:pageBlockTable>
+	            
+	            <apex:pageMessage strength="2" severity="info" summary="Nessuna nuova configurazione definita" rendered="{!AND(noNewCond,!newCondSaved)}" />
+	            <apex:pageMessage strength="2" severity="info" summary="{!newCondCount} nuove condizioni da salvare" rendered="{!AND(!noNewCond,!newCondSaved)}" />
+	            <apex:pageMessage strength="2" severity="confirm" summary="{!newCondCount} nuove condizioni salvate!" rendered="{!newCondSaved}" />
+	        </apex:pageBlockSection>
+	        
+	        <apex:pageBlockSection id="old" title="Configurazioni esistenti" columns="1">
+	            <apex:pageBlockTable value="{!oldConfig}" var="o">
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Tipo_messaggio__c.Label}">
+	                	<apex:outputField value="{!o.param.Tipo_messaggio__c}" rendered="{!!o.editMode}"/>
+	                	<apex:inputField value="{!o.param.Tipo_messaggio__c}" rendered="{!o.editMode}"/>
+	                </apex:column>
+	                
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Oggetto_Ticket__c.Label}">
+	                	<apex:outputField value="{!o.param.Oggetto_Ticket__c}" rendered="{!!o.editMode}"/>
+		                <apex:selectList value="{!o.param.Oggetto_Ticket__c}" multiselect="false" size="1" rendered="{!o.editMode}">
+		                     <apex:selectOptions value="{!ObjectList}"/>                   
+		                </apex:selectList>
+	                </apex:column>
+	                
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Nome_Template__c.Label}">
+		                <apex:outputField value="{!o.param.Nome_Template__c}" rendered="{!!o.editMode}"/>
+		                <apex:selectList value="{!o.param.Nome_Template__c}" multiselect="false" size="1" rendered="{!o.editMode}">
+		                     <apex:selectOptions value="{!TemplateList}"/>                   
+		                </apex:selectList>
+	                </apex:column>
+	                
+	                <!-- 07/09/2017:ABorsani:aggiunta per CRM-824 Gestione pre-iam per tkt preventivazione -->
+	                <apex:column headerValue="{!$ObjectType.ParamEmailCC__c.Fields.Z_NomeTemplateIAM__c.Label}">
+		                <apex:outputField value="{!o.param.Z_NomeTemplateIAM__c}" rendered="{!!o.editMode}"/>
+		                <apex:selectList value="{!o.param.Z_NomeTemplateIAM__c}" multiselect="false" size="1" rendered="{!o.editMode}">
+		                     <apex:selectOptions value="{!TemplateList}"/>                   
+		                </apex:selectList>
+	                </apex:column>
+	                <!--  -->
+	                
+	                <apex:column headerValue="Gestione riga">
+	                    <apex:commandLink action="{!updateCond}" reRender="old" rendered="{!o.editMode}" style="margin:5px">
+	                        <apex:image value="{!$Resource.update}" width="30" title="AGGIORNA"/>
+	                        <apex:param value="{!o.param.Id}" assignTo="{!toUpdate}" name="condId"/>
+	                    </apex:commandLink>
+	                    <apex:commandLink reRender="old" rendered="{!!o.editMode}" style="margin:5px">
+	                        <apex:image value="{!$Resource.edit}" width="30" title="MODIFICA"/>
+	                        <apex:param value="true" assignTo="{!o.editMode}" name="edits"/>
+	                    </apex:commandLink>
+	                    <apex:commandLink action="{!deleteCond}" reRender="old" style="margin:5px">
+	                        <apex:image value="{!$Resource.remove}" width="30" title="ELIMINA"/>
+	                        <apex:param value="{!o.param.Id}" assignTo="{!toDelete}" name="condId"/>
+	                    </apex:commandLink>
+	                </apex:column>
+	                
+	            </apex:pageBlockTable>
+	        </apex:pageBlockSection>
+        
+    </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,10 @@
+.THIS {
+}
+
+.THIS .divCurrency .slds-form-element__icon {
+    padding-top: 0 !important;
+}
+
+.THIS .paddingLeftNetto {
+    padding-left:12px
+}

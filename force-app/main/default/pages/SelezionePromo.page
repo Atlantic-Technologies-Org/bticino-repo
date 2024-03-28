@@ -1,0 +1,88 @@
+<apex:page standardController="Contact" extensions="SelezionePromo"
+	tabStyle="Campaign" id="thePage">
+	<apex:sectionHeader title="Iscrizione Promozioni"
+		subtitle="Elenco Promozioni a cui si può aderire" />
+	<apex:form id="theForm">
+		<apex:pageBlock title="Ricerca Promozioni" mode="edit" id="theBlock">
+			<apex:pageBlockButtons >
+				<apex:commandButton action="{!findPromo}" value="Cerca"
+					reRender="panelRisultati" status="statusRicerca"
+					disabled="{!isErrorCli}" />
+				<apex:commandButton action="{!cancel}" value="Indietro" />
+			</apex:pageBlockButtons>
+
+			<apex:panelGrid columns="2" id="theGrid">
+				<apex:outputLabel value="Nominativo" styleClass="labelCol" />
+				<apex:outputText value="{!nominativo.Name}" id="nominativo" />
+				<apex:outputLabel value="Cliente" styleClass="labelCol" />
+				<apex:outputText value="{!cliente.Z_IDCliente__c} - {!cliente.Name}"
+					id="cliente" />
+				<apex:outputLabel rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="Email" styleClass="labelCol" for="campoEmail" />
+				<apex:inputText rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="{!email}" id="campoEmail" />
+				<!-- INIZIO - Ticket 00024268 - Pulsanti invito nominativi/lead -->
+				<apex:outputLabel rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="Cellulare" styleClass="labelCol" for="campoCellulare" />
+				<apex:inputText rendered="{! !nominativo.Z_UtentePortale__c}"
+					value="{!cellulare}" id="campoCellulare" />
+				<!-- FINE - Ticket 00024268 - Pulsanti invito nominativi/lead -->	
+				<apex:outputLabel value="" styleClass="labelCol" />
+				<apex:outputText value="" />
+				<apex:outputLabel value="Nome della Promozione"
+					styleClass="labelCol" for="campoRicerca" />
+				<apex:inputText value="{!corso}" id="campoRicerca" />
+				<!--<apex:outputLabel value="Località" styleClass="labelCol" for="campoRicercaLoca"/>
+                <apex:inputText value="{!loca}" id="campoRicercaLoca"/>
+                <apex:outputLabel value="Provincia" styleClass="labelCol" for="campoRicercaProv"/>
+                <apex:inputText value="{!Prov}" id="campoRicercaProv"/>-->
+			</apex:panelGrid>
+		</apex:pageBlock>
+
+		<apex:outputPanel id="panelRisultati">
+			<apex:pageBlock title="Risultati della Ricerca" mode="edit"
+				id="theBlock2">
+				<apex:actionStatus id="statusRicerca"
+					startText="Ricerca in corso..." />
+				<apex:actionStatus id="statusSalvataggio">
+					<apex:facet name="start">
+						<c:enhancedActionStatus BackColor="#efefef" borderColor="#336699"
+							borderSize="1" height="50px" width="120px"
+							ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..."
+							messageStyle="color:black;font-size:8pt;font-weight:bold;" />
+					</apex:facet>
+				</apex:actionStatus>
+				<apex:pageBlockButtons >
+					<apex:commandButton action="{!saveInv}" value="Invito"
+						reRender="panelRisultati" status="statusSalvataggio"
+						disabled="{!isErrorCli}" />
+					<apex:commandButton action="{!annulla}" value="Annulla Tutto"
+						reRender="panelRisultati" status="statusSalvataggio"
+						disabled="{!isErrorCli}" />
+				</apex:pageBlockButtons>
+
+				<apex:pageMessages rendered="true" id="theMessage" />
+
+				<apex:pageblockTable value="{!customCorso}" var="c">
+					<apex:column headerValue="Nome Promozione">
+						<apex:inputCheckbox value="{!c.promo.Z_CF_Selezionato__c}"
+							id="theCheckbox"
+							disabled="{!IF((c.promo.NumberOfContacts==c.promo.Z_CF_MaxPart__c && (!(c.invitato))) || (c.promo.Z_CF_Chiusura_Forzata__c && (!c.invitato)),true,false)}" />
+						<apex:outputLink value="{!UrlFor($Action.Campaign.View,c.promo.Id)}"
+							target="_blank">
+                                {!c.promo.Name}
+                            </apex:outputLink>
+					</apex:column>
+					<apex:column headerValue="Località">{!c.promo.Z_CF_Localita__c}</apex:column>
+					<apex:column headerValue="Dal">{!day(c.promo.StartDate)}/{!month(c.promo.StartDate)}/{!year(c.promo.StartDate)}</apex:column>
+					<apex:column headerValue="Al">{!day(c.promo.EndDate)}/{!month(c.promo.EndDate)}/{!year(c.promo.EndDate)}</apex:column>
+					<apex:column headerValue="Invitato" width="10">
+						<apex:image value="{!$Resource.Email_Validated}"
+							rendered="{!IF(c.invitato=true,true,false)}" width="20" />
+					</apex:column>
+				</apex:pageblockTable>
+			</apex:pageBlock>
+		</apex:outputPanel>
+	</apex:form>
+
+</apex:page>

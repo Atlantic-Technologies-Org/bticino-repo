@@ -1,0 +1,101 @@
+<aura:component controller="InputLookupAuraController"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global" >
+	<!--declare attributes-->
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.recordId}" action="{!c.doInit}"/>
+    <aura:attribute name="simpleNewCC" type="Z_Clienti_Coinvolti__c"/>
+    <aura:attribute name="simpleNewProject" type="Z_Progetto__c"/>
+    <aura:attribute name="oli" type="OpportunityLineItem"/>
+    <aura:attribute name="offerta" type="Z_Offerta__c"/>
+    <aura:attribute name="selectedProductIdFromOfferta" type="String" default=""/>
+    <aura:attribute name="selectedRecord" type="Object" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedAccount" type="Account" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedProject" type="Z_Progetto__c" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedUser" type="User" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedProduct" type="Product2" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedCampaign" type="Campaign" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="idCampagna" type="String" /><!--BICSWITCHON POC4 Promozione-->
+    <aura:attribute name="idAccount" type="String" default=""/><!--BICSWITCHON POC4 Promozione-->
+    <!--<aura:attribute name="selectedOpportunity" type="Opportunity" default="{}" description="Use,for store SELECTED sObject Record"/>-->
+    <aura:handler name="change" value="{!v.selectedRecord}" action="{!c.verifyChange}"/>
+    <aura:handler name="change" value="{!v.selectedAccount}" action="{!c.verifyChangeLookup}"/>
+    <aura:handler name="change" value="{!v.selectedProject}" action="{!c.verifyChangeLookup}"/>
+    <aura:handler name="change" value="{!v.selectedUser}" action="{!c.verifyChangeLookup}"/>
+    <aura:handler name="change" value="{!v.selectedProduct}" action="{!c.verifyChangeLookup}"/>
+    <aura:handler name="change" value="{!v.selectedCampaign}" action="{!c.verifyChangeLookup}"/>
+    <!--<aura:handler name="change" value="{!v.selectedOpportunity}" action="{!c.verifyChangeLookup}"/>-->
+    <aura:attribute name="listOfSearchRecords" type="Object[]" description="Use,for store the list of search records which returns from apex class"/>
+    <aura:attribute name="SearchKeyWord" type="String"/>
+    <aura:attribute name="objectType" type="String"/>
+    <aura:attribute name="Message" type="String" default="Search Result.."/>
+    <aura:attribute name="idAura" type="String"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="isRequired" type="Boolean" default="false"/>
+    <aura:attribute name="isPrintPrev" type="Boolean" default="false"/>
+    <aura:attribute name="bStampaPreventivo" type="Boolean" default="false"/>
+    <aura:attribute name="productFilters" type="String[]" default=""/>
+    <aura:attribute name="accountMacrocatFilters" type="String" default=""/>
+    <aura:attribute name="mapAccountFilters" type="Map" default="{}" />
+
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="labelString" type="String" default='&nbsp;' />
+    <aura:attribute name="largeResultList" type="String" default='' /><!--BICSWITCHON-->
+    <aura:attribute name="noRequired" type="Boolean" default="false"/>
+    <aura:attribute name="isMobile" type="Boolean" default="false"/>
+    <aura:attribute name="allRecords" type="Boolean" default="false" /> 
+
+
+
+    <!--declare events handlers-->
+    <aura:handler name="oSelectedEntityEvent" event="c:InputLookupEvt" action="{!c.handleComponentEvent}"/>
+
+    <aura:method name="validateMethod" action="{!c.validateFields}" access="global">
+       <aura:attribute name="account" type="String" default=""/>
+       <aura:attribute name="progetto" type="String" default="" />
+    </aura:method>
+    <div title="{!v.labelString}" data-label="{!v.labelString}">
+        <div aura:id="searchRes" class="slds-form-element slds-lookup slds-is-close" data-select="single">
+            <label class="slds-form-element__label slds-hide" for="lookup-348" aura:id="labelafter">{!v.labelString}</label>
+            <!--This part is for display search bar for lookup-->
+            <div class="slds-form-element__control">
+                <div class="slds-input-has-icon slds-input-has-icon--right">
+                    <!-- This markup is for when an record is selected -->
+                    <div aura:id="lookup-pill" class="slds-pill-container slds-hide">
+                        <span class="slds-pill">
+                            <span class="slds-pill__label" title="{!if(v.objectType=='Account', v.selectedRecord.Name+', ' + v.selectedRecord.BillingCity+' - '+v.selectedRecord.BillingStreet, v.selectedRecord.Name)}">
+                                    {!if(v.objectType=='User',v.selectedRecord.FirstName+' '+v.selectedRecord.LastName,if(v.objectType=='Product','('+v.selectedRecord.RecordType.Name+') '+v.selectedRecord.Name,v.selectedRecord.Name))}
+                            </span>
+                            <button class="slds-button slds-button--icon slds-pill__remove" onclick="{!c.clear}">
+                                <lightning:icon iconName="utility:close" size="xx-small" alternativeText="close"/>
+                                <span class="slds-assistive-text">Remove</span>
+                            </button>
+                        </span>
+                    </div>
+                    <div aura:id="lookupField" class="slds-show">
+                        <aura:if isTrue="{!v.isPrintPrev}">
+                            <lightning:input variant="{!if(v.labelString=='','label-hidden','')}" type="search" onchange="{!c.keyPressController}" aura:id="inputField" value="{!v.SearchKeyWord}" label="{!v.labelString}" required="false"/>
+                            <aura:set attribute="else">
+                            	<lightning:input variant="{!if(v.labelString=='','label-hidden','')}" type="search" onchange="{!c.keyPressController}" aura:id="inputField" value="{!v.SearchKeyWord}" label="{!v.labelString}" required="{!if(or(v.isRequired,and(v.objectType!='User',and(v.objectType!='Campaign',and(v.objectType!='Product',and(v.accountMacrocatFilters=='',v.noRequired==false))))),true,false)}" />
+                            </aura:set>
+
+                        </aura:if>
+
+                    </div>
+                </div>
+            </div>
+            <!--This part is for Display typehead lookup result List-->
+            <div class="slds-lookup__menu slds" id="lookup-348" style="{!if(v.objectType=='Campaign','',if(v.isMobile,'position:inherit !important',if(v.largeResultList!='','width: '+v.largeResultList,'')))}"><!--BICSWITCHON aggiunto if largeResultList-->
+                <div class="slds-lookup__item--label slds-text-body--small">{!v.Message}</div>
+                <center> <ui:spinner aura:id="spinnerSearch"/> </center>
+                <ul class="slds-lookup__list" role="listbox">
+                    <aura:iteration items="{!v.listOfSearchRecords}" var="singleRec">
+                        <c:BS_customLookupResult oSingleRec="{!singleRec}" objectType = "{!v.objectType}" accountMacrocatFilters="{!v.accountMacrocatFilters}"/>
+                    </aura:iteration>
+                </ul>
+            </div>
+        </div>
+    </div>
+</aura:component>

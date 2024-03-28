@@ -1,0 +1,30 @@
+<aura:component>
+    <aura:attribute name="productList" type="Product2[]"/>
+    <aura:attribute name="oProductList" type="Product2[]"/>
+	<aura:attribute name="paginationList" type="Product2[]"/>
+	<aura:attribute name="startPage" type="Integer" />
+	<aura:attribute name="endPage" type="Integer"/>
+	<aura:attribute name="totalRecords" type="Integer"/>
+    <aura:attribute name="verifyInsert" type="boolean"/>
+ 	<aura:attribute name="pageSize" type="Integer" default="30"/>
+
+    <div class="slds-clearfix slds-m-bottom_x-small slds-m-top_x-small">
+        <div class="slds-float_left">
+            <lightning:button label="Pagina precedente"
+                        disabled="{!v.startPage == 0}"
+                        onclick="{!c.previous}"
+                        variant="base"
+                        iconName='utility:back'
+                        />
+        </div>
+        <div class="slds-float_right">
+            <lightning:button label="Pagina successiva"
+                        disabled="{!v.endPage + 1 >= v.totalRecords}"
+                        onclick="{!c.next}"
+                        variant="base"
+                        iconName='utility:forward'
+                        iconPosition="right"
+                        class="slds-float_right"/>
+        </div>
+    </div>
+</aura:component>

@@ -1,0 +1,192 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" controller="BS_GeneraTrattativa" >
+    <aura:html tag="style">
+        .slds-modal__container {
+        width : 98% !important;
+        max-width : 98% !important;
+        }
+    </aura:html>
+	<!--START ATTRIBUTi-->
+	<aura:attribute name="recordId" type="Id" />
+	<aura:attribute name="isAccountEnabled" type="Boolean" default="false" />
+	<aura:attribute name="opty" type="Opportunity" />
+	<aura:attribute name="optyCloseDate" type="String" /><!-- BICSWITCHON POC3-->
+	<aura:attribute name="optyPeriodoDal" type="String" /> <!-- BICSWITCHON POC3-->
+	<aura:attribute name="optyPeriodoAl" type="String" />  <!-- BICSWITCHON POC3-->
+	<aura:attribute name="blockButton" type="Boolean" />  <!-- BICSWITCHON POC3-->
+    <aura:attribute name="notActiveProduct" type="Boolean" default="false" />
+	<aura:attribute name="isPN" type="Boolean" default="true" />
+    <aura:attribute name="isVD" type="Boolean" default="false" />
+    <aura:attribute name="backFromFuture" type="Boolean" default="false" />
+	<aura:attribute name="titleErrorMessage" type="String" default="Attendere" />
+	<aura:attribute name="errorMessage" type="String" default="Caricamento in corso..." />
+	<aura:attribute name="righeListPN" type="SObject[]" />              <!--lista righe wrapper prezzo netto-->
+	<aura:attribute name="recuperoListPN" type="String[]" />            <!-- BICSWITCHON 16/07/2020 -->
+	<aura:attribute name="scontoBaseListPN" type="String[]" />          <!-- BICSWITCHON 16/07/2020 -->
+	<aura:attribute name="nettoIQListPN" type="String[]" />             <!-- BICSWITCHON 16/07/2020 -->
+    <aura:attribute name="righeListNPN" type="SObject[]" />             <!--lista righe wrapper NO prezzo netto-->
+    <aura:attribute name="recuperoListNPN" type="String[]" />           <!-- BICSWITCHON 16/07/2020 -->
+    <aura:attribute name="scontoBaseListNPN" type="String[]" />         <!-- BICSWITCHON 16/07/2020 -->
+    <aura:attribute name="nettoIQListNPN" type="String[]" />            <!-- BICSWITCHON 16/07/2020 -->
+    <aura:attribute name="righeList" type="SObject[]" />                <!--lista righe wrapper COMPLETA-->
+    <aura:attribute name="selectedRigheList" type="SObject[]" />        <!--lista righe wrapper selezionate per la modifica massiva-->
+    <aura:attribute name="selectedAccountFromConf" type = "Account" />
+    <aura:attribute name="selectedCampaignFromConf" type = "Campaign" /><!--BICSWITCHON POC4 Promozione-->
+    <aura:attribute name="trattativeList" type="Trattativa__c[]" />
+    <aura:attribute name="righeTrattativeList" type="Z_Righe_MDN__c[]" />
+    <aura:attribute name="trattativeAndRigheList" type="List" />
+    <aura:attribute name="ttAndMrList" type="List" />
+    <aura:attribute name="ttList" type="List" />
+    <aura:attribute name="mrList" type="List" />
+    <aura:attribute name="step" type="Integer" default="1" />
+    <aura:attribute name="checkAllPN" type="Boolean" default="false" />
+    <aura:attribute name="checkAllNPN" type="Boolean" default="false" />
+    <aura:attribute name="componentMessage" type="String" default="" />
+    <aura:attribute name="notValid" type="String" default="" />
+    <aura:attribute name="isPNView" type="Boolean" default="false" />
+    <aura:attribute name="trattativeCreate" type="Boolean" default="false" />
+    <aura:attribute name="prodottoNameMap" type="SObject" />
+    <aura:attribute name="isMobile" type="Boolean" default="false" />
+    <aura:attribute name="titleCard" type="String" />
+    <aura:attribute name="atLeast1NegArt" type="Boolean" default="false"/>
+    <aura:attribute name="righeTipoTrat" type="SObject[]" />
+    <aura:attribute name="hasAccess" type="Boolean" /> <!--//BICSWT-958-->
+    <aura:attribute name="totRecuperoPN" type="Decimal" default="0"/> <!-- /*BICSWITCHON POC4 Segnalazioni*/-->
+    <aura:attribute name="totRecuperoNPN" type="Decimal" default="0"/> <!-- /*BICSWITCHON POC4 Segnalazioni*/-->
+
+    <!--aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/-->
+    <aura:attribute name="loaded" type="Boolean" default="true" />
+    <aura:attribute name="showConfirmDialog" type="boolean" default="false"/>
+    <!--END ATTRIBUTI-->
+	<!--START HANDLER-->
+    <aura:handler name="change" value="{!v.righeTipoTrat}" action="{!c.verifyRigheTipoTrat}"/>
+    <aura:handler name="change" value="{!v.righeList}" action="{!c.setPNandNPN}"/>
+    <aura:handler name="change" value="{!v.checkAllPN}" action="{!c.changeCheckAllPN}"/>
+    <aura:handler name="change" value="{!v.checkAllNPN}" action="{!c.changeCheckAllNPN}"/>
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+	<!--END HANDLER-->
+	<lightning:card title="{!v.titleCard}" class="slds-m-bottom_small slds-p-around_x-small removeMargin" >
+
+        <!--Component Start-->
+        <div class="slds-m-around_xx-small" >
+            <aura:if isTrue="{!v.showConfirmDialog}">
+                <!--Modal Box Start--> 
+                <div role="dialog" class="slds-modal slds-fade-in-open ">
+                    <div class="slds-modal__container" style="width: 50% !important">
+                        <!--Modal Box Header Start-->
+                        <header class="slds-modal__header">
+                            <h1 class="slds-text-heading--medium">Avviso trattative da cumulare</h1>
+                        </header>
+                        <!--Modal Box Header End-->
+
+                        <!--Modal Box Content Start-->
+                        <div class="slds-modal__content slds-p-around--medium">
+                            <center>{!$Label.c.trattativaNoCumulo}</center>
+                        </div>
+                        <!--Modal Box Content End-->
+
+                        <!--Modal Box Button Start-->
+                        <footer class="slds-modal__footer">
+                            <lightning:button variant="brand" name='No' label='No' onclick='{!c.handleConfirmDialogNo}'/>
+                            <lightning:button name='Sì' label='Sì' onclick='{!c.handleConfirmDialogYes}'/>
+                        </footer>
+                        <!--Modal Box Button End-->
+                    </div>
+                </div>
+                <div class="slds-backdrop slds-backdrop--open"></div>
+            </aura:if>
+        </div>
+        <!--Component End-->
+
+
+
+        <aura:if isTrue="{!! v.loaded }">
+            <center> <lightning:spinner alternativeText="Loading" size="large"/></center>
+        </aura:if>
+        <aura:if isTrue="{!v.componentMessage!=''}">
+            <ui:message title="{!if(v.notValid,'Errore','Salvataggio effettuato')}" severity="{!if(v.notValid,'error','confirm')}" closable="{!if(v.notActiveProduct,false,true)}">
+                <aura:unescapedHtml value="{!v.componentMessage}" />
+            </ui:message>
+        </aura:if>
+
+            <aura:set attribute="actions">
+                <aura:if isTrue="{!! v.isMobile }">
+    			 <aura:if isTrue="{!v.righeList.length>0}">
+                    <aura:if isTrue="{!!v.trattativeCreate}">
+                        <aura:if isTrue="{!v.step==1}">
+                            <lightning:button label="Calcola" variant="brand" onclick="{!c.goToCalcola}"  disabled="{!or(or(v.notActiveProduct,!v.hasAccess),v.blockButton)}"/> <!--//BICSWT-958 add hasAccess--><!-- BICSWITCHON POC3 add blockButton-->
+                            <lightning:button label="Genera Trattative" variant="brand" onclick="{!c.gotToGeneraTrattative}"  disabled="{!or(or(v.notActiveProduct,!v.hasAccess),v.blockButton)}"/> <!--//BICSWT-958 add hasAccess--><!-- BICSWITCHON POC3 add blockButton-->
+                        </aura:if>
+                        <aura:if isTrue="{!v.step==2}">
+                            <lightning:button label="Indietro" variant="brand" onclick="{!c.goToStep1}" disabled="{!!v.loaded}"/>
+                            <lightning:button label="Salva Trattative" variant="brand" onclick="{!c.gotToSalvaTrattative}" disabled="{!!v.loaded}"/>
+                        </aura:if>
+                    </aura:if>
+                    <aura:if isTrue="{!v.trattativeCreate}">
+                        <lightning:button label="Genera nuove trattative" variant="brand" onclick="{!c.goToStep1}"/>
+                    </aura:if>
+
+        	    </aura:if>
+            </aura:if>
+            </aura:set>
+            <aura:if isTrue="{! v.isMobile }">
+             <aura:if isTrue="{!v.righeList.length>0}">
+                <aura:if isTrue="{!!v.trattativeCreate}">
+                    <aura:if isTrue="{!v.step==1}">
+                        <lightning:button label="Calcola" variant="brand" onclick="{!c.goToCalcola}" disabled="{!or(or(v.notActiveProduct,!v.hasAccess),v.blockButton)}"/> <!--//BICSWT-958 add hasAccess--><!-- BICSWITCHON POC3 add blockButton-->
+                        <lightning:button label="Genera Trattative" variant="brand" onclick="{!c.gotToGeneraTrattative}"  disabled="{!or(or(v.notActiveProduct,!v.hasAccess),v.blockButton)}"/> <!--//BICSWT-958 add hasAccess--><!-- BICSWITCHON POC3 add blockButton-->
+                    </aura:if>
+                    <aura:if isTrue="{!v.step==2}">
+                        <lightning:button label="Indietro" variant="brand" onclick="{!c.goToStep1}" disabled="{!!v.loaded}"/>
+                        <lightning:button label="Salva Trattative" variant="brand" onclick="{!c.gotToSalvaTrattative}" disabled="{!!v.loaded}"/>
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!v.trattativeCreate}">
+                    <lightning:button label="Genera nuove trattative" variant="brand" onclick="{!c.goToStep1}"/>
+                </aura:if>
+
+            </aura:if>
+        </aura:if>
+		<aura:if isTrue="{!v.isAccountEnabled}">
+            <aura:if isTrue="{!and(or(!v.righeList.length>0,!v.hasAccess),v.errorMessage!='')}"> <!--//BICSWT-958 add hasAccess-->
+    			<ui:message title="{!v.titleErrorMessage}" severity="warning" closable="false">{!v.errorMessage}</ui:message>
+    		</aura:if>
+            <aura:if isTrue="{!v.righeList.length>0}">
+                <!--STEP1, componente di selezione e configurazione righe-->
+                <aura:if isTrue="{!v.step==1}">
+                    <!--BS_ConfiguraTrattativa, componente di configurazione massiva delle righe-->
+                    <div style="width:100%" >
+
+                        <c:BS_ConfiguraTrattativa atLeast1NegArt="{!v.atLeast1NegArt}" isMobile="{!v.isMobile}" isPNView="{!v.isPNView}" selectedRigheList="{!v.selectedRigheList}" righeList="{!v.righeList}" selectedAccountFromConf="{!v.selectedAccountFromConf}" ttAndMrList="{!v.ttAndMrList}" mrList="{!v.mrList}" ttList="{!v.ttList}" isVD="{!v.isVD}"  opty="{!v.opty}" selectedCampaignFromConf="{!v.selectedCampaignFromConf}"/><!--BICSWITCHON POC4 Promozione-->
+                    </div>
+                    <lightning:tabset selectedTabId="two" aura:id="tabsetId">
+                        <aura:if isTrue="{!v.righeListNPN.length>0}">
+                            <lightning:tab label="Trattative su famiglia" id="two" onactive="{!c.setNPNView}">
+                                <c:BS_TabellaRigheWrapper totRecupero="{!v.totRecuperoNPN}" rtOpty ="{!v.opty.RecordTypeDevName__c}" loaded ="{!v.loaded}" righeTipoTrat="{!v.righeTipoTrat}" atLeast1NegArt="{!v.atLeast1NegArt}" isMobile="{!v.isMobile}" backFromFuture="{!v.backFromFuture}" isPN="false" righeList="{!v.righeListNPN}" isVD="{!v.isVD}" checkAllNPN="{!v.checkAllNPN}" selectedRigheList="{!v.selectedRigheList}" selectedAccountFromConf="{!v.selectedAccountFromConf}" ttAndMrList="{!v.ttAndMrList}" mrList="{!v.mrList}" ttList="{!v.ttList}" recuperoList="{!v.recuperoListNPN}" scontoBaseList="{!v.scontoBaseListNPN}" nettoIQList="{!v.nettoIQListNPN}" selectedCampaignFromConf="{!v.selectedCampaignFromConf}"/> <!-- BICSWITCHON 16/07/2020 recuperoList scontoBaseList nettoIQList--><!--BICSWITCHON POC4 Promozione-->
+            				</lightning:tab>
+                        </aura:if>
+
+                        <aura:if isTrue="{!v.righeListPN.length>0}">
+                            <lightning:tab label="Trattative su articolo" id="one" onactive="{!c.setPNView}">
+                                <c:BS_TabellaRigheWrapper totRecupero="{!v.totRecuperoPN}" rtOpty ="{!v.opty.RecordTypeDevName__c}" loaded ="{!v.loaded}" righeTipoTrat="{!v.righeTipoTrat}" atLeast1NegArt="{!v.atLeast1NegArt}" isMobile="{!v.isMobile}" backFromFuture="{!v.backFromFuture}" isPN="true" righeList="{!v.righeListPN}" isVD="{!v.isVD}" checkAllPN="{!v.checkAllPN}" selectedRigheList="{!v.selectedRigheList}" selectedAccountFromConf="{!v.selectedAccountFromConf}" ttAndMrList="{!v.ttAndMrList}" mrList="{!v.mrList}" ttList="{!v.ttList}" recuperoList="{!v.recuperoListPN}" scontoBaseList="{!v.scontoBaseListPN}" nettoIQList="{!v.nettoIQListPN}" selectedCampaignFromConf="{!v.selectedCampaignFromConf}"/> <!-- BICSWITCHON 16/07/2020 recuperoList scontoBaseList nettoIQList--><!--BICSWITCHON POC4 Promozione-->
+            				</lightning:tab>
+                        </aura:if>
+                    </lightning:tabset>
+                </aura:if>
+                <!--STEP2, componente di configurazione testata trattative-->
+                <aura:if isTrue="{!v.step==2}">
+
+                    <p style="{!if(v.opty.CloseDate!=null,'margin-left: 12px;', 'display:none;')}">Data chiusura: {!v.optyCloseDate}</p>
+                    <p style="{!if(v.opty.Periodo_di_competenza_dal__c!=null,'margin-left: 12px;', 'display:none;')}">Data competenza dal: {!v.optyPeriodoDal}</p>
+                    <p style="{!if(v.opty.Periodo_di_competenza_al__c!=null,'margin-left: 12px;', 'display:none;')}">Data competenza al: {!v.optyPeriodoAl}</p>
+                    <c:BS_TabellaTrattative opty="{!v.opty}" trattativeList="{!v.trattativeList}" righeTrattativeList="{!v.righeTrattativeList}" step="{!v.step}" trattativeAndRigheList="{!v.trattativeAndRigheList}" prodottoNameMap="{!v.prodottoNameMap}"/>
+                 </aura:if>
+            </aura:if>
+		</aura:if>
+		<aura:if isTrue="{!!v.isAccountEnabled}">
+            <ui:message title="{!v.titleErrorMessage}" severity="warning" closable="false">{!v.errorMessage}</ui:message>
+		</aura:if>
+	</lightning:card>
+
+</aura:component>

@@ -1,0 +1,31 @@
+<apex:page standardController="Z_Banca_Cliente_Fatturabile__c" recordSetVar="bancheSelezionate" extensions="ClonaBanca" id="thePage">
+    <apex:pageMessages rendered="true" id="theMessage"/>
+    <apex:form >
+        <apex:actionFunction name="ClonaBanca" action="{!ClonaBanca}" rerender="thePage:theMessage" status="myStatus"/>
+        <apex:actionFunction name="BackToAccount" action="{!BackToAccount}" />
+    </apex:form>
+    <apex:outputPanel id="out">
+        <apex:actionStatus id="myStatus">
+            <apex:facet name="start">
+                <c:enhancedActionStatus BackColor="white" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Creazione in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;" BackColor="white"/>
+            </apex:facet>
+        </apex:actionStatus>
+    </apex:outputPanel>
+    
+    <script>
+//        if({!canCopy}&&{!isBancaValidare})
+        if({!canCopy})
+            window.setTimeout(ClonaBanca,10);
+        else
+        {
+            // if({!canCopy}==false)
+                window.alert('Non è possibile effettuare l\'operazione perchè il cliente è stato sottoposto ad approvazione.');
+            /*
+            else
+                if({!isBancaValidare}==false)
+                    window.alert('Non è possibile effettuare l\'operazione perché esiste una banca da verificare.');
+            */                
+            window.setTimeout(BackToAccount,10);
+        }
+    </script>    
+</apex:page>

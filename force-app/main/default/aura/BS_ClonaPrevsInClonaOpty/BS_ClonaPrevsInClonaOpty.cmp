@@ -1,0 +1,45 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" >
+	<aura:attribute name="selectedPreventiviList" type="Z_Offerta__c[]" />
+	<aura:attribute name="preventiviAndDocsList" type="List" />
+	<aura:attribute name="selectedPreventiviAndDocsList" type="List" />
+	<aura:attribute name="selectedDocPrevList" type="ContentDocumentLink[]" />
+	<aura:attribute name="rtOpty" type="String" /><!--//BICSWITCHON POC4 segnalazioni-->
+
+	<lightning:card>
+		<aura:set attribute="title">
+			<div style="font-weight: bold">
+				<img src="/resource/1549899775000/File_da_Preventivi?"/>
+			   Seleziona Preventivi da clonare
+			</div>
+		</aura:set>
+	<table class="slds-table slds-table_bordered slds-table_fixed-layout slds-max-medium-table_stacked-horizontal slds-m-vertical_small slds-wrap">
+		<thead> 
+			<tr class="slds-p-vertical_small">
+				<th class="slds-text-title_caps" scope="col">
+					<div aria-label="dynamicTruncate" title="Seleziona">Seleziona</div>
+				</th>
+				<th class="slds-text-title_caps" scope="col">
+					<div aria-label="dynamicTruncate" title="Name">Name</div>
+				</th>
+				<th class="slds-text-title_caps" scope="col">
+					<div aria-label="dynamicTruncate" title="Tipo">Tipo</div>
+				</th>
+				<th class="slds-text-title_caps" scope="col">
+					<div aria-label="dynamicTruncate" title="Stato">Stato</div>
+				</th>
+				<th class="slds-text-title_caps" scope="col">
+					<div aria-label="dynamicTruncate" title="Netto IQ">Netto IQ €</div>
+				</th>
+				<th class="slds-text-title_caps" scope="col">
+					<div aria-label="dynamicTruncate" title="Moltiplicatore">Moltiplicatore</div>
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			<aura:iteration items="{!v.preventiviAndDocsList}" var="item">
+				<c:BS_RowPrevsInClonaOpty preventivoAndDocs="{!item}" selectedPreventiviList="{!v.selectedPreventiviList}" selectedPreventiviAndDocsList="{!v.selectedPreventiviAndDocsList}" viewTestata="false" selectedDocPrevList ="{!v.selectedDocPrevList}" rtOpty="{!v.rtOpty}"/>
+			</aura:iteration>
+		</tbody>
+	</table> 
+	</lightning:card>
+</aura:component>

@@ -1,0 +1,174 @@
+<!-- Pagina richiamata dal link modifica presente su ogni riga di configurazione attiva -->
+<apex:page controller="ConsoleAmmModifica" sidebar="false"> 
+    <apex:includeScript value="{!$Resource.jQuery_Tools}" /> 
+    <apex:stylesheet value="{!$Resource.CSS_Tab}" />
+    
+    <!-- <apex:includeScript value="{!URLFOR($Resource.twinBoxMultiSelectList, 'jquery.min.js')}" />
+    <apex:includeScript value="{!URLFOR($Resource.twinBoxMultiSelectList, 'ulPickList.js')}"/> 
+    <apex:stylesheet value="{!URLFOR($Resource.twinBoxMultiSelectList, 'ulPickList.css')}"/> 
+    -->
+        
+    <apex:form id="TheForm">
+        <apex:pagemessages />
+        <apex:pageBlock >
+            <apex:pageblockbuttons location="top">
+            
+                <apex:commandButton value="salva" action="{!Save}"  /> 
+                <apex:commandButton value="annulla" action="{!Annulla}" />
+            </apex:pageblockbuttons>
+            
+            <apex:pageBlock >
+                <apex:pageBlockSection title="" columns="2">
+                
+                    <apex:pageBlockSectionItem >    
+                        <apex:outputLabel value="{!$ObjectType.Z_Abilitazioni_MDN__c.fields.Z_MDN__c.Label}"/>  
+                        <apex:outputField id="lookup" value="{!abil.Z_MDN__c}" styleClass="boldLabel"/>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem >    
+                        <apex:outputLabel value="{!$ObjectType.Z_Abilitazioni_MDN__c.fields.Z_Region__c.Label}"/>  
+                        <apex:outputField id="region" value="{!abil.Z_Region__c}" styleClass="boldLabel"/>
+                    </apex:pageBlockSectionItem>
+                    
+              </apex:pageBlockSection>
+            </apex:pageBlock>
+            
+            <ul class="tabs" >
+                <apex:repeat value="{!listaTab}" var="l">
+                    <li ><a href="#{!l.etichetta}" id="{!l.etichetta}">{!l.etichetta}</a></li> 
+                </apex:repeat>
+            </ul>
+                        
+             <div class="panes">
+                <apex:repeat value="{!listaTab}" var="l">
+        
+                    <div style="margin-top:20px;">    
+                    
+                        <br/>
+                        <div style="float:left;margin-right:30px;">
+                            <apex:outputText value="Profili abilitati alla creazione"  style="font-size:8pt;font-weight: bold"/>
+                            <br/><br/>
+                            <c:MultiselectPicklist leftLabel="Profili disponibili" leftOptions="{!l.tuttiProfCrea}"
+                                                    rightLabel="Profili selezionati" rightOptions="{!l.lProfCrea}" size="5" width="150px"/>
+                            <!--
+                            <apex:panelGroup >
+                                <apex:outputLabel value="{!$Label.Cerca}" styleClass="boldLabel"/>
+                                <input type="text" value="" id="searchProd" style="margin-left:10px;"/>  
+                            </apex:panelGroup> 
+                    
+                             <apex:selectList id="profiliPickList" value="{!listProfSelCrea}" multiselect="true" style="margin-left:20px;" styleClass="boldLabel">
+                                               <apex:selectOptions value="{!listProfCrea}"/>
+                                               <apex:actionSupport event="onchange" action="{!changeProfCrea}" />
+                             </apex:selectList>
+                              <apex:outputLabel value="Valori disponibili"  styleClass="boldLabel"/>
+                                                    <apex:outputLabel value="Valori selezionati" styleClass="boldLabel"/>
+                                
+                                                    <apex:outputPanel id="availableProdContainer" />
+                                                    <apex:outputPanel id="selectedProdContainer" />
+                             <apex:repeat value="{!l.lProfCrea}" var="lp" >
+                                <apex:panelGrid columns="2" style="margin-left:20px;" >
+                                   <apex:inputcheckBox value="{!lp.selected}" />
+                                   <apex:outputLabel value="{!lp.nomeProfilo}" styleClass="boldLabel"/>
+                                </apex:panelGrid>
+                             </apex:repeat>-->
+                             
+                            <br/><br/>
+                            <apex:outputText value="Blocco creazione" style="font-size:8pt;font-weight: bold"/>
+                            <br/>
+                            
+                            <apex:panelGrid columns="2" style="margin-left:20px;">
+                                <apex:pageBlockSection >
+                                    <apex:pageblocksectionItem >                  
+                                        <apex:outputLabel value="Dal"  styleClass="boldLabel"/>
+                                        <apex:inputField value="{!l.AbMDN.Z_BloccoCreazioneDa__c}" />
+                                    </apex:pageblocksectionItem>
+                                               
+                                    <apex:pageblocksectionItem >
+                                        <apex:outputLabel value="Al" styleClass="boldLabel" style="margin-left:10px;"/>
+                                        <apex:inputField value="{!l.AbMDN.Z_BloccoCreazioneA__c}" />
+                                    </apex:pageblocksectionItem>
+                                </apex:pageBlockSection>
+                            </apex:panelGrid>
+                        </div>
+                        
+                        <div><!-- style="position: absolute;margin-top: -316px;margin-left: 550px;" -->
+                    
+                            <apex:outputText value="Profili abilitati all' erogazione" style="font-size:8pt;font-weight: bold;margin-left:80px;"/><br/><br/>
+                            <c:MultiselectPicklist leftLabel="Profili disponibili" leftOptions="{!l.tuttiProfEroga}"
+                                                rightLabel="Profili selezionati" rightOptions="{!l.lProfErog}" size="5" width="150px"/>
+                            <!--<apex:panelGroup >
+                                    <apex:outputLabel value="{!$Label.Cerca}" styleClass="boldLabel"/>
+                                    <input type="text" value="" id="searchProd2" style="margin-left:10px;"/>  
+                                </apex:panelGroup>
+                        
+                                <apex:selectList id="profiliPickList2" value="{!listProfSelEroga}" multiselect="true" style="margin-left:20px;" styleClass="boldLabel">
+                                           <apex:selectOptions value="{!listProfErog}"/>
+                                           <apex:actionSupport event="onchange" action="{!changeProfCrea}" />
+                                </apex:selectList>
+                                
+                                <apex:panelGrid columns="2" style="margin-left:20px;">
+                                  
+                                    <apex:outputLabel value="Valori disponibili"  styleClass="boldLabel"/>
+                                    <apex:outputLabel value="Valori selezionati" styleClass="boldLabel"/>
+                
+                                    <apex:outputPanel id="availableProdContainer2" />
+                                    <apex:outputPanel id="selectedProdContainer2" />
+                                </apex:panelGrid>
+                                
+                                <apex:repeat value="{!l.lProfCrea}" var="lp" >
+                                    <apex:panelGrid columns="2" style="margin-left:20px;" >
+                                       <apex:inputcheckBox value="{!lp.selected}" />
+                                       <apex:outputLabel value="{!lp.nomeProfilo}" styleClass="boldLabel"/>
+                                    </apex:panelGrid>
+                                </apex:repeat>-->
+                            <br/><br/>
+                            <apex:outputText value="Blocco erogazione" style="font-size:8pt;font-weight: bold;margin-left:90px;"/><br/>
+                            <div>
+                            
+                                <apex:panelGrid columns="2">
+                                   <apex:pageBlockSection >
+                                                      <apex:pageblocksectionItem >
+                                                        <apex:outputLabel value="Dal"  styleClass="boldLabel" style="margin-left:132px;"/>
+                                                        <apex:inputField value="{!l.AbMDN.Z_BloccoErogazioniDa__c}"  />
+                                                        </apex:pageblocksectionItem>
+                                                        <apex:pageblocksectionItem >
+                                                        <apex:outputLabel value="Al" styleClass="boldLabel" style="margin-left:10px;" />
+                                                        <apex:inputField value="{!l.AbMDN.Z_BloccoErogazioniA__c}" />
+                                                        </apex:pageblocksectionItem>
+                                   </apex:pageBlockSection>
+                                </apex:panelGrid>
+                                <div>
+                                    <apex:outputpanel >
+                                        <apex:outputLabel value="Permetti anno successivo" for="check" styleClass="boldLabel"
+                                                            style="color: #4A4A56;font-weight:bold;margin-left:23px;"/>
+                                        <apex:inputCheckBox id="check" value="{!l.AbMDN.Z_PermettiAnnoSuccessivo__c}" style="" styleClass="boldLabel"/>
+
+                                        <!--BICSWITCHON-->
+                                        <apex:outputLabel value="Blocco fatturato" for="check" styleClass="boldLabel"
+                                                          style="color: #4A4A56;font-weight:bold;margin-left:23px;"/>
+                                        <apex:inputCheckBox id="checkBloc" value="{!l.AbMDN.Blocco_fatturato__c}" style="" styleClass="boldLabel"/>
+
+
+                                        <apex:outputLabel value="Mesi chiusura" for="mesi" styleClass="boldLabel"
+                                                            style="color:#4A4A56;font-weight:bold;margin-left:355px;"/>  
+                                        <apex:inputField id="mesi" value="{!l.AbMDN.Z_MesiBloccoPeriodo__c}" style="margin-left:5px;" styleClass="boldLabel"/>
+                                    </apex:outputpanel>
+                                </div> 
+                            
+                            </div>
+                        </div>
+                    </div>
+                </apex:repeat> 
+            </div>
+        </apex:pageBlock>
+    </apex:form>
+    
+    <script type="text/javascript">
+        $(function() {
+        
+            /*$("ul.tabs").tabs("div.panes > div");*/
+            $("ul.tabs").tabs("div.panes > div", {tabs: 'li',  initialIndex: {!numtab} }
+                            );
+        }); 
+    </script>
+</apex:page>

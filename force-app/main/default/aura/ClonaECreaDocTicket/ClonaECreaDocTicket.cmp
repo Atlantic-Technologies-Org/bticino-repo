@@ -1,0 +1,35 @@
+<!--
+ - Created by gvitanza on 18/09/2020.
+ -->
+
+<aura:component description="ClonaECreaDoc" controller="ClonaCaso" implements="force:lightningQuickAction,force:hasRecordId">
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="isChanged" type="Boolean" default="true"/>
+    <aura:attribute name="visualizza" type="Boolean" default="false"/>
+    <aura:attribute name="checkProfile" type="Boolean" default="false"/>
+
+    <aura:attribute name="value0" type="String" />
+
+    <aura:handler name="init" value="{! this }" action="{! c.init }"/>
+    <aura:handler name="change" value="{! v.value0 }" action="{! c.enableButton }"/>
+
+    <aura:if isTrue="{!!v.checkProfile}">
+        <div class="slds-m-top_small">Non sei abilitato a usare questa funzionalità!</div>
+    </aura:if>
+        
+   	<aura:if isTrue="{!v.visualizza}">
+
+            <c:PicklistValues sObjectName="Case" fieldName="Documentazione__c" label="Tipo Documentazione" value="{!v.value0}" multiPicklist="true" isMobile="false" required="false"/>
+            <!-- <lightning:dualListbox name="types"
+                                    label= "Tipo documentazione"
+                                    sourceLabel="Disponibili"
+                                    selectedLabel="Selezionati"
+                                    options="{!v.tipo}"
+                                    onchange="{! c.enableButton }"
+                                    value="{!v.selectedValues}"
+             /> -->
+        <div class="slds-float_right slds-m-top_small">
+            <lightning:button variant="brand" label="Crea doc" title="Crea doc" disabled="{!v.isChanged}" onclick="{!c.handleClick}"/>
+        </div>
+   </aura:if>
+</aura:component>

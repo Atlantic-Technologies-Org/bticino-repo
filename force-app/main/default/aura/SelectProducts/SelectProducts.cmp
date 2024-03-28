@@ -1,0 +1,20 @@
+<aura:component  controller="RichiestaAllestimentoController">
+    <!-- handlers -->
+	<aura:handler name="init" action="{!c.init}" value="{!this}" />
+    
+    <!-- attributes -->
+    <aura:attribute name="richiestaId" type="String" />
+    <aura:attribute name="allestimento" type="Z_AllestimentoPV__c" />
+    <aura:attribute name="products" type="Object[]" />
+    <aura:attribute name="prodottiAllestimentoMap" type="Object" />
+    <aura:attribute name="prodottiAllestimento" type="Z_ProdottoAllestimento__c[]" />
+    <aura:attribute name="prodottiAllestimentoToDelete" type="Z_ProdottoAllestimento__c[]"/>
+    <aura:attribute name="tipologiaAllestimento" type="String" />
+    
+    <div class="slds-grid slds-wrap">
+        <aura:iteration items="{!v.products}" var="product">
+            <c:ProductImg prodottiAllestimentoMap="{! v.prodottiAllestimentoMap}" prodottiAllestimento="{!v.prodottiAllestimento}" prodottiAllestimentoToDelete="{!v.prodottiAllestimentoToDelete}" product="{! product}" />
+        </aura:iteration>
+	</div>
+	
+</aura:component>

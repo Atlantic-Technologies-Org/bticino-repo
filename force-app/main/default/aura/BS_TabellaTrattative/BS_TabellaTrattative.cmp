@@ -1,0 +1,85 @@
+<!--
+  @Component Name     : BS_TabellaTrattative.cmp
+  @Description        :
+  @Author             : eclemente
+  @Group              :
+  @Last Modified By   : eclemente
+  @Last Modified On   : 2019-5-15 14:45:23
+  @Modification Log   :
+  ==============================================================================
+  Ver         Date                     Author      		      Modification
+  ==============================================================================
+  1.0    2019-5-15 14:41:29   eclemente     Initial Version
+-->
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="BS_GeneraTrattativa" >
+	<!--START ATTRIBUTi-->
+	<aura:attribute name="recordId" type="Id" />
+	<aura:attribute name="opty" type="Opportunity" />
+    <aura:attribute name="trattativeList" type="Trattativa__c[]" />
+    <aura:attribute name="righeTrattativeList" type="Z_Righe_MDN__c[]" />
+    <aura:attribute name="step" type="Integer" />
+	<aura:attribute name="motivoSpesaMap" type="List" />
+	<aura:attribute name="tipoTrattativaMap" type="List" />
+	<aura:attribute name="modalitaRecuperoMap" type="List" />
+	<aura:attribute name="trattativeAndRigheList" type="List" />
+	<aura:attribute name="prodottoNameMap" type="SObject" />
+	<aura:attribute name="motiviSpesaByRT" type="List" />
+
+	<!--END ATTRIBUTI-->
+	<!--START HANDLER-->
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+	<!--END HANDLER-->
+
+	<table class="slds-table slds-table_bordered slds-table_fixed-layout slds-max-medium-table_stacked-horizontal slds-m-vertical_small slds-wrap">
+		<thead>
+	        <tr class="slds-p-vertical_small">
+				<th class="slds-text-title_caps" scope="col" width="14%">
+					<div aria-label="dynamicTruncate" title="Nome">Nome</div>
+				</th>
+	           <th class="slds-text-title_caps" scope="col" colspan="2"  width="18%">
+	                <div aria-label="dynamicTruncate" title="Periodo di competenza">Periodo di competenza</div>
+	            </th>
+	           	<th class="slds-text-title_caps" scope="col"  width="11%">
+	                <div aria-label="dynamicTruncate" title="Motivo Spesa">Motivo Spesa</div>
+	            </th>
+				<th class="slds-text-title_caps" scope="col" width="12%">
+                    <div aria-label="dynamicTruncate" title="Sede invio MO NC EX">Sede invio MO NC EX</div> <!--BICSWITCHON-->
+                </th>
+				<th class="slds-text-title_caps" scope="col" width="12%">
+					<div aria-label="dynamicTruncate" title="Rivendita">Rivendita</div>
+				</th>
+				<!--  BICSWITCHON 17/07/2020-->
+				<th class="slds-text-title_caps" scope="col" width="9%">
+					<div aria-label="dynamicTruncate" title="Motivo delcontributo">Motivo del<br/>contributo</div>
+				</th>
+				<th class="slds-text-title_caps" scope="col"  width="6%">
+					<div aria-label="dynamicTruncate" title="Cumulare">Da <br/>Cumulare</div>
+				</th>
+				<!--  BICSWITCHON 17/07/2020-->
+				<th class="slds-text-title_caps" scope="col"  width="5%">
+	                <div aria-label="dynamicTruncate" title="Valida Sedi">Valida<br/>Sedi</div>
+	            </th>
+	            <!--<th class="slds-text-title_caps" scope="col" width="6%">
+	                <div aria-label="dynamicTruncate" title="Sconto Merce">Sconto<br/>Merce</div>
+	            </th> BICSWITCHON POC2-->
+	            <th class="slds-text-title_caps" scope="col"  width="7%">
+                    <div aria-label="dynamicTruncate" title="Prezzo Netto">Applica a <br/>Prezzo Netto</div>
+	            </th>
+				<th class="slds-text-title_caps" scope="col"  width="6%">
+					<div aria-label="dynamicTruncate" title="Prezzo Netto">In <br/> Approv.</div>
+			   </th>
+	        </tr>
+	    </thead>
+		<tbody>
+
+			<aura:iteration items="{!v.trattativeAndRigheList}" var="objectItem">
+				 <c:BR_RigaTabellaTrattative motiviSpesaByRT = "{!v.motiviSpesaByRT}" trattativaAndRigheList="{!objectItem}" tipoTrattativaMap="{!v.tipoTrattativaMap}" modalitaRecuperoMap="{!v.modalitaRecuperoMap}" opty="{!v.opty}" prodottoNameMap="{!v.prodottoNameMap}" />
+			</aura:iteration>
+
+		</tbody>
+	</table>
+
+
+
+</aura:component>

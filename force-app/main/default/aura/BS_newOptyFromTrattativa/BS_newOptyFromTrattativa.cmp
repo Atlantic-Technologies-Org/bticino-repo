@@ -1,0 +1,79 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="BS_OverrideNewTrattativa">
+	<aura:html tag="style">
+        .slds-modal__container {
+	        width : 80% !important;
+	        max-width : 80% !important;
+			height: 80% !important;
+    		min-height: 600px !important;
+
+        }
+
+		.slds-modal__content{
+			height : 100% !important;
+		}
+    </aura:html>
+	<aura:attribute name="disButton" type="Boolean" default="false" />
+	<aura:attribute name="speedRt" type="String" />
+	<aura:attribute name="stringErrorMessage" type="String" />
+	<aura:attribute name="step" type="Integer"/>
+    <aura:attribute name="closeDateOpty" type="String"/>
+    <aura:attribute name="opty" type="Opportunity" default="{'sobjectType':'Opportunity'}"/>
+	<aura:attribute name="trattativa4Opty" type="Trattativa__c" />
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="change" value="{!v.trattativa4Opty}" action="{!c.doInit}"/>
+	<aura:if isTrue="{!v.disButton}">
+		<center> <lightning:spinner alternativeText="Loading" size="large"/></center>
+	</aura:if>
+	<aura:if isTrue="{!v.stringErrorMessage}">
+		<ui:message title="Ricontrollare i seguenti campi" severity="error" closable="false">{!v.stringErrorMessage}</ui:message>
+	</aura:if>
+	<lightning:recordEditForm onload="{!c.onLoadDoNothing}" onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}" objectApiName="Opportunity" onerror="{!c.handleError}" aura:id="myRecordOptyForm">
+
+		<div class="slds-grid slds-grid_pull-padded slds-wrap slds-m-top_medium">
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<lightning:inputField fieldName="Name" value="{!v.trattativa4Opty.Descrizione__c}" disabled="true" />
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<lightning:inputField fieldName="StageName" value="Negoziazione" disabled="true" />
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<div class="slds-text-body_small">Account Name</div>
+				<lightning:input type="text" value="{!v.trattativa4Opty.Cliente__r.Name}" disabled="true" />
+				<!--lightning:inputField fieldName="AccountId" value="{!v.trattativa4Opty.Cliente__c}" disabled="true" /-->
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+
+				<div class="slds-text-body_small customRequired">Periodo al</div>
+				<ui:inputDate aura:id="closeDateInput" value="{!v.opty.CloseDate}" displayDatePicker="true" format="dd-MM-yyyy"/>
+				<!--lightning:input type="date"  value="{!v.opty.CloseDate}" aura:id="closeDateInput" /-->
+
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<lightning:inputField fieldName="Mercato__c"  aura:id="mercato"  />
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<lightning:inputField fieldName="Cantiere_citta__c" />
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<lightning:inputField fieldName="Cantiere_provincia__c"  />
+			</div>
+			<div class="slds-col slds-col_padded slds-size_1-of-1 slds-medium-size_1-of-2">
+				<lightning:inputField fieldName="Cantiere_Nazione__c"  />
+			</div>
+			<div class="slds-col_padded slds-size_1-of-1 slds-align_absolute-center">
+				<br/>
+			</div>
+			<div class="slds-col_padded slds-size_1-of-1 slds-align_absolute-center">
+				<lightning:button variant="brand" label="Chiudi" onclick="{!c.closeAction}" />
+				<!--lightning:button variant="brand" label="Indietro" onclick="{!c.goToTrattativa}" /-->
+              	<lightning:button variant="brand" label="Salva" type="submit" disabled="{!v.disButton}" onclick="{!c.clickSubmit}"/>
+			</div>
+		</div>
+		<aura:if isTrue="{!v.stringErrorMessage}">
+			<ui:message title="Ricontrollare i seguenti campi" severity="error" closable="false">{!v.stringErrorMessage}</ui:message>
+		</aura:if>
+		<lightning:navigation aura:id="navServiceOpty"/>
+	</lightning:recordEditForm>
+
+</aura:component>

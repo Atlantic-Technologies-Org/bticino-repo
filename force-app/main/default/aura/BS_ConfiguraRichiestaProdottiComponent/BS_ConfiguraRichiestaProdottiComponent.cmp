@@ -1,0 +1,79 @@
+<aura:component controller="BS_ConfiguraRichiestaProdotti" access="global" >
+
+    <!-- attributi -->
+    <aura:attribute name="viewComponent" type="Integer" default="2"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="qta" type="Integer"/>
+    <aura:attribute name="oProductList" type="Product2[]"/>  <!--lista dei prodotti selezionati -->
+    <aura:attribute name="resultFromWsList" type="Object[]"/>  <!--lista dei prodotti selezionati -->
+    <aura:attribute name="from1to2" type="Boolean"/>
+	<aura:attribute name="utility" type="Utility__c"/>
+
+    <!-- handlers-->
+  	<!--aura:handler name="init" value="{!this}" action="{!c.doInit}"/-->
+    <aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+        <table aria-label="responsiveTableConfProd">
+			<thead>
+				<tr class="slds-p-vertical_small">
+
+
+					<th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Nome">Nome</div>
+					</th>
+                    <th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Codice Prodotto">Codice Prodotto</div>
+					</th>
+                    <th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="Quantità">Quantità</div>
+					</th>
+                    <th class="slds-text-title_caps" scope="col">
+						<div aria-label="dynamicTruncate" title="QTA Confezione">QTA Confezione</div>
+					</th>
+
+				</tr>
+			</thead>
+            <tbody>
+                <aura:iteration items="{!v.oProductList}" var="objectItem">
+					<tr class="slds-p-vertical_large">
+						<th data-label="Nome" scope="row" >
+							<div aria-label="dynamicTruncate" title="{!objectItem.Name}">{!objectItem.Name}</div>
+						</th>
+						<th data-label="Codice prodotto" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.ProductCode}">{!objectItem.ProductCode}</div>
+						</th>
+						<th data-label="Quantità" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.qtaToSet}">
+                                <lightning:input type="number" name="input2" label="" value="{!objectItem.qtaToSet}" maxlength="{!v.utility.NegoziazioneMaxQuantity__c}"/></div>
+						</th>
+                        <th data-label="QTA Confezione" scope="row" >
+							<div aria-label="dynamicTruncate"  title="{!objectItem.Z_Quantit_confezione__c}">{!objectItem.Z_Quantit_confezione__c}</div>
+						</th>
+					</tr>
+			    </aura:iteration>
+
+                <!--aura:iteration items="{!v.oProductList}" var="product">
+                <tr class="slds-hint-parent">
+                    <th data-label="Nome Prodotto" scope="row">
+                    <div class="slds-truncate" title="Nome Prodotto"><a href="javascript:void(0);" tabindex="-1">{!product.Name}</a></div>
+                    </th>
+                    <td data-label="Codice Prodotto">
+                    <div class="slds-truncate" title="Codice Prodotto">{!product.ProductCode}</div>
+                    </td>
+                    <td data-label="Quantità">
+                    <div class="slds-truncate" title="Quantità">
+                         <lightning:input type="number" name="input2" label="" value="{!product.Z_Quantit_confezione__c}"/>
+                    </div>
+                    </td>
+                </tr>
+            </aura:iteratio-->
+            </tbody>
+        </table>
+
+
+
+
+
+</aura:component>

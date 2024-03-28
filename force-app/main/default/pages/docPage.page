@@ -1,0 +1,109 @@
+<apex:page controller="DocumentazioneController" tabstyle="Z_FatturaMensileCAT__c">
+
+    <apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet>
+    </apex:actionStatus>
+    
+    <apex:form id="theForm">
+        <apex:pageMessages />
+        <apex:actionFunction name="notes" action="{!checkFlag}" reRender="theForm" status="status"/>
+        <apex:pageBlock id="listBlock">
+        <apex:panelGrid cellpadding="2" cellspacing="2" columns="2" width="100%" bgcolor="#e3e3d7">
+            <apex:outputPanel >
+            <apex:image value="{!$Resource.icon_invoice}" width="30"/>
+            <apex:outputText value="Dettaglio fattura mensile" style="position:absolute;margin-top:6px;margin-left:20px;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+            </apex:outputPanel>
+            <!--<apex:outputPanel >
+            <apex:commandLink action="{!saveAll}" >
+                <apex:image value="{!$Resource.icon_save}" width="30" title="CONFERMA" style="float:right;"/>
+            </apex:commandLink>
+            </apex:outputPanel>-->
+            <apex:commandLink action="{!closePage}" >
+                <apex:image value="{!$Resource.icon_close}" width="30" title="CHIUDI" style="float:right;"/>
+            </apex:commandLink>
+        </apex:panelGrid>
+        <br/>
+        <apex:pageBlockSection columns="2">
+            <apex:outputField value="{!fattura.Name}"/>
+            <!--
+                //23/12/2011:ABorsani: formattazione in rosso dello stato "Documentazione incompleta" 
+                <apex:outputField value="{!fattura.Z_Stato__c}" />  
+            -->
+            <apex:pageBlockSectionItem >
+                <apex:outputLabel value="{!$ObjectType.Z_RigheFatturaCAT__c.Fields.Z_Stato__c.Label}"/>
+                <apex:outputText value="{!fattura.Z_Stato__c}" style="{!IF(fattura.Z_Stato__c='Documentazione Incompleta','color:red;font-weight:bold','')}" /> 
+            </apex:pageBlockSectionItem>
+            
+            <apex:outputField value="{!fattura.Z_Importo_Inter_Spese__c }"/>
+            <apex:outputField value="{!fattura.Z_ImportoTotale__c}"/>
+            <apex:outputField value="{!fattura.Z_Mod_Amministrativi__c}"/>
+            <apex:outputField value="{!fattura.Z_Spesa__c}"/>
+        </apex:pageBlockSection>
+        
+        <br/>
+        
+        <apex:panelGrid cellpadding="2" cellspacing="2" columns="2" width="100%" bgcolor="#e3e3d7">
+            <apex:outputPanel >
+            <apex:image value="{!$Resource.icon_invoice}" width="30"/>
+            <apex:outputText value="Gestione documentazione" style="position:absolute;margin-top:6px;margin-left:20px;font-size:16px;font-weight:bold;text-align:center;color:black"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+            <apex:commandLink action="{!saveAll}" rendered="{!!readOnly}">
+                <apex:image value="{!$Resource.icon_save}" width="30" title="CONFERMA" style="float:right;"/>
+            </apex:commandLink>
+            </apex:outputPanel>
+            <!--<apex:commandLink action="{!closePage}" >
+                <apex:image value="{!$Resource.icon_close}" width="30" title="CHIUDI" style="float:right;"/>
+            </apex:commandLink>-->
+        </apex:panelGrid>
+        <apex:panelGrid cellpadding="2" cellspacing="2" columns="2" width="100%" bgcolor="#f8d19c" rendered="{!IF(!allCheck && !readOnly, true, false)}">
+            <apex:outputPanel >
+            <apex:image value="{!$Resource.icon_warning}" width="30"/>
+            <apex:outputText value="Attenzione: premendo salva la pre-fattura passerà allo stato Documentazione Incompleta" style="position:absolute;margin-top:6px;margin-left:20px;font-size:12px;font-weight:bold;text-align:center;color:black"/>
+            </apex:outputPanel>
+        </apex:panelGrid>
+        
+        <apex:pageBlockTable value="{!moduli}" var="m">
+            <apex:column width="30">
+            <apex:facet name="header">
+                <apex:outputPanel rendered="{!!readOnly}">
+	                <apex:commandLink action="{!selectAll}" status="status" rendered="{!!allCheck}" reRender="theForm">
+	                    <apex:image value="{!$Resource.icon_valid}" width="20" title="SELEZIONA TUTTI"/>
+	                </apex:commandLink>
+	                <apex:commandLink action="{!deselectAll}" status="status" rendered="{!allCheck}" reRender="theForm">
+	                    <apex:image value="{!$Resource.icon_invalid}" width="20" title="DESELEZIONA TUTTI"/>
+	                </apex:commandLink>
+                </apex:outputPanel>
+            </apex:facet>
+                <apex:inputCheckbox value="{!m.riga.Z_SF_Selected__c}" onchange="notes()" disabled="{!readOnly}"/>
+            </apex:column>
+            <!-- 
+                //23/12/2011:ABorsani: commentata in quanto non più richiesta 
+                <apex:column value="{!m.modulo.Name}"/>  
+            -->
+            <apex:column headerValue="Numero Intervento" width="50px">
+                <apex:outputText value="{!m.modulo.Z_Num_Intervento_Man__c}"/>
+            </apex:column>
+            <apex:column headerValue="Intervento" >
+                <apex:outputLink value="{!'/' & m.modulo.Id}" target="_blank">{!m.modulo.Name}</apex:outputLink>
+            </apex:column>
+            <apex:column headerValue="Tipo intervento">
+                <apex:outputText value="{!m.modulo.Z_Tipo_Intervento__c}"/>
+            </apex:column>
+            <apex:column value="{!m.riga.Z_TotaleInterventi__c}"/>
+            <apex:column value="{!m.riga.Z_Importo_ModAmm__c}"/>
+            <apex:column value="{!m.riga.Z_Spese_Int__c}"/>
+            <apex:column value="{!m.modulo.Z_Garanzia__c}"/>
+            <!-- //23/12/2011:ABorsani: formattazione in rosso delle note -->
+            <apex:column headerValue="Note" style="color:red;font-weight:bold;" >
+                <apex:inputField value="{!m.riga.Z_Note__c}" rendered="{!IF(!m.riga.Z_SF_Selected__c && !readOnly, true, false)}" style="color:red;font-weight:bold;" />
+                <apex:outputField value="{!m.riga.Z_Note__c}" rendered="{!IF(m.riga.Z_SF_Selected__c || readOnly, true, false)}" />
+            </apex:column>
+            
+        </apex:pageBlockTable>
+        </apex:pageBlock>
+        
+    </apex:form>    
+</apex:page>

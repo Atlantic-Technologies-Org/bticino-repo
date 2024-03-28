@@ -1,0 +1,86 @@
+<apex:component controller="InvitoCorsiUtentePortale" access="global" language="it-IT">
+    <apex:attribute name="CampaignMemberId" type="String" description="Campaign Member ID" assignTo="{!cmid}"  />
+    <html>
+    <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      <meta name="format-detection" content="telephone=no" />
+      <meta name="viewport" content="width=device-width" />
+      <title>Invito promozione</title>
+      <style type="text/css">
+        #outlook a,body{padding:0}.ExternalClass div,.ExternalClass font,.ExternalClass p,.ExternalClass span,.ExternalClass td,ExternalClass,img{line-height:100%}body,p{margin:0}body{text-align:center;font-size:15px;line-height:19px;font-family:Helvetica,Arial,sans-serif;-webkit-text-size-adjust:none;-ms-text-size-adjust:none}.ExternalClass,.ReadMsgBody{width:100%}table,td{mso-table-lspace:0;mso-table-rspace:0}img{border:0;height:auto;outline:0;-ms-interpolation-mode:bicubic}.appleLinks a{color:#000;text-decoration:none;}
+      </style>
+    </head>
+    <body bgcolor="#FFFFFF" style="-webkit-font-smoothing: antialiased; -webkit-text-size-adjust: none;height: 100%; margin: 0; padding: 0;">
+      <table align="center" cellpadding="0" cellspacing="0" border="0" style="max-width: 590px;margin:0 auto;padding:0;">
+        <tr>
+          <td>
+            <!--[if (gte mso 9)|(IE)]>
+            <table width="590" align="center" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <![endif]-->
+            <table align="center" cellpadding="20" cellspacing="0" border="0" style="width:100%;max-width: 550px;margin:0 auto;">
+              <tr>
+                <td style="background:#ededed;"></td>
+              </tr>
+              <tr>
+                <td style="text-align:left;">
+                  <!--<apex:image url="{!$Resource.MyBticino}" style="margin:0;padding:0;" alt="BTicino" />-->
+                  <apex:image id="theImage" value="https://c.cs84.content.force.com/servlet/servlet.ImageServer?id=015D00000010OQE&oid=00D5E0000008iZy" style="margin:0;padding:0;" alt="BTicino" />
+                  <br />
+                  <br />
+                  <p style="font-size:24px;line-height:27px;">
+                    Invito promozione
+                  </p>
+                  <hr />
+                </td>
+              </tr>
+              <tr>
+                <td style="text-align:left;">
+                  <p>
+                    <span style="color:#ea6721;font-size:23px;line-height:27px;">{!campaign.Name}</span>
+                    <br />
+                      <br /> Buongiorno,<br /> sono lieto di informarla della promozione in corso  <strong>{!campaign.Name}</strong>, valida fino a  &nbsp;<apex:outputText value="{0, date,dd'/'MM'/'yyyy}"> <apex:param value="{!campaign.EndDate}" /> </apex:outputText>.
+                      <br />
+                     
+                  
+                    <br />
+                    <br />Per prendere visione della promozione,  cliccare il link e inserire le proprie credenziali <a name="link" href="{!$Setup.Utility__c.URL_Promo__c& '?service=' & urlencode($Setup.Utility__c.Z_IAMRedirectUrlConf__c) & '&userId=' & CampaignMember.Z_MemberId__c}">link</a>
+                    <br />
+                    <br />Per rimanere aggiornato su  tutte le iniziative di BTicino, la invito a visitare il sito  <a name="bticinoLink" href="{!$Setup.Utility__c.URL_Lista_Promo__c}">MyBTicino</a>
+                    <br /> 
+                    <br />Cordiali saluti
+                    <br /><apex:outputText value="{!$User.FirstName}"></apex:outputText>  &nbsp;
+                    <apex:outputText value="{!$User.LastName}"></apex:outputText> 
+                     
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td style="background:#ededed;color:#000000;text-align:left;">
+                  <p class="appleLinks" style="margin:0;font-size:13px;line-height:18px;">
+                    Per qualsiasi questione legata all’account, per favore <a href="http://professionisti.bticino.it/contatti" title="Contattaci" style="text-decoration:underline" >contattaci</a> o telefona al numero verde 800 837 035 dal lunedì al venerdì 08:30 - 18:30.
+                    <br />Attenzione: per favore non rispondere a questa email perché è stata generata da un servizio automatico.
+                  </p>
+                  <hr />
+                  <p class="appleLinks" style="margin:0;font-size:12px;line-height:18px;">
+                    BTicino Spa • Viale Borri 231, 21100 Varese • Capitale sociale 98.800.000 i.v. • R.I. Varese e C.F. 10991860155 • R.E.A. Varese 237038 • P.I. 10991860155 • ©2016 BTicino S.p.A.
+                  </p>
+                  <br/>
+                </td>
+              </tr>
+            </table>
+            <!--[if (gte mso 9)|(IE)]>
+                  </td>
+                </tr>
+              </table>
+            <![endif]-->
+          </td>
+        </tr>
+      </table>
+      <div style="display:none; white-space:nowrap; font:15px courier; line-height:0;">
+        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+      </div>
+    </body>
+    </html>
+</apex:component>

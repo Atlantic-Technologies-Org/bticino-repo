@@ -1,0 +1,226 @@
+<aura:component controller="BS_GeneraTrattativa">
+	<!--START ATTRIBUTi-->
+	<aura:attribute name="isMassive" type="Boolean" default="false"/>
+	<aura:attribute name="atLeast1NegArt" type="Boolean"/>
+	<aura:attribute name="isPN" type="Boolean"/>
+	<aura:attribute name="isNegArt" type="Boolean"/>
+	<aura:attribute name="isVD" type="Boolean" />
+	<aura:attribute name="rigaWrapper" type="object" />
+	<aura:attribute name="tipoTrattativaSelected" type="String" />
+	<aura:attribute name="checkAll" type="Boolean" />
+	<aura:attribute name="checkAllPN" type="Boolean" />
+	<aura:attribute name="checkAllNPN" type="Boolean" />
+	<aura:attribute name="selectedRecord" type="Object" default="{}" description="Use,for store SELECTED sObject Record"/>
+	<aura:attribute name="selectedAccountFromConf" type = "Account" default="{}" />
+	<aura:attribute name="selectedCampaignFromConf" type = "Campaign" default="{}" /><!--BICSWITCHON POC4 Promozione-->
+	<aura:attribute name="selectedAccount" type="Account" default="{}" description="Use,for store SELECTED sObject Record"/>
+	<aura:attribute name="selectedRigheList" type="SObject[]" /> <!--lista righe wrapper selezionate per la modifica massiva-->
+	<!--lista righe wrapper selezionate per la modifica massiva-->
+	<aura:attribute name="righeList" type="List" /> <!--lista righe wrapper COMPLETA-->
+	<aura:attribute name="ttAndMrList" type="List" />
+	<aura:attribute name="ttList" type="List" />
+	<aura:attribute name="mrList" type="List" />
+	<aura:attribute name="disabledCheck" type="Boolean" default = "false"/>
+	<aura:attribute name="blockSetGG" type="Boolean" default = "false"/>
+
+	<aura:attribute name="disableScontoBase" type="Boolean" default="false" />
+	<aura:attribute name="disableMargin" type="Boolean" default="false" />
+	<aura:attribute name="disableNettoIQ" type="Boolean" default="false" />
+
+	<aura:attribute name="is08" type="Boolean" default="false" />
+	<aura:attribute name="is12" type="Boolean" default="false" />
+	<aura:attribute name="backFromFuture" type="Boolean" />
+	<aura:attribute name="righeTipoTrat" type="SObject[]" />
+
+	<aura:attribute name="loaded" type="Boolean" default="true" />
+	<aura:attribute name="selectedCampaign" type="Campaign" default="{}"/>
+	<aura:attribute name="selectedRecordCamp" type="Object" default="{}" />
+	<aura:attribute name="recuperoList" type="String[]" />				<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="nettoIQList" type="String[]" />				<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="scontoBaseList" type="String[]" />			<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="infoIndex" type="Integer" /> 					<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="saveRecupero" type="Decimal" />				<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="saveNettoIQ" type="Decimal" />				<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="saveScontoBase" type="Decimal" />				<!-- BICSWITCHON 16/07/2020-->
+	<aura:attribute name="tipoTrattativaPrecedente" type="String" />	<!-- BICSWITCHON 20/07/2020-->
+	<aura:attribute name="isMobile" type="Boolean" />
+	<aura:attribute name="rtOpty" type="String" /><!-- /*BICSWITCHON POC3 fidelizzazione*/-->
+	<!--END ATTRIBUTi-->
+	<!--START HANDLER-->
+
+	<aura:handler name="change" value="{!v.selectedRigheList}" action="{!c.verifyRowErrors}"/>
+
+	<!--<aura:handler name="change" value="{!v.selectedAccount}" action="{!c.setGG}"/>-->
+	<aura:handler name="change" value="{!v.selectedRecord}" action="{!c.setGG}"/>
+	<aura:handler name="change" value="{!v.selectedCampaign}" action="{!c.setPromozione}"/><!--BICSWITCHON POC4 Promo-->
+
+	<aura:handler name="change" value="{!v.rigaWrapper}" action="{!c.setGGfromConf}"/>
+	<aura:handler name="change" value="{!v.rigaWrapper.tipoTrattativa}" action="{!c.changePicklistValues}"/>
+	<aura:handler name="change" value="{!v.checkAllNPN}" action="{!c.changeCheckAll}"/>
+	<aura:handler name="change" value="{!v.checkAllPN}" action="{!c.changeCheckAll}"/>
+	<!--aura:handler name="change" value="{!v.rigaWrapper.tipoTrattativa}" action="{!c.ricaricaModalitaRecupero}"/-->
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<!--END HANDLER-->
+	<aura:registerEvent name="recalculateRecupero" type="c:recalculateRecupero"/><!--Segnalazione 159B MRicotta-->
+
+	<tr class="slds-p-vertical_large" aura:id="rowTr">
+		<th data-label="Seleziona" scope="row" >
+
+			<ui:inputCheckbox aura:id="checkbox"
+							  name="{!v.rigaWrapper}"
+							  change="{!c.checkBoxEvent}"
+							  class="{!if(or(v.rtOpty=='Vendita_al_banco',v.rtOpty=='Promo'),'slds-color__background_gray-8','')}"
+							  disabled="{!or(or(v.disabledCheck,v.rtOpty=='Vendita_al_banco' ),v.rtOpty=='Promo')}"
+			/><!--BICSWITCHON POC4 aggiunto il controllo su vendita al banco e Promo-->
+		</th>
+		<th data-label="Articolo/Famiglia" scope="row" >
+			<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.prodottoCodice+' - '+v.rigaWrapper.prodottoName}">
+				<ui:outputText value="{!v.rigaWrapper.prodottoCodice}"/><br/>
+				<ui:outputText value="{!v.rigaWrapper.prodottoName}"/>
+			</div>
+		</th>
+		<aura:if isTrue="{!v.isPN}">
+			<th data-label="Prezzo Netto" scope="row" >
+
+				<lightning:input  type="checkbox" checked="{!v.rigaWrapper.isPN}" disabled="true"/>
+
+			</th>
+
+			<th data-label="Quantità" scope="row" >
+				<lightning:input type="number" name="qta" variant="label-hidden"  value="{!v.rigaWrapper.qta}" onchange="{!c.ricalcolaNettoIQ}" aura:id="qtaOli" disabled="{!v.rigaWrapper.promoKitTemplateTO}"/>
+
+			</th>
+		</aura:if>
+		<!--aura:if isTrue="{!!v.isPN}"-->
+		<th data-label="Netto IQ" scope="row" >
+			<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.nettoIQ}"> <!-- //BICSWITCHON 17/07/2020 disabled="{!v.isPN}" modified disabled -->
+				<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa!='01'}">
+				<lightning:input type="number" value="{!v.rigaWrapper.nettoIQ}" formatter="decimal" step="any" maximumFractionDigits="4" minimumFractionDigits="4" variant="label-hidden"  required="true" disabled="{!or(v.rigaWrapper.isPN,v.disableNettoIQ)}"/>
+					<aura:set attribute="else">
+						<lightning:input type="number" value="{!v.noValue}" formatter="decimal" step="any" maximumFractionDigits="4" minimumFractionDigits="4" variant="label-hidden"  required="true" disabled="true"/>
+					</aura:set>
+				</aura:if>
+			</div>
+		</th>
+		<!--/aura:if-->
+		<th data-label="Sconto Base %" scope="row" >
+			<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.scontoBase}"> <!-- //BICSWITCHON 17/07/2020 disabled="{!v.isPN}" added disabled -->
+				<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa!='01'}">
+					<lightning:input type="number" value="{!v.rigaWrapper.scontoBase}" step="0.01" formatter="decimal" variant="label-hidden" required = "true" maximumFractionDigits="2" minimumFractionDigits="2"  disabled="{!v.disableScontoBase}" />
+
+					<aura:set attribute="else">
+						<lightning:input type="number" value="{!v.noValue}" formatter="decimal" step="any" maximumFractionDigits="4" minimumFractionDigits="4" variant="label-hidden"  required="true" disabled="true"/>
+					</aura:set>
+				</aura:if>
+			</div>
+		</th>
+		<!--aura:if isTrue="{!v.isPN}">
+            <th data-label="Sconto Promo" scope="row" >
+                <div aria-label="dynamicTruncate" title="{!v.rigaWrapper.scontoPromo}">
+                    <lightning:formattedNumber value="{!v.rigaWrapper.scontoPromo}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2" disabled="true"/>
+                </div>
+            </th>
+        </aura:if-->
+		<th data-label="Sconto finale %" scope="row" >
+
+			<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.scontoFinale}">
+				<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa!='01'}">
+					<lightning:formattedNumber value="{!v.rigaWrapper.scontoFinale}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2" disabled="true"/>
+
+					<aura:set attribute="else">
+						<lightning:formattedNumber value="{!v.noValue}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2" disabled="true"/>
+					</aura:set>
+				</aura:if>
+
+
+			</div>
+		</th>
+		<th data-label="Sconto Extra %" scope="row" >
+
+			<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.scontoExtra}" >
+				<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa!='01'}">
+					<lightning:formattedNumber value="{!v.rigaWrapper.scontoExtra}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2" disabled="true"/>
+
+					<aura:set attribute="else">
+						<lightning:formattedNumber value="{!v.noValue}" formatter="decimal" variant="label-hidden"  maximumFractionDigits="2" minimumFractionDigits="2" disabled="true"/>
+					</aura:set>
+				</aura:if>
+			</div>
+		</th>
+		<aura:if isTrue="{!v.isPN}">
+			<th data-label="Margine GG" scope="row" >
+				<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.margineGG}" >
+					<lightning:input type="number" value="{!v.rigaWrapper.margineGG}" step="0.01" formatter="decimal" variant="label-hidden" maximumFractionDigits="2" minimumFractionDigits="2"  disabled="{!or(v.disableMargin,or(v.rtOpty=='Vendita_al_banco',v.rtOpty == 'Promo'))}" />
+				</div>
+			</th>
+		</aura:if>
+		<!--aura:if isTrue="{!!v.isVD}"-->
+		<!--BICSWITCHON POC4 -->
+		<th data-label="Promozione" scope="row" >
+			<div style="{!if(or(v.rtOpty=='Promo',v.rtOpty=='Vendita_al_banco'),'pointer-events: none; opacity: 0.6','')}">
+				<c:BS_InputLookupComponent isMobile="{!v.isMobile}" recordId="{!v.rigaWrapper.promozioneId}" labelString=""
+										   idAccount="{!v.rigaWrapper.accountId}"
+											objectType="Campaign" selectedCampaign="{!v.selectedCampaign}"
+											idCampagna="{!v.rigaWrapper.promozioneId}" selectedRecord="{!v.selectedRecordCamp}"/>
+			</div>
+		</th>
+		<th data-label="GG" scope="row" >
+
+			<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa=='12'}"> <!--v.is08 aggiunto e poi eliminato -->
+				<lightning:input type="search" class="slds-lookup labelRed" disabled="true" variant="label-hidden" />
+			</aura:if>
+			<div style="{!if(or(v.rtOpty=='Vendita_al_banco',v.rtOpty=='Promo'),'pointer-events: none; opacity: 0.6','')}">
+				<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa!='12'}"> <!--v.is08 aggiunto e poi eliminato -->
+					<c:BS_InputLookupComponent isMobile="{!v.isMobile}" recordId="{!v.rigaWrapper.ggId}" labelString=""
+											   objectType="Account" selectedAccount="{!v.selectedAccount}"
+											   selectedRecord='{!v.selectedRecord}' accountMacrocatFilters="GG" />
+				</aura:if>
+			</div>
+		</th>
+		<!--/aura:if-->
+		<th data-label="Tipo Trattativa" scope="row" >
+
+			<lightning:select name="selectTipoTrattativa"  aura:id="selectTipoTrattativa" class="label-hidden" variant="label-hidden" value="{!v.rigaWrapper.tipoTrattativa}" onchange="{!c.ricaricaModalitaRecupero}" disabled="{!or(v.rtOpty=='Vendita_al_banco',v.rtOpty == 'Promo')}"><!--BICSWITCHON POC4 aggiunto il controllo su vendita al banco e promo-->
+				<aura:iteration items="{!v.rigaWrapper.tipiTrattativaMap}" var="item" >
+					<option text="{!item.key}" value="{!item.value}" selected="{!item.selected}"/>
+				</aura:iteration>
+			</lightning:select>
+		</th>
+		<th data-label="Modalità Recupero" scope="row" >
+
+			<lightning:select name="selectModalitaRecupero"  aura:id="selectModalitaRecupero" class="label-hidden" variant="label-hidden" value="{!v.rigaWrapper.modalitaRecupero}" disabled="{!or(v.rtOpty=='Vendita_al_banco',v.rtOpty == 'Promo')}"><!--BICSWITCHON POC4 aggiunto il controllo su vendita al banco e promo-->
+				<aura:iteration items="{!v.rigaWrapper.modalitaRecuperoMap}" var="item" >
+					<option text="{!item.key}" value="{!item.value}" selected="{!item.selected}" />
+				</aura:iteration>
+			</lightning:select>
+		</th>
+		<!--aura:if isTrue="{!!v.isVD}">
+            <th data-label="Sconto GG" scope="row" >
+                <div aria-label="dynamicTruncate" title="{!v.rigaWrapper.scontoGG}">
+                    <lightning:input type="number"  variant="label-hidden" step="0.01" formatter="decimal" value="{!v.rigaWrapper.scontoGG}" maximumFractionDigits="2" minimumFractionDigits="2" disabled="true" />
+                </div>
+            </th>
+        </aura:if-->
+		<!--aura:if isTrue="{!!v.isPN}"-->
+		<th data-label="Recupero" scope="row" >
+			<div aria-label="dynamicTruncate" title="{!v.rigaWrapper.recupero}" class="slds-grid">
+				<!-- BICSWITCHON 16/07/2020  added two lightning input and removed formattedNumber-->
+				<aura:if isTrue="{!and(v.rigaWrapper.prodottoName == 'QMC SU COMMESSA',or(and(v.rigaWrapper.tipoTrattativa=='06',v.rigaWrapper.modalitaRecupero == 'MR02'),and(v.rigaWrapper.tipoTrattativa=='11',v.rigaWrapper.modalitaRecupero == 'MR00')))}">
+					<lightning:input type="number" value="{!v.rigaWrapper.recGGCom}" step="0.0001" formatter="decimal" variant="label-hidden" required = "true" maximumFractionDigits="4" minimumFractionDigits="4" disabled="true" />
+					<aura:set attribute="else">
+						<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa!='01'}">
+							<lightning:input type="number" value="{!v.rigaWrapper.recupero}" step="0.0001" formatter="decimal" variant="label-hidden" required = "true" maximumFractionDigits="4" minimumFractionDigits="4" disabled="true"  />
+						</aura:if>
+					</aura:set>
+				</aura:if>
+				<aura:if isTrue="{!v.rigaWrapper.tipoTrattativa=='01'}">
+					<lightning:input type="number" value="{!v.rigaWrapper.recuperoEditable}" step="0.0001" formatter="decimal" variant="label-hidden" required = "true" maximumFractionDigits="4" minimumFractionDigits="4" disabled="{!and(v.rigaWrapper.scontoFidelizzazione!=null,v.rigaWrapper.scontoFidelizzazione>0)}" />
+					<lightning:icon iconName="utility:user" size="x-small" title="Recupero calcolato con sconto fidelizzazione" class="{!if(and(v.rigaWrapper.scontoFidelizzazione!=null,v.rigaWrapper.scontoFidelizzazione>0),'slds-p-left_x-small slds-align_absolute-center','slds-hide')}"/>
+				</aura:if>
+			</div>
+		</th>
+		<!--/aura:if-->
+	</tr>
+
+</aura:component>

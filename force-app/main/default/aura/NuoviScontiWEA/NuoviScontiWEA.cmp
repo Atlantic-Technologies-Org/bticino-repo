@@ -1,0 +1,24 @@
+<!--
+ - Created by ftrapani on 11/12/2019.
+ -->
+
+<aura:component description="NuoviScontiWEA" implements="force:hasRecordId,force:lightningQuickAction" access="global">
+
+    <aura:html tag="style">
+        .slds-modal__container {
+            width : 80% !important;
+            max-width : 80% !important;
+            height: 100% !important;
+        }
+
+<!--
+        .slds-modal__content {
+            height: 80% !important;
+            max-height: 80% !important;
+        }
+-->
+    </aura:html>
+
+    <iframe src="{! '/apex/ScontiGG_Crea?idAccount=' + v.recordId }" frameBorder="0" id="idIframe" style="position: fixed; height: 70%; width: 95%;"/>
+
+</aura:component>

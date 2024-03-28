@@ -1,0 +1,121 @@
+<apex:page standardController="Z_RichiestaPreventivo__c"
+	extensions="RichiestaPrev_registraFeedback" id="thePage">
+
+	<script type="text/javascript">
+	/*
+		function showFlagCommerciale(idCbx){
+		
+		
+			var sel = document.getElementById(idCbx);
+			var idFlagBase='thePage:theForm:pb:pbOff:';
+			
+			var index = idCbx.replace(idFlagBase,'').substring(0,1);
+
+			if(sel.value=="{!$Label.Excluding}"){
+				document.getElementById(idFlagBase+index+':flgComm').style.display = 'none';
+				document.getElementById(idFlagBase+index+':lblFlgComm').style.display = 'none';
+			}else{
+				document.getElementById(idFlagBase+index+':flgComm').style.display = '';
+				document.getElementById(idFlagBase+index+':lblFlgComm').style.display = '';
+			}
+		}
+	*/
+	</script>
+
+	<apex:sectionHeader title="Registrazione Feedback {!$ObjectType.Z_RichiestaPreventivo__c.Label & ' ' & Z_RichiestaPreventivo__c.Name}" />
+
+	<apex:actionStatus id="statusLoading">
+		<apex:facet name="start">
+			<c:enhancedActionStatus borderColor="#336699" borderSize="1"
+				height="50px" width="120px" ImageUrl="{!$Resource.Loading}"
+				messageStyle="color:black;font-size:8pt;font-weight:bold;"
+				BackColor="white" />
+		</apex:facet>
+	</apex:actionStatus>
+
+	<apex:pageMessages />
+
+	<apex:form id="theForm">
+
+		<apex:pageBlock id="pb">
+			<apex:pageBlockButtons location="bottom">
+				<apex:commandButton value="Conferma Feedback"
+					action="{!confermaFeedback}" rendered="{!!lockFeedback}" />
+				<apex:commandButton value="Esci"
+					action="{!URLFOR($Action.Z_RichiestaPreventivo__c.View,richPrev.Id)}"  immediate="true" />
+			</apex:pageBlockButtons>
+
+			<!-- 
+			<table cellspacing="0" cellpadding="5px" border="0" width="100%" style="text-align:center">
+				<tr>
+					<td> 
+						<apex:outputLabel value="Seleziona feedback" style="margin-right:5px" />
+						<apex:selectList value="{!selStato}" multiselect="false" size="1" disabled="{!lockFeedback}">
+							<apex:selectOptions value="{!listSelStato}" />
+							<apex:actionSupport event="onchange" rerender="theForm" status="statusLoading" />
+						</apex:selectList>
+				<br/>
+						<apex:inputField value="{!richPrev.Z_Motivo__c}" rendered="{!selStato=='Persa'}" />
+					</td>
+				</tr>
+			</table>  
+			-->
+			
+			<apex:pageBlockSection columns="1">
+			
+				<apex:pageBlockSectionItem >
+					<apex:outputLabel value="Seleziona feedback" style="margin-right:5px" />
+					<apex:actionRegion >
+						<apex:selectList value="{!selStato}" multiselect="false" size="1" disabled="{!lockFeedback}">
+							<apex:selectOptions value="{!listSelStato}" />
+							<apex:actionSupport event="onchange" rerender="theForm,thePage:theForm:pb:pbOff" status="statusLoading" action="{!caricaOfferte}" />
+						</apex:selectList>
+					</apex:actionRegion>
+				</apex:pageBlockSectionItem>
+				
+				<apex:inputField value="{!tmpRichPrev.Z_Motivo__c}" rendered="{!selStato=='Persa'}" required="true" /> <!-- style="width:100%;"  -->
+				
+				<apex:outputField value="{!offQuadri.Z_FeedbackCliente__c}" rendered="{!showFeedbackOff}" />
+				
+			</apex:pageBlockSection>
+			
+			<apex:pageBlockTable value="{!listCustOff}" var="custOff" id="pbOff" rendered="{!selStato=='Richiesta Revisione'}">
+				<apex:column >
+					<apex:facet name="header">
+						Seleziona
+					</apex:facet>
+					
+					<apex:selectRadio id="radioBtnStatus" value="{!custOff.selectedVal}"  ><!-- onChange="showFlagCommerciale(this.id);" -->
+						<apex:selectOptions id="offStatus" value="{!custOff.listSelOpt}" />
+						<!-- <apex:actionSupport event="onchange" rerender="theForm,thePage:theForm:pb:pbOff" 
+											status="statusLoading" />
+						 -->
+					</apex:selectRadio> 
+					
+					<!-- 
+					<apex:inputCheckbox value="{!custOff.off.Z_RevisioneComm__c}" id="flgComm">
+						<apex:outputLabel id="lblFlgComm" value="{!$Label.OnlyCommercial}" />
+					</apex:inputCheckbox>
+					 -->
+					 
+				</apex:column>
+				<apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Name.Label}">
+					 <apex:outputLink value="{!URLFOR($Action.Z_Offerta__c.View,custOff.off.Id)}"
+					 				  rendered="{!!ISBLANK(custOff.off.Id)}" target="_blank">
+					 	{!custOff.off.Name}
+					 </apex:outputLink>
+				</apex:column>
+				<apex:column headerValue="{!$ObjectType.Z_Offerta__c.Fields.Z_Motivo__c.Label}">
+					
+					<div class="requiredInput">
+						<div class="requiredBlock"></div>
+						<apex:inputField value="{!custOff.off.Z_Motivo__c}" style="width:100%;" />
+					</div>
+				</apex:column>
+				
+			</apex:pageBlockTable>
+			
+		</apex:pageBlock>
+	</apex:form>
+
+</apex:page>

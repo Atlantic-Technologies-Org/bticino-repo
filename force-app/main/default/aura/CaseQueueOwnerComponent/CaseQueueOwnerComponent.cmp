@@ -1,0 +1,82 @@
+<!--
+ - Created by mmarinelli on 22/09/2020.
+ -->
+
+<aura:component description="CaseQueueOwnerComponent"
+                controller="CaseQueueOwnerController"
+                implements="lightning:availableForFlowScreens,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"> <!---->
+
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="ticket" type="Case" />
+
+    <aura:attribute name="ownerFirst" type="String" default=""/>
+    <aura:attribute name="listOwner" type="String[]" />
+    <aura:attribute name="servizio" type="String" default=""/>
+
+    <aura:attribute name="picklistValues" type="List"/>
+    <aura:attribute name="showButton" type="Boolean" default="false" />
+
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+<!--
+    <lightning:card >
+        <aura:set attribute="title">
+        </aura:set>
+        <aura:set attribute="actions">
+            <aura:if isTrue="{!v.showButton}">
+                    <lightning:buttonGroup>
+                        <lightning:button variant="neutral" label="Salva" onclick="{!c.salva}" disabled="{!v.ownerFirst==''}"/>
+                    </lightning:buttonGroup>
+            </aura:if>
+        </aura:set>
+        <lightning:layout horizontalAlign="spread" verticalAlign="start" >
+            <lightning:layoutItem flexibility="auto"  size="6">
+                <c:PicklistValues  picklistValues="{!v.picklistValues}" label="Coda" value="{!v.ownerFirst}" isMobile="true" required="true"/>
+            </lightning:layoutItem>
+        </lightning:layout>
+    </lightning:card>
+-->
+<!--
+    <div class=" slds-grid slds-grid-align-center slds-m-top_medium">
+        <div class="slds-size_1-of-2">
+            <lightning:layout horizontalAlign="spread" verticalAlign="start" >
+                <lightning:layoutItem flexibility="auto"  size="6">
+                    <c:PicklistValues  picklistValues="{!v.picklistValues}" label="Coda" value="{!v.ownerFirst}" isMobile="true" required="true"/>
+                </lightning:layoutItem>
+            </lightning:layout>
+        </div>
+        <div class="slds-size_1-of-2 slds-grid_vertical-align-center">
+            <lightning:button variant="brand" label="Salva" onclick="{!c.salva}" disabled="{!v.ownerFirst==''}"/>
+        </div>
+    </div>
+-->
+    <!--<aura:if isTrue="{!v.servizio != 'Chiusura Anomala'}">-->
+
+        <lightning:layout horizontalAlign="spread" verticalAlign="start" >
+            <lightning:layoutItem flexibility="auto"  size="6">
+                <c:PicklistValues  picklistValues="{!v.picklistValues}" label="Coda" value="{!v.ownerFirst}" isMobile="true" required="true"/>
+            </lightning:layoutItem>
+        </lightning:layout>
+        <aura:if isTrue="{!v.showButton}">
+            <div class="slds-col slds-size_1-of-1 mt5 slds-clearfix">
+                <!--<div class="slds-float_left">-->
+                <div class="slds-align_absolute-center slds-m-top_medium">
+                    <lightning:button variant="brand" label="Salva" onclick="{!c.salva}" disabled="{!v.ownerFirst==''}"/>
+                </div>
+            </div>
+        </aura:if>
+    <!--</aura:if>-->
+    <!--<aura:if isTrue="{!v.servizio == 'Chiusura Anomala'}">
+        <ui:message title="Per il servizio selezionato, non esiste nessuna coda di assegnazione" severity="error" closable="false"></ui:message>
+    </aura:if>-->
+
+
+
+
+
+
+
+
+</aura:component>

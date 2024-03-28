@@ -1,0 +1,234 @@
+<apex:page standardController="Z_RichiestaReso__c" extensions="StampaRichReso" renderAs="{!isPDF}" applyBodyTag="false" applyHtmlTag="false" showHeader="false"> <!-- renderAs="PDF"-->
+    <html>
+        <head>
+
+          <!-- Latest compiled and minified CSS -->
+            <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous" />
+
+            <!-- Optional theme -->
+            <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous" />
+            <apex:stylesheet value="{! $Resource.StampaRichResoCss }" />
+        </head>
+        <body>
+
+            <apex:pageMessages />
+            <div class="container logo">
+                <apex:image alt="logo" title="logo" value="{!$Resource.Logo_BT_stampa}" />
+            </div>
+            <div class="container divTableHeader">
+                <p style="margin: 10px 0 0 !important;">Autorizzazione reso</p>
+                <table class="tableHeader">
+                    <thead>
+                        <tr>
+                            <td>Documento N.</td>
+                            <td>Data</td>
+                            <td>Stato reso</td>
+                            <td>Area</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{! richiestaReso.Name }</td>
+                            <td>{! dateToday }</td>
+                            <td>{! richiestaReso.Z_Stato__c }</td>
+                            <td>{! richiestaReso.Z_RegionTitolare__c }</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="container divTableFrom">
+                <div style="min-height: 20px; width: 100%; display: block;">
+                    <div style="width: 50%; display: block; float: left;">
+                        <div style="display: inline-block;"><span>Da:</span></div>
+                        <div style="display: inline-block;"><span>{! richiestaReso.Z_RegionalManager__r.Name }</span></div>
+                    </div>
+                    <div style="display: block; width: 50%; float: right;">
+                        <div style="display: inline-block;float: left;"><span>a:</span></div>
+                        <div style="display: inline-block;float: right; width: 95%;"><span>{! sedeMagazzino.Z_Sede__c } {! sedeMagazzino.Z_Indirizzo__c }, {! sedeMagazzino.Z_Cap__c } {! sedeMagazzino.Z_Localita__c } ({! sedeMagazzino.Z_Provincia__c }) - {! sedeMagazzino.Z_Nazione__c }</span></div>
+                    </div>
+                </div>
+
+                <div style="min-height: 20px; width: 100%; display: block;">
+                    <div style="min-height: 20px; width: 50%; display: inline-block; float: left;">
+
+                    </div>
+                    <div style="min-height: 20px; width: 50%; display: inline-block; float: right;">
+                        <div><span>P.c. : Reparto resi</span></div>
+                    </div>
+                </div>
+
+                <div style="min-height: 20px; width: 100%; display: block;">
+                    <div style="min-height: 20px; display: inline-block; width: 50%; float: left;">
+
+                    </div>
+                    <div style="width: 50%; display: inline-block; float: right;">
+                        <div><span>P.c. : Amministrazione/Ufficio Clienti</span></div>
+                    </div>
+                </div>
+            </div>
+            <hr></hr>
+            <div class="container divTableMotive">
+                <table class="tableMotive">
+                    <tbody>
+                        <tr>
+                            <td style="vertical-align: top;">Ritiro merce per </td>
+                            <td style="text-align: left; width: 100%;">{! richiestaReso.Z_Causale__c }</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="container divTableDetails">
+                <p>Preghiamo {! sedeMagazzino.Z_Sede__c } di procedere per il cliente:</p>
+                <table class="tableDetailsUp">
+                    <tbody>
+                        <tr>
+                            <td style="vertical-align: top;">Codice cliente</td>
+                            <td style="text-align: left;">{! richiestaReso.Z_CodiceCliente__c }</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align: top;">Ragione sociale</td>
+                            <td style="text-align: left;">{! richiestaReso.Z_Cliente__r.Name }</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align: top;">Indirizzo</td>
+                            <td style="text-align: left; width: 100%;">{! richiestaReso.Z_IndirizzoCliente__c }</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="{! IF(ritiroCliente == true, 'display: visible;', 'display: none;')}">
+                    <p>Al ritiro della merce secondo i seguenti dati:</p>
+                    <table class="tableDetailsBottom" >
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: top;">Destinazione</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_CodiceDestinazione__c }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Ragione sociale</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_Cliente__r.Name }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Rif. c/o cliente</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_Nominativo__r.Name}</td>
+
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Indirizzo</td>
+                                <td style="text-align: left; width: 100%;">{! richiestaReso.Z_IndirizzoCliente__c }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Telefono</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_TelefonoNominativo__c }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Fax</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_FaxCliente__c }</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="{! IF(ritiroCliente == true, 'display: none;', 'display: visible;')}">
+                    <p>Al ritiro della merce secondo i seguenti dati:</p>
+                    <table class="tableDetailsBottom" >
+                        <tbody>
+                            <tr>
+                                <td style="vertical-align: top;">Ragione sociale</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_RagSocialeRitiroMerce__c }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Rif. c/o cliente</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_RiferimentoCliente__c}</td>
+
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Indirizzo</td>
+                                <td style="text-align: left; width: 100%;">{! richiestaReso.Z_Via__c } {! richiestaReso.Z_CAP__c } {! richiestaReso.Z_Localita__c } {! richiestaReso.Z_Provincia__c }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Telefono</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_TelefonoNoRitiro__c }</td>
+                            </tr>
+                            <tr>
+                                <td style="vertical-align: top;">Fax</td>
+                                <td style="text-align: left;">{! richiestaReso.Z_Fax__c }</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="container divNB">
+                    <p style="margin: 4px 0 0 0 !important;">N.B. la merce è disponibile al ritiro/deve essere ritirata il {! dataRitiro }</p><!-- {! dateRitiro }-->
+                </div>
+            </div>
+            <div class="container divNote">
+                <table class="tableNote">
+                    <tr>
+                        <td style="vertical-align: top; text-align: left; font-weight: bold;">Note:</td>
+                        <td style="vertical-align: center; text-align: left; width: 100%;">{! richiestaReso.Z_Note__c }</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="container divTableBottom">
+                <table class="tableBottom">
+                    <thead>
+                        <tr>
+                            <th>Valore (€)</th>
+                            <th>Abbattimento</th>
+                            <th>N. bolla cliente</th>
+                            <th>Data bolla cliente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{! richiestaReso.Z_ImportoLordo__c }</td>
+                            <td>{! richiestaReso.Z_Abbattimento__c }</td>
+                            <td>{! richiestaReso.Z_BollaCliente__c }</td>
+                            <td>{! dataBolla }</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="container divSignature">
+                <table class="tableSignature">
+                    <thead>
+                        <tr>
+                            <td style="width: 50%; text-align: center">Approvato da:</td>
+                            <td style="width: 50%; text-align: center">in data:</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="width: 50%; text-align: center">{! richiestaReso.Z_RegionalManager__r.Name } </td>
+                            <td style="width: 50%; text-align: center">{! dateApproval }</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="container" style="{!IF(richiestaReso.Z_TipoReso__c=='Commerciale DIY','display: visible;','display: none;')}">
+                <p>Condizioni generali di reso</p>
+              <table class="tableDetailsBottom" >
+                    <tbody>
+                        <tr>
+                            <td>
+                              Si allega al presente modulo, per Vostra presa visione e conferma, la lista degli articoli e le quantità oggetto di reso.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Il valore dell'accredito è meramente indicativo e può essere soggetto a variazione da parte della nostra amministrazione.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Vi ricordiamo che nel caso in cui siano resi articoli non inclusi nella lista allegata, essi saranno considerati come resi, trattenuti dalla scrivente. Sugli stessi inoltre verrà applicata una percentuale di abbattimento pari al 99,9%. Anche l'eventuale eccedenza di quantità consegnata rispetto a quanto indicato nella lista allegata, articolo per articolo, sarà soggetta al medesimo trattamento.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+            <!-- Latest compiled and minified JavaScript -->
+            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+        </body>
+    </html>
+</apex:page>

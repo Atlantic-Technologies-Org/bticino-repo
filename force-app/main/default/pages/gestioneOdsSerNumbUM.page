@@ -1,0 +1,138 @@
+<apex:page docType="html-5.0" standardController="Z_OrdineServizio__c" extensions="GestioneOdsSerNumbUM" id="thisPage" lightningStylesheets="true">
+    
+    <apex:sectionHeader title="Ordine di Servizio: {!ods_Orig.Name}" subtitle="Modifica Serial Number"/>
+	
+	<script>
+    	// 20150615:SAanastasi:OdS per contratti UM
+		function checkAll(cb) {
+			var inputElem = document.getElementsByTagName("input");
+			for (var i = 0; i < inputElem.length; i++) {
+				if (inputElem[i].id.indexOf("checkedone") != -1) {
+					inputElem[i].checked = cb.checked;
+				}	
+			}
+			
+			for (var i = 0; i < inputElem.length; i++) {
+				if (inputElem[i].id.indexOf("salesprice") != -1) {
+					inputElem[i].disabled = !cb.checked;
+				}	
+			}
+			
+			calcSelectedProductJS();
+		}
+		
+		function clearCB() {
+			var inputElem = document.getElementsByTagName("input");
+			for (var i = 0; i < inputElem.length; i++) {
+				if (inputElem[i].id.indexOf("checkedall") != -1) {
+					inputElem[i].checked = false;
+					
+				}	
+			}
+		} 
+		
+		function disableSalesPrice(salespriceID, serviceID) {
+			var value = document.getElementById(serviceID).checked;
+			document.getElementById(salespriceID).disabled = !value;
+			//console.log('serviceID: ' + serviceID  + ' ' + value);
+			//console.log('salespriceID: ' + salespriceID + ' ' + !value);
+		}
+		
+		function selectProd(salespriceID, serviceID) {
+			//console.log('*** salespriceID: ' + salespriceID);
+			//console.log('*** serviceID: ' + serviceID);
+			var value = document.getElementById(serviceID).checked;
+			document.getElementById(salespriceID).disabled = !value;
+			
+			calcSelectedProductJS();
+		}
+		
+		function disableButton(serviceID, buttonID) {
+			//console.log('serviceID: ' + serviceID);
+			//console.log('buttonID: ' + buttonID);
+			var value = document.getElementById(serviceID).textContent;
+			if (value == 'UM - Contratti') {
+				document.getElementById(buttonID).style.visibility = 'visible';
+			} else {
+				document.getElementById(buttonID).style.visibility = 'hidden';
+			}
+		} 
+		//   
+	</script>
+	
+    <apex:form id="theForm">
+    	
+    	<apex:actionFunction name="calcSelectedProductJS" action="{!calcSelectedProduct}" rerender="relatedProducts"/>
+    	
+    	<apex:pageBlock title="" mode="edit" id="block">
+    		<apex:pageMessages rendered="{!errorShow}" id="theMessage"/>
+        	<apex:pageMessage id="errorPanel" strength="2" title="{!errorTitle}" summary="{!errorMessage}" severity="{!errorSeverity}" rendered="{!errorShow}" />
+       
+	        <apex:pageBlockButtons >
+	            <apex:commandButton action="{!save}" value="Salva"/>
+	            <apex:commandButton action="{!cancel}" value="Annulla"/>
+	        </apex:pageBlockButtons>
+       
+        	<apex:pageBlockSection id="pbsInfoContr" title="Dettagli" columns="2" showHeader="true">
+	            <apex:pageBlockSectionItem id="pbsiTipoOds">
+	                <apex:outputLabel value="Tipo di servizio" />
+	                <apex:outputField value="{!ods_Orig.Z_TipoServizio__c}" id="tipoOds"/>
+	            </apex:pageBlockSectionItem>
+	            <apex:pageBlockSectionItem id="pbsiArtBT">
+	                <apex:outputLabel value="Articolo BT" />
+	                <apex:outputField value="{!ods_Orig.Z_Prodotto_BT__c}" id="artBT"/>
+	            </apex:pageBlockSectionItem> 
+	            <apex:pageBlockSectionItem id="pbsiSN">
+	                <apex:outputLabel value="Serial Number" />
+	                <!-- 20150615:SAnastasi:OdS per Contratti UM:add verifica SN -->
+	                <apex:outputpanel >
+		            	<apex:inputField value="{!ods_Orig.Z_Serial_Number__c}" id="serNum" />
+		            	<apex:commandButton id="btnCheckSN" action="{!productsFromSerialNumber}" reRender="relatedProducts" value="Verifica Serial Number" /> 
+	            	</apex:outputpanel>
+	            	<!--  -->
+	            </apex:pageBlockSectionItem> 
+	            	<script>
+						disableButton('{!$Component.block.pbsInfoContr.pbsiTipoOds.tipoOds}', '{!$Component.block.pbsInfoContr.pbsiSN.btnCheckSN}');
+					</script>       
+        	</apex:pageBlockSection>
+        
+        	<!-- 20150615:SAnastasi:OdS per Contratti UM:add verifica SN -->
+	    	<apex:outputPanel id="relatedProducts">
+	    		<div style="margin-top:10px;margin-bottom:5px;margin-left:20px;margin-right:20px;font-size:91%;font-weight:bold;color:#4a4a56;">
+	    			<apex:outputLabel value="Servizi Disponibili" rendered="{!IF(productList.size > 0, true, false)}"/>
+	    		</div>
+	    		<div style="margin-top:5px;margin-bottom:10px;margin-left:20px;margin-right:20px;">	
+		        	<apex:pageBlockTable id="rp_table" value="{!productList}" var="p" rendered="{!IF(productList.size > 0, true, false)}">
+		         		<apex:column id="cb_column" > 
+		         			<apex:facet name="header"> 
+								<apex:inputCheckbox id="checkedall" onclick="checkAll(this)" />
+							</apex:facet>
+							<apex:inputCheckbox id="checkedone" value="{!p.selected}" onclick="selectProd('{!$Component.salesprice}', '{!$Component.checkedone}')" />
+		         		</apex:column>
+			         	<apex:column >
+			         		<apex:facet name="header">Servizio</apex:facet>
+			         		<apex:outputText value="{!p.product.Name}"/>
+			         	</apex:column>
+			         	<apex:column >
+			         		<apex:facet name="header">Codice Servizio</apex:facet>
+			         		<apex:outputText value="{!p.product.ProductCode}"/>
+			         	</apex:column>
+			         	<apex:column >
+			         		<apex:facet name="header">Prezzo di Listino</apex:facet>
+			         		<apex:outputText value="{!p.UnitPrice}"/>
+			         	</apex:column>
+			         	<apex:column >
+			         		<apex:facet name="header">Prezzo di Vendita</apex:facet>
+			         		<apex:input type="number" value="{!p.SalesPrice}" id="salesprice" />
+							<script>
+								disableSalesPrice('{!$Component.salesprice}', '{!$Component.checkedone}');
+							</script>
+			         	</apex:column>
+		      		</apex:pageBlockTable>
+	      		</div>
+	    	</apex:outputPanel>  	
+        	<!--  -->
+    	</apex:pageBlock>
+    </apex:form>
+         
+</apex:page>

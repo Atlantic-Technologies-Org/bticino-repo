@@ -1,0 +1,31 @@
+<apex:page controller="SelezionaFunzioneImpianti" tabStyle="Z_MH_Funzioni_Impianti__c" id="thePage">
+    <apex:sectionHeader title="Seleziona Funzioni Impianti" subtitle="{!subTitle}"/>
+
+    <apex:outputPanel id="panelRisultati">  
+        <apex:form id="theForm2">
+            <apex:pageBlock title="Seleziona Funzioni" mode="edit" id="theBlock2">
+                    <apex:actionStatus id="statusRicerca" startText="Ricerca in corso..."/>
+                    <apex:actionStatus id="statusSalvataggio">
+                    <apex:facet name="start">
+                        <c:enhancedActionStatus BackColor="#efefef" borderColor="#336699" borderSize="1" height="50px" width="120px" ImageUrl="{!$Resource.Loading}" Message="Salvataggio in corso..." messageStyle="color:black;font-size:8pt;font-weight:bold;"/>
+                        </apex:facet>
+                    </apex:actionStatus>
+                    <apex:pageBlockButtons >
+                        <apex:commandButton action="{!cancel}" value="Indietro"/>
+                        <apex:commandButton action="{!save}" value="Salva" reRender="thePage:panelRisultati" status="statusSalvataggio" disabled="{!isError}"/>
+                    </apex:pageBlockButtons>
+                    
+                    <apex:pageMessages rendered="true" id="theMessage"/>   
+                    
+                    <apex:pageblockTable value="{!customFunz}" var="cf">
+                        <apex:column headerValue="Funzionalità"><apex:inputCheckbox value="{!cf.selezionato}" id="theCheckbox"/>
+                            {!cf.funz.Name}
+                        </apex:column>
+                        <apex:column headerValue="Tipo Impianto">{!cf.funz.Z_Tipo_Impianto__c}</apex:column> 
+                    </apex:pageblockTable>
+                    
+            </apex:pageBlock>
+        </apex:form>
+    </apex:outputPanel> 
+                         
+</apex:page>

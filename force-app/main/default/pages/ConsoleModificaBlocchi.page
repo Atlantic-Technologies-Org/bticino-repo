@@ -1,0 +1,151 @@
+<apex:page id="thePage" controller="ConsoleModificaBlocchi" sidebar="false">
+<style>
+	.word_wrap{
+	
+	    white-space: pre-wrap; /* css-3 */
+	    /* white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+	    /* white-space: -pre-wrap; /* Opera 4-6 */
+	    /* white-space: -o-pre-wrap; /* Opera 7 */
+	    word-wrap: break-word; /* Internet Explorer 5.5+ */
+	    border-bottom:1px solid;
+		padding:5px;
+		background-color:#DGDGDG;
+		text-align:center;
+	}
+	
+</style>
+
+<apex:actionStatus id="status">
+   <apex:facet name="start">
+       <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0"
+       					height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+   </apex:facet>
+</apex:actionStatus>
+
+<apex:form id="theForm">
+
+	<apex:pagemessages />
+		<apex:pageBlock id="listBlock" tabStyle="Z_BloccoMDN__c">
+		
+			<apex:panelGrid cellpadding="2" cellspacing="2" columns="2" width="100%" bgcolor="#e3e3d7">
+			
+	            <apex:outputPanel >
+		            <apex:image value="{!$Resource.icon_tariffa}" width="30"/>
+		            <apex:outputText value="Elenco Blocchi MDN" style="position:absolute;margin-top:6px;margin-left:20px;font-size:16px;
+		            													font-weight:bold;text-align:center;color:black"/>
+	            </apex:outputPanel>
+	            
+	            <apex:outputPanel >
+		            <apex:commandLink action="{!saveAll}"  status="status" rerender="theForm">
+		            	<apex:image value="{!$Resource.icon_save}" width="30" title="SALVA" />
+		            	<apex:commandLink action="{!closePage}" >
+		            		<apex:image value="{!$Resource.icon_close}" width="30" title="CHIUDI" style="margin-left:20px;"/>
+		            	</apex:commandLink>
+		            </apex:commandLink>
+	        	</apex:outputPanel>
+	        	
+	        </apex:panelGrid>
+       
+        	<table  style="border:1px solid;width:100%;" cellpadding="3px" cellspacing="0">
+				<thead>
+					<tr>
+						<th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_MDN__c.Label}</th>
+						<th class="word_wrap">{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_ModalitaRecupero__c.Label}</th>
+						<th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_PermettiAnnoSuccessivo__c.Label}</th>
+						<th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneDa__c.Label}</th>	
+						<th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoCreazioneA__c.Label}</th>	
+						<th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoErogazioniDa__c.Label}</th>	
+						<th class="word_wrap" >{!$ObjectType.Z_Abilitazioni_MDN__c.Fields.Z_BloccoErogazioniA__c.Label}</th>	
+					</tr>
+				</thead>
+				<tr>
+		 			<td style="padding:5px;vertical-align: middle; text-align: center;"/>
+		 			<td style="padding:5px;vertical-align: middle; text-align: center;"/>
+		 			
+		 			<td style="padding:5px;vertical-align: middle; text-align: center;">
+		 				<apex:panelGrid columns="2" >
+							<apex:inputField value="{!abil.Z_PermettiAnnoSuccessivo__c}" />
+							<apex:commandLink action="{!NextYearAll}" status="status" reRender="theForm" >
+								<apex:image value="{!$Resource.icon_set}" width="20"/>
+							</apex:commandLink> 
+						</apex:panelGrid>
+					</td>
+					
+					<td style="padding:5px;vertical-align: middle; text-align: center;">
+						<apex:panelGrid columns="2" >
+			        		<apex:inputField value="{!abil.Z_BloccoCreazioneDa__c}"/>
+			        		<apex:commandLink action="{!toCreaAll}" status="status" reRender="theForm" >
+			            		<apex:image value="{!$Resource.icon_set}" width="20"/>
+			            	</apex:commandLink> 
+			        	</apex:panelGrid>
+					</td>
+					
+					<td style="padding:5px;vertical-align: middle; text-align: center;">
+						<apex:panelGrid columns="2" >
+		        			<apex:inputField value="{!abil.Z_BloccoCreazioneA__c}"/>
+		        			<apex:commandLink action="{!FromCreaAll}" status="status" reRender="theForm" >
+		            				<apex:image value="{!$Resource.icon_set}" width="20"/>
+		            		</apex:commandLink> 
+		        		</apex:panelGrid>
+		        	</td>
+		        	
+					<td style="padding:5px;vertical-align: middle; text-align: center;">
+						<apex:panelGrid columns="2" >
+			        		<apex:inputField value="{!abil.Z_BloccoErogazioniDa__c}"/>
+			        		<apex:commandLink action="{!toErogaAll}" status="status" reRender="theForm" >
+			            		<apex:image value="{!$Resource.icon_set}" width="20"/>
+			            	</apex:commandLink> 
+		        		</apex:panelGrid>
+					</td>
+					
+					<td style="padding:5px;">
+						<apex:panelGrid columns="2" >
+			        		<apex:inputField value="{!abil.Z_BloccoErogazioniA__c}"/>
+			        		<apex:commandLink action="{!FromErogaAll}" status="status" reRender="theForm" >
+			            		<apex:image value="{!$Resource.icon_set}" width="20"/>
+			            	</apex:commandLink> 
+		        		</apex:panelGrid>
+					</td>
+				</tr>
+				<apex:repeat value="{!cblocchi}" var="t" >
+				<tr>
+					<td style="border-bottom:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+						<apex:outputField value="{!t.AbMDN.Z_MDN__c}"  />
+					</td>
+					<td style="border-bottom:1px solid;padding:5px;vertical-align: middle; text-align: center;" >
+						<c:MultiselectPicklist leftLabel="MDR disponibili" leftOptions="{!t.MDRAttive}"
+												rightLabel="MDR selezionati" rightOptions="{!t.MDRSel}" size="5" width="150px"/>
+					</td>
+		 			<td style="border-bottom:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+		 				<apex:panelGrid columns="2" >
+							<apex:inputField value="{!t.AbMDN.Z_PermettiAnnoSuccessivo__c}" />
+						</apex:panelGrid>
+					</td>
+					<td style="border-bottom:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+						<apex:panelGrid columns="2" >
+			        		<apex:inputField value="{!t.AbMDN.Z_BloccoCreazioneDa__c}"/>
+			        	</apex:panelGrid>
+					</td>
+					<td style="border-bottom:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+						<apex:panelGrid columns="2" >
+		        			<apex:inputField value="{!t.AbMDN.Z_BloccoCreazioneA__c}"/>
+		        		</apex:panelGrid>									</td>
+					<td style="border-bottom:1px solid;padding:5px;vertical-align: middle; text-align: center;">
+						<apex:panelGrid columns="2" >
+		        			<apex:inputField value="{!t.AbMDN.Z_BloccoErogazioniDa__c}"/>
+		        		</apex:panelGrid>
+					</td>
+					<td style="border-bottom:1px solid;padding:5px;">
+						<apex:panelGrid columns="2" >
+			        		<apex:inputField value="{!t.AbMDN.Z_BloccoErogazioniA__c}"/>
+		        		</apex:panelGrid>
+					</td>
+				</tr>
+				</apex:repeat>
+			</table>
+			
+		</apex:pageBlock>
+		
+	</apex:form>
+	
+</apex:page>

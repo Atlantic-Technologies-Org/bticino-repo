@@ -1,0 +1,163 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="BS_GeneraTrattativa" >
+	<!--START ATTRIBUTi-->
+	<aura:attribute name="recordId" type="Id" />
+	<aura:attribute name="opty" type="Opportunity" />
+	<aura:attribute name="trattativa" type="Trattativa__c" />
+	<aura:attribute name="righeTrattativaList" type="Z_Righe_MDN__c[]" />
+	<aura:attribute name="motivoSpesaMap" type="List" />
+	<aura:attribute name="tipoTrattativaMap" type="List" />
+	<aura:attribute name="modalitaRecuperoMap" type="List" />
+	<aura:attribute name="trattativaName" type="String" />
+	<aura:attribute name="trattativaAndRigheList" type="sobject" />
+	<aura:attribute name="selectedRecord" type="Object" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedAccount" type="Account" default="{}" description="Use,for store SELECTED sObject Record"/>
+	<aura:attribute name="prodottoNameMap" type="List" />
+	<aura:attribute name="prodottiNameList" type="SObject" />
+	<!--<aura:attribute name="scontoDisabled" type="Boolean" default = "false" /> BICSWITCHON-->
+	<aura:attribute name="disableCumulare" type="Boolean" default = "false" /><!--BICSWITCHON-->
+	<aura:attribute name="motiviSpesaByRT" type="List" />
+
+	<aura:attribute name="selectedRiv" type="Account" default="{}" description="Use,for store SELECTED sObject Record"/>
+	<aura:attribute name="mapSedeInvioFilters" type="Map" default="{}" />
+
+
+	<!--END ATTRIBUTI-->
+	<!--START HANDLER-->
+	<aura:handler name="change" value="{!v.selectedRiv}" action="{!c.setRivenditore}"/>
+	<aura:handler name="change" value="{!v.selectedRecord}" action="{!c.setSedeInvio}"/>
+	<aura:handler name="change" value="{!v.trattativaAndRigheList}" action="{!c.setTrattativaAndRighe}"/>
+	<aura:handler name="change" value="{!v.prodottoNameMap}" action="{!c.setProdottiName}"/>
+
+	<aura:handler name="oSelectedEntityEvent" event="c:InputLookupEvt" action="{!c.handleComponentEvent}"/>
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+	<!--END HANDLER-->
+	<tr class="slds-p-vertical_large">
+		<th colspan="12">
+			<div class="slds-text-title_caps" style="font-weight: 700">
+				{!v.trattativaName}&nbsp;<lightning:buttonIcon  aura:id="showMoreInfo" iconName="utility:up" variant="border-filled" alternativeText="Show" onclick="{!c.toggleMoreInfo}"/>
+                <lightning:buttonIcon  aura:id="hideMoreInfo" class="inverseToggle" iconName="utility:down" variant="border-filled" alternativeText="Hide" onclick="{!c.toggleMoreInfo}"/>
+			</div>
+			<div aura:id="moreInfo" class="toggle slds-p-horizontal_small slds-m-around_small slds-box slds-theme_shade" >
+
+				<div style="float:left">Prodotti presenti in questa trattativa:&nbsp;- </div> <aura:iteration items="{!v.prodottiNameList}" var="prodotto"><div style="float:left">{!prodotto} -</div></aura:iteration>
+			</div>
+
+		</th>
+	</tr>
+	<tr class="slds-p-vertical_large">
+
+		<th data-label="Nome" scope="row" >
+			<lightning:input type="string"  value="{!v.trattativa.Descrizione__c}" />
+		</th>
+		<th data-label="Periodo Dal" scope="row" >
+			<ui:inputDate label="Periodo Dal" value="{!v.trattativa.Periodo_Dal__c}" displayDatePicker="true"/><!--//datefix-->
+			<!--lightning:input type="date" name="periodoDal"  value="{!v.trattativa.Periodo_Dal__c}"  label="Periodo Dal"  /--><!--//datefix-->
+
+
+		</th>
+		<th data-label="Periodo Al" scope="row" >
+			<ui:inputDate label="Periodo Al" value="{!v.trattativa.Periodo_Al__c}" displayDatePicker="true" /> <!--//datefix-->
+			<!--lightning:input type="date" name="periodoAl"  value="{!v.trattativa.Periodo_Al__c}"  label="Periodo Al" /--><!--//datefix-->
+		</th>
+		<th data-label="Prodotto/Famiglia" scope="row" >
+			<lightning:select name="selectMotivoSpesa"  aura:id="selectMotivoSpesa" variant="label-hidden" value="{!v.trattativa.Motivo_Spesa__c}" disabled="{!v.opty.RecordTypeDevName__c=='Promo'}"><!--BICSWITCHON POC3 aggiunto il disable-->
+				<aura:iteration items="{!v.motivoSpesaMap}" var="item" indexVar="key">
+					<option text="{!item.key}" value="{!item.value}" selected="{!item.selected}"/>
+				</aura:iteration>
+			</lightning:select>
+		</th>
+		<th data-label="sede invio" scope="row" >
+
+			<div aura:id="toggleLookupOk" class="slds-show" style="{!if(v.trattativa.Tipo_Trattativa__c=='12','pointer-events: none;','')}">&nbsp;
+				<c:BS_InputLookupComponent labelString="" noRequired="true" objectType="Account" mapAccountFilters="{!v.mapSedeInvioFilters}" selectedRecord="{!v.selectedRecord}" selectedAccount="{!v.selectedAccount}" largeResultList="350px;"/>
+			</div>
+			<div aura:id="toggleLookupKo" class="slds-hide">
+				N/A
+			</div>
+
+		</th>
+		<th data-label="Rivendita" scope="row" >
+			<div class="slds-show">&nbsp;
+				<c:BS_InputLookupComponent labelString="" noRequired="true" objectType="Account" accountMacrocatFilters="RIV" selectedRecord="{!v.selectedRiv}" largeResultList="350px;"/>
+			</div>
+		</th>
+		<!--  BICSWITCHON 17/07/2020-->
+		<th data-label="Motivo del contributo" scope="row" >
+			<lightning:input type="string"  value="{!v.trattativa.Motivo_del_contributo__c}" disabled="{!v.trattativa.Tipo_Trattativa__c!='01'}" />
+		</th>
+		<!--  BICSWITCHON 23/07/2020-->
+		<th data-label="Cumulare" scope="row" >
+			<aura:if isTrue="{!or(or(and(v.trattativa.Tipo_Trattativa__c == '06',v.trattativa.Famiglia_Articolo__c=='Famiglia'),and(v.trattativa.Tipo_Trattativa__c == '01',or(v.trattativa.Modalita_Recupero__c=='MR01',v.trattativa.Modalita_Recupero__c=='MR02'))), and(v.trattativa.Modalita_Recupero__c == 'MR01',or(v.trattativa.Tipo_Trattativa__c=='05',v.trattativa.Tipo_Trattativa__c=='02')))}" >
+				<lightning:input type="checkbox" label="" name="daCumulare" checked="{!v.trattativa.Da_cumulare__c}" disabled="{!or(or(and(v.trattativa.Tipo_Trattativa__c == '06',v.trattativa.Modalita_Recupero__c == 'MR02'), v.disableCumulare),or(and(v.trattativa.Modalita_Recupero__c == 'MR01',or(v.trattativa.Tipo_Trattativa__c=='05',v.trattativa.Tipo_Trattativa__c=='02')),and(v.trattativa.Modalita_Recupero__c == 'MR02',v.trattativa.Tipo_Trattativa__c=='01')))}"/>
+				<aura:set attribute="else">
+					<lightning:input type="checkbox" label="" name="daCumulare" disabled="true" />
+				</aura:set>
+			</aura:if>
+		</th>
+
+		<th data-label="Valida sede" scope="row" >
+			<ui:inputCheckbox aura:id="validaSede"
+	                      	name="validaSede"
+							change="{!c.checkboxEvent}"
+							disabled="{!if(v.trattativa.Tipo_Trattativa__c == '01', true, false)}"
+							/><!--  BICSWITCHON 17/07/2020-->
+		</th>
+		<!--<th data-label="Sconto Merce" scope="row" >
+
+
+				 &lt;!&ndash; <aura:if isTrue="{!v.trattativa.Sconto_Merce__c}">
+					  <ui:inputCheckbox aura:id="scontoMerce"
+								 name="scontoMerce"
+								 change="{!c.checkboxEventSMTrue}"
+								 value="true"
+								 disabled="{!if(or(v.trattativa.Tipo_Trattativa__c == '01',v.scontoDisabled), true, false)}"
+								 />&lt;!&ndash;  BICSWITCHON 17/07/2020&ndash;&gt;
+						 <aura:set attribute ="else">
+							 <ui:inputCheckbox aura:id="scontoMerce1"
+ 	  								 name="scontoMerce"
+ 	  								 change="{!c.checkboxEventSMFalse}"
+									 value="false"
+									 disabled="{!if(or(v.trattativa.Tipo_Trattativa__c == '01',v.scontoDisabled), true, false)}"
+ 	  								 />&lt;!&ndash;  BICSWITCHON 17/07/2020&ndash;&gt;
+ 	                    </aura:set>
+				  </aura:if>&ndash;&gt;
+			<ui:inputCheckbox aura:id="scontoMerce"
+							  name="scontoMerce"
+
+							  value="{!v.trattativa.Sconto_Merce__c}"
+							  disabled="{!if(or(v.trattativa.Tipo_Trattativa__c == '01',v.scontoDisabled), true, false)}"
+			/>
+			
+
+
+
+
+
+
+	    </th> BICSWITCHON POC2-->
+		<th data-label="Prezzo Netto" scope="row" >
+
+			<ui:inputCheckbox aura:id="prezzoNetto"
+	                      	name="prezzoNetto"
+							change="{!c.checkboxEvent}"
+							class="slds-show"
+							disabled="{!if(v.trattativa.Tipo_Trattativa__c == '01', true, false)}"
+							/><!--  BICSWITCHON 17/07/2020-->
+			<div aura:id="prezzoNettoKO" class="slds-hide">N/A</div>
+	    </th>
+
+
+		<th data-label="In Approvazione" scope="row" >
+
+			<lightning:input aura:id="inApprovazione" type="checkbox" label="" name="inApprovazione" checked="true" onchange="{!c.checkboxEvent}" disabled="{!or(v.opty.RecordTypeDevName__c=='Vendita_al_banco',v.opty.RecordTypeDevName__c=='Promo')}"/>
+
+
+			<!--ui:inputCheckbox aura:id="inApprovazione"
+	                      	name="inApprovazione"
+							change="{!c.checkboxEvent}"
+							value="true"
+							/-->
+	    </th>
+	</tr>
+</aura:component>

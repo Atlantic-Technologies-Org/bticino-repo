@@ -1,0 +1,65 @@
+<apex:page standardcontroller="Z_AggregatoFattureMensili__c" extensions="PreFatturaController" >
+	
+	<apex:actionStatus id="status">
+    <apex:facet name="start">
+        <c:CustomStatus BackColor="#FFF" ImageWidth="35" ImageHeight="35" borderColor="#FFFFFF" borderSize="0" height="50px" width="200px" ImageUrl="{!$Resource.Loading}"/>
+    </apex:facet> 
+	</apex:actionStatus>
+	
+	<apex:variable var="TipoFatt" value="{!IF($Setup.DefaultCAT__c.Z_PrefatturazioneUPS__c, 'UPS', '')}" />
+	
+	<apex:form id="theForm">
+	
+		<!-- <apex:pageBlock title="Genera Struttura Pre-Fattura Mensile {!TipoFatt}"> -->
+		<apex:pageBlock title="Genera Struttura Pre-Fattura Mensile">
+		
+			<apex:pageMessages />
+			
+			<!--<apex:pageMessage strength="2" severity="info" summary="Premendo su Genera Fatture verrà creata l'intera struttura per il mese di {!mensile.Name}"/>-->
+			<apex:panelGrid cellpadding="2" cellspacing="2" columns="1" width="100%" bgcolor="#e3e3d7">
+			    
+			    <apex:outputPanel >
+			    	<apex:image value="{!$Resource.icon_euro}" width="30"/>
+			    	<!-- <apex:outputText value="Premendo su Genera Fatture verrà creata l'intera struttura per il mese di {!mensile.Name}"  -->
+			    	<apex:outputText value="Premendo su Genera Fatture verrà creata l'intera struttura per" 
+			    					 style="position:absolute;margin-top:6px;margin-left:20px;font-size:14px;font-weight:bold;text-align:center;color:black"/>
+			    </apex:outputPanel>
+			    
+			    <apex:panelGrid cellpadding="2" cellspacing="2" columns="2">
+			    
+			    	<apex:outputLabel value="{!$ObjectType.Z_AggregatoFattureMensili__c.Fields.Z_TipoPrefatt__c.Label}" style="font-weight:bold;" />
+			    	<apex:outputPanel >
+			    		<div class="requiredInput">
+							<div class="requiredBlock"></div>
+					    	<apex:selectList value="{!tipoPrefSel}"  multiselect="false" size="1" required="true">
+						    	 <apex:selectOptions value="{!listTipoPref}"/>
+						    </apex:selectList>
+						</div>
+				    </apex:outputPanel>
+			    
+			    	<apex:outputLabel value="{!$ObjectType.Z_AggregatoFattureMensili__c.Fields.Z_Anno__c.Label & '-' &
+			    								$ObjectType.Z_AggregatoFattureMensili__c.Fields.Z_Mese__c.Label}" style="font-weight:bold;" />
+			    	<apex:panelGroup >
+			    
+					    <apex:selectList value="{!yearSelected}"  multiselect="false" size="1">
+					    	 <apex:selectOptions value="{!listOptYear}"/>
+					    </apex:selectList>
+					    <apex:selectList value="{!monthSelected}"  multiselect="false" size="1">
+					    	 <apex:selectOptions value="{!listOptMonth}"/>
+					    </apex:selectList>
+				    </apex:panelGroup>
+			    </apex:panelGrid>
+			    
+			</apex:panelGrid>
+			<br/>
+			<br/>
+			<center>
+				<!-- <apex:commandButton action="{!generaFatture}" value="Genera Fatture {!TipoFatt}" reRender="theForm" status="status"/> -->
+				<apex:commandButton action="{!generaFatture}" value="Genera Fatture" reRender="theForm" status="status"/>
+			</center>
+	 	
+		</apex:pageBlock>
+		
+	</apex:form>
+	
+</apex:page>

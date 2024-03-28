@@ -1,0 +1,15 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction"
+                controller="BS_RichiediApprovazioneController"
+                access="global" >
+    <aura:attribute name="pageNumber" type="Integer" default="0" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="trattativa" type="Trattativa__c" />
+    <aura:attribute name="errMsg" type="String" default="{!$Label.c.BSprodottiDisabilitati}"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.setup}" />
+    
+    <aura:if isTrue="{!v.pageNumber == -1}">
+        <ui:message severity="warning" closable="false"><aura:unescapedHtml value="{!v.errMsg}" /></ui:message>
+		<!--<ui:message title="{!v.errMsg}" severity="warning" closable="false"></ui:message>-->
+    </aura:if>     
+</aura:component>

@@ -1,0 +1,540 @@
+<!--
+  @Component Name     : BS_ClonaOpportunity.cmp
+  @Description        : 
+  @Author             : eclemente
+  @Group              : 
+  @Last Modified By   : eclemente
+  @Last Modified On   : 2019-5-15 16:07:30
+  @Modification Log   : 
+  ==============================================================================
+  Ver         Date                     Author      		      Modification
+  ==============================================================================
+  1.0    2019-5-15 16:03:12   eclemente     Initial Version
+-->
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" controller="BS_ClonaOpportunity">
+	<aura:html tag="style">
+		.slds-modal__container {
+		width : 90% !important;
+		max-width : 90% !important;
+		}
+	</aura:html>
+	<!--START ATTRIBUTi-->
+	<aura:attribute name="recordId" type="Id" />
+	<aura:attribute name="record" type="Object" />
+	<aura:attribute name="opty" type="Opportunity" />
+	<aura:attribute name="rtOpty" type="String" /><!--//BICSWITCHON POC4 segnalazioni-->
+	<aura:attribute name="preventiviList" type="Z_Offerta__c[]" />
+	<aura:attribute name="preventiviAndDocsList" type="List" />
+	<aura:attribute name="selectedPreventiviList" type="Z_Offerta__c[]" />
+	<aura:attribute name="selectedPreventiviAndDocsList" type="List" />
+	<aura:attribute name="docList" type="ContentDocumentLink[]" />
+	<aura:attribute name="selectedDocList" type="ContentDocumentLink[]" />
+	<aura:attribute name="selectedDocPrevList" type="ContentDocumentLink[]" />
+	<aura:attribute name="errorMessage" type="String" default="" />
+	<aura:attribute name="isFutureCreation" type="Boolean" default="false" />
+	<aura:attribute name="messageIsFuture" type="String" default="" />
+	<aura:attribute name="idAllRT" type="Map" />
+	<aura:attribute name="idRT" type="String" />
+
+	<aura:attribute name="loaded" type="Boolean" default="true" />
+	<aura:attribute name="step" type="String" default="" />
+	<!--END ATTRIBUTI-->
+	<!--START HANDLER-->
+	<!--aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/-->
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="change" value="{!v.opty.RecordTypeName__c}" action="{!c.goToSetRecordType}"/>
+	<aura:handler name="render" value="{!this}" action="{!c.overRender}"/> <!--evento per gestire la responsività-->
+	<!--END HANDLER-->
+	<force:recordData aura:id="recordEditor"
+					  recordId="{!v.recordId}"
+					  targetRecord="{!v.record}"
+					  targetFields ="{!v.opty}"
+					  layoutType="FULL"
+					  mode="VIEW"
+						fields = "RecordTypeDevName__c"/>
+
+	<aura:if isTrue="{!v.opty}">
+
+		<lightning:card>
+			<aura:if isTrue="{!! v.loaded }">
+				<center> <lightning:spinner alternativeText="Loading" size="large"/></center>
+			</aura:if>
+			<aura:if isTrue="{!v.isFutureCreation}">
+				Le righe di preventivo da copiare sono molte ed il processo avverrà in modalità batch. <a href="{!v.messageIsFuture}">Visualizza l'opportunità</a>
+			</aura:if>
+			<aura:if isTrue="{!!v.isFutureCreation}">
+				<lightning:recordEditForm onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}" objectApiName="Opportunity" onerror="{!c.handleError}" aura:id="myRecordForm" recordTypeId="{!v.idRT}">
+					<div class='slds-hide' aura:id="divSalva" style="text-align:right">
+						<lightning:button variant="brand" label="Indietro" onclick="{!c.goToStep1}" />
+						<lightning:button variant="brand" label="Salva" onclick="{!c.salvaForm}" type="submit" />
+
+					</div>
+					<div class='slds-show' aura:id="divForm">
+						<div style="text-align:right">
+							<lightning:button variant="brand" label="Avanti" onclick="{!c.verifyFields}" type="submit" />
+						</div>
+
+						<!-- the messages component is for error messages -->
+						<lightning:messages />
+
+						<!--<aura:if isTrue="false">
+							<div class="slds-grid slds-gutters slds-wrap">
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="RecordTypeId"  value="{!v.idRT}" disabled="true"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Name"  value="{!v.opty.Name+' clone'}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="OwnerId"  value="{!v.opty.OwnerId}" disabled="true"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<aura:if isTrue="{!or(equals(v.opty.RecordTypeName__c,'Vendita al banco'), equals(v.opty.RecordTypeName__c,'Vendita al banco chiusa'))}"> &lt;!&ndash;BICSWITCHON POC4 Vendita al banco&ndash;&gt;
+									<lightning:inputField fieldName="StageName"  value="Negoziazione" disabled="true" />
+									<aura:set attribute="else">
+										<lightning:inputField fieldName="StageName"  value="Qualifica" disabled="true" />
+									</aura:set>
+								</aura:if>
+							</div>
+							&lt;!&ndash;BICSWITCHON POC3 25/01/2021 end&ndash;&gt;
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="AccountId"  value="{!v.opty.AccountId}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Probability"  value="{!v.opty.Probability}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Contact__c"  value="{!v.opty.Contact__c}"/>
+							</div>
+							&lt;!&ndash;BICSWITCHON POC3 25/01/2021 start&ndash;&gt;
+							<aura:if isTrue="{!v.opty.RecordTypeName__c=='Cliente'}">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Periodo_di_competenza_dal__c"  value="{!v.opty.Periodo_di_competenza_dal__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Periodo_di_competenza_al__c"  value="{!v.opty.Periodo_di_competenza_al__c}"/>
+								</div>
+							</aura:if>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Fonte__c"  value="{!v.opty.Fonte__c}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="CloseDate"  />&lt;!&ndash;BICSWITCHON POC3 rimosso il valore di default value="{!v.opty.CloseDate}"&ndash;&gt;
+							</div>
+
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Ricordami__c"  value="{!v.opty.Ricordami__c}"/>
+							</div>
+							&lt;!&ndash;<div class="slds-col slds-size_1-of-2">
+                                <lightning:inputField fieldName="Tipologia__c"  value="{!v.opty.Tipologia__c}" />
+                            </div>&ndash;&gt;
+							<aura:if isTrue="{!or(or(equals(v.opty.RecordTypeName__c,'Promo'),equals(v.opty.RecordTypeName__c,'Promo Chiusa')),or(equals(v.opty.RecordTypeName__c,'Vendita al banco'),equals(v.opty.RecordTypeName__c,'Vendita al banco chiusa'))) }">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_GGRiferimento__c"  value="{!v.opty.Z_GGRiferimento__c}" />
+								</div>
+							</aura:if>
+							<aura:if isTrue="{!or(equals(v.opty.RecordTypeName__c,'Promo'),equals(v.opty.RecordTypeName__c,'Promo Chiusa')) }">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Campagna_promozionale__c"  value="{!v.opty.Campagna_promozionale__c}"  />
+								</div>
+							</aura:if>
+							<aura:if isTrue="{!or(equals(v.opty.RecordTypeName__c,'Lavoro'),equals(v.opty.RecordTypeName__c,'Lavoro Chiusa')) }">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Stato__c"  value="{!v.opty.Stato__c}"  />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="NumeroUnitaImmobiliari__c"  value="{!v.opty.NumeroUnitaImmobiliari__c}"  />
+								</div>
+							</aura:if>
+							&lt;!&ndash;// BICSWITCHON aggiungere HW &ndash;&gt;
+							&lt;!&ndash;<div class="slds-col slds-size_1-of-2">
+                                <lightning:inputField fieldName="Vendita_Diretta__c"  value="{!v.opty.Vendita_Diretta__c}"/>
+                            </div>&ndash;&gt;
+							<aura:if isTrue="{!and(not(equals(v.opty.RecordTypeName__c,'Cliente')),not(equals(v.opty.RecordTypeName__c,'Cliente Chiuso')))}">
+								<div class="slds-col slds-size_1-of-1 slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Informazioni Aggiuntive</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_IdProg__c"  value="{!v.opty.Z_IdProg__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Mercato__c"  value="{!v.opty.Mercato__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Tipologia_di_struttura__c"  value="{!v.opty.Tipologia_di_struttura__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_Settmerc__c"  value="{!v.opty.Z_Settmerc__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Tipologia_di_progetto__c"  value="{!v.opty.Tipologia_di_progetto__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Categoria_Progetto__c"  value="{!v.opty.Categoria_Progetto__c}"/>
+								</div>
+							</aura:if>
+							<aura:if isTrue="{!and(not(equals(v.opty.RecordTypeName__c,'Cliente')),not(equals(v.opty.RecordTypeName__c,'Cliente Chiuso')))}">
+								<div class="slds-col slds-size_1-of-1  slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Informazioni Cantiere</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_via__c"  value="{!v.opty.Cantiere_via__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_civico__c"  value="{!v.opty.Cantiere_civico__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_CAP__c"  value="{!v.opty.Cantiere_CAP__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_citta__c"  value="{!v.opty.Cantiere_citta__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_provincia__c"  value="{!v.opty.Cantiere_provincia__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_Nazione__c"  value="{!v.opty.Cantiere_Nazione__c}"/>
+								</div>
+							</aura:if>
+						</div>
+						</aura:if>-->
+ 
+						<!--Opty Vendita al banco-->
+						<aura:if isTrue="{!or(equals(v.opty.RecordTypeDevName__c,'Vendita_al_banco'),equals(v.opty.RecordTypeDevName__c,'Vendita_al_banco_chiusa'))}">
+							<div class="slds-grid slds-gutters slds-wrap">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="RecordTypeId"  value="{!v.idRT}" disabled="true"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Name"  value="{!v.opty.Name+' clone'}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="OwnerId"  value="{!v.opty.OwnerId}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="StageName"  value="Negoziazione" disabled="true" />
+								</div>
+
+								<!--BICSWITCHON POC3 25/01/2021 end-->
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="AccountId"  value="{!v.opty.AccountId}"/>
+								</div>
+								<!--<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Motivazione_Chiusura__c" value="{!v.opty.Motivazione_Chiusura__c}"/>
+								</div>-->
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Contact__c"  value="{!v.opty.Contact__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Probability"  value="{!v.opty.Probability}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="CloseDate"  /><!--BICSWITCHON POC3 rimosso il valore di default value="{!v.opty.CloseDate}"-->
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Fonte__c"  value="{!v.opty.Fonte__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Ricordami__c"  value="{!v.opty.Ricordami__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_GGRiferimento__c"  value="{!v.opty.Z_GGRiferimento__c}" />
+								</div>
+
+								<!--// BICSWITCHON aggiungere HW -->
+								<!--<div class="slds-col slds-size_1-of-2">
+                                    <lightning:inputField fieldName="Vendita_Diretta__c"  value="{!v.opty.Vendita_Diretta__c}"/>
+                                </div>-->
+								<div class="slds-col slds-size_1-of-1 slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Informazioni Aggiuntive</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Mercato__c"  value="{!v.opty.Mercato__c}"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_Settmerc__c"  value="{!v.opty.Z_Settmerc__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-1  slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Risultati Negoziazione</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Venduto__c" value="{!v.opty.Venduto__c}" disabled="true"/>
+								</div>
+							</div>
+						</aura:if>
+
+						<!--Opty Promo-->
+						<aura:if isTrue="{!or(equals(v.opty.RecordTypeDevName__c,'Promo'),equals(v.opty.RecordTypeDevName__c,'Promo_Chiusa'))}">
+							<div class="slds-grid slds-gutters slds-wrap">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="RecordTypeId"  value="{!v.idRT}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Name"  value="{!v.opty.Name+' clone'}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="OwnerId"  value="{!v.opty.OwnerId}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="StageName"  value="Negoziazione" disabled="true" />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="AccountId"  value="{!v.opty.AccountId}"/>
+								</div>
+								<!--<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Motivazione_Chiusura__c" value="{!v.opty.Motivazione_Chiusura__c}"/>
+								</div>-->
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_GGRiferimento__c"  value="{!v.opty.Z_GGRiferimento__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Probability"  value="{!v.opty.Probability}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Contact__c"  value="{!v.opty.Contact__c}"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Fonte__c"  value="{!v.opty.Fonte__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="CloseDate"  /><!--BICSWITCHON POC3 rimosso il valore di default value="{!v.opty.CloseDate}"-->
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="ProgettoNecessario__c"  value="{!v.opty.ProgettoNecessario__c}" /><!--BICSWITCHON POC3 rimosso il valore di default value="{!v.opty.CloseDate}"-->
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Ricordami__c"  value="{!v.opty.Ricordami__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-1 slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Informazioni Promo</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Campagna_promozionale__c"  value="{!v.opty.Campagna_promozionale__c}"  />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="FamArtTemplateTO__c"  value="{!v.opty.FamArtTemplateTO__c}" disabled="true" />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="PromoKitTemplateTO__c"  value="{!v.opty.PromoKitTemplateTO__c}" disabled="true" />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="CondizioneFissaCampagna__c"  value="{!v.opty.CondizioneFissaCampagna__c}" disabled="true" />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="QtaKitTemplateTO__c"  value="{!v.opty.QtaKitTemplateTO__c}" disabled="true" />
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="PromoFissaCampagna__c"  value="{!v.opty.PromoFissaCampagna__c}" disabled="true" />
+								</div>
+								<!--// BICSWITCHON aggiungere HW -->
+								<!--<div class="slds-col slds-size_1-of-2">
+                                    <lightning:inputField fieldName="Vendita_Diretta__c"  value="{!v.opty.Vendita_Diretta__c}"/>
+                                </div>-->
+
+								<div class="slds-col slds-size_1-of-1  slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Risultati Negoziazione</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Venduto__c" value="{!v.opty.Venduto__c}" disabled="true"/>
+								</div>
+							</div>
+						</aura:if>
+
+						<!--Opty Lavoro e Prescrizione-->
+						<aura:if isTrue="{!or(or(equals(v.opty.RecordTypeDevName__c,'Lavoro'),equals(v.opty.RecordTypeDevName__c,'Lavoro_Chiuso')),or(equals(v.opty.RecordTypeDevName__c,'Prescrizione'),equals(v.opty.RecordTypeDevName__c,'Prescrizione_Chiusa')))}">
+							<div class="slds-grid slds-gutters slds-wrap">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="RecordTypeId" value="{!v.idRT}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Name" value="{!v.opty.Name+' clone'}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="OwnerId" value="{!v.opty.OwnerId}"
+														  disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="StageName" value="Qualifica" disabled="true"/>
+								</div>
+								<!--BICSWITCHON POC3 25/01/2021 end-->
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="AccountId" value="{!v.opty.AccountId}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Fonte__c" value="{!v.opty.Fonte__c}"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Contact__c" value="{!v.opty.Contact__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Stato__c" value="{!v.opty.Stato__c}"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="CloseDate"/>
+									<!--BICSWITCHON POC3 rimosso il valore di default value="{!v.opty.CloseDate}"-->
+								</div>
+								<!--<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Motivazione_Chiusura__c" value="{!v.opty.Motivazione_Chiusura__c}"/>
+								</div>-->
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Probability" value="{!v.opty.Probability}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Ricordami__c" value="{!v.opty.Ricordami__c}"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="ProgettoNecessario__c" value="{!v.opty.ProgettoNecessario__c}" disabled="true"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-1 slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Informazioni Aggiuntive</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_IdProg__c" value="{!v.opty.Z_IdProg__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Mercato__c" value="{!v.opty.Mercato__c}"/>
+								</div>
+
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Tipologia_di_struttura__c"
+														  value="{!v.opty.Tipologia_di_struttura__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="NumeroUnitaImmobiliari__c"
+														  value="{!v.opty.NumeroUnitaImmobiliari__c}"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Tipologia_di_progetto__c"
+														  value="{!v.opty.Tipologia_di_progetto__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_Settmerc__c" value="{!v.opty.Z_Settmerc__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="ProgettoObbligatorio__c" value="{!v.opty.ProgettoObbligatorio__c}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Categoria_Progetto__c" value="{!v.opty.Categoria_Progetto__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="MacrofamiglieSoglia__c" value="{!v.opty.MacrofamiglieSoglia__c}" disabled="true"/>
+								</div>
+
+								<div class="slds-col slds-size_1-of-1  slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Informazioni Cantiere</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_via__c" value="{!v.opty.Cantiere_via__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_civico__c" value="{!v.opty.Cantiere_civico__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_CAP__c" value="{!v.opty.Cantiere_CAP__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_citta__c" value="{!v.opty.Cantiere_citta__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_provincia__c" value="{!v.opty.Cantiere_provincia__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Cantiere_Nazione__c" value="{!v.opty.Cantiere_Nazione__c}"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Indirizzo_Validato__c" value="{!v.opty.Indirizzo_Validato__c}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_Latitudine__c" value="{!v.opty.Z_Latitudine__c}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Stato_Validazione__c" value="{!v.opty.Stato_Validazione__c}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Z_Longitudine__c" value="{!v.opty.Z_Longitudine__c}" disabled="true"/>
+								</div>
+								<div class="slds-col slds-size_1-of-1  slds-m-top_small slds-m-bottom_small"><h3 class="slds-section-title_divider">Risultati Negoziazione</h3></div>
+								<div class="slds-col slds-size_1-of-2">
+									<lightning:inputField fieldName="Venduto__c" value="{!v.opty.Venduto__c}" disabled="true"/>
+								</div>
+							</div>
+						</aura:if>
+
+						<!--Opty Cliente-->
+						<aura:if isTrue="{!or(equals(v.opty.RecordTypeDevName__c,'Cliente'),equals(v.opty.RecordTypeDevName__c,'Cliente_Chiuso'))}">
+							<div class="slds-grid slds-gutters slds-wrap">
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="RecordTypeId"  value="{!v.idRT}" disabled="true"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Name"  value="{!v.opty.Name+' clone'}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="OwnerId"  value="{!v.opty.OwnerId}" disabled="true"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="StageName"  value="Qualifica" disabled="true" />
+							</div>
+							<!--BICSWITCHON POC3 25/01/2021 end-->
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="AccountId"  value="{!v.opty.AccountId}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Probability"  value="{!v.opty.Probability}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Contact__c"  value="{!v.opty.Contact__c}"/>
+							</div>
+							<!--BICSWITCHON POC3 25/01/2021 start-->
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Periodo_di_competenza_dal__c"  value="{!v.opty.Periodo_di_competenza_dal__c}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Periodo_di_competenza_al__c"  value="{!v.opty.Periodo_di_competenza_al__c}"/>
+							</div>
+
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Fonte__c"  value="{!v.opty.Fonte__c}"/>
+							</div>
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="CloseDate"  /><!--BICSWITCHON POC3 rimosso il valore di default value="{!v.opty.CloseDate}"-->
+							</div>
+
+							<div class="slds-col slds-size_1-of-2">
+								<lightning:inputField fieldName="Ricordami__c"  value="{!v.opty.Ricordami__c}"/>
+							</div>
+
+						</div>
+						</aura:if>
+					</div>
+
+
+
+				</lightning:recordEditForm>
+				<div class='slds-show' aura:id="divOptyDocs">
+					<aura:if isTrue="{!v.docList}">
+						<c:BS_ClonaDocsInClonaOpty docList="{!v.docList}"  selectedDocList="{!v.selectedDocList}"  />
+					</aura:if>
+				</div>
+				<div class='slds-hide' aura:id="divPreventivi">
+
+					<aura:if isTrue="{!v.preventiviList}">
+						<aura:if isTrue="{!v.errorMessage}">
+							<div class="slds-text-color_error">{!v.errorMessage}</div>
+						</aura:if>
+						<c:BS_ClonaPrevsInClonaOpty selectedPreventiviList="{!v.selectedPreventiviList}" preventiviAndDocsList="{!v.preventiviAndDocsList}" selectedPreventiviAndDocsList="{!v.selectedPreventiviAndDocsList}" selectedDocPrevList ="{!v.selectedDocPrevList}" rtOpty="{!v.rtOpty}"/>
+					</aura:if>
+				</div>
+			</aura:if>
+		</lightning:card>
+	</aura:if>
+</aura:component>

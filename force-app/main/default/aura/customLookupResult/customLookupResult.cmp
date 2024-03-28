@@ -1,0 +1,18 @@
+<aura:component>
+    <!--attributi-->
+    <aura:attribute name="oProduct" type="Product2" />
+    <aura:attribute name="oProductList" type="Product2[]" />
+    <aura:attribute name="disableScroll" type="Boolean"/>
+    <!--Register Event-->
+    <aura:registerEvent name="oSelectedProductEvent" type="c:BS_SelectedProductEvent"/>
+
+    <li role="presentation">
+        <span class="slds-lookup__item-action slds-media slds-media--center" id="lookup-option-350" role="option">
+            <div class="slds-media__body">
+                <div class="slds-input-has-icon slds-input-has-icon--right">
+                    <div class="slds-lookup__result-text"><a onclick="{!c.selectProduct}">({!v.oProduct.ProductCode}) {!v.oProduct.Name}</a></div>
+                </div>
+            </div>
+        </span>
+    </li>
+</aura:component>

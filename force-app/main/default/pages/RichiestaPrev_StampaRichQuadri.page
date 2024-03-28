@@ -1,0 +1,176 @@
+<apex:page controller="RichiestaPrev_StampaRichQuadri" renderAs="PDF">
+
+	  <html>
+        <head>
+    
+            <style type="text/css" >
+            
+            @page {
+                
+                @top-center {                   
+                    content: element(header);          
+                }
+                  
+                @bottom-right {
+                    content: element(footer_pagenumber); 
+                                
+                }
+                
+                @bottom-center {
+                    content: element(footer);
+                }
+                
+                margin-top: 90px;
+                margin-bottom:70px;
+            }
+            
+                  
+            table.myTable {-fs-table-paginate: paginate;}
+        
+            div.header {
+                /*border:1px solid #FF0000;*/
+                display: block;     
+                position: running(header);
+                margin:0;
+            } 
+        
+            div.footer {
+                /*border:1px solid #0000FF;*/
+                display: block;
+                position: running(footer);
+                margin:0;
+            }
+        
+            div.content {
+                /*border:1px solid #000000;*/
+                display: block;
+                position: relative;
+                margin-top:0px;
+                top:0px;
+            }
+         
+            .pagenumber:before {
+                content: counter(page); 
+            }
+            
+            .pagecount:before {
+                content: counter(pages);    
+                
+            }
+
+            td.rightColumn{text-align:left; padding:0px 2px 0px 2px;}
+            td.leftColumn{text-align:right; padding-right:2px; font-weight:bold;}
+            tr.RP {
+                 background-color:#FF9933;
+            }
+            .word_wrap
+            {
+                white-space: pre-wrap; /* css-3 */
+                 white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+                 white-space: -pre-wrap; /* Opera 4-6 */
+                 white-space: -o-pre-wrap; /* Opera 7 */
+                 word-wrap: break-word; /* Internet Explorer 5.5+ */
+            }
+        
+            .draft{
+                background-image:url('{!$Resource.Draft}');
+                background-position:center center; 
+                background-repeat:repeat-y;
+            }
+            
+            td.dettaglio{
+                border-bottom-style:solid;
+                border-color:#000000;
+                border-bottom-width : 1px;
+                padding-left:5px;
+                padding:5px;
+                word-wrap:break-word;
+                font-size:8pt;
+                font-family:arial;
+                background-color:#FFFFFF;
+            }
+            td.dettArticolo{
+                border-bottom-style:solid;
+                border-bottom-width : 1px;
+                border-color:#000000;
+                padding-left:5px;
+                padding:5px;
+                word-wrap:break-word;
+                font-size:8pt;
+                font-family:arial;
+                background-color:#E4E4E4;
+            }
+                 
+            th.intestazione{
+                border:0;
+                padding:4px; 
+                font-family:arial;
+                font-size:8pt;
+                align:left;
+                background-color:#E4E4E4;
+            }
+            td.intestazione{
+                border:0;
+                padding:2px; 
+                font-family:arial;
+                font-size:8pt;
+                align:center;
+                background-color:#E4E4E4;
+            }
+            td.altriCampi{
+                border-bottom-style:solid;
+                border-bottom-width : 1px;
+                border-color:#000000;
+                padding:2px; 
+                font-family:arial;
+                font-size:8pt;
+                align:center;
+            }
+            h3.offerta{
+                border-top-style:solid;
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:12pt;
+                font-family:arial;
+            }
+            h3.gruppo{
+                border-top-style:solid;
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:11pt;
+                margin-left:20px;
+                font-family:arial;
+            }
+            .gruppo{
+                text-align:left; padding:0px 2px 0px 2px;
+                border-top-style:solid;
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:11pt;
+                font-family:arial;
+            }
+            h3.riepilogo{
+                border-left-style:solid;
+                border-left-width:20px;
+                padding-left:5px;
+                font-size:12pt;
+                font-family:arial;
+            }
+            html,
+            body {
+                padding:0;
+                margin:0;
+                height:100%;
+            }
+        </style>
+    </head>
+    <body><!-- 25/02/2014:ABorsani: commentato e spostato nel componente
+    		 class="{!CASE(offerta.Z_StatoRichiestaQuadri__c,'Approvata','','draft')}" -->
+
+		<c:RichiestaPrev_StampaRichQuadri rpId="{!$CurrentPage.parameters.id}" idPreventivo="{!$CurrentPage.parameters.qdrId}" manageTemplate="true"/>
+	</body>
+	</html>
+</apex:page>

@@ -1,0 +1,15 @@
+.THIS .uiInput--input, .THIS .slds-input {
+    padding: .20rem !important;
+    line-height: 0  !important;
+    min-height: 0  !important;
+}
+
+
+.THIS .slds-input-has-icon {
+    position: relative;
+    min-width: 100px;
+}
+.THIS .uiInput--select{
+    max-height: 1.6rem !important;
+    line-height: 1rem  !important;
+}
