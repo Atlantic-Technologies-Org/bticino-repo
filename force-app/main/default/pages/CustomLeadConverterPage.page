@@ -1,0 +1,17 @@
+<apex:page docType="html-5.0" standardController="Lead">
+    <apex:includeLightning />
+    <div id="lightning"/>
+    <script>
+        $Lightning.use("c:CustomLeadConverterApplication", function() {
+            $Lightning.createComponent(
+                "c:clc_container", 
+                {
+                    recordId : "{!$CurrentPage.parameters.recordId}"
+                },
+                "lightning",
+                function(cmp) {
+                    console.log('component created');
+               });
+             });
+    </script>
+</apex:page>

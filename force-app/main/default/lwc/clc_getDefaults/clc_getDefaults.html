@@ -1,0 +1,50 @@
+<template>
+    <c-dynamic-lookup 
+        s-object-api-name="Account"
+        is-required=true
+        input-label ="Account Name"
+        ui-display-fields={uiDisplayFields}
+        custom-filters={accountsWhereCondition}
+        use-sharing=true
+        onlookupupdate={handleAccountUpdate}>
+    </c-dynamic-lookup>
+
+    <template if:true={accountSelected}>
+        <div class="slds-grid slds-align_absolute-center slds-p-around_small" >
+            <lightning-input 
+                type="toggle" 
+                label="Inserimento/Selezione Contatto Esistente"
+                data-name="contactOriginSelection"
+                message-toggle-inactive="Scegli un contatto esistente"
+                message-toggle-active="Crea un nuovo contatto"
+                checked={togglerNewContact}
+                onclick={buttonsHandler}></lightning-input>
+        </div>
+
+        <div if:false={showContactTable}> 
+            <lightning-input 
+                type="text"
+                label="First Name"
+                data-name="FirstName"
+                onchange={changeContactFields}
+            ></lightning-input>
+            <lightning-input 
+                type="text"
+                label="Last Name"
+                data-name="LastName"
+                onchange={changeContactFields}
+            ></lightning-input>
+        </div>
+        <div if:true={showContactTable}> 
+            <lightning-datatable
+                key-field="id" 
+                data={dataContacts}
+                columns={columnsContacts}
+                max-row-selection="1"
+                onrowselection={handleContactSelection}
+                >
+                <!--  -->
+            </lightning-datatable>
+        </div>
+    </template>
+</template>

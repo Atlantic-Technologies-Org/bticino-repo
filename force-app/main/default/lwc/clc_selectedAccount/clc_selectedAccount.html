@@ -1,0 +1,11 @@
+<template>
+    <div class="slds-align_absolute-center">
+        <lightning-icon icon-name="standard:account" size="medium" alternative-text="Account" title="Account"></lightning-icon>
+    </div>
+
+    <template for:each={input_previewAccountStructure} for:item="field" >
+        <div key={field.name}>
+           <lightning-input type={field.type} label={field.label} id={field.name} value={field.value} disabled={field.disabled} required={field.required} data-name={field.name} data-object={field.objectTarget}></lightning-input>
+        </div>
+    </template>
+</template>

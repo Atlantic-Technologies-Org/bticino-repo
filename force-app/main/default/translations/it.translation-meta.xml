@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <customApplications>
+        <description xsi:nil="true"/>
+        <label><!-- Custom Lead Converter App --></label>
+        <name>CustomLeadConverterApp</name>
+    </customApplications>
+    <customLabels>
+        <label>Clicca Qui</label>
+        <name>ClickHere</name>
+    </customLabels>
+</Translations>

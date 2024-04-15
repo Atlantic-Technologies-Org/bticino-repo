@@ -1,0 +1,17 @@
+.square-container {
+    /* border-color: red !important; */
+    transition: filter 0.5s ease;
+    border: solid 0.19rem;
+    border-radius: 1rem;
+    transition: 1s;
+    width : 50%;
+}
+
+
+.blur {
+    filter: blur(5px);
+    transition: 1s;
+    width : 20%!important;
+    margin : 1% !important;
+    pointer-events : none!important;
+}

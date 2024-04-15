@@ -1,0 +1,92 @@
+<template>
+    <lightning-quick-action-panel header="Custom Lead Converter">
+        <!-- BUTTON SECTION -->
+        <div class="slds-clearfix slds-p-around_medium">
+            <div class="slds-float_left">
+                <lightning-button variant="neutral" data-name="back" label="Esci" title="Esci" icon-name="utility:back" icon-position="left" onclick={buttonsHandler} class="slds-p-around_medium" ></lightning-button>
+            </div>
+            
+            <template if:true={showActionButtons}>
+                <div class="slds-float_right">
+                    <div class="slds-float_right">
+                        <template if:true={showForwardButton}>
+                            <lightning-button variant="brand-outline" data-name="forwardToBO" label="Inoltra a BO" title="Inoltra a BO" icon-name="utility:case" icon-position="left" onclick={buttonsHandler} class="slds-p-around_medium" ></lightning-button>
+                        </template>
+                        <lightning-button variant="brand" data-name="convertLead" label="Convert" title="Save" icon-name="utility:save" icon-position="right" onclick={buttonsHandler} class="slds-p-around_medium" ></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={isLoading}> 
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Loading..." variant="brand" size="medium" class="spinner" ></lightning-spinner>
+            </div>
+        </template>
+        
+        <template if:false={isError}> 
+            <!-- TOGGLER SECTION -->
+            <div class="slds-grid slds-align_absolute-center slds-p-around_small" >
+                <lightning-input 
+                    type="toggle" 
+                    label={mainToggleLabel} 
+                    data-name="accountOriginSelection"
+                    message-toggle-inactive=" "
+                    message-toggle-active=" "
+                    onclick={buttonsHandler}>
+                </lightning-input>
+            </div>
+
+            <!-- SQUARES SECTION -->
+            <div class="slds-grid square">
+                <div class="slds-size_1-of-2 slds-p-around_small square-container first">
+                    <template if:true={hasOutputStructure}>
+                        <c-clc_get-defaults 
+                            accounts-where-condition={output_structure.filterAccountWhere}
+                            account-list={output_structure.accounts}
+                            onselectedaccount={recordSelectionHandler}
+                            onselectedcontact={recordSelectionHandler}
+                            >
+                        </c-clc_get-defaults>
+                    </template>
+                </div>
+                <div class="slds-size_1-of-2 slds-p-around_small square-container second">
+                    <template if:true={showInfoMessage}>
+                        <div class="slds-grid slds-text-color_destructive" >
+                            {infoMessage}
+                        </div>
+                    </template>
+                    <c-clc_selected-account input_preview-account-structure={outputPreviewAccountStructure}></c-clc_selected-account>
+                </div>
+            </div>
+        </template>
+        <template if:true={isError}>
+            <div class="slds-grid slds-text-color_destructive" >
+
+                <div class="slds-size_3-of-12 slds-p-around_small"></div>
+                <div class="slds-size_6-of-12 slds-p-around_small slds-text-color_destructive">
+                    <lightning-icon icon-name="standard:incident" alternative-text="Event" title="Event"></lightning-icon>
+                    {errorMessage}
+                </div>
+                <div class="slds-size_3-of-12 slds-p-around_small"></div>
+            </div>
+        </template>
+        <!-- BUTTON SECTION -->
+        <div class="slds-clearfix slds-p-around_medium">
+            <div class="slds-float_left">
+                <lightning-button variant="neutral" data-name="back" label="Esci" title="Esci" icon-name="utility:back" icon-position="left" onclick={buttonsHandler} class="slds-p-around_medium" ></lightning-button>
+            </div>
+            
+            <template if:true={showActionButtons}>
+                <div class="slds-float_right">
+                    <div class="slds-float_right">
+                        <template if:true={showForwardButton}>
+                            <lightning-button variant="brand-outline" data-name="forwardToBO" label="Inoltra a BO" title="Inoltra a BO" icon-name="utility:case" icon-position="left" onclick={buttonsHandler} class="slds-p-around_medium" ></lightning-button>
+                        </template>
+                        <lightning-button variant="brand" data-name="convertLead" label="Convert" title="Save" icon-name="utility:save" icon-position="right" onclick={buttonsHandler} class="slds-p-around_medium" ></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>
